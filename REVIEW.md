@@ -1,6 +1,6 @@
 # Same Hessian, Different Ground States
 
-Christof Krieg · Paper v1.1 · MAAT-SO10-Lean 1.0.0
+Christof Krieg · Paper v1.1 · MAAT-SO10-Lean 1.0.1
 
 ## The question for a reviewer
 

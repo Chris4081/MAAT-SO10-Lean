@@ -3,7 +3,7 @@ message: Please cite this software release using its version-specific Zenodo DOI
   result, also cite Christof Krieg, Same Hessian, Different Ground States, preprint v1.1 (2026).
 type: software
 title: MAAT-SO10-Lean — A Lean 4 formalization of Same Hessian, Different Ground States
-version: 1.0.0
+version: 1.0.1
 authors:
 - family-names: Krieg
   given-names: Christof

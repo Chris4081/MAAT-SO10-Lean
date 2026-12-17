@@ -1,7 +1,7 @@
 # MAAT-SO10-Lean
 
 **Theorem 1 aus Christof Kriegs „Same Hessian, Different Ground States“, Version 1.1, in Lean 4 mit Mathlib.**  
-17. Dezember 2026 · Projektversion 1.0.0 · Lean 4.24.0 · Mathlib v4.24.0
+17. Dezember 2026 · Projektversion 1.0.1 · Lean 4.24.0 · Mathlib v4.24.0
 
 Der [Hauptsatz](MAATSO10/Main.lean) gilt für \(v,a,\lambda>0\) und \(\sqrt{14}/4<|b|/a<8/3\). Für die beschriebenen SO(10)-invarianten reellen Polynome ist der kleinste mögliche Grad **sechs**. Das gilt sowohl bei vorgeschriebener Hesse-Matrix am globalen Minimum als auch bei vorgeschriebenem Wert und allen Ableitungen bis Ordnung drei auf der gesamten Bahn.
 

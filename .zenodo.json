@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "MAAT-SO10-Lean — A Lean 4 formalization of Same Hessian, Different Ground States",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Krieg, Christof",

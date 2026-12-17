@@ -1,6 +1,6 @@
 # Attribution and license scope
 
-**Christof Krieg, 2026** · *Same Hessian, Different Ground States — A Sharp Degree Bound with Fixed Cubic Couplings in SO(10)* · Preprint v1.1 · MAAT-SO10-Lean v1.0.0.
+**Christof Krieg, 2026** · *Same Hessian, Different Ground States — A Sharp Degree Bound with Fixed Cubic Couplings in SO(10)* · Preprint v1.1 · MAAT-SO10-Lean v1.0.1.
 
 ## Software
 

@@ -1,7 +1,7 @@
 # Same Hessian, Different Ground States
 
 **A sharp degree bound with fixed cubic couplings in SO(10)**  
-Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Lean release v1.0.0
+Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Lean release v1.0.1
 
 [Read the paper](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) · [Read Theorem 1 in Lean](MAATSO10/Paper.lean) · [Review guide](REVIEW.md) · [Deutsch](README.de.md)
 
@@ -45,6 +45,6 @@ Christof Krieg initiated the study within the MAAT project. OpenAI Codex contrib
 
 ## Citation and attribution
 
-Please cite **Christof Krieg (2026), Same Hessian, Different Ground States**, preprint v1.1, and identify the formalization as **MAAT-SO10-Lean v1.0.0**. For a reproducible reference, use the DOI of the archived software version when available.
+Please cite **Christof Krieg (2026), Same Hessian, Different Ground States**, preprint v1.1, and identify the formalization as **MAAT-SO10-Lean v1.0.1**. For a reproducible reference, use the DOI of the archived software version when available.
 
 The software is under [MIT](LICENSE). The paper, original illustrations, reading guide and documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [Attribution and license scope](ATTRIBUTION.md) and [CITATION.cff](CITATION.cff).

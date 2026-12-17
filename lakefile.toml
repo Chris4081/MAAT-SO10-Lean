@@ -1,5 +1,5 @@
 name = "MAAT-SO10-Lean"
-version = "1.0.0"
+version = "1.0.1"
 defaultTargets = ["MAATSO10"]
 
 [[require]]

@@ -1,6 +1,6 @@
 # Fortschrittsbericht zur formalen Verifikation
 
-**Same Hessian, Different Ground States · Paper v1.1 · Lean-Projekt 1.0.0 · 17.12.2026**
+**Same Hessian, Different Ground States · Paper v1.1 · Lean-Projekt 1.0.1 · 17.12.2026**
 
 ## Ergebnis
 
@@ -40,7 +40,7 @@ Die [Zuordnung zum PDF](PDF-Lean.md) dokumentiert alternative Beweiswege, Normie
 
 - Die [104 Axiomenabfragen](../logs/axioms.txt) melden jeweils ausschließlich `propext`, `Classical.choice` und `Quot.sound`. Beide Hauptfassungen stehen am Ende. Die [Definitionen und Satztypen](../logs/statements.txt) erlauben die gesonderte Prüfung, welche Voraussetzungen der jeweilige Satz hat.
 - Der Quelltext enthält weder zusätzliche Projektaxiome noch `sorry` oder `admit`. Die numerischen Zertifikate verwenden keine externe Entscheidungsprozedur als Beweisgrundlage. `decide +kernel` rechnet im Lean-Kernel.
-- Die [Hauptkopie](../logs/build.txt) und der [Zweitbuild](../logs/rebuild.txt) wurden mit derselben Lean-Werkzeugkette und denselben Mathlib-Paketen geprüft. Die zweite Kopie startete ohne Projektkompilate. Das Modul für die gradweise Zerlegung kam als letzter Schritt hinzu.
+- Die [Hauptkopie](../logs/build.txt) und der [Zweitbuild](../logs/rebuild.txt) wurden mit derselben Lean-Werkzeugkette und denselben Mathlib-Paketen geprüft. Die zweite Kopie startete ohne Projektkompilate. Für Version 1.0.1 wurden alle 81 Projektmodule in der zweiten Kopie neu gebaut. Die 104 Axiomenlisten und die ausgegebenen Satztypen stimmen in beiden Läufen mit denen der Vorgängerversion überein.
 - Alle [zwölf erzeugten Lean-Dateien](../logs/generated.txt) sind bytegenau reproduzierbar. Die 13 Feldwerte für die Hesse-Matrix und die Interpolation werden in Lean kontrolliert. Für den Cayley-Zeugen wurden die ganzzahligen Summen zusätzlich ohne dünn besetzte Tabellen geprüft.
 - Der Kontrolllauf von `verification/audit_math.py` aus dem Supplement lieferte dieselbe [Textausgabe](../logs/audit_math.txt) wie das Archiv. Die Weyl-Multiplizitäten und die 35 Testformen sind separate Rechenkontrollen.
 - Die [23 Prüfsummen im Supplement](../logs/supplement.txt) und die [Prüfsummen beider PDFs und des Archivs](../logs/originals.txt) stimmen. Das Original blieb unverändert.
