@@ -1,0 +1,150 @@
+def MAAT.Conditions : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun v a b l => 0 < v ∧ 0 < a ∧ 0 < l ∧ √14 / 4 < |b| / a ∧ |b| / a < 8 / 3
+def MAAT.Moves : MAAT.Rotation → MAAT.Four → MAAT.Four → Prop :=
+fun g X Y =>
+  Matrix.transpose g * g = 1 ∧
+    MAAT.Special g ∧ MAAT.op Y = MAAT.liftPair g * MAAT.op X * Matrix.transpose (MAAT.liftPair g)
+def MAAT.Orbit : ℝ → MAAT.Four → Prop :=
+fun v Y => ∃ g, MAAT.Moves g (MAAT.X₀ v) Y
+def MAAT.SameJet : {E : Type} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → ℕ → (E → ℝ) → (E → ℝ) → E → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] k f g x => ∀ n ≤ k, iteratedFDeriv ℝ n f x = iteratedFDeriv ℝ n g x
+def MAAT.HodgeTransfer : Prop :=
+∀ (X : MAAT.Four) (i : MAAT.Axis),
+  ∃ p A B,
+    MAAT.mass9 3 A = MAAT.T X i i ∧
+      MAAT.mass9 5 B = MAAT.N X - MAAT.T X i i ∧ MAAT.wedgeSlice X i = 4 * (∑ s ∈ MAAT.sets9 5, p.product A s * B s) ^ 2
+def MAAT.NormalBound : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun v a b l =>
+  ∃ m,
+    0 < m ∧
+      ∀ (x y : MAAT.Four) (t : ℝ),
+        0 < t → MAAT.Nearest v (MAAT.line x y t) x → MAAT.N y = 1 → m ≤ (MAAT.Hess (MAAT.V v a b l) x) fun x => y
+def MAAT.RankUpper : Prop :=
+∀ (F : Fin 8 → MAAT.Four → ℝ),
+  (∀ (i : Fin 8), MAAT.DegreeLE 4 (F i) ∧ MAAT.OInvariant (F i)) →
+    ∃ c, (∃ i, c i ≠ 0) ∧ ∀ (x : MAAT.Four), ∑ i, c i * F i x = 0
+def MAAT.HessianCandidate : ℝ → ℝ → ℝ → ℝ → (MAAT.Four → ℝ) → Prop :=
+fun v a b l F =>
+  MAAT.Invariant F ∧ MAAT.GlobalAt F (MAAT.X₀ v) ∧ MAAT.Hess F (MAAT.X₀ v) = MAAT.Hess (MAAT.V v a b l) (MAAT.X₀ v)
+def MAAT.JetCandidate : ℝ → ℝ → ℝ → ℝ → (MAAT.Four → ℝ) → Prop :=
+fun v a b l F =>
+  MAAT.Invariant F ∧
+    MAAT.GlobalAt F (MAAT.X₀ v) ∧ ∀ (x : MAAT.Four), MAAT.Orbit v x → MAAT.SameJet 3 F (MAAT.V v a b l) x
+def MAAT.TheoremOne : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun v a b l =>
+  IsLeast (MAAT.degrees (MAAT.HessianCandidate v a b l)) 6 ∧
+    IsLeast (MAAT.degrees (MAAT.JetCandidate v a b l)) 6 ∧
+      ∃ K₀,
+        0 ≤ K₀ ∧
+          ∀ K > K₀,
+            MAAT.JetCandidate v a b l (MAAT.Vhat v a b l K) ∧
+              MAAT.ExactGround v (MAAT.Vhat v a b l K) ∧
+                MAAT.DegreeLE 6 (MAAT.Vhat v a b l K) ∧ ¬MAAT.DegreeLE 5 (MAAT.Vhat v a b l K)
+MAAT.measured_det : MAAT.measured.det = -2304
+MAAT.cayley_counterexample {v a b l : ℝ} (h : MAAT.Conditions v a b l) :
+  MAAT.V v a b l (MAAT.XC v b) < MAAT.V v a b l (MAAT.X₀ v)
+MAAT.exterior_identity (X : MAAT.Four) : MAAT.P X = 2 * MAAT.D X - MAAT.wedgeSq X
+MAAT.D_nonneg (X : MAAT.Four) : 0 ≤ MAAT.D X
+MAAT.orbit_iff {v : ℝ} (hv : 0 < v) (x : MAAT.Four) : MAAT.Orbit v x ↔ MAAT.N x = v ^ 2 ∧ MAAT.D x = 0
+MAAT.orbit_jet (v a b l K : ℝ) {X : MAAT.Four} (h : MAAT.Orbit v X) :
+  MAAT.SameJet 3 (MAAT.Vhat v a b l K) (MAAT.V v a b l) X
+MAAT.sextic_exact {v a b l K : ℝ} (hv : 0 < v) (hk : 0 < K) :
+  MAAT.DegreeLE 6 (MAAT.Vhat v a b l K) ∧ ¬MAAT.DegreeLE 5 (MAAT.Vhat v a b l K)
+MAAT.rank_lower (u : Fin 7 → ℝ) (h : ∀ (x : MAAT.Four), ∑ i, u i * MAAT.basic7 i x = 0) (i : Fin 7) : u i = 0
+MAAT.estimate (h : MAAT.HodgeTransfer) (X : MAAT.Four) : MAAT.P X ≥ MAAT.D X ∧ MAAT.D X ≥ 0
+MAAT.degree_lower_of_count {v a b l : ℝ} (h : MAAT.Conditions v a b l) (hu : MAAT.RankUpper) {F : MAAT.Four → ℝ}
+  (hf : MAAT.HessianCandidate v a b l F) : ¬MAAT.DegreeLE 5 F
+MAAT.stabilization_of_geometry {v a b l : ℝ} (h : MAAT.Conditions v a b l) (transfer : MAAT.HodgeTransfer) :
+  ∃ K₀, 0 ≤ K₀ ∧ ∀ K > K₀, MAAT.ExactGround v (MAAT.Vhat v a b l K)
+MAAT.theorem_one_reduction {v a b l : ℝ} (h : MAAT.Conditions v a b l) (transfer : MAAT.HodgeTransfer)
+  (count : MAAT.RankUpper) : MAAT.TheoremOne v a b l
+MAAT.blind_plane (v a b l K r z : ℝ) :
+  MAAT.Vhat v a b l K (MAAT.line (MAAT.X₀ r) MAAT.y₀ z) = MAAT.V v a b l (MAAT.line (MAAT.X₀ r) MAAT.y₀ z)
+MAAT.wPlus_norm : MAAT.N MAAT.wPlus = 1
+MAAT.fourth_signal (v a b l K : ℝ) (hv : 0 < v) :
+  iteratedDeriv 4
+      (fun t =>
+        MAAT.Vhat v a b l K (MAAT.line (MAAT.X₀ v) MAAT.wPlus t) - MAAT.V v a b l (MAAT.line (MAAT.X₀ v) MAAT.wPlus t))
+      0 =
+    216 * K
+MAAT.stationary_V {v : ℝ} {x : MAAT.Four} (hv : 0 < v) (hx : MAAT.Orbit v x) (a b l : ℝ) :
+  fderiv ℝ (MAAT.V v a b l) x = 0
+MAAT.tangent_zero {v : ℝ} (hv : 0 < v) {p : MAAT.Four} (h : MAAT.Nearest v p (MAAT.X₀ v)) {a b c k : MAAT.Axis}
+  (ha : MAAT.inside a) (hb : MAAT.inside b) (hc : MAAT.inside c) (hk : ¬MAAT.inside k) : MAAT.e p a b c k = 0
+MAAT.split_hessian {Z : MAAT.Four} (hz : Z MAAT.first = 0) (v a b l r : ℝ) :
+  ((MAAT.Hess (MAAT.V v a b l) (MAAT.X₀ v)) fun x => r • MAAT.unitBlade + Z) =
+    2 * v ^ 2 * (4 * l * r ^ 2 + a * MAAT.quartCurv Z + b * MAAT.cubicCurv Z)
+MAAT.uniform_normal {v a b l : ℝ} (h : MAAT.Conditions v a b l) : MAAT.NormalBound v a b l
+MAAT.local_orbit {v a b l : ℝ} (h : MAAT.Conditions v a b l) : MAAT.LocalOrbit v a b l
+MAAT.seven_detect (F : Fin 8 → MAAT.Four → ℝ) (hf : ∀ (i : Fin 8), MAAT.DegreeLE 4 (F i) ∧ MAAT.OInvariant (F i))
+  (c : Fin 8 → ℝ) (hz : ∀ (j : Fin 7), ∑ i, c i * MAAT.sevenValues (F i) j = 0) (n : ℕ) (hn : n ≤ 4)
+  (u : Fin n → MAAT.Four) : (MAAT.combineT F c n) u = 0
+MAAT.rank_upper : MAAT.RankUpper
+def MAAT.HomO : ℕ → (MAAT.Four → ℝ) → Prop :=
+fun n f => MAAT.DegreeLE 4 f ∧ MAAT.OInvariant f ∧ ∀ (t : ℝ) (x : MAAT.Four), f (t • x) = t ^ n * f x
+MAAT.basic_homogeneous (i : Fin 7) : MAAT.HomO (MAAT.weight7 i) (MAAT.basic7 i)
+MAAT.graded_basis (n : ℕ) (f : MAAT.Four → ℝ) (hf : MAAT.HomO n f) :
+  ∃! c, (∀ (i : Fin 7), MAAT.weight7 i ≠ n → c i = 0) ∧ ∀ (x : MAAT.Four), f x = ∑ i, c i * MAAT.basic7 i x
+MAAT.graded_count (n : Fin 5) : {i | MAAT.weight7 i = ↑n}.card = ![1, 0, 1, 1, 4] n
+MAAT.invariant_span : MAAT.ReflectionSpan
+MAAT.minimal_hessian_bound {v a b l : ℝ} (h : MAAT.Conditions v a b l) {F : MAAT.Four → ℝ}
+  (hf : MAAT.HessianCandidate v a b l F) : ¬MAAT.DegreeLE 5 F
+MAAT.minimal_jet_bound {v a b l : ℝ} (h : MAAT.Conditions v a b l) {F : MAAT.Four → ℝ}
+  (hf : MAAT.JetCandidate v a b l F) : ¬MAAT.DegreeLE 5 F
+MAAT.theorem_one_of_wedge {v a b l : ℝ} (h : MAAT.Conditions v a b l)
+  (bound : ∀ (X : MAAT.Four), MAAT.wedgeSq X ≤ MAAT.D X) : MAAT.TheoremOne v a b l
+def MAAT.Invariant : (MAAT.Four → ℝ) → Prop :=
+fun F => ∀ (g : MAAT.Rotation) (X Y : MAAT.Four), MAAT.Moves g X Y → F Y = F X
+def MAAT.DegreeLE : ℕ → (MAAT.Four → ℝ) → Prop :=
+fun n f => ∃ p, MvPolynomial.totalDegree p ≤ n ∧ ∀ (x : MAAT.Blade → ℝ), (MvPolynomial.eval x) p = f x
+def MAAT.ExactGround : ℝ → (MAAT.Four → ℝ) → Prop :=
+fun v F => ∀ (x : MAAT.Four), MAAT.GlobalAt F x ↔ MAAT.Orbit v x
+def MAAT.V : ℝ → ℝ → ℝ → ℝ → MAAT.Four → ℝ :=
+fun v a b l X => l * (MAAT.N X - v ^ 2) ^ 2 + a * MAAT.P X + b * v * MAAT.C X
+def MAAT.Vhat : ℝ → ℝ → ℝ → ℝ → ℝ → MAAT.Four → ℝ :=
+fun v a b l K X => MAAT.V v a b l X + K / v ^ 2 * MAAT.C X ^ 2
+def MAAT.degrees : ((MAAT.Four → ℝ) → Prop) → Set ℕ :=
+fun A => {n | ∃ F, A F ∧ MAAT.DegreeLE n F}
+MAAT.Fock.local_bound (X : MAAT.Four) (i : MAAT.Axis) :
+  MAAT.Fock.localTerm X i ≤ MAAT.Fock.en (MAAT.Fock.portion X i) / 4 + 2 * (MAAT.T X i i * (MAAT.N X - MAAT.T X i i))
+MAAT.Fock.inner4 (X : MAAT.Four) (i a b c : MAAT.Axis) :
+  MAAT.Fock.br (MAAT.Fock.amp0 X) (MAAT.Fock.oct4 X i a b c) =
+    24⁻¹ * ∑ d, ∑ f, ∑ g, ∑ h, MAAT.e X d f g h * MAAT.wedge X (i, a, b, c, d, f, g, h)
+MAAT.Fock.term_sum (X : MAAT.Four) : ∑ i, MAAT.Fock.localTerm X i = 4 * MAAT.wedgeSq X
+MAAT.Fock.diagonal_wedge (X : MAAT.Four) : MAAT.wedgeSq X ≤ ∑ i, MAAT.T X i i * (MAAT.N X - MAAT.T X i i)
+MAAT.wedge_le_defect (X : MAAT.Four) : MAAT.wedgeSq X ≤ MAAT.D X
+MAAT.quartic_bounds (X : MAAT.Four) : MAAT.P X ≥ MAAT.D X ∧ MAAT.D X ≥ 0
+MAAT.stabilization {v a b l : ℝ} (h : MAAT.Conditions v a b l) :
+  ∃ K₀, 0 ≤ K₀ ∧ ∀ K > K₀, MAAT.ExactGround v (MAAT.Vhat v a b l K)
+MAAT.admissible_example : MAAT.Conditions 1 1 1 1
+MAAT.theorem_one {v a b l : ℝ} (h : MAAT.Conditions v a b l) : MAAT.TheoremOne v a b l
+MAAT.paper_v11 (v a b l : ℝ) (hv : 0 < v) (ha : 0 < a) (hl : 0 < l) (lo : √14 / 4 < |b| / a) (hi : |b| / a < 8 / 3) :
+  IsLeast
+      {n |
+        ∃ F,
+          (MAAT.Invariant F ∧
+              (∀ (y : MAAT.Four), F (MAAT.X₀ v) ≤ F y) ∧
+                iteratedFDeriv ℝ 2 F (MAAT.X₀ v) = iteratedFDeriv ℝ 2 (MAAT.V v a b l) (MAAT.X₀ v)) ∧
+            MAAT.DegreeLE n F}
+      6 ∧
+    IsLeast
+        {n |
+          ∃ F,
+            (MAAT.Invariant F ∧
+                (∀ (y : MAAT.Four), F (MAAT.X₀ v) ≤ F y) ∧
+                  ∀ (x : MAAT.Four),
+                    MAAT.Orbit v x → ∀ j ≤ 3, iteratedFDeriv ℝ j F x = iteratedFDeriv ℝ j (MAAT.V v a b l) x) ∧
+              MAAT.DegreeLE n F}
+        6 ∧
+      ∃ K₀,
+        0 ≤ K₀ ∧
+          ∀ K > K₀,
+            have F := fun x => MAAT.V v a b l x + K / v ^ 2 * MAAT.C x ^ 2;
+            (MAAT.Invariant F ∧
+                (∀ (y : MAAT.Four), F (MAAT.X₀ v) ≤ F y) ∧
+                  ∀ (x : MAAT.Four),
+                    MAAT.Orbit v x → ∀ j ≤ 3, iteratedFDeriv ℝ j F x = iteratedFDeriv ℝ j (MAAT.V v a b l) x) ∧
+              (∀ (x : MAAT.Four), (∀ (y : MAAT.Four), F x ≤ F y) ↔ MAAT.Orbit v x) ∧
+                MAAT.DegreeLE 6 F ∧ ¬MAAT.DegreeLE 5 F
+theorem MAAT.theorem_one : ∀ {v a b l : ℝ}, MAAT.Conditions v a b l → MAAT.TheoremOne v a b l :=
+fun {v a b l} h => MAAT.theorem_one_of_wedge h MAAT.wedge_le_defect

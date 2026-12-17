@@ -1,0 +1,15 @@
++1 e_1234   mask 15
++1 e_1256   mask 51
++1 e_3456   mask 60
++1 e_1357   mask 85
+-1 e_2457   mask 90
+-1 e_2367   mask 102
+-1 e_1467   mask 105
+-1 e_2358   mask 150
+-1 e_1458   mask 153
+-1 e_1368   mask 165
++1 e_2468   mask 170
++1 e_1278   mask 195
++1 e_3478   mask 204
++1 e_5678   mask 240
+All 14 signed masks agree with the expansion of omega^2/2 + Re Omega.

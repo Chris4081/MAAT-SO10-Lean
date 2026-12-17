@@ -1,0 +1,3 @@
+sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf: OK
+sources/Krieg_Vierform_Lesehilfe_DE_v1.1_2026.pdf: OK
+sources/Krieg_SO10_Supplement_v1.1_2026.zip: OK

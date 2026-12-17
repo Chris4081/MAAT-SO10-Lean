@@ -1,0 +1,25 @@
+rRef 1 0 0 0 0
+vA 1 0 0 0 0
+pA 2 8 12 0 0
+mA 2 8 12 0 0
+vB 1 0 0 0 0
+pB 2 6 12 0 0
+mB 2 6 12 0 0
+vC 2 4 8 1 0
+pC 3 12 24 3 6
+mC 3 12 24 3 6
+vD 2 4 8 1 0
+pD 3 12 24 3 -6
+mD 3 12 24 3 -6
+Alternating.lean identical
+Array3.lean identical
+Array4.lean identical
+Array8.lean identical
+Rows.lean identical
+Shuffle.lean identical
+TableA.lean identical
+TableB.lean identical
+TableC.lean identical
+TableD.lean identical
+TableRef.lean identical
+Tables.lean identical

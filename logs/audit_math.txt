@@ -1,0 +1,11 @@
+SO(10) invariant multiplicities in degrees 0-4: [1, 0, 1, 1, 4]
+Integer Hessian evaluation:
+ [[16 24  0  0]
+ [12 24  0  0]
+ [ 8 16  2  6]
+ [ 8 16  2 -6]]
+Determinant by Leibniz formula: -2304
+Cayley form: N, C, tr Q^4, P: 14 168 588 588
+Exact wedge check on 35 integer forms OK
+Cayley witness V0/v^4: -0.22356216689469255
+Sufficient open lower endpoint |b|/a: 0.9354143466934853

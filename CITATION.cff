@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: Please cite this software release using its version-specific Zenodo DOI. For the mathematical
+  result, also cite Christof Krieg, Same Hessian, Different Ground States, preprint v1.1 (2026).
+type: software
+title: MAAT-SO10-Lean — A Lean 4 formalization of Same Hessian, Different Ground States
+version: 1.0.0
+authors:
+- family-names: Krieg
+  given-names: Christof
+  affiliation: Independent researcher, Germany
+license: MIT
+abstract: 'This software release formalizes Theorem 1 of Christof Krieg’s discussion preprint Same
+  Hessian, Different Ground States (v1.1). For a real four-form in ten dimensions, the least polynomial
+  degree compatible with the specified SO(10) symmetry, a global minimum and the prescribed Hessian
+  is six. The bound still holds with matching derivatives through third order on the whole orbit.
+  The theorem is subject to the parameter conditions on page 2.
+
+
+  The repository includes the preprint, Lean 4 and Mathlib sources, reproducibility scripts, build
+  reports, the original computational supplement and a German reading guide. Compare MAAT.paper_v11
+  with page 2. The Lean proof uses a direct operator argument for the exterior-square bound. This
+  formal check does not establish novelty or verify the later physics discussion. The preprint has
+  not been peer reviewed.
+
+
+  AI disclosure. Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed
+  substantially to the derivations, literature search, code, internal checks and writing. It generated
+  the Lean formalization, including alternative proof arguments, and ran the local builds. The contribution
+  signed Maatis Cloud proposed the mixed radial test for the comparison potential V+ described in
+  the paper. These checks were internal.
+
+
+  Attribution and licensing. Christof Krieg, 2026. The MIT license applies to the software. The
+  paper, original illustrations, reading guide and documentation are under Creative Commons Attribution
+  4.0 International (CC BY 4.0). See ATTRIBUTION.md for scope and credit.'
+keywords:
+- Lean 4
+- Mathlib
+- formal verification
+- mathematical physics
+- SO(10)
+- four-forms
+- invariant theory
+- scalar potentials
+- global minima
+- Hessian

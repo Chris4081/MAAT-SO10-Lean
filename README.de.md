@@ -1,0 +1,65 @@
+# MAAT-SO10-Lean
+
+**Theorem 1 aus Christof Kriegs „Same Hessian, Different Ground States“, Version 1.1, in Lean 4 mit Mathlib.**  
+17. Dezember 2026 · Projektversion 1.0.0 · Lean 4.24.0 · Mathlib v4.24.0
+
+Der [Hauptsatz](MAATSO10/Main.lean) gilt für \(v,a,\lambda>0\) und \(\sqrt{14}/4<|b|/a<8/3\). Für die beschriebenen SO(10)-invarianten reellen Polynome ist der kleinste mögliche Grad **sechs**. Das gilt sowohl bei vorgeschriebener Hesse-Matrix am globalen Minimum als auch bei vorgeschriebenem Wert und allen Ableitungen bis Ordnung drei auf der gesamten Bahn.
+
+Für alle hinreichend großen \(K>0\) hat \(\widehat V_6=V_0+(K/v^2)C^2\) exakt die einfache Bahn als globale Minimierermenge. Lean beweist die Existenz einer Schwelle, ohne einen konkreten Zahlenwert festzulegen.
+
+## Einstieg für die Prüfung
+
+1. [Ausgeschriebener Satz mit allen Parameterannahmen](MAATSO10/Paper.lean) und [kompakte Fassung](MAATSO10/Main.lean)
+2. [Fortschrittsbericht zu den zehn Arbeitsschritten](docs/Fortschritt.md)
+3. [Entsprechung von PDF, Rechenskripten und Lean](docs/PDF-Lean.md)
+4. [Invariantenzählung](docs/Invariantenzahl.md), [Normalrichtungen](docs/Normalrichtungen.md) und [direkter Beweis der Normabschätzung](docs/Normabschaetzung.md)
+5. [Geprüfte Satztypen](logs/statements.txt), [104 Axiomenabfragen](logs/axioms.txt) und [Zweitbuild](logs/rebuild.txt)
+6. [Reichweite und offene Nebenfragen](docs/Offene-Lemmata.md)
+
+Im Hauptsatz gibt es keine offenen Beweislücken. Das Projekt verwendet keine zusätzlichen Axiome und keine Beweisplatzhalter. Die Zuordnung zwischen mathematischem Text und formaler Aussage bleibt der fachlichen Prüfung zugänglich. Die nachfolgenden physikalischen Abschnitte des Papers liegen außerhalb des Hauptsatzes.
+
+## Reproduktion
+
+In der vorbereiteten lokalen Projektkopie genügt folgender Aufruf im Projektverzeichnis.
+
+```sh
+sh tools/check.sh
+```
+
+Das ZIP enthält Quelltexte, Manifest, Prüfprogramme, Berichte und Protokolle. Compiler und Paketcache liegen außerhalb des Archivs. Eine neue Installation benötigt Elan, Git, Python 3 und beim ersten Bezug von Lean und Mathlib einen Netzzugang. Nach dem Entpacken im Verzeichnis `MAAT-SO10-Lean` die folgenden Befehle ausführen. Die Prüfsummen beziehen sich auf den Auslieferungszustand. Beim Neubau werden Protokolle samt Laufzeiten neu geschrieben.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+. ./tools/env.sh
+lake exe cache get
+sh tools/check.sh
+python3 tools/regenerate.py
+python3 tools/cayley_coordinates.py
+```
+
+`lean-toolchain` und `lake-manifest.json` fixieren die Versionen. Mathlib ist auf Commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` festgelegt. `tools/env.sh` bevorzugt die Installation in `.local/elan`, wenn sie vorhanden ist. Im ZIP greift das Skript auf Elan im Suchpfad zurück. Der erste Build kann wegen der exakten Summen mehrere Minuten dauern.
+
+Für eine kurze Kontrolle in einer eigenen Lean-Datei nach dem Build genügen diese Zeilen.
+
+```lean
+import MAATSO10
+#check MAAT.paper_v11
+#print MAAT.theorem_one
+#print axioms MAAT.theorem_one
+#print axioms MAAT.paper_v11
+```
+
+Die Bibliothek hat 81 Fachmodule unter `MAATSO10/`. `MAATSO10.lean` importiert sie transitiv. `tools/check.sh` prüft die Quelltexte auf Platzhalter, baut die Bibliothek und kontrolliert die Abhängigkeiten der in `tools/Audit.lean` aufgelisteten Sätze. Voraussetzungen im **Typ** eines Satzes erkennt eine Axiomenliste allein nicht. Deshalb gibt `tools/Statements.lean` zusätzlich die Definitionen, den vollständigen Zieltyp und den Beweisterm des kompakten Hauptsatzes aus.
+
+## Rechenzertifikate
+
+`tools/rows.py` und `tools/probes.py` erzeugen Vorschläge für dünn besetzte Matrizen. `tools/wedge.py` erzeugt die expliziten Summen und Beweise für das äußere Produkt. `tools/encode.py` schreibt die wiederkehrenden Beweise für alternierende Tensoren vom Grad drei, vier und acht. Die zwölf erzeugten Lean-Dateien liegen bei. `tools/regenerate.py` erzeugt alle zwölf in einem temporären Verzeichnis neu und prüft sie auf Bytegleichheit. Ihre Beweise werden wie jeder andere Teil der Bibliothek durch Lean kontrolliert.
+
+Für den Cayley-Zeugen steht zusätzlich eine langsame, direkte Summation ohne dünn besetzte Hilfstabellen zur Verfügung. Sie verwendet `decide +kernel` und kann getrennt übersetzt werden.
+
+```sh
+. ./tools/env.sh
+lake env lean tools/Direct.lean
+```
+
+Das Paper und sein Supplement werden für den Build nicht benötigt. [Die Quellprüfsummen](docs/paper.sha256) beziehen sich auf die Originaldateien im Ordner `sources/`. Es wurden keine Dateien des Papers verändert.
