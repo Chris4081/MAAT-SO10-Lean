@@ -7,3 +7,4 @@ import MAATSO10.SymmetryChecks
 import MAATSO10.BenchmarkChecks
 import MAATSO10.SharpStrict
 import MAATSO10.SixChecks
+import MAATSO10.ProjectionFloor

@@ -1,0 +1,19 @@
+spectral_quarter 53 positive products, all 55 coefficients exact
+spectral_three_tenths 54 positive products, all 55 coefficients exact
+first tuple: minimum of normalized seventh gap 28834112/359445625
+second tuple: spectral bound 55/32 joint bound 38111/20000
+P 17/10 seven yes, eighth False joint False energy -2105526853593421/62500000000000000
+P 9/5 seven yes, eighth True joint False energy -6333330077402781/250000000000000000
+P 2 seven yes, eighth True joint True energy -86231016138439/10000000000000000
+CSV SHA-256 2b9343aa1af5a19574bf47b8d7042201a7db2ce80d0124a5ed47fd23cc6fe8d4
+rows, successes, flags 2048 1938 110
+minimum with abs(c), count below -1e-9 -5.918099731380262e-15 0
+largest difference vs signed objective 1.2791989842582902e-14
+endpoints within 1e-7 of zero 2044
+seed form N,P,C 14.0 588.0 -168.0
+original flags runs 110 BFGS flags [98, 142, 170, 290, 330, 358, 366, 578, 642, 698, 966, 1090, 1102, 1246, 1526, 1574, 1634, 1842, 1894, 1946, 1962]
+min, max, below -1e-9 -2.252933092014045e-15 3.029424287381523e-12 0
+normalized follow-up runs 21 L-BFGS-B flags []
+min, max, below -1e-9 -2.252933092014045e-15 8.34378662222257e-15 0
+nonzero signed objective runs 4 BFGS flags []
+min, max, below -1e-9 6.838909213241538e-14 0.38925000000061427 0

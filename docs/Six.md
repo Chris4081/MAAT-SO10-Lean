@@ -1,5 +1,7 @@
 # Die sechste Bedingung und die globalen Grundzustände
 
+**Fortsetzung** · Der Bericht [Projektion und Spektrum](Seven.md) verbessert die folgenden Grenzen auf $\kappa_*<1.376$ und $K\ge0.04147$.
+
 **19. Dezember 2026 · Lokaler Forschungszweig** · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt) · [Rechenkontrolle](../logs/six_fractions.txt) · [Suche](../logs/six_search.txt)
 
 ## Ergebnis und Reichweite
@@ -113,7 +115,7 @@ Christof Krieg übermittelte die geometrische Idee und den skalaren Transfer von
 
 Die [numerische Suche](../tools/search_sixth.py) benutzt je 1.440 Startpunkte aus neun Gruppen in allen 210 Koordinaten. Die vier Kontraktionen im Eigenrahmen liefern eine prüfbare Untergrenze für $r^2$. Beim Einsetzen dieser Untergrenze trat keine Verletzung auf. Der Kontrollfall $K=0.022$ ergab ungefähr $-0.01198721$. Weder die drei Energieziele noch die nachträglich untersuchte Winkelbedingung lieferten Werte unter $-10^{-9}$. Die ersten Optimierungen meldeten 7, 4, 5 und 78 erfolglose Beendigungen. Zusätzliche BFGS-Läufe nach kleinen Störungen dieser Endpunkte konvergierten gemäß Solver und fanden ebenfalls keinen Wert unter der Toleranz. Die vollständigen [Protokolle](../logs/six_search.txt) enthalten auch die fehlgeschlagenen Erstläufe als Anzahlen. Die Suche ist explorativ und liefert keine Lean-Prämissen.
 
-Geprüfte Umgebung für die Suche war Python 3.11.8 mit NumPy 2.4.6 und SciPy 1.17.1. Die exakte Nachrechnung nutzt nur die Standardbibliothek. Die beiden Lean-Builds verwenden getrennte Ausgabeverzeichnisse mit gemeinsamem Lean 4.24.0 und Mathlib. Die drei erneut abgefragten Restfeldsätze sind bereits in den 392 Hauptabfragen enthalten.
+Geprüfte Umgebung für die Suche war Python 3.11.8 mit NumPy 2.4.6 und SciPy 1.17.1. Die exakte Nachrechnung nutzt nur die Standardbibliothek. Die beiden Lean-Builds verwenden getrennte Ausgabeverzeichnisse mit gemeinsamem Lean 4.24.0 und Mathlib. Die drei erneut abgefragten Restfeldsätze sind bereits in den damaligen 392 Hauptabfragen enthalten.
 
 ~~~sh
 sh tools/check.sh
