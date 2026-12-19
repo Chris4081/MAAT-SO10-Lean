@@ -4,7 +4,7 @@
 
 Die folgenden zehn Schritte betreffen das erste Paper. Die [Erweiterung vom 19.12.2026](Symmetrie.md) hat einen eigenen Bericht. Der [Nachtrag zum festen Zweifeldmodell](Kappa4.md) schließt die globale Prüfung bei κ = 4. Die verlinkten gemeinsamen Prüfprotokolle umfassen auch diese Erweiterungen.
 
-Der [Bericht zur neunten Bedingung](Nine.md) dokumentiert die Grenzen κ ≥ 1,256 und K ≥ 0,038 und die offene Frage für konstantes K = 0,03.
+Der [Bericht zur zehnten Bedingung](Ten.md) dokumentiert die Grenzen κ ≥ 1,17 und K ≥ 0,0355 und die offene Frage für konstantes K = 0,03.
 
 ## Ergebnis
 
@@ -42,7 +42,7 @@ Die [Zuordnung zum PDF](PDF-Lean.md) dokumentiert alternative Beweiswege, Normie
 
 ## Ergebnis der Kontrollen
 
-- Die [ersten 104 von 535 Axiomenabfragen](../logs/axioms.txt) melden jeweils ausschließlich `propext`, `Classical.choice` und `Quot.sound`. Die beiden Hauptfassungen stehen an Position 103 und 104. Die [Definitionen und Satztypen](../logs/statements.txt) erlauben die gesonderte Prüfung, welche Voraussetzungen der jeweilige Satz hat.
+- Die [ersten 104 von 614 Axiomenabfragen](../logs/axioms.txt) melden jeweils ausschließlich `propext`, `Classical.choice` und `Quot.sound`. Die beiden Hauptfassungen stehen an Position 103 und 104. Die [Definitionen und Satztypen](../logs/statements.txt) erlauben die gesonderte Prüfung, welche Voraussetzungen der jeweilige Satz hat.
 - Der Quelltext enthält weder zusätzliche Projektaxiome noch `sorry` oder `admit`. Die numerischen Zertifikate verwenden keine externe Entscheidungsprozedur als Beweisgrundlage. `decide +kernel` rechnet im Lean-Kernel.
 - Die [Hauptkopie](../logs/build.txt) und der [Zweitbuild](../logs/rebuild.txt) wurden mit derselben Lean-Werkzeugkette und denselben Mathlib-Paketen geprüft. Die zweite Kopie startete ohne Projektkompilate. Für Version 1.0.1 wurden alle 81 Projektmodule in der zweiten Kopie neu gebaut. Die 104 Axiomenlisten und die ausgegebenen Satztypen stimmen in beiden Läufen mit denen der Vorgängerversion überein.
 - Alle [23 erzeugten Lean-Dateien einschließlich der Erweiterung](../logs/generated.txt) sind bytegenau reproduzierbar. Die 13 Feldwerte für die Hesse-Matrix und die Interpolation werden in Lean kontrolliert. Für den Cayley-Zeugen wurden die ganzzahligen Summen zusätzlich ohne dünn besetzte Tabellen geprüft.

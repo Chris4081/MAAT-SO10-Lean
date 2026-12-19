@@ -1,0 +1,13 @@
+seed 600313 post-hoc targets, all free runs use 210 coordinates
+control 0.022 simple 0.0 Cayley start -0.011987208 True
+control 0.03 simple 0.0 Cayley start 0.052736163 True
+control 0.0355 simple 0.0 Cayley start 0.0940757 True
+r 0.555 fits / solver flags / min squared residual 24 4 0.631589995
+follow-up fits / remaining flags / best residual including retries 4 0 0.631589995
+K 0.03 runs / flags / below -1e-9 / minimum rounded 24 0 0 -0.0
+K 0.0355 runs / flags / below -1e-9 / minimum rounded 24 0 0 0.0
+r 0.543 fits / solver flags / min squared residual 24 14 0.583651114
+follow-up fits / remaining flags / best residual including retries 14 0 0.583651114
+K 0.03 runs / flags / below -1e-9 / minimum rounded 24 0 0 -0.0
+K 0.0355 runs / flags / below -1e-9 / minimum rounded 24 0 0 -0.0
+Finite search only. The inverse fits do not impose global nearestness.

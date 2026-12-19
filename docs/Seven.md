@@ -1,5 +1,7 @@
 # Die siebte Bedingung und der Ausschluss des zweiten Tupels
 
+**Nachtrag** · Die [zehnte Bedingung](Ten.md) schließt das Tupel mit $r=0.56$ aus. Die folgenden Angaben dokumentieren den früheren Stand.
+
 **19. Dezember 2026 · Lokaler Forschungszweig** · [Vorheriger Stand](Six.md) · [Lean-Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt) · [Rechenkontrollen](../logs/seven.txt)
 
 **Fortsetzung** · Dieser Bericht dokumentiert den Stand `0bc5c44`. Die [neunte Bedingung](Nine.md) schließt auch das hier noch offene Tupel mit $P=2$ aus und verschärft die globalen Schranken.

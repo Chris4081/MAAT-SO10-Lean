@@ -1,5 +1,7 @@
 # Die neunte Bedingung im vollständigen Vierformmodell
 
+**Nachtrag** · Die [zehnte Bedingung](Ten.md) schließt das Tupel mit $r=0.56$ aus. Die folgenden Angaben dokumentieren den früheren Stand.
+
 **19. Dezember 2026 · Forschungsstand auf Basis von `745375f`** · [Vorheriger Stand](Seven.md) · [Lean-Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt) · [Exakte Rechenkontrolle](../logs/ninth.txt)
 
 ## Ergebnis

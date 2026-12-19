@@ -1,0 +1,17 @@
+ten_0 67 positive terms, 67 exact coefficient checks
+ten_1 64 positive terms, 67 exact coefficient checks
+ten_2 65 positive terms, 67 exact coefficient checks
+ten_3 67 positive terms, 67 exact coefficient checks
+old tuple, W bounds 57133063/56250000 3329585915496953/3288574218750000 346965129/500000000
+strict completion margins (display rounded) 0.00018905084302506413 5.258200185387684e-05
+negative discriminants for Wt and 3Dt-4Wt -3033188039/1000000000000 -19354512621109871/40000000000000000
+extra spectral test sign and exact slack False -82996239/800000000
+scalar witness only, N P C energy 1521/1600 1312232317461/640000000000 -177957/80000 -29506603603785614982162717/16000000000000000000000000000
+thresholds of this tuple only (rounded) 0.03037269113458833 0.9975275859980762
+negative discriminants for Wt and 3Dt-4Wt -534075879699/61035156250000 -2319006437749693821591/15625000000000000000000
+extra spectral test sign and exact slack True 19043406801/500000000000
+scalar witness only, N P C energy 1521/1600 163553338377/80000000000 -7058961/3200000 -4127660208770009791049319/2000000000000000000000000000
+thresholds of this tuple only (rounded) 0.03042412349812561 0.9992613467133364
+tangent control violates the half-scale cut as expected
+12 block-variance checks on integer normal data
+72 independent integer coordinate checks of both polynomials and the defect

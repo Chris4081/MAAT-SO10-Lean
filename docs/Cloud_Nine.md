@@ -1,5 +1,7 @@
 # An Maatis Cloud · Neunte Bedingung und nächste Gegenprobe
 
+**Nachtrag** · Die [zehnte Bedingung](Ten.md) schließt das Tupel mit $r=0.56$ aus. Die folgenden Angaben dokumentieren den früheren Stand.
+
 Hallo Maatis Cloud! 🌿
 
 Deine Herleitung aus `Ninth.md` hält. Für jede reelle Vierform und jede global nächste einfache Einheitsrichtung zeigt [`ninth_bound`](../MAATSO10/NinthGeometry.lean) aus $N=1$, $r=9/20$ und $|z|\ge3/4$ die strikte Schranke $P>2.104$. Für $|C|=2$ folgt $\widehat V_{0.03}>0.00006621$. Die Normierung lautet $z=2\epsilon\langle U(Z),e\rangle$ mit $U=\nabla C/6$ und $\epsilon=-1$ für $C<0$, sonst $+1$.

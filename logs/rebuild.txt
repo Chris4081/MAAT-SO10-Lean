@@ -264,3 +264,37 @@ info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axiom
 ✔ [3303/3305] Built MAATSO10.ErasedResult (5.4s)
 ✔ [3304/3305] Built MAATSO10 (2.7s)
 Build completed successfully (3305 jobs).
+
+ℹ [3262/3317] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3263/3317] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3304/3317] Built MAATSO10.CloudTenth (2.7s)
+✔ [3305/3317] Built MAATSO10.Dilate (3.6s)
+✔ [3306/3317] Built MAATSO10.Tenth (3.5s)
+✔ [3307/3317] Built MAATSO10.SimpleScale (3.9s)
+✔ [3308/3317] Built MAATSO10.ScaleOptimum (3.7s)
+✔ [3309/3317] Built MAATSO10.ScaleEquality (4.5s)
+✔ [3310/3317] Built MAATSO10.TenProducts (10s)
+✔ [3311/3317] Built MAATSO10.TenCost (11s)
+✔ [3312/3317] Built MAATSO10.TenResult (6.1s)
+✔ [3313/3317] Built MAATSO10.TenRigidity (4.2s)
+✔ [3314/3317] Built MAATSO10.TenWindow (8.4s)
+✔ [3315/3317] Built MAATSO10.TenTrial (13s)
+✔ [3316/3317] Built MAATSO10 (2.9s)
+Build completed successfully (3317 jobs).
+
+ℹ [3262/3319] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3263/3319] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3316/3319] Built MAATSO10.TenGap (5.8s)
+✔ [3317/3319] Built MAATSO10.TenFurther (11s)
+✔ [3318/3319] Built MAATSO10 (2.5s)
+Build completed successfully (3319 jobs).

@@ -1,5 +1,7 @@
 # Die sechste Bedingung und die globalen Grundzustände
 
+**Nachtrag** · Die [zehnte Bedingung](Ten.md) schließt das Tupel mit $r=0.56$ aus. Die folgenden Angaben dokumentieren den früheren Stand.
+
 **Fortsetzung** · Auf [Projektion und Spektrum](Seven.md) folgt der Bericht zur [neunten Bedingung](Nine.md). Dieser verbessert die folgenden Grenzen auf $\kappa_*<1.256$ und $K\ge0.038$.
 
 **19. Dezember 2026 · Lokaler Forschungszweig** · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt) · [Rechenkontrolle](../logs/six_fractions.txt) · [Suche](../logs/six_search.txt)

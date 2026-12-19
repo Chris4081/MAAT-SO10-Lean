@@ -16,7 +16,9 @@ For the [six-condition transfer](docs/Six.md), check [the global maximizer](MAAT
 
 For the [seventh condition](docs/Seven.md), trace the signed projection from [the residual](MAATSO10/SevenProjection.lean) to [any global nearest blade](MAATSO10/SevenGeometry.lean). Check [the three- and five-axis caps](MAATSO10/OccupancyFive.lean), [the rational identities](MAATSO10/SpectralProducts.lean) and [the exclusion independent of z](MAATSO10/EightGeometry.lean). The earlier bounds used the spectral estimate at 3/10. The [joint bound](MAATSO10/ProjectionFloor.lean) uses the projection again and still admits negative scalar energy at K = 0.03.
 
-For the [ninth condition](docs/Nine.md), compare [the scalar proof](MAATSO10/NinthScalar.lean) and [the transfer for each global nearest blade](MAATSO10/NinthGeometry.lean). Verify [the factor of two in the local pairing](MAATSO10/WedgeAxis.lean), [the Hodge bound](MAATSO10/WedgeHodge.lean), [the hyperplane estimate](MAATSO10/Hyperplane.lean), [the stronger deletion bound](MAATSO10/ErasedAxis.lean) and [the ordered eigenframe](MAATSO10/NinthAxes.lean). The [two rational identities](MAATSO10/ErasedProducts.lean) cover $r^2\le0.36N$. The [remaining energy estimate](MAATSO10/NinthCost.lean) and [final transfer](MAATSO10/ErasedResult.lean) prove the two sufficient bounds. The [new counterexample](MAATSO10/NinthNext.lean) concerns only the scalar tests. Its realization by a four-form is open. The optional [coefficient search](tools/derive_ninth.py) uses NumPy, SciPy and SymPy.
+For the [ninth condition](docs/Nine.md), compare [the scalar proof](MAATSO10/NinthScalar.lean) and [the transfer for each global nearest blade](MAATSO10/NinthGeometry.lean). Verify [the factor of two in the local pairing](MAATSO10/WedgeAxis.lean), [the Hodge bound](MAATSO10/WedgeHodge.lean), [the hyperplane estimate](MAATSO10/Hyperplane.lean), [the stronger deletion bound](MAATSO10/ErasedAxis.lean) and [the ordered eigenframe](MAATSO10/NinthAxes.lean). The [two rational identities](MAATSO10/ErasedProducts.lean) cover $r^2\le0.36N$. The [remaining energy estimate](MAATSO10/NinthCost.lean) and [final transfer](MAATSO10/ErasedResult.lean) prove the two sufficient bounds. The [new counterexample](MAATSO10/NinthNext.lean) concerns only the scalar tests. It is now excluded by the scale test below. The optional [coefficient search](tools/derive_ninth.py) uses NumPy, SciPy and SymPy.
+
+For the [tenth condition](docs/Ten.md), check [the five supplied lemmas](MAATSO10/CloudTenth.lean), [the common normal frame](MAATSO10/SimpleScale.lean), [the optimum](MAATSO10/ScaleOptimum.lean), [equality](MAATSO10/ScaleEquality.lean) and [three-axis dilation](MAATSO10/Tenth.lean). The [four rational certificates](MAATSO10/TenProducts.lean) and [global transfer](MAATSO10/TenResult.lean) use both scale families. They do not use the [conditional gap calculation](MAATSO10/TenGap.lean). The proposed block estimate (G) needs independent review. [Further.obstruction](MAATSO10/TenFurther.lean) is a scalar test case only.
 
 Check [the received scalar argument](MAATSO10/Sixth.lean) separately from [the new tangent estimate](MAATSO10/SixTangent.lean). The negative scalar tuples need not be realizable. The type of [the conditional theorem at 0.03](MAATSO10/FixedShape.lean) explicitly requires the unproved polynomial bound. The numerical search has no role in the Lean build.
 
@@ -46,6 +48,7 @@ lake env lean tools/Residual.lean
 python3 -B tools/check_six.py
 python3 -B tools/check_seven.py
 python3 -B tools/check_ninth.py
+python3 -B tools/check_tenth.py
 python3 tools/regenerate.py
 python3 tools/check_channel_ranks.py
 python3 tools/benchmark.py
