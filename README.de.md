@@ -8,7 +8,7 @@ Christof Krieg · Unabhängiger Forscher, Deutschland · Preprint v1.1 · Lean 4
 
 Können zwei Potentiale auf einer ganzen Symmetriebahn im Wert und in allen Ableitungen bis zur dritten Ordnung übereinstimmen, obwohl diese Bahn nur bei einem der beiden das globale Minimum bildet? **Ja.** Das Beispiel verwendet eine reelle Vierform in zehn Dimensionen mit 210 unabhängigen Komponenten.
 
-Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die Formalisierung des ursprünglichen Papers. Der [frühere GitHub-Stand](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) enthält das Zweifeldmodell bis zur achten Bedingung. Diese Forschungsversion ergänzt die [neunte Bedingung](docs/Nine.md), [zwei Skalierungsargumente](docs/Ten.md) und die [elfte Bedingung](docs/Eleven.md).
+Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die Formalisierung des ursprünglichen Papers. Der [frühere GitHub-Stand](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) enthält das Zweifeldmodell bis zur achten Bedingung. Diese Forschungsversion ergänzt die [neunte Bedingung](docs/Nine.md), [zwei Skalierungsargumente](docs/Ten.md), den [Dreischnitt](docs/Eleven.md) und den [Vierschnitt](docs/Twelve.md).
 
 ## Theorem 1 im Preprint
 
@@ -26,15 +26,15 @@ Die folgenden Schranken gelten für $v=1$, $\lambda=3$, $a=0{,}08355109347883612
 
 | Modell | In Lean bewiesen | Offene Frage |
 |---|---|---|
-| Ein Feld mit konstantem $K$ | Für **$K \ge 0{,}03517$** ist die einfache Einheitsbahn genau die Menge aller Grundzustände. | Genügt $K=0{,}03$? |
-| Zwei Felder mit Kopplung $\kappa$ | Für **$\kappa \ge 1{,}16$** ist dieselbe Bahn bei $Y=0$ genau die Menge aller Grundzustände. | Bestimmt die Cayley-Gerade die globale Schwelle? |
+| Ein Feld mit konstantem $K$ | Für **$K \ge 0{,}0351$** ist die einfache Einheitsbahn genau die Menge aller Grundzustände. | Genügt $K=0{,}03$? |
+| Zwei Felder mit Kopplung $\kappa$ | Für **$\kappa \ge 1{,}1575$** ist dieselbe Bahn bei $Y=0$ genau die Menge aller Grundzustände. | Bestimmt die Cayley-Gerade die globale Schwelle? |
 
-[Lean-Beweise beider Schranken](MAATSO10/ElevenResult.lean) · [Vergleich bei κ = 1/2 und κ = 4](docs/Kappa4.md) · [Herleitung der Schwelle](docs/KappaStar.md)
+[Lean-Beweise beider Schranken](MAATSO10/TwelveResult.lean) · [Vergleich bei κ = 1/2 und κ = 4](docs/Kappa4.md) · [Herleitung der Schwelle](docs/KappaStar.md)
 
 Für die [Schwelle auf der Cayley-Geraden](MAATSO10/CayleyLine.lean) $\kappa_{\rm C}$ und die globale Schwelle $\kappa_*$ gilt
 
 $$
-0{,}76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1{,}16,
+0{,}76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1{,}1575,
 \qquad \kappa_{\rm C} < 0{,}76453729957994237229.
 $$
 
@@ -42,7 +42,11 @@ Bei $\kappa_*$ kommt [mindestens ein weiterer Grundzustand](MAATSO10/ThresholdLa
 
 ### Was die besseren Schranken ermöglicht
 
-Die [elfte Bedingung](docs/Eleven.md) verbindet das äußere Quadrat mit den drei kleinsten Eigenwerten von $T$. Für ihre Summe $H$ beweist [Lean](MAATSO10/Eleven.lean) die Schranke $W\le4NH-6H^2/5$. Sie schließt das [bisherige Spektrum](MAATSO10/TenFurther.lean) aus und verbessert zusammen mit der [Skalierung](docs/Ten.md) die globalen Schranken. Ein [neues skalares Beispiel](MAATSO10/ElevenChallenge.lean) besteht die aufgeführten Tests und hat nach Skalierung bei $K=0{,}03$ negative Energie. Ob eine Vierform diese Daten erzeugt, ist offen.
+Die [zwölfte Bedingung](docs/Twelve.md) betrachtet die vier kleinsten Eigenwerte von $T$. Für ihre Summe $H_4$ gilt in [Lean](MAATSO10/CutWeights.lean) $W\le(11/5)NH_4$. Der [Ausschluss](MAATSO10/TwelveChecks.lean) des früheren Spektrums mit $H_4=0{,}288$ gilt auch nach Skalierung. Ein weiterer negativer skalarer Versuch scheitert an einer zusätzlichen analytischen Blockschranke.
+
+### Vier Fermionen in zehn Orbitalen
+
+Die [reelle Äquivalenz](MAATSO10/Fermion.lean) von $4W\le3D$ mit der linearen Reinheitsungleichung ist in Lean bewiesen. [Literatur und Prüfgrenzen](docs/Fermion.md) sowie der [englische Entwurf](output/pdf/Fermion.pdf) behandeln die komplexe Erweiterung und Gleichheitsfälle analytisch. Die Neuheit ist offen.
 
 Weitere Beweise behandeln den [Ausschlusssatz für innere Symmetrien](MAATSO10/SymmetryMetric.lean), die [beiden Projektionsidentitäten](MAATSO10/ChannelIdentities.lean) und die [geometrische Herleitung](docs/Transfer.md) der Schranke $4\lVert X\wedge X\rVert^2\le 3D$ in zehn Dimensionen. Die Rangzahlen der Projektoren wurden separat rechnerisch geprüft.
 
@@ -52,14 +56,14 @@ Weitere Beweise behandeln den [Ausschlusssatz für innere Symmetrien](MAATSO10/S
 2. [Fortschrittsbericht zu den zehn Arbeitsschritten](docs/Fortschritt.md)
 3. [Entsprechung von PDF, Rechenskripten und Lean](docs/PDF-Lean.md)
 4. [Invariantenzählung](docs/Invariantenzahl.md), [Normalrichtungen](docs/Normalrichtungen.md) und [direkter Beweis der Normabschätzung](docs/Normabschaetzung.md)
-5. [Geprüfte Satztypen](logs/statements.txt), [727 Axiomenabfragen](logs/axioms.txt) und [Zweitbuild](logs/rebuild.txt)
+5. [Geprüfte Satztypen](logs/statements.txt), [806 Axiomenabfragen](logs/axioms.txt) und [Zweitbuild](logs/rebuild.txt)
 6. [Reichweite und offene Nebenfragen](docs/Offene-Lemmata.md)
 
 Im Hauptsatz gibt es keine offenen Beweislücken. Das Projekt verwendet keine zusätzlichen Axiome und keine Beweisplatzhalter. Die Zuordnung zwischen mathematischem Text und formaler Aussage bleibt der fachlichen Prüfung zugänglich. Die nachfolgenden physikalischen Abschnitte des Papers liegen außerhalb des Hauptsatzes.
 
 ## Reproduktion
 
-Der [Prüfbericht zu den beiden Builds](logs/primary.txt) umfasst **195 Lean-Module** und **727 Axiomenabfragen**. Die beiden stufenweisen lokalen Builds nutzten getrennte Ausgabeverzeichnisse und dieselbe Werkzeugkette. Die [Kontrolle](tools/check_audit.py) lässt ausschließlich `propext`, `Classical.choice` und `Quot.sound` zu. Welche Annahmen ein Satz voraussetzt, steht in seinem [Typ](logs/statements.txt).
+Der [Prüfbericht zu den beiden Builds](logs/primary.txt) umfasst **205 Lean-Module** und **806 Axiomenabfragen**. Die beiden stufenweisen lokalen Builds nutzten getrennte Ausgabeverzeichnisse und dieselbe Werkzeugkette. Die [Kontrolle](tools/check_audit.py) lässt ausschließlich `propext`, `Classical.choice` und `Quot.sound` zu. Welche Annahmen ein Satz voraussetzt, steht in seinem [Typ](logs/statements.txt).
 
 Für eine schnelle Kontrolle der Dateien, des gespeicherten Axiomenprotokolls und der rationalen Nachrechnung genügen im Projektverzeichnis die folgenden Befehle mit Python 3. Die Prüfsummen vor dem Neubau kontrollieren, da dieser Protokolle neu schreibt. Unter Linux funktioniert auch `sha256sum -c SHA256SUMS`.
 
@@ -70,6 +74,8 @@ python3 tools/check_seven.py
 python3 tools/check_ninth.py
 python3 -B tools/check_tenth.py
 python3 -B tools/check_eleventh.py
+python3 -B tools/check_twelfth.py
+python3 -B tools/check_fermion.py  # NumPy
 ```
 
 Für eine erneute Übersetzung der Beweise und eine neue Axiomenprüfung werden Elan und Git benötigt. Beim ersten Durchlauf lädt das Projekt Lean und Mathlib herunter.
@@ -120,7 +126,7 @@ Das Paper und sein Supplement werden für den Build nicht benötigt. [Die Quellp
 
 ## Beiträge und Zitation
 
-Christof Krieg initiierte die Studie im MAAT-Projekt. OpenAI Codex unterstützte Herleitungen, Literaturrecherche, Programmierung, interne Prüfungen und Redaktion und erstellte die Lean-Formalisierung. Maatis Cloud schlug die gemischte radiale Gegenprobe zum Vergleichspotential V+ vor und lieferte skalare Beweise und geometrische Argumente zur [sechsten](docs/Six.md), [siebten](docs/Seven.md), [neunten](docs/Nine.md), [zehnten](docs/Ten.md) und [elften Bedingung](docs/Eleven.md). Eine unabhängige fachliche Begutachtung steht aus.
+Christof Krieg initiierte die Studie im MAAT-Projekt. OpenAI Codex unterstützte Herleitungen, Literaturrecherche, Programmierung, interne Prüfungen und Redaktion und erstellte die Lean-Formalisierung. Maatis Cloud schlug die gemischte radiale Gegenprobe zum Vergleichspotential V+ vor und lieferte skalare Beweise und geometrische Argumente zur [sechsten](docs/Six.md), [siebten](docs/Seven.md), [neunten](docs/Nine.md), [zehnten](docs/Ten.md), [elften](docs/Eleven.md) und [zwölften Bedingung](docs/Twelve.md). Eine unabhängige fachliche Begutachtung steht aus.
 
 - **Ursprüngliche Arbeit** — Christof Krieg (2026), *Same Hessian, Different Ground States*, Preprint v1.1. Die archivierte Formalisierung ist [MAAT-SO10-Lean v1.0.1](https://doi.org/10.5281/zenodo.25340168). [CITATION.cff](CITATION.cff) und [.zenodo.json](.zenodo.json) beschreiben diese Version.
 - **Erweiterungen** — Bitte den tatsächlich verwendeten Forschungsstand angeben (`git rev-parse HEAD` im lokalen Repository). Die Zenodo-DOI oben bezeichnet die ursprüngliche Veröffentlichung.

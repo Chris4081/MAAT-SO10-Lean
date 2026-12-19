@@ -1,0 +1,19 @@
+twelve_0 67 positive terms, 67 exact coefficient checks
+twelve_1 67 positive terms, 67 exact coefficient checks
+twelve_2 63 positive terms, 67 exact coefficient checks
+twelve_3 63 positive terms, 67 exact coefficient checks
+twelve_4 66 positive terms, 67 exact coefficient checks
+twelve_5 66 positive terms, 67 exact coefficient checks
+twelve_6 65 positive terms, 67 exact coefficient checks
+twelve_7 67 positive terms, 67 exact coefficient checks
+strict margins 1.244861890470047e-05 1.875390864438069e-05
+two scalar bounds, h 0.288 bracket (rounded) 0.6550951639766692 0.6550951644805102
+two scalar bounds, h 0.295 bracket (rounded) 0.6751429951335625 0.6751430113039125
+two scalar bounds, h 0.30707 bracket (rounded) 0.7099971733960547 0.7099971774185113
+negative discriminants for Wt and 3Dt-4Wt -7181224294781369/3814697265625000000 -13391354963830470873997271/381469726562500000000000000
+extra spectral test sign and exact slack True 287680286197/625000000000000
+120 coordinate triples pass the projected inequalities
+failed trial, N P C energy 1521/1600 16524416300067/8000000000000 -17617743/8000000 -48009595102981945404299499/200000000000000000000000000000
+trial fails the analytic symplectic Gram test q <= b^2: 253/10000 > 169/10000
+degree-two interference control: 0 and 16 for opposite signs
+12600 four-axis and 15120 five-axis tests, including 2520 refined five-axis checks

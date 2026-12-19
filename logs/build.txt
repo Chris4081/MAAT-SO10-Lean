@@ -326,3 +326,23 @@ info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axiom
 ✔ [3330/3332] Built MAATSO10.ElevenChallenge (12s)
 ✔ [3331/3332] Built MAATSO10 (2.7s)
 Build completed successfully (3332 jobs).
+
+ℹ [3254/3342] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3255/3342] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3331/3342] Built MAATSO10.Fermion (4.4s)
+✔ [3332/3342] Built MAATSO10.CloudTwelfth (4.9s)
+✔ [3333/3342] Built MAATSO10.FourGrade (6.5s)
+✔ [3334/3342] Built MAATSO10.FourProduct (3.5s)
+✔ [3335/3342] Built MAATSO10.FourSector (4.1s)
+✔ [3336/3342] Built MAATSO10.Twelfth (3.3s)
+✔ [3337/3342] Built MAATSO10.CutWeights (22s)
+✔ [3338/3342] Built MAATSO10.TwelveProducts (18s)
+✔ [3339/3342] Built MAATSO10.TwelveResult (5.6s)
+✔ [3340/3342] Built MAATSO10.TwelveChecks (3.0s)
+✔ [3341/3342] Built MAATSO10 (2.7s)
+Build completed successfully (3342 jobs).

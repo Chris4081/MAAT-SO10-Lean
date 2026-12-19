@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=.91]{tgheros}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=22pt,headsep=13pt]{geometry}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{slate}{HTML}{485E6B}
+\definecolor{fog}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A sharp purity trade-off for four fermions in ten orbitals},pdfauthor={Working draft for Christof Krieg}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak\vspace{1pt}}
+\newcommand{\sect}[2]{{\sffamily\bfseries\footnotesize\color{sea}\textls[85]{#1}}\par\vspace{3pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+\noindent\colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}Exterior algebra\quad / \quad Fermionic quantum information}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Four particles in ten orbitals}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.035}\raggedbottom
+\renewcommand{\arraystretch}{1.2}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\sect{01 \quad / \quad STATEMENT}{A sharp purity trade-off for four fermions\\in ten orbitals}
+{\sffamily\color{slate}Research draft for Christof Krieg \quad / \quad 19 December 2026}
+
+How much two-particle purity is lost when the one-particle marginal becomes less pure? For four fermions in ten orbitals a dimension-specific exterior-product estimate gives a sharp linear answer. A Slater determinant and a Yang pairing state attain equality at opposite ends of the one-particle purity interval.
+
+\panel{\textbf{Theorem.} Let $X$ be a unit vector in $\Lambda^4\mathbb C^{10}$ and let $\gamma_1,\gamma_2$ be its trace-one particle marginals. Write $p_j=\tr(\gamma_j^2)$. Then
+\[
+  \boxed{36p_2\le 1+20p_1.} \tag{1}
+\]
+Equality holds precisely for Slater determinants and the five-pair states in (2), up to a unitary change of orbitals and a global phase. Over the reals the corresponding changes are orthogonal, with an overall sign allowed.}
+
+\sub{Two extremal states}
+We use the exterior norm for which increasing blades have norm one. Set $f_i=e_{2i-1}\wedge e_{2i}$ for $1\le i\le5$. The normalized pairing state is
+\[
+ Y_5=\frac{1}{\sqrt{10}}\sum_{1\le i<j\le5} f_i\wedge f_j .\tag{2}
+\]
+The following values use $D=4-16p_1$ and $W=\norm{X\wedge X}^2$.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+State & $p_1$ & $p_2$ & $D$ & $W$\\
+\midrule
+$e_{1234}$ & $1/4$ & $1/6$ & $0$ & $0$\\
+$(e_{1234}+e_{5678})/\sqrt2$ & $1/8$ & $1/12$ & $2$ & $1$\\
+$Y_5$ & $1/10$ & $1/12$ & $12/5$ & $9/5$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Indeed $1/10\le p_1\le1/4$ follows from the trace, dimension and Pauli bound. Any affine upper bound on $p_2$ must dominate the line in (1) at both endpoints and hence everywhere between them. The equality result makes the inequality strict at every interior value of $p_1$.
+
+\sub{Scope}
+The theorem concerns pure states. It implies $p_2\le1/6$ in this setting. The argument below proves a stronger statement at fixed one-body purity and gives no claim of priority. The real inequality and the conversion to particle purities have separate Lean proofs. The complex argument and orbit classification are presented here for independent review.
+
+\newpage
+\sect{02 \quad / \quad NORMALIZATION}{From marginal purity to a wedge product}
+Write $X_{ijkl}$ for the fully alternating extension of the increasing coefficients. In the ordered tensor basis the wave function has entries $X_{ijkl}/\sqrt{24}$. Thus
+\[
+ T_{ij}=\frac1{6}\sum_{a,b,c} X_{iabc}\overline{X_{jabc}},
+ \qquad \gamma_1=T/4.
+\]
+Let $Q_{ij,kl}=X_{ijkl}$ for $i<j$ and $k<l$. In the orthonormal exterior pair basis the two-particle coefficient matrix is $Q/\sqrt6$, because each exterior pair contributes a factor $\sqrt2$. Consequently
+\[
+ \gamma_2=QQ^\dagger/6,\qquad
+ \tr T=4,\qquad \tr(QQ^\dagger)=6.
+\]
+The full ordered-pair matrix $O_{ij,kl}=X_{ijkl}$ instead gives $OO^\dagger/24$ on the tensor square. If $J$ embeds $e_i\wedge e_j$ as $(e_i\otimes e_j-e_j\otimes e_i)/\sqrt2$, then $O=2JQJ^{\mathsf T}$ with real $J$. Both conventions have the same nonzero spectrum. In the complex case $Q$ is symmetric and may fail to be Hermitian.
+
+\sub{The alternating overlap identity}
+For completeness, group the permutations in the eight-particle antisymmetrizer by the number $j$ of slots exchanged between the two copies of $X$. There are $\binom4j^2(4!)^2$ such permutations. Internal signs cancel by antisymmetry, leaving $(-1)^j$ and the expectation of the swap of $j$ particles, which equals $p_j$ by contracting the two copies. Multiplication by $\binom84$ converts the projected tensor norm squared to the exterior norm squared. This gives the specialization of [5, Eq.~(4.16)]
+\[
+ W=\sum_{j=0}^4(-1)^j\binom4j^2p_j=2-32p_1+36p_2.\tag{3}
+\]
+Here $p_0=p_4=1$ and $p_3=p_1$ by the complementary Schmidt spectra. In particular
+\[
+ 3D-4W=4(1+20p_1-36p_2),\qquad D=4-\tr T^2 .
+\]
+\sub{Contraction along one natural orbital}
+In an eigenbasis of $T$, write $X=e_i\wedge\alpha_i+\beta_i$ with both forms on $e_i^\perp$. If $t_i$ is the corresponding eigenvalue, their squared norms are $t_i$ and $1-t_i$. The contraction of $X\wedge X$ is $2\alpha_i\wedge\beta_i$. Each coefficient is counted eight times, so
+\[
+ 8W=4\sum_i\norm{\alpha_i\wedge\beta_i}^2
+ \le 6\sum_i t_i(1-t_i)=6D.\tag{4}
+\]
+The only estimate here is the nine-dimensional lemma on the following page. This proves (1).
+
+\sub{A phase check}
+For $X=e^{i\pi/4}Y_5$ the incorrect expression $Q^2/6$ has trace $i$. The Hermitian product above is unchanged by that phase. In a separate numerical check, projected ascent on $W-3D/4$ found no excess above $10^{-10}$ in 4,896 complex evaluations. These include repeated iterates from the same starts. The proof is independent of that search.
+
+\newpage
+\sect{03 \quad / \quad SHARPNESS}{The nine-dimensional step and equality}
+\textbf{Lemma.} For a three-form $\alpha$ and a four-form $\beta$ on a nine-dimensional complex Hilbert space,
+$\norm{\alpha\wedge\beta}^2\le\frac32\norm{\alpha}^2\norm{\beta}^2$.
+
+Pair the seven-form with a unit two-form $\omega$ to obtain a top form of maximal modulus. By the isometric exterior duality pairing, this modulus is $\norm{\alpha\wedge\beta}$. It is at most $\norm{\omega\wedge\alpha}\norm{\beta}$. In a unitary basis the skew normal form [2] gives
+$\omega=\sum_{i=1}^4\lambda_i f_i$, with $\lambda_i\ge0$, $\sum\lambda_i^2=1$ and one leftover orbital $z$. Zero coefficients are allowed.
+
+Group the blades of $\alpha$ by the singly occupied pair orbitals, including the possible singleton $z$. Wedging with $\omega$ preserves this grouping. With three singles the squared gain is at most one. With one single, a component has the form $v\wedge\sum_{j\in I}u_j f_j$, where $I$ excludes any pair containing $v$. Its squared output norm equals
+\begin{align*}
+ \sum_{i<j\in I}|\lambda_i u_j+\lambda_j u_i|^2
+ &=\norm{\lambda_I}^2\norm{u}^2+|\langle\lambda_I,u\rangle|^2
+       -2\sum_{i\in I}\lambda_i^2|u_i|^2\\
+ &\le \norm{u}^2+\big(1-2/|I|\big)|\langle\lambda_I,u\rangle|^2
+ \le \tfrac32\norm{u}^2 .
+\end{align*}
+Here $|I|$ is three or four. The first inequality uses Cauchy--Schwarz on $\lambda_i u_i$. Equality for a nonzero component requires all four pairs, $v=z$, $u$ proportional to $\lambda$ and $\lambda_i u_i$ constant. Thus every $\lambda_i=1/2$. Writing $\eta=\sum_{i=1}^4f_i$, we have $\alpha\propto z\wedge\eta$. Equality in the top-form pairing forces $\beta$ to be proportional to the complementary conjugate of $z\wedge\eta^2$, hence to $\eta^2$.
+
+\sub{Returning to the global equality case}
+If $D=0$, each occupation is zero or one, which leaves exactly one blade. If $D>0$, select an orbital with $0<t_i<1$. Equality in (4) forces equality in the lemma for that orbital. With $f_0=e_i\wedge z$ this gives
+\[
+ X=A f_0\wedge\eta+B\sum_{1\le j<k\le4}f_j\wedge f_k .
+\]
+Set $x=|A|^2$, $y=|B|^2$. The occupations are $4x$ twice and $x+3y$ eight times. The five nonzero eight-form coefficients have moduli $6y$ once and $6\sqrt{xy}$ four times. Since $4x+6y=1$,
+\[
+ 3D-4W=72(x-y)^2.
+\]
+Hence $x=y=1/10$. A phase on $f_0$ and an overall phase give (2). The proof also works over the reals with signs. Conversely both states attain equality by direct substitution.
+
+\sub{How much follows from Yang's theorem?}
+The four-pair step also follows by duality from [3, Prop.~3.1]. For a unit four-form on eight orbitals that theorem gives $\lambda_{\max}(\gamma_2)\le1/4$. The corresponding $Q$ therefore has squared operator norm at most $6/4$. Testing $\omega\wedge u$ against all such four-forms gives the same squared gain $3/2$ for two unit two-forms. Fewer available pairs embed in eight orbitals. This is a second route to the inequality. The direct calculation above also resolves which singleton sectors can attain equality.
+
+\newpage
+\sect{04 \quad / \quad COMPARISON}{What the result adds and what remains open}
+\sub{Pair condensation and purity}
+Yang's theorem controls a largest eigenvalue [1,3]. For $Y_5$, the restriction of $Q$ to the five pair blades is the off-diagonal all-ones matrix divided by $\sqrt{10}$. Each of the other forty blades is mapped to a signed complementary blade divided by $\sqrt{10}$. Thus $\gamma_2$ has eigenvalue $4/15$ once and $1/60$ forty-four times. This saturates the pairing bound and gives $p_2=1/12$, strictly below the Slater value.
+
+Carlen, Lieb and Reuvers formulated the two-body entropy and purity conjectures [3]. Fei [4, Thm.~1.1] reports the general trace-one bound $p_2\le\binom{N}{2}^{-1}$, with pure Slater equality for $N\ge3$. At $N=4$ the scalar bound alone leaves $p_2$ as high as $1/6$ even when $p_1=1/10$. Equation (1) instead gives $1/12$ there. This comparison concerns implications of scalar bounds, without asserting that intermediate pairs of purities are realizable.
+
+\sub{An overlapping argument}
+Goel [5, Sec.~4.7] gives (3) and the contraction method of (4). In his notation $\Delta=D$ and $D_2=6-36p_2$. His dimension-independent coefficient in (4.17) is $3/2-13\sqrt6/24$. Here $D_2\ge(5/4)\Delta$ for ten orbitals. This comparison limits the possible new contribution to the sharp dimension-specific estimate and its extremizers. The local argument is closely related to Yang's pairing bound. A prior derivation in equivalent notation remains possible.
+
+Dimension matters. For the unnormalized sum over six pairs in twelve dimensions, the squared norm is $15$, $T=5I$ and $W=540$. The homogeneous defect $4\norm{X}^4-\tr T^2$ equals $600$. The ratio $9/10$ violates the ten-orbital constant.
+
+\sub{References and verification status}
+{\small\raggedright
+[1] C.~N. Yang. \href{https://doi.org/10.1103/RevModPhys.34.694}{Concept of Off-Diagonal Long-Range Order and the Quantum Phases of Liquid He and of Superconductors}. Rev. Mod. Phys. 34, 694 (1962).\par
+[2] D.~C. Youla. \href{https://doi.org/10.4153/CJM-1961-059-8}{A Normal Form for a Matrix under the Unitary Congruence Group}. Canad. J. Math. 13 (1961).\par
+[3] E.~A. Carlen, E.~H. Lieb and R. Reuvers. \href{https://arxiv.org/abs/1403.3816}{Entropy and entanglement bounds for reduced density matrices of fermionic states}. Conjectures 2.4--2.5 and Proposition 3.1.\par
+[4] F.~D. Fei. \href{https://hexagonmath.org/pdf/2612.02191v1}{A Proof of the Two-Body Conjectures of Carlen, Lieb and Reuvers}. Preprint, arXiv:2612.02191v1.\par
+[5] D. Goel. \href{https://hexagonmath.org/pdf/2612.01753v1}{The Carlen-Lieb-Reuvers (2016) Purity and Entropy Conjectures Are True for Fermionic Reduced Density Matrices}. Preprint, arXiv:2612.01753v1.\par}
+{\footnotesize\color{slate}Prepared with OpenAI Codex for independent verification. The question was suggested by Maatis Cloud. The real proof is in MAATSO10/Fermion.lean. Preprint claims are cited as stated. No independent review or priority determination has been completed.\par}
+\end{document}

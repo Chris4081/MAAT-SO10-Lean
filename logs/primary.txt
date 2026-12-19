@@ -2,11 +2,11 @@ Research branch, 19 December 2026
 Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
 Two builds from separate project output directories, shared toolchain and cached dependencies.
-Each build compiled all 195 modules in stages, reusing the respective 182-module outputs of d14edaf.
-Both final builds completed successfully (3332 jobs).
-Verified 727 dependency lists per build (614 carried over from unchanged modules, 102 + 11 new queries).
+Each build compiled all 205 modules in stages, reusing the respective 195-module outputs of 3284ed7.
+Both final builds completed successfully (3342 jobs).
+Verified 806 dependency lists per build (727 carried over from unchanged modules, 79 new queries).
 The public Residual.lean import test repeats three of these dependency lists.
 Both runs produced identical bytes for each file below.
-dad6ac2c2fb36828089a6bf00aab5b15dc04c4b15c9549fb8d0425d0d6603268  logs/axioms.txt
-c9f8a8449adcbdadbf40668567821fde07054907f8f3fbbd02a132c02609bf32  logs/statements.txt
+60600f37aae2e8b6b51e332bb721467c2c51367e05436c86a5ee9167f20acf52  logs/axioms.txt
+319bc845cfcc0ec38e4d850ad1a2c5266f8e1b1b607b99febcb02dd00cb83aee  logs/statements.txt
 414a544093ad747e60e41004b416d98055c2cb68596872c318b5f64a510f9108  logs/residual.txt

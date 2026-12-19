@@ -1,0 +1,7 @@
+Slater, four and five pairs, spectrum, phase and gradient controls passed
+Incorrect unstarred square has trace i in the global phase control
+dense 1224 evaluations, max W/D (D>1e-7) 0.75 max signed excess 4.44e-16
+blade phases 1224 evaluations, max W/D (D>1e-7) 0.75 max signed excess 1.33e-15
+near Yang 1224 evaluations, max W/D (D>1e-7) 0.75 max signed excess 2e-15
+near Slater 1224 evaluations, max W/D (D>1e-7) 0.4996056013 max signed excess 3.34e-15
+Numerical search only, 0 violations above 1e-10

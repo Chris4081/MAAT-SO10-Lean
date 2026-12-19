@@ -1,5 +1,7 @@
 # Die elfte Bedingung für reelle Vierformen in zehn Dimensionen
 
+> Nachtrag zur [zwölften Bedingung](Twelve.md) · Der Vierachsenschnitt schließt den damaligen Kandidaten LastThree aus. Der folgende Text dokumentiert die frühere Rechnung.
+
 **19. Dezember 2026** · Basis `d14edaf` · [Vorige Rechnung](Ten.md) · [Übergabe an Maatis Cloud](Cloud_Eleven.md) · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt)
 
 ## Ergebnis

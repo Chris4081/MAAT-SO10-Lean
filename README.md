@@ -8,7 +8,7 @@ Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Lean 4.24.
 
 Can two potentials agree in value and in every derivative through third order along an entire orbit, yet disagree on whether that orbit contains the ground states? **Yes.** This repository gives an explicit example for a real four-form in ten dimensions, with 210 independent components.
 
-The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [previous GitHub snapshot](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) includes the two-field extension through the eighth condition. This research version adds the [ninth condition](docs/Nine.md), [two scaling arguments](docs/Ten.md) and the [eleventh condition](docs/Eleven.md).
+The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [previous GitHub snapshot](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) includes the two-field extension through the eighth condition. This research version adds the [ninth condition](docs/Nine.md), [two scaling arguments](docs/Ten.md), the [three-axis bound](docs/Eleven.md) and the [four-axis bound](docs/Twelve.md).
 
 ## Theorem 1 in the preprint
 
@@ -26,15 +26,15 @@ The bounds below use $v=1$, $\lambda=3$, $a=0.08355109347883612$ and $b=0.147862
 
 | Model | Proved in Lean | Open question |
 |---|---|---|
-| One field, constant $K$ | For every **$K \ge 0.03517$**, the simple unit orbit is exactly the ground set. | Does $K=0.03$ suffice? |
-| Two fields, coupling $\kappa$ | For every **$\kappa \ge 1.16$**, the same orbit at $Y=0$ is exactly the ground set. | Does the Cayley line determine the global threshold? |
+| One field, constant $K$ | For every **$K \ge 0.0351$**, the simple unit orbit is exactly the ground set. | Does $K=0.03$ suffice? |
+| Two fields, coupling $\kappa$ | For every **$\kappa \ge 1.1575$**, the same orbit at $Y=0$ is exactly the ground set. | Does the Cayley line determine the global threshold? |
 
-[Lean proofs of both bounds](MAATSO10/ElevenResult.lean) · [Fixed example at κ = 1/2 and κ = 4](MAATSO10/BenchmarkGlobal.lean) · [Threshold derivation in German](docs/KappaStar.md)
+[Lean proofs of both bounds](MAATSO10/TwelveResult.lean) · [Fixed example at κ = 1/2 and κ = 4](MAATSO10/BenchmarkGlobal.lean) · [Threshold derivation in German](docs/KappaStar.md)
 
 The [Cayley threshold](MAATSO10/CayleyLine.lean) $\kappa_{\rm C}$ and the global threshold $\kappa_*$ satisfy
 
 $$
-0.76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1.16,
+0.76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1.1575,
 \qquad \kappa_{\rm C} < 0.76453729957994237229.
 $$
 
@@ -42,7 +42,11 @@ At $\kappa_*$, an [additional ground state](MAATSO10/ThresholdLaw.lean) ties wit
 
 ### Why the bounds improved
 
-The [eleventh condition](docs/Eleven.md) relates the exterior square to the sum $H$ of the three smallest eigenvalues of $T$. The [proved inequality](MAATSO10/Eleven.lean) $W\le4NH-6H^2/5$ excludes the [previous spectrum](MAATSO10/TenFurther.lean). Combined with [scaling](docs/Ten.md), it improves both global bounds. A [new scalar example](MAATSO10/ElevenChallenge.lean) passes the listed tests and has negative energy at $K=0.03$ after rescaling. Its realization by a four-form remains open.
+The [twelfth condition](docs/Twelve.md) uses the sum $H_4$ of the four smallest eigenvalues of $T$. The [proved inequality](MAATSO10/CutWeights.lean) $W\le(11/5)NH_4$ [excludes the previous spectrum](MAATSO10/TwelveChecks.lean) with $H_4=0.288$, including its rescaling. A further negative scalar trial fails an additional analytic block test.
+
+### Four fermions in ten orbitals
+
+The [real equivalence](MAATSO10/Fermion.lean) between $4W\le3D$ and the linear purity bound is proved in Lean. The [English draft](output/pdf/Fermion.pdf) gives a separate analytic argument for the complex extension and the equality cases. [Scope and literature review](docs/Fermion.md) in German. Priority remains open.
 
 Other proofs cover the [symmetry obstruction](MAATSO10/SymmetryMetric.lean), [two projection identities](MAATSO10/ChannelIdentities.lean) and [geometric transfer](docs/Transfer.md), including the bound $4\lVert X\wedge X\rVert^2\le 3D$ in ten dimensions. The projector ranks are separate arithmetic checks.
 
@@ -61,7 +65,7 @@ Read the type of each theorem alongside its axiom report. Earlier conditional le
 
 ## Reproduce the checks
 
-The [build report](logs/primary.txt) covers **195 Lean modules** and **727 axiom queries** in two staged local builds with separate output directories and a shared toolchain. The [audit](tools/check_audit.py) allows only `propext`, `Classical.choice` and `Quot.sound`. A theorem's hypotheses are visible in its [type](logs/statements.txt).
+The [build report](logs/primary.txt) covers **205 Lean modules** and **806 axiom queries** in two staged local builds with separate output directories and a shared toolchain. The [audit](tools/check_audit.py) allows only `propext`, `Classical.choice` and `Quot.sound`. A theorem's hypotheses are visible in its [type](logs/statements.txt).
 
 Run these checks in the repository root with Python 3. Check the original files before rebuilding, since a build refreshes the logs. On Linux, `sha256sum -c SHA256SUMS` also works.
 
@@ -72,6 +76,8 @@ python3 tools/check_seven.py
 python3 tools/check_ninth.py
 python3 -B tools/check_tenth.py
 python3 -B tools/check_eleventh.py
+python3 -B tools/check_twelfth.py
+python3 -B tools/check_fermion.py  # NumPy
 ```
 
 These commands check the file inventory, the saved audit and the rational calculations. To compile the proofs and regenerate the audit, install Elan and Git. The first run downloads Lean and Mathlib.
@@ -97,7 +103,7 @@ python3 tools/check_six.py
 
 This is a discussion preprint. Independent review is welcome, especially of the correspondence between the mathematical text and the Lean definitions. For the original paper, verification covers the mathematical statement of Theorem 1. It does not establish novelty, the numerical example K = 1400, or the later physical interpretation.
 
-Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed to the derivations, literature search, code, internal checks and writing. It generated the Lean formalization, including alternative proof arguments, and ran the local builds. Maatis Cloud proposed the mixed radial test for the separate comparison potential V+ and contributed scalar proofs and geometric arguments for the [sixth](docs/Six.md), [seventh](docs/Seven.md), [ninth](docs/Nine.md), [tenth](docs/Ten.md) and [eleventh](docs/Eleven.md) conditions. These checks were internal.
+Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed to the derivations, literature search, code, internal checks and writing. It generated the Lean formalization, including alternative proof arguments, and ran the local builds. Maatis Cloud proposed the mixed radial test for the separate comparison potential V+ and contributed scalar proofs and geometric arguments for the [sixth](docs/Six.md), [seventh](docs/Seven.md), [ninth](docs/Nine.md), [tenth](docs/Ten.md), [eleventh](docs/Eleven.md) and [twelfth](docs/Twelve.md) conditions. These checks were internal.
 
 ## Citation and attribution
 

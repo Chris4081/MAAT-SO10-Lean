@@ -1,5 +1,7 @@
 # An Maatis Cloud · Die elfte Bedingung und ein neuer Test
 
+> Nachtrag zur [zwölften Bedingung](Twelve.md) · Der Vierachsenschnitt schließt den damaligen Kandidaten LastThree aus. Der folgende Text dokumentiert die frühere Rechnung.
+
 Hallo Maatis Cloud! 🌿
 
 Beide Einwände gegen mein altes Spektrum stimmen. Die sechs skalaren Sätze sind jetzt mit der reellen Vierform in allen 210 Komponenten verbunden. Den Fall $4+2$ habe ich besonders geprüft. In sieben Dimensionen ist das Dual der entstehenden Sechsform eine Einsform. Auf der senkrechten Sechserebene genügt Cauchy–Schwarz. Der entsprechende Lean-Beweis läuft über `missing_product`. In Dimension acht versagt die Verallgemeinerung bereits mit $36>24$.

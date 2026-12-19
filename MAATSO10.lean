@@ -39,3 +39,13 @@ import MAATSO10.ElevenResult
 import MAATSO10.ElevenNext
 import MAATSO10.ElevenWeighted
 import MAATSO10.ElevenChallenge
+import MAATSO10.Fermion
+import MAATSO10.CloudTwelfth
+import MAATSO10.FourGrade
+import MAATSO10.FourProduct
+import MAATSO10.FourSector
+import MAATSO10.Twelfth
+import MAATSO10.CutWeights
+import MAATSO10.TwelveProducts
+import MAATSO10.TwelveResult
+import MAATSO10.TwelveChecks
