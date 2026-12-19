@@ -8,11 +8,13 @@ See [the branch guide](docs/Symmetry.md) for precise quantifiers and exclusions.
 
 For the fixed benchmark inspect [the proof of constant 1/10](MAATSO10/BenchmarkTenth.lean), [the transfer to κ = 4](MAATSO10/BenchmarkGlobal.lean) and [the equality case](MAATSO10/BenchmarkChecks.lean). A universal comparison with constant 1/10 fails at half the Cayley form. The transfer only uses the comparison for N ≤ 2.
 
-For the [threshold update](docs/KappaStar.md), distinguish reference minimality at the threshold from the exact ground set strictly above it. Check the [unconditional interval](MAATSO10/SharpStrict.lean) and [conditional criterion](MAATSO10/CayleySphere.lean) separately. The [spinor argument](docs/CubicMoment.md) still needs a formal bridge to the coordinate space. The quartic inequality on the full sphere is open. The matrix and coordinate checks use SymPy. The searches require NumPy and SciPy.
+For the [threshold update](docs/KappaStar.md), distinguish reference minimality at the threshold from the exact ground set strictly above it. Check the [unconditional interval](MAATSO10/SixLimit.lean) and [conditional criterion](MAATSO10/CayleySphere.lean) separately. The [spinor argument](docs/CubicMoment.md) still needs a formal bridge to the coordinate space. The quartic inequality on the full sphere is open. The matrix and coordinate checks use SymPy. The searches require NumPy and SciPy.
 
 For the [geometric transfer](docs/Transfer.md), verify the occupied-axis hypothesis, the factor 45 in the cubic bound, and the same projection for all the inequalities. The exact endpoint of the four scalar conditions can be reached by an abstract tuple. The additional residual estimate rules it out in the field space. The two received certificates retain the original bytes. Run `python3 -B tools/check_transfer.py` for the rational checks.
 
-The standalone [residual test](tools/Residual.lean) proves a quantitative restriction on how the cubic term can grow as the normal floor is approached. Its [three dependency lists](logs/residual.txt) are separate from the main audit.
+For the [six-condition transfer](docs/Six.md), check [the global maximizer](MAATSO10/SixGeometry.lean), [the orthogonal completion](MAATSO10/Triple.lean), [the count in the eigenframe](MAATSO10/Occupancy.lean), and [the nonmaximal frame control](MAATSO10/SixChecks.lean). The four contractions refer to one common maximum. [The residual estimate](MAATSO10/Residual.lean) is part of the proof. Its [three repeated queries](logs/residual.txt) already appear in the main audit.
+
+Check [the received scalar argument](MAATSO10/Sixth.lean) separately from [the new tangent estimate](MAATSO10/SixTangent.lean). The negative scalar tuples need not be realizable. The type of [the conditional theorem at 0.03](MAATSO10/FixedShape.lean) explicitly requires the unproved polynomial bound. The numerical search has no role in the Lean build.
 
 ## The question for a reviewer of the original paper
 
@@ -37,6 +39,7 @@ shasum -a 256 -c docs/paper.sha256
 lake exe cache get
 sh tools/check.sh
 lake env lean tools/Residual.lean
+python3 -B tools/check_six.py
 python3 tools/regenerate.py
 python3 tools/check_channel_ranks.py
 python3 tools/benchmark.py

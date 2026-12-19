@@ -153,3 +153,23 @@ info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [prop
 ✔ [3267/3269] Built MAATSO10.SharpStrict (4.7s)
 ✔ [3268/3269] Built MAATSO10 (2.8s)
 Build completed successfully (3269 jobs).
+
+ℹ [3258/3279] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3259/3279] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3268/3279] Built MAATSO10.Residual (4.7s)
+✔ [3269/3279] Built MAATSO10.Triple (5.8s)
+✔ [3270/3279] Built MAATSO10.Sixth (7.4s)
+✔ [3271/3279] Built MAATSO10.Occupancy (4.2s)
+✔ [3272/3279] Built MAATSO10.SixGeometry (3.2s)
+✔ [3273/3279] Built MAATSO10.SixResult (3.6s)
+✔ [3274/3279] Built MAATSO10.SixTangent (6.2s)
+✔ [3275/3279] Built MAATSO10.SixLimit (4.6s)
+✔ [3276/3279] Built MAATSO10.FixedShape (4.9s)
+✔ [3277/3279] Built MAATSO10.SixChecks (3.2s)
+✔ [3278/3279] Built MAATSO10 (2.8s)
+Build completed successfully (3279 jobs).

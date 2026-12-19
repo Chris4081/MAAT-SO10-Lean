@@ -899,3 +899,197 @@ MAAT.Benchmark.Strong.final_interval :
   0.76453729957994237228 < MAAT.Benchmark.Ray.critical ∧
     MAAT.Benchmark.Ray.critical ≤ MAAT.Benchmark.star ∧
       MAAT.Benchmark.star < MAAT.Benchmark.Strong.top ∧ MAAT.Benchmark.Strong.top < 2.162442185333484
+structure MAAT.Cone.Six (n p c r d : ℝ) : Prop
+number of parameters: 5
+fields:
+  MAAT.Cone.Six.hr : 0 ≤ r
+  MAAT.Cone.Six.hd : 0 ≤ d
+  MAAT.Cone.Six.split : n = r ^ 2 + d ^ 2
+  MAAT.Cone.Six.tail : 5 * n * d ^ 2 ≤ 4 * p
+  MAAT.Cone.Six.floor : 8 * r ^ 2 * d ^ 2 ≤ p
+  MAAT.Cone.Six.cube : |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3
+  MAAT.Cone.Six.residual : 7 * max 0 (|c| - 3 * r * d ^ 2) ^ 2 ≤ 85 * d ^ 2 * (p - 8 * r ^ 2 * d ^ 2)
+  MAAT.Cone.Six.shadow : 5 * n * (2 * n - 4 * r ^ 2) ≤ 4 * p
+constructor:
+  MAAT.Cone.Six.mk {n p c r d : ℝ} (hr : 0 ≤ r) (hd : 0 ≤ d) (split : n = r ^ 2 + d ^ 2) (tail : 5 * n * d ^ 2 ≤ 4 * p)
+    (floor : 8 * r ^ 2 * d ^ 2 ≤ p) (cube : |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3)
+    (residual : 7 * max 0 (|c| - 3 * r * d ^ 2) ^ 2 ≤ 85 * d ^ 2 * (p - 8 * r ^ 2 * d ^ 2))
+    (shadow : 5 * n * (2 * n - 4 * r ^ 2) ≤ 4 * p) : MAAT.Cone.Six n p c r d
+def MAAT.Benchmark.Tangent.cap : ℝ → ℝ → ℝ → ℝ :=
+fun n p R => (3 * 0.46125 / 2 + 0.582 / 2 + 3 / (2 * 0.46125) * R) * (n - R) + 85 / (14 * 0.582) * (p - 8 * R * (n - R))
+def MAAT.Benchmark.Tangent.Envelope : ℝ → ℝ → Prop :=
+fun n L => L ≤ 8 / 1.62236 + 2 * n / 9 ∨ L ≤ 1 / (4 * 48587e-6)
+def MAAT.Benchmark.Shape03 : MAAT.Four → Prop :=
+fun X => 31329 * MAAT.N X ^ 3 * MAAT.C X ^ 2 ≤ (100 * MAAT.N X * MAAT.P X + 30 * MAAT.C X ^ 2) ^ 2
+Sixth.shadow (n R p D H x w : ℝ) (hn : 0 ≤ n) (hx : 0 ≤ x) (hw : w + 4 * x ≤ 4 * R) (hh : 2 * (n - x) - w ≤ H)
+  (hD : n * H ≤ D) (hp : 5 * D ≤ 4 * p) : 5 * n * (2 * n - 4 * R) ≤ 4 * p
+Sixth.coarse (n p c K : ℝ) (hn : 0 ≤ n) (hK : 9 ≤ 8 * (240 / 11 + n) * K)
+  (e : 3 * (n - 1) ^ 2 + 835e-4 * p - 0.148 * c + K * c ^ 2 ≤ 0) : 3 * (n - 1) ^ 2 + 835e-4 * p ≤ 0.10621 + 487e-5 * n
+Sixth.radius (n p R : ℝ) (hn : 0 ≤ n) (h6 : 5 * n * (2 * n - 4 * R) ≤ 4 * p) (hP : 8 * R * (n - R) ≤ p)
+  (e : 3 * (n - 1) ^ 2 + 835e-4 * p ≤ 0.10621 + 487e-5 * n) : 0.7225 < R
+Sixth.poly (u : ℝ) (hu : 0 ≤ u) :
+  0 < 0.18848 - 0.148 * u + 835e-4 * 7 / 85 * u ^ 2 + 32e-3 * u ^ 2 * (48e-3 * (2.55 + u) ^ 2 - 0.3075)
+Sixth.near (r d u : ℝ) (hr : 0.85 ≤ r) (hu : 0 ≤ u) (hd : u ^ 2 ≤ 31.25 * d ^ 2) :
+  0 <
+    0.3 * (1 - r ^ 2 - d ^ 2) - 75e-4 * d ^ 2 + 835e-4 * (8 * r ^ 2 + 7 / 85 * u ^ 2) - 0.148 * (3 * r + u) +
+      48e-3 * d ^ 2 * (3 * r + u) ^ 2
+Sixth.positive (n p c r d K : ℝ) (hn : 0 ≤ n) (hp : 0 < p) (hr : 0 ≤ r) (hd : 0 ≤ d) (hs : n = r ^ 2 + d ^ 2)
+  (h6 : 5 * n * (2 * n - 4 * r ^ 2) ≤ 4 * p) (hP : 8 * r ^ 2 * d ^ 2 ≤ p) (hC : c ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3)
+  (h5 : 7 * max 0 (c - 3 * r * d ^ 2) ^ 2 ≤ 85 * d ^ 2 * (p - 8 * r ^ 2 * d ^ 2)) (hK : 9 ≤ 8 * (240 / 11 + n) * K) :
+  0 < 3 * (n - 1) ^ 2 + 835e-4 * p - 0.148 * c + K * c ^ 2
+Sixth.benchmark (n p c r d k : ℝ) (hn : 0 ≤ n) (hp : 0 < p) (hr : 0 ≤ r) (hd : 0 ≤ d) (hs : n = r ^ 2 + d ^ 2)
+  (h6 : 5 * n * (2 * n - 4 * r ^ 2) ≤ 4 * p) (hP : 8 * r ^ 2 * d ^ 2 ≤ p) (hC : |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3)
+  (h5 : 7 * max 0 (|c| - 3 * r * d ^ 2) ^ 2 ≤ 85 * d ^ 2 * (p - 8 * r ^ 2 * d ^ 2)) (hk : 33 / 20 ≤ k) :
+  0 <
+    3 * (n - 1) ^ 2 + 8355109347883612 / 100000000000000000 * p + 14786264428575807 / 100000000000000000 * c +
+      9 * k / (8 * (36 + k * n)) * c ^ 2
+MAAT.Cone.test_orth (σ : Equiv.Perm MAAT.Axis) (u : MAAT.Vec) {B : ℝ} (hb : B ≠ 0) (hu : u ⬝ᵥ u = 2 * B) :
+  MAAT.Cone.testFrame σ u B * Matrix.transpose (MAAT.Cone.testFrame σ u B) = 1
+MAAT.Cone.triple_test (Y : MAAT.Four) (σ : Equiv.Perm MAAT.Axis) (v : MAAT.Vec) (hv : v = MAAT.e Y (σ 0) (σ 1) (σ 2))
+  {d : ℝ} (hd : d ≠ 0) (hm : d ≠ v (σ 3)) (hs : v ⬝ᵥ v = d ^ 2) :
+  ∃ g, g * Matrix.transpose g = 1 ∧ MAAT.changeAxes g Y MAAT.first = d
+MAAT.Cone.triple_bound {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) {g : MAAT.Rotation}
+  (hg : g * Matrix.transpose g = 1) (σ : Equiv.Perm MAAT.Axis) :
+  MAAT.Fock.en (MAAT.Fock.amp3 (MAAT.changeAxes g X) (σ 0) (σ 1) (σ 2)) ≤ X MAAT.first ^ 2
+MAAT.Cone.mask_one (i : MAAT.Axis) (f : MAAT.Fock.Space) : (MAAT.Fock.put i) ((MAAT.Fock.take i) f) = MAAT.Cone.mask i f
+MAAT.Cone.mask_move {i j : MAAT.Axis} (h : i ≠ j) (f : MAAT.Fock.Space) :
+  (MAAT.Fock.put i) (MAAT.Cone.mask j f) = MAAT.Cone.mask j ((MAAT.Fock.put i) f)
+MAAT.Cone.one_mass (Y : MAAT.Four) (i : MAAT.Axis) :
+  MAAT.T Y i i = MAAT.Fock.br (MAAT.Cone.mask i (MAAT.Fock.amp0 Y)) (MAAT.Fock.amp0 Y)
+MAAT.Cone.three_mass (Y : MAAT.Four) {i j k : MAAT.Axis} (h : i ≠ j) (l : i ≠ k) (m : j ≠ k) :
+  MAAT.Fock.en (MAAT.Fock.amp3 Y i j k) =
+    MAAT.Fock.br (MAAT.Cone.mask k (MAAT.Cone.mask j (MAAT.Cone.mask i (MAAT.Fock.amp0 Y)))) (MAAT.Fock.amp0 Y)
+MAAT.Cone.four_mass (Y : MAAT.Four) :
+  Y MAAT.first ^ 2 =
+    MAAT.Fock.br (MAAT.Cone.mask 3 (MAAT.Cone.mask 2 (MAAT.Cone.mask 1 (MAAT.Cone.mask 0 (MAAT.Fock.amp0 Y)))))
+      (MAAT.Fock.amp0 Y)
+MAAT.Cone.four_inside (Y : MAAT.Four) : MAAT.Cone.interior Y = MAAT.T Y 0 0 + MAAT.T Y 1 1 + MAAT.T Y 2 2 + MAAT.T Y 3 3
+MAAT.Cone.count_tail (Y : MAAT.Four) :
+  MAAT.Cone.interior Y + 2 * Y MAAT.first ^ 2 ≤ 2 * MAAT.N Y + MAAT.Cone.tripleSum Y
+MAAT.Cone.triple_sum_max {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) {g : MAAT.Rotation}
+  (hg : g * Matrix.transpose g = 1) : MAAT.Cone.tripleSum (MAAT.changeAxes g X) ≤ 4 * X MAAT.first ^ 2
+MAAT.Residual.gradient (Z : MAAT.Four) : 56 * MAAT.N (MAAT.Heavy.U Z) ≤ 85 * MAAT.D Z
+MAAT.Residual.cubic (Z : MAAT.Four) : 14 * MAAT.C Z ^ 2 ≤ 85 * MAAT.N Z * MAAT.D Z
+MAAT.Residual.quantitative {Z : MAAT.Four} {r : ℝ} (hr : 0 ≤ r) (ha : MAAT.AngularOnly Z) (hz : Z MAAT.first = 0) :
+  7 * max 0 (|MAAT.C (r • MAAT.unitBlade + Z)| - 3 * r * MAAT.N Z) ^ 2 ≤
+    85 * MAAT.N Z * (MAAT.P (r • MAAT.unitBlade + Z) - 8 * r ^ 2 * MAAT.N Z)
+MAAT.Cone.spectral_occupancy {Y : MAAT.Four} {t : MAAT.Axis → ℝ} (ht : Antitone t)
+  (he : MAAT.TM Y = Matrix.diagonal t) : MAAT.N Y * (4 * MAAT.N Y - MAAT.Cone.interior Y) ≤ MAAT.D Y
+MAAT.Cone.sixth_refined {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) {g : MAAT.Rotation}
+  (hg : g * Matrix.transpose g = 1) {t : MAAT.Axis → ℝ} (ht : Antitone t)
+  (he : MAAT.TM (MAAT.changeAxes g X) = Matrix.diagonal t) :
+  5 * MAAT.N X * (2 * MAAT.N X - 4 * X MAAT.first ^ 2 + 2 * MAAT.changeAxes g X MAAT.first ^ 2) ≤ 4 * MAAT.P X
+MAAT.Cone.sixth {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) :
+  5 * MAAT.N X * (2 * MAAT.N X - 4 * X MAAT.first ^ 2) ≤ 4 * MAAT.P X
+MAAT.Cone.six_frame {Y : MAAT.Four} (hy : MAAT.Nearest 1 Y (MAAT.X₀ 1)) :
+  ∃ d, MAAT.Cone.Six (MAAT.N Y) (MAAT.P Y) (MAAT.C Y) (Y MAAT.first) d
+MAAT.Cone.best_simple {X x : MAAT.Four} (hx : MAAT.Nearest 1 X x) (z : MAAT.Four) :
+  MAAT.Orbit 1 z →
+    |MAAT.Heavy.dot X z| ≤ MAAT.Heavy.dot X x ∧ ∀ (t : ℝ), MAAT.N (X - MAAT.Heavy.dot X x • x) ≤ MAAT.N (X - t • z)
+MAAT.Cone.six_nearest {X x : MAAT.Four} (hx : MAAT.Nearest 1 X x) :
+  ∃ d, MAAT.Cone.Six (MAAT.N X) (MAAT.P X) (MAAT.C X) (MAAT.Heavy.dot X x) d
+MAAT.Cone.six_geometry (X : MAAT.Four) :
+  ∃ x d, MAAT.Nearest 1 X x ∧ MAAT.Cone.Six (MAAT.N X) (MAAT.P X) (MAAT.C X) (MAAT.Heavy.dot X x) d
+MAAT.Benchmark.six_positive {k : ℝ} (hk : 33 / 20 ≤ k) (X : MAAT.Four) (hx : ¬MAAT.Orbit 1 X) : 0 < MAAT.Benchmark.W k X
+MAAT.Benchmark.six_ground {k : ℝ} (hk : 33 / 20 ≤ k) :
+  MAAT.Heavy.ExactPair 1 (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 k)
+MAAT.Benchmark.six_upper : MAAT.Benchmark.star < 33 / 20
+MAAT.Benchmark.fixed_zero {X : MAAT.Four} (hx : ¬MAAT.Orbit 1 X) (hp : MAAT.P X = 0) (k : ℝ) :
+  0 < MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 k X
+MAAT.Benchmark.fixed_of_positive {k : ℝ}
+  (h : ∀ (X : MAAT.Four), ¬MAAT.Orbit 1 X → 0 < MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 k X) :
+  MAAT.ExactGround 1 (MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 k)
+MAAT.Benchmark.fixed_twentieth {k : ℝ} (hk : 1 / 20 ≤ k) :
+  MAAT.ExactGround 1 (MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 k)
+MAAT.Benchmark.fixed_005 : MAAT.ExactGround 1 (MAAT.Vhat 1 8355109347883612e-17 0.14786264428575807 3 5e-2)
+MAAT.Benchmark.six_insufficient_003 :
+  have n := 1;
+  have r := 3 / 5;
+  have d := 4 / 5;
+  have p := 2;
+  have c := -2;
+  MAAT.Cone.Six n p c r d ∧ 0 < p ∧ 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + 3e-2 * c ^ 2 < 0
+MAAT.Benchmark.Tangent.tangent {n p c r d : ℝ} (s : MAAT.Cone.Six n p c r d) :
+  |c| ≤ MAAT.Benchmark.Tangent.cap n p (r ^ 2)
+MAAT.Benchmark.Tangent.completion {K L : ℝ} (hL : 0 < L) (hk : 1 ≤ 4 * K * L) (c b : ℝ) :
+  b * c + K * c ^ 2 + b ^ 2 * L ≥ 0
+MAAT.Benchmark.Tangent.small {n p R L : ℝ} (h : MAAT.Benchmark.Tangent.Envelope n L) (hn : 0 ≤ n) (hu : n ≤ 1.2)
+  (lo : 0.2202 * n ≤ R) (hi : R ≤ 0.226 * n) (hs : 5 * n * (2 * n - 4 * R) ≤ 4 * p) :
+  0 <
+    3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p - 429e-5 * MAAT.Benchmark.Tangent.cap n p R -
+      (MAAT.Benchmark.b - 429e-5) ^ 2 * L
+MAAT.Benchmark.Tangent.radius {n p R L : ℝ} (h : MAAT.Benchmark.Tangent.Envelope n L) (hn : 0 ≤ n)
+  (hs : 5 * n * (2 * n - 4 * R) ≤ 4 * p) (hf : 8 * R * (n - R) ≤ p)
+  (he : 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p ≤ MAAT.Benchmark.b ^ 2 * L) : 0.2202 * n ≤ R ∧ R ≤ 0.226 * n ∨ 0.7225 < R
+MAAT.Benchmark.Tangent.large {n p c r d K : ℝ} (hp : 0 < p) (hr : 0 ≤ r) (hd : 0 ≤ d) (hs : n = r ^ 2 + d ^ 2)
+  (hP : 8 * r ^ 2 * d ^ 2 ≤ p) (hC : c ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3)
+  (h5 : 7 * max 0 (c - 3 * r * d ^ 2) ^ 2 ≤ 85 * d ^ 2 * (p - 8 * r ^ 2 * d ^ 2)) (hR : 0.7225 < r ^ 2)
+  (km : 48e-3 ≤ K) : 0 < 3 * (n - 1) ^ 2 + 835e-4 * p - 0.148 * c + K * c ^ 2
+MAAT.Benchmark.Tangent.positive {n p c r d k L : ℝ} (hn : 0 ≤ n) (hp : 0 < p) (s : MAAT.Cone.Six n p c r d)
+  (h : MAAT.Benchmark.Tangent.Envelope n L) (hL : 0 < L) (hk : 1 ≤ 4 * k * L) :
+  0 < 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + k * c ^ 2
+MAAT.Benchmark.Tangent.upper_positive (X : MAAT.Four) (hx : ¬MAAT.Orbit 1 X) : 0 < MAAT.Benchmark.W 1.62236 X
+MAAT.Benchmark.Tangent.strict_upper : MAAT.Benchmark.star < 1.62236
+MAAT.Benchmark.Tangent.interval :
+  0.76453729957994237228 < MAAT.Benchmark.Ray.critical ∧
+    MAAT.Benchmark.Ray.critical ≤ MAAT.Benchmark.star ∧ MAAT.Benchmark.star < 1.62236
+MAAT.Benchmark.Tangent.two_field {k : ℝ} (hk : 1.62236 ≤ k) :
+  MAAT.Heavy.ExactPair 1 (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 k)
+MAAT.Benchmark.Tangent.constant {k : ℝ} (hk : 48587e-6 ≤ k) :
+  MAAT.ExactGround 1 (MAAT.Vhat 1 8355109347883612e-17 0.14786264428575807 3 k)
+MAAT.Benchmark.Tangent.limit_two :
+  have r := 0.46124363;
+  have d := 0.86723438;
+  have n := r ^ 2 + d ^ 2;
+  have p := 5 * n * (2 * n - 4 * r ^ 2) / 4;
+  have c := -1.47786401;
+  MAAT.Cone.Six n p c r d ∧
+    0 < p ∧ 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + MAAT.Benchmark.K 1.62234 n * c ^ 2 < -29e-8
+MAAT.Benchmark.Tangent.limit_fixed :
+  have r := 0.4610512;
+  have d := 0.86691495;
+  have n := r ^ 2 + d ^ 2;
+  have p := 5 * n * (2 * n - 4 * r ^ 2) / 4;
+  have c := -1.47771462;
+  MAAT.Cone.Six n p c r d ∧
+    0 < p ∧ 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + 48586e-6 * c ^ 2 < -108e-8
+MAAT.Benchmark.Tangent.fixed_003_region {X : MAAT.Four} (hx : ¬MAAT.Orbit 1 X)
+  (h : MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 3e-2 X ≤ 0) :
+  0.753 < MAAT.N X ∧ MAAT.N X < 1.247 ∧ 0 < MAAT.P X ∧ MAAT.P X < 2.181 ∧ MAAT.C X < 0 ∧ ¬MAAT.Benchmark.Ray.Angular X
+MAAT.Benchmark.shape_linear {X : MAAT.Four} (h : MAAT.Benchmark.Shape03 X) {t : ℝ} (ht : t ^ 2 = MAAT.N X) :
+  1.77 * MAAT.N X * t * |MAAT.C X| ≤ MAAT.N X * MAAT.P X + 0.30 * MAAT.C X ^ 2
+MAAT.Benchmark.small_radial {n c : ℝ} (hl : 0.753 < n) (hu : n ≤ 0.852) (hc : 0 < c) (hb : c ^ 2 ≤ 156 / 5 * n ^ 3) :
+  0 < n * (3 * (n - 1) ^ 2 - 8e-2 * (1 - n) * c) + (3e-2 * n - 0.30 * MAAT.Benchmark.a) * c ^ 2
+MAAT.Benchmark.radial {n c t : ℝ} (hl : 0.753 < n) (hc : 0 < c) (ht : 0 ≤ t) (he : t ^ 2 = n)
+  (hb : c ^ 2 ≤ 156 / 5 * n ^ 3) :
+  0 <
+    n * (3 * (n - 1) ^ 2 + (1.77 * MAAT.Benchmark.a * t - MAAT.Benchmark.b) * c) +
+      (3e-2 * n - 0.30 * MAAT.Benchmark.a) * c ^ 2
+MAAT.Benchmark.fixed_003_shape {X : MAAT.Four} (hx : ¬MAAT.Orbit 1 X)
+  (h : MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 3e-2 X ≤ 0) : ¬MAAT.Benchmark.Shape03 X
+MAAT.Benchmark.fixed_003_of_shape (h : ∀ (X : MAAT.Four), MAAT.Benchmark.Shape03 X) :
+  MAAT.ExactGround 1 (MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 3e-2)
+MAAT.Cone.miss_core (a b c d : MAAT.Axis) (ha : MAAT.inside a) (hb : MAAT.inside b) (hc : MAAT.inside c) :
+  ∑ i ∈ {a, b, c, d}, MAAT.wt i ≠ 240
+MAAT.Cone.wrong_frame :
+  MAAT.AngularOnly MAAT.y₀ ∧
+    MAAT.y₀ MAAT.first = 0 ∧
+      MAAT.N MAAT.y₀ = 1 ∧
+        MAAT.P MAAT.y₀ = 0 ∧
+          4 * MAAT.P MAAT.y₀ < 5 * MAAT.N MAAT.y₀ * (2 * MAAT.N MAAT.y₀ - 4 * MAAT.y₀ MAAT.first ^ 2) ∧
+            ¬MAAT.Nearest 1 MAAT.y₀ (MAAT.X₀ 1)
+MAAT.Benchmark.five_insufficient_005 :
+  have n := 1;
+  have r := 7 / 25;
+  have d := 24 / 25;
+  have p := 6 / 5;
+  have c := -3 / 2;
+  0 < r ∧
+    0 < d ∧
+      n = r ^ 2 + d ^ 2 ∧
+        5 * n * d ^ 2 ≤ 4 * p ∧
+          8 * r ^ 2 * d ^ 2 ≤ p ∧
+            |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3 ∧
+              7 * max 0 (|c| - 3 * r * d ^ 2) ^ 2 ≤ 85 * d ^ 2 * (p - 8 * r ^ 2 * d ^ 2) ∧
+                4 * p < 5 * n * (2 * n - 4 * r ^ 2) ∧
+                  3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + 5e-2 * c ^ 2 < 0

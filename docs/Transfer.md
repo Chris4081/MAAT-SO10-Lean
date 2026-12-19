@@ -2,6 +2,8 @@
 
 **Prüfbericht vom 19. Dezember 2026** · [Schwellenproblem](KappaStar.md) · [Lean-Verbindung](../MAATSO10/TransferGeometry.lean) · [Endresultat](../MAATSO10/SharpStrict.lean) · [Rationale Kontrolle](../logs/transfer.txt)
 
+**Fortsetzung** · Der [Bericht zur sechsten Bedingung](Six.md) verschärft die historische Grenze dieses Abschnitts auf 1,62236 und enthält den aktuellen Beweis für konstantes K.
+
 ## Ergebnis im Vierformmodell
 
 Die Rechnung aus `Transfer.lean` hält der Prüfung stand. Alle geometrischen Voraussetzungen sind jetzt in Lean aus den 210 reellen Koordinaten hergeleitet. Sie gelten **gleichzeitig für dieselben $r,d$**. Bei $v=1,\ \lambda=3,\ M=6,\ g=3,\ a=0.08355109347883612,\ b=0.14786264428575807$ ist für jedes $\kappa\ge12/5$ die einfache Einheitsbahn mit $Y=0$ genau die Menge aller Grundzustände des statischen Zweifeldpotentials. Die Grenzstelle $12/5$ ist eingeschlossen.
@@ -149,16 +151,16 @@ Damit gelten `Strong.strict_upper` und `Strong.exact_at_top` für das Vierformmo
 
 ### Quantitative Gegenprobe in der Nähe des Grenzfalls
 
-Als separater [Lean-Test des Bibliotheksimports](../tools/Residual.lean) ergibt sich sogar für jeden solchen normalen Rest
+Aus dem [Restfeldsatz](../MAATSO10/Residual.lean) folgt für jeden solchen normalen Rest
 
 $$
  \boxed{7\left(\max\{0,|c|-3rd^2\}\right)^2
  \le 85 d^2 (p-8r^2d^2).}
 $$
 
-Die Projektionsidentitäten für $N(U)$ und $D$ ergeben mit $70J_{45}=\|Z\wedge Z\|^2\le3D/4$ die Schranke $56N(U(Z))\le85D(Z)$. Aus $\langle U(Z),Z\rangle=C(Z)/2$ folgt $14C(Z)^2\le85 N(Z)D(Z)$. Setze $N(Z)=d^2$ ein und verwende die verschärfte Untergrenze für $p$. Diese Bedingung begrenzt die Kubik auch bei kleinem, positivem Abstand von der Gleichheit. Sie wird für die obere Schranke in diesem Bericht nicht vorausgesetzt. Eine erneute Optimierung unter dieser fünften Bedingung ist offen.
+Die Projektionsidentitäten für $N(U)$ und $D$ ergeben mit $70J_{45}=\|Z\wedge Z\|^2\le3D/4$ die Schranke $56N(U(Z))\le85D(Z)$. Aus $\langle U(Z),Z\rangle=C(Z)/2$ folgt $14C(Z)^2\le85 N(Z)D(Z)$. Setze $N(Z)=d^2$ ein und verwende die verschärfte Untergrenze für $p$. Diese Bedingung begrenzt die Kubik auch bei kleinem, positivem Abstand von der Gleichheit. Sie wird für die obere Schranke in diesem Bericht nicht vorausgesetzt. Die weitere Optimierung mit der sechsten Bedingung steht im [Folgebericht](Six.md).
 
-Die drei [zusätzlichen Axiomenabfragen](../logs/residual.txt) werden getrennt von den 334 Hauptabfragen ausgeführt. Der Test importiert die fertige Bibliothek und ist keine Prämisse der Hauptrechnung.
+Die drei [Abfragen zum Restfeld](../logs/residual.txt) werden als Importtest wiederholt. Sie sind inzwischen in den 392 Hauptabfragen enthalten.
 
 ## 7. Prüfung des übergebenen Pakets
 

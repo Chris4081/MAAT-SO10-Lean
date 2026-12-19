@@ -1,0 +1,17 @@
+seed 19310841
+sixth / tail: smallest normalized margins for eigenframe lower bound [3.42869082 0.15372177]
+nonmaximal projection control, r=0, sixth margin -10.0
+negative control at K=.022 -0.011987208141921363
+fixed 0.03 max central-difference error 9.527212352367087e-11
+fixed 0.03 runs / flags / below -1e-9 / minimum 1440 7 0 -5.016773855985512e-16
+perturbed flagged endpoints / BFGS flags / nonzero P or C / below -1e-9 / minimum 7 0 0 0 8.510955561316716e-16
+fixed 0.05 max central-difference error 9.554484980967004e-11
+fixed 0.05 runs / flags / below -1e-9 / minimum 1440 4 0 -3.765249330174236e-16
+perturbed flagged endpoints / BFGS flags / nonzero P or C / below -1e-9 / minimum 4 0 0 0 2.0112283679811354e-15
+energy 1.65 max central-difference error 9.479775298082416e-11
+energy 1.65 runs / flags / below -1e-9 / minimum 1440 5 0 -4.33065393528532e-16
+perturbed flagged endpoints / BFGS flags / nonzero P or C / below -1e-9 / minimum 5 0 0 0 -1.4872800699099329e-16
+shape 0.3 max central-difference error 1.520240877628254e-10
+shape 0.3 runs / flags / below -1e-9 / minimum 1440 78 0 -1.3064513845983084e-14
+perturbed flagged endpoints / BFGS flags / nonzero P or C / below -1e-9 / minimum 78 0 2 0 -4.717177687651792e-15
+No finite search proves a global bound.

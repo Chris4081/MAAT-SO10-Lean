@@ -1,0 +1,5 @@
+K 1/20 sixth False energy -0.009032654254033761
+K 3/100 sixth True energy -0.0086231016138439
+kappa 81117/50000 sixth True energy -2.909767915366489060281E-7
+K 24293/500000 sixth True energy -0.000001084170235259617498092
+All comparisons use exact fractions. Only printed energies are rounded.
