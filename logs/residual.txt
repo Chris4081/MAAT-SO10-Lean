@@ -1,0 +1,6 @@
+MAAT.Residual.quantitative {Z : MAAT.Four} {r : ℝ} (hr : 0 ≤ r) (ha : MAAT.AngularOnly Z) (hz : Z MAAT.first = 0) :
+  7 * max 0 (|MAAT.C (r • MAAT.unitBlade + Z)| - 3 * r * MAAT.N Z) ^ 2 ≤
+    85 * MAAT.N Z * (MAAT.P (r • MAAT.unitBlade + Z) - 8 * r ^ 2 * MAAT.N Z)
+'MAAT.Residual.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Residual.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Residual.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]

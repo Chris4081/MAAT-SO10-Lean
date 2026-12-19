@@ -141,3 +141,20 @@ Build completed successfully (3259 jobs).
 ✔ [3258/3260] Built MAATSO10.CayleyFamily (4.2s)
 ✔ [3259/3260] Built MAATSO10 (2.8s)
 Build completed successfully (3260 jobs).
+
+ℹ [3259/3269] Built MAATSO10.CloudCayley (3.0s)
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3260/3269] Built MAATSO10.SharpPair (4.1s)
+✔ [3261/3269] Built MAATSO10.SharpWedge (3.4s)
+✔ [3262/3269] Built MAATSO10.SharpCube (3.3s)
+ℹ [3263/3269] Built MAATSO10.Transfer (14s)
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3264/3269] Built MAATSO10.TransferGeometry (3.3s)
+✔ [3265/3269] Built MAATSO10.SharpScalar (7.5s)
+✔ [3266/3269] Built MAATSO10.SharpResult (5.2s)
+✔ [3267/3269] Built MAATSO10.SharpStrict (4.7s)
+✔ [3268/3269] Built MAATSO10 (2.7s)
+Build completed successfully (3269 jobs).

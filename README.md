@@ -7,7 +7,9 @@ Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Research b
 
 Two real scalar four-forms can have the same internal symmetries and the same reduced derivatives through order three while the reference is a global minimum for only one of the two potentials. See the [family theorem](MAATSO10/HeavyJets.lean), [no-go theorem](MAATSO10/SymmetryMetric.lean) and [two projection identities](MAATSO10/ChannelIdentities.lean). This branch is unpublished. The [fixed parameter comparison](MAATSO10/BenchmarkGlobal.lean) is now proved. At M = 6 and g = 3, the reference is a local minimum with a lower competitor at κ = 1/2, and the entire reference orbit at Y = 0 is exactly the ground set at κ = 4. The projector ranks are separate arithmetic checks.
 
-**Threshold update** · [Proof and open problem](docs/KappaStar.md) · [Transition in Lean](MAATSO10/ThresholdLaw.lean). The exact threshold is an attained maximum. The reference ties with a second ground state at the threshold. In Lean, 0.76453729957994237228 < $\kappa_{\rm C}$ ≤ $\kappa_*$ < 2.625316266159519 and $\kappa_{\rm C}$ < 0.76453729957994237229. The signed Cayley line has threshold $\kappa_{\rm C}$. Equality with the global threshold $\kappa_*$ is open.
+**Threshold update** · [Proof and open problem](docs/KappaStar.md) · [Transition in Lean](MAATSO10/ThresholdLaw.lean). The exact threshold is an attained maximum. The reference ties with a second ground state at the threshold. In Lean, 0.76453729957994237228 < $\kappa_{\rm C}$ ≤ $\kappa_*$ < 2.162442185333484 and $\kappa_{\rm C}$ < 0.76453729957994237229. The signed Cayley line has threshold $\kappa_{\rm C}$. Equality with the global threshold $\kappa_*$ is open.
+
+**Geometric transfer** · [Full proof at 12/5](MAATSO10/TransferGeometry.lean) · [Strict upper bound](MAATSO10/SharpStrict.lean) · [Review in German](docs/Transfer.md). The two Lean files supplied by Maatis Cloud are included unchanged. The proof of the geometric hypotheses includes the sharper inequality 4‖X∧X‖² ≤ 3D on the full real four-form space.
 
 ## Original one-field result
 

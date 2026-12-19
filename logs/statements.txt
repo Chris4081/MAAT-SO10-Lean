@@ -733,3 +733,169 @@ MAAT.Benchmark.Ray.family_scale {x : MAAT.Four} (hx : MAAT.Benchmark.Ray.Family 
   MAAT.Benchmark.Ray.Family (r • x)
 MAAT.Benchmark.Ray.family_safe {x : MAAT.Four} (hx : MAAT.Benchmark.Ray.Family x) :
   0 ≤ MAAT.Benchmark.W MAAT.Benchmark.Ray.critical x
+def CayleyCertificate.F : ℝ → ℝ → ℝ :=
+fun k t =>
+  8 * (36 + 14 * k * t ^ 2) *
+      (3 * (14 * t ^ 2 - 1) ^ 2 + 8355109347883612 / 100000000000000000 * 588 * t ^ 4 -
+        14786264428575807 / 100000000000000000 * 168 * t ^ 3) +
+    9 * k * (168 * t ^ 3) ^ 2
+def CayleyCertificate.lo : ℝ :=
+764537299579942372 / 1000000000000000000
+def CayleyCertificate.hi : ℝ :=
+764537299579942373 / 1000000000000000000
+def CayleyCertificate.t0 : ℝ :=
+258081390451312332 / 1000000000000000000
+def MAAT.Benchmark.Strong.top : ℝ :=
+8 * MAAT.Benchmark.b ^ 2 / (3 - (3 + 135 / 128 * MAAT.Benchmark.a) * MAAT.Benchmark.Strong.center ^ 2)
+def MAAT.Benchmark.Strong.center : ℝ :=
+(6 + 2 * MAAT.Benchmark.b ^ 2 / 9) / (6 + 2 * (135 / 128) * MAAT.Benchmark.a)
+def MAAT.Benchmark.Strong.sampleC : ℝ :=
+-2 * MAAT.Benchmark.b * (8 / MAAT.Benchmark.Strong.top + 2 * MAAT.Benchmark.Strong.center / 9)
+CayleyCertificate.witness : CayleyCertificate.F CayleyCertificate.lo CayleyCertificate.t0 < 0
+CayleyCertificate.excluded (k : ℝ) (hk : k ≤ CayleyCertificate.lo) : CayleyCertificate.F k CayleyCertificate.t0 < 0
+CayleyCertificate.upper (t : ℝ) : 0 < CayleyCertificate.F CayleyCertificate.hi t
+Transfer.stable (n p c r d K : ℝ) (hn : 0 ≤ n) (hp : 0 < p) (_hc : 0 ≤ c) (hr : 0 ≤ r) (hd : 0 ≤ d)
+  (hs : n = r ^ 2 + d ^ 2) (hD : 5 * n * d ^ 2 ≤ 4 * p) (hP : 8 * r ^ 2 * d ^ 2 ≤ p)
+  (hC : c ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3) (hK : 9 ≤ 8 * (15 + n) * K) :
+  0 < 3 * (n - 1) ^ 2 + 835e-4 * p - 0.148 * c + K * c ^ 2
+Transfer.coupling (n k : ℝ) (hn : 0 ≤ n) (hk : 12 / 5 ≤ k) : 9 ≤ 8 * (15 + n) * (9 * k / (8 * (36 + k * n)))
+Transfer.benchmark (n p c r d k : ℝ) (hn : 0 ≤ n) (hp : 0 < p) (hr : 0 ≤ r) (hd : 0 ≤ d) (hs : n = r ^ 2 + d ^ 2)
+  (hD : 5 * n * d ^ 2 ≤ 4 * p) (hP : 8 * r ^ 2 * d ^ 2 ≤ p) (hC : |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3)
+  (hk : 12 / 5 ≤ k) :
+  0 <
+    3 * (n - 1) ^ 2 + 8355109347883612 / 100000000000000000 * p + 14786264428575807 / 100000000000000000 * c +
+      9 * k / (8 * (36 + k * n)) * c ^ 2
+MAAT.Fock.kill_level (w : MAAT.Fock.Coeff) {x : MAAT.Fock.Space} (hx : MAAT.Fock.holes.level 3 x) :
+  MAAT.Fock.holes.level 1 (MAAT.Fock.kill w x)
+MAAT.Fock.kill_fixed (w : MAAT.Fock.Coeff) {i : MAAT.Axis} {x : MAAT.Fock.Space} (hi : (MAAT.Fock.put i) x = 0) :
+  (MAAT.Fock.put i) (MAAT.Fock.kill w x) = 0
+MAAT.Fock.row_cost (w : MAAT.Fock.Coeff) {i : MAAT.Axis} {x : MAAT.Fock.Space} (hx : MAAT.Fock.holes.level 3 x)
+  (hi : (MAAT.Fock.put i) x = 0) : MAAT.Fock.en (MAAT.Fock.kill w x) ≤ 2 * ∑ j, MAAT.Fock.en (MAAT.Fock.rowPut w j x)
+MAAT.Fock.make_sharp {w : MAAT.Fock.Coeff} (hw : MAAT.Fock.skew w) {i : MAAT.Axis} {x : MAAT.Fock.Space}
+  (hx : MAAT.Fock.holes.level 3 x) (hi : (MAAT.Fock.put i) x = 0) :
+  MAAT.Fock.en (MAAT.Fock.make w x) ≤ 3 / 2 * MAAT.Fock.norm2 w * MAAT.Fock.en x
+MAAT.Fock.tri_fixed (X : MAAT.Four) (i : MAAT.Axis) : (MAAT.Fock.put i) (MAAT.Fock.tri0 X i) = 0
+MAAT.Fock.take3_sharp (X : MAAT.Four) (i : MAAT.Axis) {x : MAAT.Fock.Space} (hx : MAAT.Fock.direct.level 8 x) :
+  MAAT.Fock.en (MAAT.Fock.take3 X i x) ≤ 3 / 2 * MAAT.Fock.en x * MAAT.T X i i
+MAAT.Fock.local_sharp (X : MAAT.Four) (i : MAAT.Axis) :
+  MAAT.Fock.localTerm X i ≤
+    MAAT.Fock.en (MAAT.Fock.portion X i) / 4 + 3 / 2 * (MAAT.T X i i * (MAAT.N X - MAAT.T X i i))
+MAAT.Fock.diagonal_sharp (X : MAAT.Four) : 4 * MAAT.wedgeSq X ≤ 3 * ∑ i, MAAT.T X i i * (MAAT.N X - MAAT.T X i i)
+MAAT.wedge_three_quarters (X : MAAT.Four) : 4 * MAAT.wedgeSq X ≤ 3 * MAAT.D X
+MAAT.quartic_five_fourths (X : MAAT.Four) : 5 * MAAT.D X ≤ 4 * MAAT.P X
+MAAT.Cone.alt_row (f : MAAT.PairIx → ℝ) (i : MAAT.PairIx) : ∑ j, MAAT.Cone.altId i j * f j = f i - f (Prod.swap i)
+MAAT.Cone.alt_mass : MAAT.sqNorm MAAT.Cone.altId = 180
+MAAT.Cone.alt_orth (Z : MAAT.Four) : ∑ i, ∑ j, MAAT.Cone.altId i j * MAAT.Q Z i j = 0
+MAAT.Cone.alt_trace (Z : MAAT.Four) : ∑ i, ∑ j, MAAT.Cone.altId i j * MAAT.gram (MAAT.Q Z) i j = 48 * MAAT.N Z
+MAAT.Cone.cent_norm (Z : MAAT.Four) : MAAT.sqNorm (MAAT.Cone.centered Z) = 16 * MAAT.tr4 Z - 64 / 5 * MAAT.N Z ^ 2
+MAAT.Cone.cent_pair (Z : MAAT.Four) : ∑ i, ∑ j, MAAT.Cone.centered Z i j * MAAT.Q Z i j = 8 * MAAT.C Z
+MAAT.Cone.cube_centered (Z : MAAT.Four) : MAAT.C Z ^ 2 ≤ 156 / 5 * MAAT.N Z ^ 3
+MAAT.Cone.cube_five59 (Z : MAAT.Four) {d : ℝ} (hd : 0 ≤ d) (he : MAAT.N Z = d ^ 2) : |MAAT.C Z| ≤ 5.59 * d ^ 3
+MAAT.Cone.tail_five {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) :
+  0 ≤ X MAAT.first ∧ 5 * MAAT.N X * (MAAT.N X - X MAAT.first ^ 2) ≤ 4 * MAAT.P X
+MAAT.Cone.floor_remainder {Z : MAAT.Four} (h : MAAT.AngularOnly Z) (hz : Z MAAT.first = 0) (r : ℝ) :
+  8 * r ^ 2 * MAAT.N Z + MAAT.D Z / 2 ≤ MAAT.P (r • MAAT.unitBlade + Z)
+MAAT.Cone.joint_geometry (X : MAAT.Four) :
+  ∃ r d,
+    0 ≤ r ∧
+      0 ≤ d ∧
+        MAAT.N X = r ^ 2 + d ^ 2 ∧
+          5 * MAAT.N X * d ^ 2 ≤ 4 * MAAT.P X ∧
+            8 * r ^ 2 * d ^ 2 ≤ MAAT.P X ∧
+              |MAAT.C X| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3 ∧ (8 * r ^ 2 * d ^ 2 = MAAT.P X → |MAAT.C X| ≤ 3 * r * d ^ 2)
+MAAT.Cone.transfer_geometry (X : MAAT.Four) :
+  ∃ r d,
+    0 ≤ r ∧
+      0 ≤ d ∧
+        MAAT.N X = r ^ 2 + d ^ 2 ∧
+          5 * MAAT.N X * d ^ 2 ≤ 4 * MAAT.P X ∧ 8 * r ^ 2 * d ^ 2 ≤ MAAT.P X ∧ |MAAT.C X| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3
+MAAT.Benchmark.zero_case {x : MAAT.Four} (hx : ¬MAAT.Orbit 1 x) (hp : MAAT.P x = 0) (k : ℝ) : 0 < MAAT.Benchmark.W k x
+MAAT.Benchmark.transfer_positive {k : ℝ} (hk : 12 / 5 ≤ k) (x : MAAT.Four) (hx : ¬MAAT.Orbit 1 x) :
+  0 < MAAT.Benchmark.W k x
+MAAT.Benchmark.transfer_ground {k : ℝ} (hk : 12 / 5 ≤ k) :
+  MAAT.Heavy.ExactPair 1 (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 k)
+MAAT.Benchmark.transfer_strict : MAAT.Benchmark.star < 12 / 5
+MAAT.Benchmark.cloud_polynomial (k t : ℝ) (hk : 0 ≤ k) :
+  8 * (36 + 14 * k * t ^ 2) * MAAT.Benchmark.W k (MAAT.Benchmark.Ray.X t) = CayleyCertificate.F k t
+MAAT.Benchmark.cloud_rational_test :
+  (∀ (k : ℝ), 0 ≤ k → k ≤ CayleyCertificate.lo → MAAT.Benchmark.W k (MAAT.Benchmark.Ray.X CayleyCertificate.t0) < 0) ∧
+    ∀ (t : ℝ), 0 < MAAT.Benchmark.W CayleyCertificate.hi (MAAT.Benchmark.Ray.X t)
+MAAT.Benchmark.Strong.top_bounds :
+  2.162442185333483 < MAAT.Benchmark.Strong.top ∧ MAAT.Benchmark.Strong.top < 2.162442185333484
+MAAT.Benchmark.Strong.identity (n : ℝ) :
+  3 * (n - 1) ^ 2 + MAAT.Benchmark.a * (135 / 128 * n ^ 2) - MAAT.Benchmark.Strong.loss n =
+    (3 + 135 / 128 * MAAT.Benchmark.a) * (n - MAAT.Benchmark.Strong.center) ^ 2
+MAAT.Benchmark.Strong.top_pos : 0 < MAAT.Benchmark.Strong.top
+MAAT.Benchmark.Strong.square_bound (n c : ℝ) (hn : 0 ≤ n) :
+  0 ≤ MAAT.Benchmark.b * c + MAAT.Benchmark.K MAAT.Benchmark.Strong.top n * c ^ 2 + MAAT.Benchmark.Strong.loss n
+MAAT.Benchmark.Strong.radius {n p R : ℝ} (hp : 8 * R * (n - R) ≤ p)
+  (h : 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p ≤ MAAT.Benchmark.Strong.loss n) (hl : 5 * n / 32 < R) :
+  0.795 < R ∧ (0.82 < R ∨ n < 0.975)
+MAAT.Benchmark.Strong.cap {p c r d m A B : ℝ} (hr : 0 ≤ r) (hd : 0 ≤ d) (hp : 8 * r ^ 2 * d ^ 2 ≤ p)
+  (hc : |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3) (ha : 0 ≤ A) (hb : 0 ≤ B) (h1 : 3 ≤ A * 8 * r) (h2 : 5.59 ≤ B * m)
+  (hm : m ≤ 8 * r ^ 2) : m * d ^ 2 ≤ p ∧ |c| ≤ (A + B * d) * p
+MAAT.Benchmark.Strong.cost {n p c u d m L : ℝ} (pp : 0 < p) (hm : m * d ^ 2 ≤ p)
+  (hk : 628e-4 ≤ MAAT.Benchmark.K MAAT.Benchmark.Strong.top n) (he : u * p = |c|)
+  (h : L ≤ 835e-4 - 0.148 * u + 628e-4 * m * (u * d) ^ 2) :
+  L * p ≤ MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + MAAT.Benchmark.K MAAT.Benchmark.Strong.top n * c ^ 2
+MAAT.Benchmark.Strong.large_overlap {n p c r d : ℝ} (hn : 0 ≤ n) (hr : 0 ≤ r) (hs : 0 ≤ d) (he : n = r ^ 2 + d ^ 2)
+  (pp : 0 < p) (hl : 5 * n / 32 < r ^ 2) (hp : 8 * r ^ 2 * d ^ 2 ≤ p) (hc : |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3) :
+  0 <
+    3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + MAAT.Benchmark.K MAAT.Benchmark.Strong.top n * c ^ 2
+MAAT.Benchmark.Strong.small_overlap {n p R : ℝ} (hn : 0 ≤ n) (hd : 5 * n * (n - R) ≤ 4 * p) (h : R ≤ 5 * n / 32) :
+  135 / 128 * n ^ 2 ≤ p
+MAAT.Benchmark.Strong.nonneg {n p c r d : ℝ} (hn : 0 ≤ n) (hr : 0 ≤ r) (hs : 0 ≤ d) (he : n = r ^ 2 + d ^ 2)
+  (pp : 0 < p) (hd : 5 * n * d ^ 2 ≤ 4 * p) (hp : 8 * r ^ 2 * d ^ 2 ≤ p) (hc : |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3) :
+  0 ≤
+    3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + MAAT.Benchmark.K MAAT.Benchmark.Strong.top n * c ^ 2
+MAAT.Benchmark.Strong.upper : MAAT.Benchmark.star ≤ MAAT.Benchmark.Strong.top
+MAAT.Benchmark.Strong.bracket :
+  0.76453729957994237228 < MAAT.Benchmark.Ray.critical ∧
+    MAAT.Benchmark.Ray.critical ≤ MAAT.Benchmark.star ∧
+      MAAT.Benchmark.star ≤ MAAT.Benchmark.Strong.top ∧ MAAT.Benchmark.Strong.top < 2.162442185333484
+MAAT.Benchmark.Strong.sharp_ground {k : ℝ} (hk : 2.162442185333484 ≤ k) :
+  MAAT.Heavy.ExactPair 1 (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 k)
+MAAT.Benchmark.Strong.old_tuple :
+  have n := MAAT.Benchmark.Relax.center;
+  have r := √(n / 8);
+  have d := √(7 * n / 8);
+  have p := 7 / 8 * n ^ 2;
+  n = r ^ 2 + d ^ 2 ∧
+    n * d ^ 2 = p ∧
+      4 * p < 5 * n * d ^ 2 ∧ 8 * r ^ 2 * d ^ 2 = p ∧ |MAAT.Benchmark.Relax.sampleC| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3
+MAAT.Benchmark.Strong.old_obstruction_excluded {n p c : ℝ} (hn : 0 ≤ n) (hp : 0 < p)
+  (h : 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + MAAT.Benchmark.K (12 / 5) n * c ^ 2 ≤ 0) :
+  ¬∃ r d,
+      0 ≤ r ∧
+        0 ≤ d ∧ n = r ^ 2 + d ^ 2 ∧ 5 * n * d ^ 2 ≤ 4 * p ∧ 8 * r ^ 2 * d ^ 2 ≤ p ∧ |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3
+MAAT.Benchmark.Strong.scalar_limit :
+  ∃ n p c r d,
+    0 ≤ n ∧
+      0 ≤ r ∧
+        0 ≤ d ∧
+          n = r ^ 2 + d ^ 2 ∧
+            0 < p ∧
+              5 * n * d ^ 2 = 4 * p ∧
+                8 * r ^ 2 * d ^ 2 = p ∧
+                  |c| ≤ 3 * r * d ^ 2 + 5.59 * d ^ 3 ∧
+                    3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c +
+                          MAAT.Benchmark.K MAAT.Benchmark.Strong.top n * c ^ 2 =
+                        0 ∧
+                      ∀ (k : ℝ),
+                        0 ≤ k →
+                          k < MAAT.Benchmark.Strong.top →
+                            3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c +
+                                MAAT.Benchmark.K k n * c ^ 2 <
+                              0
+MAAT.Benchmark.Strong.strict_small {n p c r d : ℝ} (hn : 0 ≤ n) (he : n = r ^ 2 + d ^ 2) (hd : 5 * n * d ^ 2 ≤ 4 * p)
+  (hs : 8 * r ^ 2 * d ^ 2 = p → |c| ≤ 3 * r * d ^ 2) (hl : r ^ 2 ≤ 5 * n / 32) :
+  0 <
+    3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + MAAT.Benchmark.K MAAT.Benchmark.Strong.top n * c ^ 2
+MAAT.Benchmark.Strong.positive (x : MAAT.Four) (hx : ¬MAAT.Orbit 1 x) : 0 < MAAT.Benchmark.W MAAT.Benchmark.Strong.top x
+MAAT.Benchmark.Strong.strict_upper : MAAT.Benchmark.star < MAAT.Benchmark.Strong.top
+MAAT.Benchmark.Strong.exact_at_top {k : ℝ} (hk : MAAT.Benchmark.Strong.top ≤ k) :
+  MAAT.Heavy.ExactPair 1 (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 k)
+MAAT.Benchmark.Strong.final_interval :
+  0.76453729957994237228 < MAAT.Benchmark.Ray.critical ∧
+    MAAT.Benchmark.Ray.critical ≤ MAAT.Benchmark.star ∧
+      MAAT.Benchmark.star < MAAT.Benchmark.Strong.top ∧ MAAT.Benchmark.Strong.top < 2.162442185333484

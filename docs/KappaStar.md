@@ -2,7 +2,7 @@
 
 **19. Dezember 2026 · Lokaler Forschungsstand · Unveröffentlicht**
 
-[Schwellensatz in Lean](../MAATSO10/ThresholdLaw.lean) · [Cayley-Gerade](../MAATSO10/CayleyLine.lean) · [Obere Schranke](../MAATSO10/ThresholdUpper.lean) · [Offene Bedingung](../MAATSO10/CayleySphere.lean) · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt)
+[Schwellensatz in Lean](../MAATSO10/ThresholdLaw.lean) · [Cayley-Gerade](../MAATSO10/CayleyLine.lean) · [Neue Obergrenze](Transfer.md) · [Offene Bedingung](../MAATSO10/CayleySphere.lean) · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt)
 
 ## Ergebnis
 
@@ -10,7 +10,7 @@ Für die im [vorigen Bericht](Kappa4.md) fixierten Werte $v=1,\ \lambda=3,\ M=6,
 
 $$
  \boxed{0.76453729957994237228 < \kappa_{\rm C}
- \le \kappa_* \le \kappa_{\rm R} < 2.625316266159519 .}
+ \le \kappa_* < \kappa_{\rm S} < 2.162442185333484 .}
 $$
 
 Die exakte Schwelle auf der ganzen vorzeichenbehafteten Geraden $X=-t\Phi$ heißt hier $\kappa_{\rm C}$. Sie ist kleiner als $0.76453729957994237229$. Das globale Maximum über alle 210 reellen Koordinaten heißt $\kappa_*$. **Die Gleichheit $\kappa_*=\kappa_{\rm C}$ ist offen.** Selbst eine bewiesene Gleichheit würde weitere gleich starke Richtungen zulassen.
@@ -21,7 +21,7 @@ Die exakte Schwelle auf der ganzen vorzeichenbehafteten Geraden $X=-t\Phi$ heiß
 | $\kappa=\kappa_*$ | Die Referenz und mindestens eine Konfiguration außerhalb der einfachen Bahn minimieren gemeinsam. |
 | $\kappa>\kappa_*$ | Die gesamte Minimierermenge ist die einfache Einheitsbahn mit $Y=0$. |
 
-Insbesondere genügt $\kappa=2.626$ sicher für die letzte Zeile. Am Cayley-Wert gibt es sicher einen Gleichstand bei Energie null. Ob die Energie dort irgendwo negativ wird, ist genau die offene Frage. Der Wert von $\kappa$ ist ein Parameter dieses klassischen Modells. Die Rechnung liefert keine experimentelle Auswahl von $\kappa$.
+Insbesondere genügt $\kappa=2.163$ sicher für die letzte Zeile. Am Cayley-Wert gibt es sicher einen Gleichstand bei Energie null. Ob die Energie dort irgendwo negativ wird, ist genau die offene Frage. Der Wert von $\kappa$ ist ein Parameter dieses klassischen Modells. Die Rechnung liefert keine experimentelle Auswahl von $\kappa$.
 
 ## 1. Weshalb das Maximum existiert
 
@@ -70,6 +70,8 @@ Für $G(t)=288v(t)+\kappa_{\rm C}d(t)$ verschwinden Wert und erste Ableitung bei
 [`global_cayley_iff`](../MAATSO10/CayleySphere.lean) formuliert den Test direkt für die Konfiguration $(-u\Phi,Y_*(-u\Phi))$ im vollen Modell. [`refutation_iff`](../MAATSO10/CayleyLine.lean) macht die Falsifikation konkret. Ein einziges $X$ mit $W_{\kappa_{\rm C}}(X)<0$ widerlegt die Vermutung.
 
 ## 3. Wie weit die bisherigen Abschätzungen reichen
+
+**Aktualisierung.** Die nachfolgende ältere Schranke $\kappa_{\rm R}$ zeigt die Grenze der gröberen Bedingungen. Die [vollständige Prüfung des Cloud-Transfers](Transfer.md) liefert $\kappa_*<\kappa_{\rm S}=2.162442185333483327889\ldots$. Der [strikte Rand](../MAATSO10/SharpStrict.lean) nutzt einen zusätzlichen Restterm bei der Projektion.
 
 Für jede Vierform existieren $r,d\ge0$ mit $n=r^2+d^2$ und
 
