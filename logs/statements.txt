@@ -374,3 +374,102 @@ MAAT.Channels.wrong_sign :
 MAAT.Channels.wrong_norm :
   MAAT.P MAAT.phi ≠
     24 * (10 * MAAT.Channels.J5940 MAAT.phi + 18 * MAAT.Channels.J2100 MAAT.phi + 10 * MAAT.Channels.J45 MAAT.phi)
+def MAAT.Benchmark.a : ℝ :=
+8355109347883612e-17
+def MAAT.Benchmark.b : ℝ :=
+0.14786264428575807
+def MAAT.Benchmark.K : ℝ → ℝ → ℝ :=
+fun k n => k * 3 ^ 2 / (8 * (6 ^ 2 + k * n))
+def MAAT.Benchmark.W : ℝ → MAAT.Four → ℝ :=
+fun k => MAAT.Heavy.reduced 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 6 3 k
+def MAAT.Benchmark.E : ℝ → MAAT.Heavy.Fields → ℝ :=
+fun k => MAAT.Heavy.energy 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 6 3 k
+def MAAT.Benchmark.probe : MAAT.Four :=
+(-129 / 500) • MAAT.phi
+MAAT.Cone.tag_sum : ∑ i, MAAT.Cone.tag i = 4
+MAAT.Cone.unit_T (i j : MAAT.Axis) : MAAT.T MAAT.unitBlade i j = if i = j then MAAT.Cone.tag i else 0
+MAAT.Cone.mixt {Z : MAAT.Four} (h : MAAT.AngularOnly Z) (i j : MAAT.Axis) (u : MAAT.Tri) :
+  MAAT.slices MAAT.unitBlade i u * MAAT.slices Z j u = 0
+MAAT.Cone.T_split {Z : MAAT.Four} (h : MAAT.AngularOnly Z) (u : ℝ) (i j : MAAT.Axis) :
+  MAAT.T (u • MAAT.unitBlade + Z) i j = u ^ 2 * MAAT.T MAAT.unitBlade i j + MAAT.T Z i j
+MAAT.Cone.D_split {Z : MAAT.Four} (h : MAAT.AngularOnly Z) (hz : Z MAAT.first = 0) (u : ℝ) :
+  MAAT.D (u • MAAT.unitBlade + Z) = MAAT.D Z + u ^ 2 * (8 * MAAT.N Z - 2 * MAAT.Cone.interior Z)
+MAAT.Cone.weighted_tags (X : MAAT.Four) : MAAT.weighted X MAAT.Cone.tags = 24 * MAAT.Cone.interior X
+MAAT.Cone.pair_compare {Z : MAAT.Four} (h : MAAT.AngularOnly Z) (a b c d : MAAT.Axis) :
+  2 * (MAAT.countPairs a b c d * MAAT.e Z a b c d ^ 2) ≤ MAAT.Cone.tags a b c d * MAAT.e Z a b c d ^ 2
+MAAT.Cone.interior_lower {Z : MAAT.Four} (h : MAAT.AngularOnly Z) : MAAT.weight2 Z ≤ 2 * MAAT.Cone.interior Z
+MAAT.Cone.tag_compare (X : MAAT.Four) (a b c d : MAAT.Axis) :
+  MAAT.Cone.tags a b c d * MAAT.e X a b c d ^ 2 ≤
+    3 * MAAT.e X a b c d ^ 2 + X MAAT.first ^ 2 * MAAT.e MAAT.unitBlade a b c d ^ 2
+MAAT.Cone.interior_upper (X : MAAT.Four) : MAAT.Cone.interior X ≤ 3 * MAAT.N X + X MAAT.first ^ 2
+MAAT.Cone.normal_floor {Z : MAAT.Four} (h : MAAT.AngularOnly Z) (hz : Z MAAT.first = 0) (r : ℝ) :
+  8 * r ^ 2 * MAAT.N Z ≤ MAAT.P (r • MAAT.unitBlade + Z)
+MAAT.Cone.spectral_tail {Y : MAAT.Four} {t : MAAT.Axis → ℝ} (ht : Antitone t) (he : MAAT.TM Y = Matrix.diagonal t) :
+  MAAT.N Y * (MAAT.N Y - Y MAAT.first ^ 2) ≤ MAAT.D Y
+MAAT.Cone.max_abs {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) {g : MAAT.Rotation}
+  (hg : g * Matrix.transpose g = 1) : |MAAT.changeAxes g X MAAT.first| ≤ X MAAT.first
+MAAT.Cone.tail {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) :
+  0 ≤ X MAAT.first ∧ MAAT.N X * (MAAT.N X - X MAAT.first ^ 2) ≤ MAAT.P X
+MAAT.Cone.normal {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) :
+  MAAT.AngularOnly (X - X MAAT.first • MAAT.unitBlade)
+MAAT.Cone.nearest_frame (X : MAAT.Four) :
+  ∃ Y, MAAT.Nearest 1 Y (MAAT.X₀ 1) ∧ MAAT.N Y = MAAT.N X ∧ MAAT.P Y = MAAT.P X ∧ MAAT.C Y = MAAT.C X
+MAAT.Benchmark.force_radius {n p R : ℝ} (hn : 0 ≤ n) (h : 3 * (n - 1) ^ 2 + 835e-4 * p ≤ 5476e-5) (hd : n * (n - R) ≤ p)
+  (hp : 8 * R * (n - R) ≤ p) : 0.83 < R
+MAAT.Benchmark.scalar_positive {n p c r d : ℝ} (hn : 0 ≤ n) (hr : 0 ≤ r) (hs : 0 ≤ d) (he : n = r ^ 2 + d ^ 2)
+  (pp : 0 < p) (hd : n * (n - r ^ 2) ≤ p) (hp : 8 * r ^ 2 * d ^ 2 ≤ p) (hc : |c| ≤ (3 * r + 6 * d) * d ^ 2) :
+  0 < 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + 1 / 10 * c ^ 2
+MAAT.Cone.cube_bound (Z : MAAT.Four) {d : ℝ} (hd : 0 ≤ d) (he : MAAT.N Z = d ^ 2) : |MAAT.C Z| ≤ 6 * d ^ 3
+MAAT.Cone.cone_estimates (X : MAAT.Four) :
+  ∃ r d,
+    0 ≤ r ∧
+      0 ≤ d ∧
+        MAAT.N X = r ^ 2 + d ^ 2 ∧
+          MAAT.N X * (MAAT.N X - r ^ 2) ≤ MAAT.P X ∧ 8 * r ^ 2 * d ^ 2 ≤ MAAT.P X ∧ |MAAT.C X| ≤ (3 * r + 6 * d) * d ^ 2
+MAAT.Benchmark.zero_P {X : MAAT.Four} (hp : MAAT.P X = 0) : MAAT.D X = 0 ∧ MAAT.C X = 0
+MAAT.Benchmark.tenth_positive (X : MAAT.Four) (hx : ¬MAAT.Orbit 1 X) :
+  0 < MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 (1 / 10) X
+MAAT.Benchmark.tenth_ground : MAAT.ExactGround 1 (MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 (1 / 10))
+MAAT.Benchmark.formula (n : ℝ) : MAAT.Benchmark.K 4 n = 9 / (72 + 8 * n)
+MAAT.Benchmark.expansion (k : ℝ) (X : MAAT.Four) :
+  MAAT.Benchmark.W k X =
+    3 * (MAAT.N X - 1) ^ 2 + MAAT.Benchmark.a * MAAT.P X + MAAT.Benchmark.b * MAAT.C X +
+      MAAT.Benchmark.K k (MAAT.N X) * MAAT.C X ^ 2
+MAAT.Benchmark.inner_K {n : ℝ} (hn : 0 ≤ n) (hu : n ≤ 2) : 1 / 10 < 9 / 88 ∧ 9 / 88 ≤ MAAT.Benchmark.K 4 n
+MAAT.Benchmark.inner (k : ℝ) (X : MAAT.Four) (hx : ¬MAAT.Orbit 1 X) (hk : 1 / 10 ≤ MAAT.Benchmark.K k (MAAT.N X)) :
+  0 < MAAT.Benchmark.W k X
+MAAT.Benchmark.exterior {k : ℝ} (hk : 0 < k) (X : MAAT.Four) :
+  3 * (MAAT.N X - 1) ^ 2 - 0.148 ^ 2 * (8 / k + 2 * MAAT.N X / 9) ≤ MAAT.Benchmark.W k X
+MAAT.Benchmark.outer_four (X : MAAT.Four) (hn : 2 ≤ MAAT.N X) : 2.94645 < MAAT.Benchmark.W 4 X
+MAAT.Benchmark.positive_four (X : MAAT.Four) (hx : ¬MAAT.Orbit 1 X) : 0 < MAAT.Benchmark.W 4 X
+MAAT.Benchmark.ground_four :
+  MAAT.Heavy.ExactPair 1 (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 4)
+MAAT.Benchmark.positive_range {k : ℝ} (hk : 3.56 ≤ k) (X : MAAT.Four) (hx : ¬MAAT.Orbit 1 X) : 0 < MAAT.Benchmark.W k X
+MAAT.Benchmark.ground_range {k : ℝ} (hk : 3.56 ≤ k) : MAAT.Heavy.ExactPair 1 (MAAT.Benchmark.E k)
+MAAT.Benchmark.low_fails : ¬MAAT.Heavy.Minimum (MAAT.Benchmark.E (1 / 2)) (MAAT.X₀ 1, 0)
+MAAT.Benchmark.benchmark_pair :
+  (∀ (f : MAAT.Heavy.Fields → MAAT.Heavy.Fields),
+      MAAT.Heavy.Symmetry (MAAT.Benchmark.E (1 / 2)) f ↔ MAAT.Heavy.Symmetry (MAAT.Benchmark.E 4) f) ∧
+    (∀ (X : MAAT.Four), MAAT.Orbit 1 X → MAAT.SameJet 3 (MAAT.Benchmark.W (1 / 2)) (MAAT.Benchmark.W 4) X) ∧
+      ¬MAAT.Heavy.Minimum (MAAT.Benchmark.E (1 / 2)) (MAAT.X₀ 1, 0) ∧
+        ∀ (X Y : MAAT.Four), MAAT.Heavy.Minimum (MAAT.Benchmark.E 4) (X, Y) ↔ MAAT.Orbit 1 X ∧ Y = 0
+MAAT.Benchmark.switching_point :
+  MAAT.Benchmark.K 4 (9 / 4) = 1 / 10 ∧ MAAT.Benchmark.K 4 3 = 3 / 32 ∧ MAAT.Benchmark.K 4 3 < 1 / 10
+MAAT.Benchmark.no_uniform_comparison :
+  ∃ X,
+    2 < MAAT.N X ∧
+      MAAT.Benchmark.W 4 X < MAAT.Vhat 1 MAAT.Benchmark.a MAAT.Benchmark.b 3 (1 / 10) X ∧ 0 < MAAT.Benchmark.W 4 X
+MAAT.Benchmark.probe_negative : MAAT.Benchmark.W 0.764532 MAAT.Benchmark.probe < 0
+MAAT.Benchmark.K_mono {n k t : ℝ} (hn : 0 ≤ n) (hk : 0 ≤ k) (ht : k ≤ t) : MAAT.Benchmark.K k n ≤ MAAT.Benchmark.K t n
+MAAT.Benchmark.failure_range {k : ℝ} (hk : 0 ≤ k) (ht : k ≤ 0.764532) :
+  MAAT.Benchmark.E k (MAAT.Benchmark.probe, MAAT.Heavy.best 6 3 k MAAT.Benchmark.probe) <
+    MAAT.Benchmark.E k (MAAT.X₀ 1, 0)
+MAAT.Benchmark.energy_certificate {k : ℝ} (hk : 3.56 ≤ k) (X Y : MAAT.Four) :
+  0 ≤ MAAT.Benchmark.E k (X, Y) ∧ (MAAT.Benchmark.E k (X, Y) = 0 ↔ MAAT.Orbit 1 X ∧ Y = 0)
+MAAT.Benchmark.light_parameters : MAAT.Conditions 1 MAAT.Benchmark.a MAAT.Benchmark.b 3
+MAAT.Benchmark.local_min {k : ℝ} (hk : 0 ≤ k) {X : MAAT.Four} (hx : MAAT.Orbit 1 X) :
+  ∀ᶠ (z : MAAT.Heavy.Fields) in nhds (X, 0), MAAT.Benchmark.E k (X, 0) ≤ MAAT.Benchmark.E k z
+MAAT.Benchmark.local_but_not_global :
+  (∀ᶠ (z : MAAT.Heavy.Fields) in nhds (MAAT.X₀ 1, 0),
+      MAAT.Benchmark.E (1 / 2) (MAAT.X₀ 1, 0) ≤ MAAT.Benchmark.E (1 / 2) z) ∧
+    ¬MAAT.Heavy.Minimum (MAAT.Benchmark.E (1 / 2)) (MAAT.X₀ 1, 0)

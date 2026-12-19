@@ -2,7 +2,7 @@
 
 **Prüfbericht vom 19. Dezember 2026** · Forschungszweig `research/symmetry` · Lean 4.24.0 und Mathlib v4.24.0
 
-Zwei Modelle mit je zwei reellen Vierformen können **dieselben inneren Symmetrien und dieselben lokalen Daten des statisch reduzierten Potentials bis Ordnung drei** besitzen, während dieselbe Referenzkonfiguration in einem Modell global minimiert und im anderen eine tiefere Konkurrenz hat. Die Aussage gilt für die unten quantifizierte Familie. Für die zwei festen Zahlenbeispiele ist ein Teil der globalen Prüfung noch offen.
+Zwei Modelle mit je zwei reellen Vierformen können **dieselben inneren Symmetrien und dieselben lokalen Daten des statisch reduzierten Potentials bis Ordnung drei** besitzen, während dieselbe Referenzkonfiguration in einem Modell global minimiert und im anderen eine tiefere Konkurrenz hat. Die Aussage gilt für die unten quantifizierte Familie. Der [Nachtrag zum festen Zahlenbeispiel](Kappa4.md) schließt den Beweis für M = 6, g = 3 und κ = 4.
 
 [Formaler Hauptsatz](../MAATSO10/HeavyJets.lean) · [Axiomenabfragen](../logs/axioms.txt) · [Definitionen und Satztypen](../logs/statements.txt) · [English guide](Symmetry.md)
 
@@ -28,7 +28,7 @@ Die Symmetrien betreffen den gesamten reellen Feldraum, bei festen Kopplungen un
 | S. 5, Gl. (4), beide Zeilen | [P_channels, U_channels, gradient_channels](../MAATSO10/ChannelIdentities.lean) | Alle reellen Vierformen. Keine Interpolation aus einzelnen Testfeldern als Annahme. |
 | S. 7, positive Gewichte | [retune](../MAATSO10/ChannelIdentities.lean), [admissible_iff](../MAATSO10/ChannelUniqueness.lean) | Die reelle Polynomidentität und das genaue offene Intervall positiver Gewichte. |
 | Schweres Feld S. 3 | [square und lower](../MAATSO10/HeavyReduction.lean) | Exakte statische Elimination samt Restterm, ohne Abbruch der Reihenentwicklung. |
-| Schweres Feld S. 5 | [benchmark](../MAATSO10/SymmetryFamily.lean), [low_benchmark](../MAATSO10/HeavyReduction.lean) | Gleiche Symmetrien und ein alternativer strikter Zeuge bei $\kappa=1/2$. Für die globale Aussage bei $\kappa=4,\ g=3,\ M=6$ bleibt die konkrete Schranke zu formalisieren. |
+| Schweres Feld S. 5 | [benchmark](../MAATSO10/SymmetryFamily.lean), [low_benchmark](../MAATSO10/HeavyReduction.lean) | Gleiche Symmetrien und ein alternativer strikter Zeuge bei $\kappa=1/2$. Die globale Aussage bei $\kappa=4,\ g=3,\ M=6$ folgt aus [ground_four](../MAATSO10/BenchmarkGlobal.lean). |
 | Erweiterung über die Entwürfe hinaus | [separation](../MAATSO10/HeavyGround.lean) und [same_symmetry_same_light_jet](../MAATSO10/HeavyJets.lean) | Gemeinsame Symmetrien und reduzierte Ableitungen bei unterschiedlicher globaler Minimalität für eine ganze Familie. |
 
 ### Warum die Kopplungsrelation frei bleibt
@@ -82,7 +82,7 @@ Mit $w=Y-Y_*$ ist der Rest exakt $M^2N(w)/2+\kappa\langle X,w\rangle^2/2$. In de
 
 **Beweisidee.** Die bereits verifizierte Stabilisierung gibt einen konstanten hinreichenden Wert $K$. Wo $V_0\le0$, ist $N(X)$ nach oben beschränkt. Dort dominiert $K_{\rm eff}$ bei hinreichend großem $g$ diesen Wert. Außerhalb genügt $V_0>0$. Für das zweite Potential setzt man am Cayley-Zeugen $Y=gU/M$. Dann fällt das schwere Quadrat weg und der verbleibende positive Aufschlag kann durch ein kleines positives $\kappa_-$ beliebig klein werden. Für die Ableitungen genügen $C=0$ und $\mathrm d C=0$ auf der Bahn sowie der glatte Vorfaktor von $C^2$.
 
-Der Existenzsatz gibt keine perturbativ kleine Schranke für $G$. Er liefert insbesondere keinen Beweis, dass $g=3$ im Zahlenbeispiel oberhalb dieser Schwelle liegt.
+Der Existenzsatz gibt keine perturbativ kleine Schranke für $G$. Der [separate Beweis mit konkreten Konstanten](Kappa4.md) behandelt $g=3$ direkt.
 
 ## 5. Versuche der Widerlegung
 
@@ -98,6 +98,6 @@ Der Existenzsatz gibt keine perturbativ kleine Schranke für $G$. Er liefert ins
 
 Für die Publikation ist die Trennung von statischer Reduktion und dynamischer Diagonalisierung zentral. Die vollständige Spektralrechnung, die Vertizes in der Masseneigenbasis, Quantenschleifen, die komplexe supersymmetrische Erweiterung, die Klassifikation mit Chows Satz und die Rangzahlen der Projektoren sind außerhalb dieser Lean-Aussage. Das Rechenpaket der Symmetrienotiz wurde ergänzend erneut ausgeführt. Die [Rangrechnung](../tools/check_channel_ranks.py) mit [Protokoll](../logs/channel_ranks.txt) ist separat enthalten. Sie bestätigt die Ränge mit exakter Matrixarithmetik. Die beiden Arbeitsentwürfe bleiben getrennt vom archivierten Paper.
 
-Priorität für den nächsten Durchgang hat die explizite obere Abschätzung für $M=6,g=3,\kappa=4$ im schweren Modell. Danach lassen sich die Aussagen über die leichten Masseneigenzustände gesondert vergleichen. Aus der Symmetrie folgt keine Auswahl des physikalischen Kopplungswertes und keine Vorhersage des gemessenen Teilchenspektrums.
+Für $M=6,g=3$ ist die exakte Schwelle zwischen dem bestätigten Ausschlussbereich bis 0,764532 und dem hinreichenden Bereich ab 3,56 offen. Die Aussagen über die leichten Masseneigenzustände sind gesondert zu vergleichen. Aus der Symmetrie folgt keine Auswahl des physikalischen Kopplungswertes und keine Vorhersage des gemessenen Teilchenspektrums.
 
 Die Prüfung erfolgte lokal mit OpenAI Codex. Christof Krieg gab die Forschungsfrage vor. Die neue Herleitung, Formalisierung und interne Gegenprüfung sind noch nicht unabhängig begutachtet. Die archivierte Version 1.0.1 enthält diese Erweiterung nicht.

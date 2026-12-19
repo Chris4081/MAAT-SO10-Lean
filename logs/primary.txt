@@ -2,9 +2,9 @@ Research branch, 19 December 2026
 Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
 Two builds from separate project output directories, shared toolchain and cached dependencies.
-All 107 library modules compiled in each directory. The logs show the two stages.
-Both final builds completed successfully (3244 jobs).
-Verified 155 dependency lists per build, including 51 for the extension.
+All 114 library modules compiled in each directory. The logs show the stages.
+Both final builds completed successfully (3251 jobs).
+Verified 199 dependency lists per build, including 44 for the fixed benchmark.
 Both runs produced identical bytes for each file below.
-385906475f8a3804f60734bb28e8ee7f4684091999c221c34864b26ad8609e33  logs/axioms.txt
-1b3fb5bfc447ef442a6447d64582dfb928a515800f27c9beceae018bb4ce8308  logs/statements.txt
+b12b4ea7db21670730986d803b492d588e8cc8f97d7df012ab84af0247bb40a4  logs/axioms.txt
+1a00aea794f5777266aa6e20fb17d08a2291038e7914b26d2325cb8bbaef0f93  logs/statements.txt

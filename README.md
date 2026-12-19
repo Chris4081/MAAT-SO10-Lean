@@ -5,7 +5,7 @@ Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Research b
 
 **Two-field extension · 19 December 2026** · [Results and limits](docs/Symmetry.md) · [Deutscher Prüfbericht](docs/Symmetrie.md)
 
-Two real scalar four-forms can have the same internal symmetries and the same reduced derivatives through order three while the reference is a global minimum for only one of the two potentials. See the [family theorem](MAATSO10/HeavyJets.lean), [no-go theorem](MAATSO10/SymmetryMetric.lean) and [two projection identities](MAATSO10/ChannelIdentities.lean). This branch is unpublished. The fixed high-coupling benchmark and the projector ranks have separate proof status in the guide.
+Two real scalar four-forms can have the same internal symmetries and the same reduced derivatives through order three while the reference is a global minimum for only one of the two potentials. See the [family theorem](MAATSO10/HeavyJets.lean), [no-go theorem](MAATSO10/SymmetryMetric.lean) and [two projection identities](MAATSO10/ChannelIdentities.lean). This branch is unpublished. The [fixed parameter comparison](MAATSO10/BenchmarkGlobal.lean) is now proved. At M = 6 and g = 3, the reference is a local minimum with a lower competitor at κ = 1/2, and the entire reference orbit at Y = 0 is exactly the ground set at κ = 4. The [additional bounds](MAATSO10/BenchmarkChecks.lean) certify failure for 0 ≤ κ ≤ 0.764532 and success for κ ≥ 3.56. The projector ranks are separate arithmetic checks.
 
 ## Original one-field result
 
@@ -39,6 +39,7 @@ lake exe cache get
 sh tools/check.sh
 python3 tools/regenerate.py
 python3 tools/check_channel_ranks.py
+python3 tools/benchmark.py
 python3 tools/cayley_coordinates.py
 ```
 

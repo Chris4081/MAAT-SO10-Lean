@@ -1,0 +1,10 @@
+Minimum of final quadratic in the contradiction = 795203/1328000000  (approx. 0.000598797439759)
+K(4, 0) = 1/8  (approx. 0.125)
+K(4, 1) = 9/80  (approx. 0.1125)
+K(4, 2) = 9/88  (approx. 0.1022727272727)
+K(4, 9/4) = 1/10  (approx. 0.1)
+K(4, 3) = 3/32  (approx. 0.09375)
+Outer bound at k=4, N=2 = 828691/281250  (approx. 2.946456888889)
+Outer bound at k=89/25, N=1137/1000 = 51735169/33375000000  (approx. 0.001550117423221)
+Reduced energy at the low-coupling probe = -1821824784605465045534246602251/49794466569921875000000000000000000000  (approx. -3.658689228144e-08)
+All rational checks passed.

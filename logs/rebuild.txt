@@ -116,3 +116,14 @@ Stage 2. Remaining modules and final library imports.
 ✔ [3242/3244] Built MAATSO10.SymmetryChecks (2.7s)
 ✔ [3243/3244] Built MAATSO10 (2.4s)
 Build completed successfully (3244 jobs).
+
+Fixed benchmark and final library imports.
+✔ [3243/3251] Built MAATSO10.ConeTensor (3.1s)
+✔ [3244/3251] Built MAATSO10.BenchmarkScalar (5.4s)
+✔ [3245/3251] Built MAATSO10.ConeWeights (3.6s)
+✔ [3246/3251] Built MAATSO10.ConeDistance (2.8s)
+✔ [3247/3251] Built MAATSO10.BenchmarkTenth (2.8s)
+✔ [3248/3251] Built MAATSO10.BenchmarkGlobal (3.6s)
+✔ [3249/3251] Built MAATSO10.BenchmarkChecks (2.9s)
+✔ [3250/3251] Built MAATSO10 (2.7s)
+Build completed successfully (3251 jobs).
