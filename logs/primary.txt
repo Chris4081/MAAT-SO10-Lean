@@ -1,8 +1,10 @@
-Hauptkopie, inkrementeller Build von MAAT-SO10-Lean 1.0.1 am 17.12.2026
+Research branch, 19 December 2026
 Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
-Build completed successfully (3218 jobs).
-Verified 104 dependency lists. See logs/statements.txt for checked types.
-SHA-256 der beiden Prüfausgaben
-dc81d305ff5678b17d18025cc70ad322af88994de02b20c47fc988160f025e3d  logs/axioms.txt
-f80097205c1d0a9d9569abf2fa93cf475df181479e61ac5116408226cd46ad37  logs/statements.txt
+Two builds from separate project output directories, shared toolchain and cached dependencies.
+All 107 library modules compiled in each directory. The logs show the two stages.
+Both final builds completed successfully (3244 jobs).
+Verified 155 dependency lists per build, including 51 for the extension.
+Both runs produced identical bytes for each file below.
+385906475f8a3804f60734bb28e8ee7f4684091999c221c34864b26ad8609e33  logs/axioms.txt
+1b3fb5bfc447ef442a6447d64582dfb928a515800f27c9beceae018bb4ce8308  logs/statements.txt

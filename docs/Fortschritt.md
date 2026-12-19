@@ -2,6 +2,8 @@
 
 **Same Hessian, Different Ground States · Paper v1.1 · Lean-Projekt 1.0.1 · 17.12.2026**
 
+Die folgenden zehn Schritte betreffen das erste Paper. Die [Erweiterung vom 19.12.2026](Symmetrie.md) hat einen eigenen Bericht. Die verlinkten gemeinsamen Prüfprotokolle enthalten beide Arbeiten.
+
 ## Ergebnis
 
 **Theorem 1 ist in der dokumentierten Koordinatendarstellung vollständig in Lean 4 bewiesen.** Die einzige Voraussetzung des [Hauptsatzes](../MAATSO10/Main.lean) ist `Conditions v a b l`. Sie umfasst genau die fünf Ungleichungen von Seite 2. Die [ausgeschriebene Fassung](../MAATSO10/Paper.lean) nennt diese Ungleichungen einzeln. Das Beispiel \(v=a=b=\lambda=1\) erfüllt sie.
@@ -38,10 +40,10 @@ Die [Zuordnung zum PDF](PDF-Lean.md) dokumentiert alternative Beweiswege, Normie
 
 ## Ergebnis der Kontrollen
 
-- Die [104 Axiomenabfragen](../logs/axioms.txt) melden jeweils ausschließlich `propext`, `Classical.choice` und `Quot.sound`. Beide Hauptfassungen stehen am Ende. Die [Definitionen und Satztypen](../logs/statements.txt) erlauben die gesonderte Prüfung, welche Voraussetzungen der jeweilige Satz hat.
+- Die [ersten 104 von 155 Axiomenabfragen](../logs/axioms.txt) melden jeweils ausschließlich `propext`, `Classical.choice` und `Quot.sound`. Die beiden Hauptfassungen stehen an Position 103 und 104. Die [Definitionen und Satztypen](../logs/statements.txt) erlauben die gesonderte Prüfung, welche Voraussetzungen der jeweilige Satz hat.
 - Der Quelltext enthält weder zusätzliche Projektaxiome noch `sorry` oder `admit`. Die numerischen Zertifikate verwenden keine externe Entscheidungsprozedur als Beweisgrundlage. `decide +kernel` rechnet im Lean-Kernel.
 - Die [Hauptkopie](../logs/build.txt) und der [Zweitbuild](../logs/rebuild.txt) wurden mit derselben Lean-Werkzeugkette und denselben Mathlib-Paketen geprüft. Die zweite Kopie startete ohne Projektkompilate. Für Version 1.0.1 wurden alle 81 Projektmodule in der zweiten Kopie neu gebaut. Die 104 Axiomenlisten und die ausgegebenen Satztypen stimmen in beiden Läufen mit denen der Vorgängerversion überein.
-- Alle [zwölf erzeugten Lean-Dateien](../logs/generated.txt) sind bytegenau reproduzierbar. Die 13 Feldwerte für die Hesse-Matrix und die Interpolation werden in Lean kontrolliert. Für den Cayley-Zeugen wurden die ganzzahligen Summen zusätzlich ohne dünn besetzte Tabellen geprüft.
+- Alle [23 erzeugten Lean-Dateien einschließlich der Erweiterung](../logs/generated.txt) sind bytegenau reproduzierbar. Die 13 Feldwerte für die Hesse-Matrix und die Interpolation werden in Lean kontrolliert. Für den Cayley-Zeugen wurden die ganzzahligen Summen zusätzlich ohne dünn besetzte Tabellen geprüft.
 - Der Kontrolllauf von `verification/audit_math.py` aus dem Supplement lieferte dieselbe [Textausgabe](../logs/audit_math.txt) wie das Archiv. Die Weyl-Multiplizitäten und die 35 Testformen sind separate Rechenkontrollen.
 - Die [23 Prüfsummen im Supplement](../logs/supplement.txt) und die [Prüfsummen beider PDFs und des Archivs](../logs/originals.txt) stimmen. Das Original blieb unverändert.
 

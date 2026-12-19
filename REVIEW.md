@@ -2,7 +2,11 @@
 
 Christof Krieg · Paper v1.1 · MAAT-SO10-Lean 1.0.1
 
-## The question for a reviewer
+## Two-field extension
+
+See [the branch guide](docs/Symmetry.md) for precise quantifiers and exclusions. In particular, check the use of the canonical kinetic metric, joint eigenpairs, the two ordered-block factors of 24, and the difference between reduced and full derivatives.
+
+## The question for a reviewer of the original paper
 
 Please compare Theorem 1 on page 2 of the [paper](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) with [MAAT.paper_v11](MAATSO10/Paper.lean). Does the formal statement capture both minimization problems and the intended SO(10) action on real four-forms? Please report any mismatch in quantifiers, normalization, symmetry or degree.
 
@@ -16,7 +20,7 @@ The [definitions of the action](MAATSO10/Action.lean), [polynomial degree](MAATS
 
 ## Reproduce the checks
 
-Use Elan, Git, Python 3 and a network connection for the first dependency download. Run these commands from the extracted directory. Verify checksums before rebuilding, since a build refreshes logs.
+Use Elan, Git, Python 3, SymPy for the regeneration and rank checks, and a network connection for the first dependency download. Run these commands from the extracted directory. Verify checksums before rebuilding, since a build refreshes logs.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
@@ -25,9 +29,10 @@ shasum -a 256 -c docs/paper.sha256
 lake exe cache get
 sh tools/check.sh
 python3 tools/regenerate.py
+python3 tools/check_channel_ranks.py
 python3 tools/cayley_coordinates.py
 ```
 
 The two local builds used the same compiler and Mathlib packages. Independent reproduction and mathematical review of the translation are welcome. The proof does not certify novelty, a particular numerical threshold for K, or the later physical discussion.
 
-The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. The Lean files are unchanged.
+The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. All 81 original library modules are unchanged. The root imports now also expose 26 additional modules.

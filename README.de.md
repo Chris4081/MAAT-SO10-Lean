@@ -1,7 +1,13 @@
 # MAAT-SO10-Lean
 
 **Theorem 1 aus Christof Kriegs „Same Hessian, Different Ground States“, Version 1.1, in Lean 4 mit Mathlib.**  
-17. Dezember 2026 · Projektversion 1.0.1 · Lean 4.24.0 · Mathlib v4.24.0
+19. Dezember 2026 · Forschungszweig auf Basis von 1.0.1 · Lean 4.24.0 · Mathlib v4.24.0
+
+**Erweiterung mit zwei Vierformen** · [Prüfbericht](docs/Symmetrie.md) · [Neuer Existenzsatz](MAATSO10/HeavyJets.lean) · [Ausschlusssatz](MAATSO10/SymmetryMetric.lean) · [Projektionsidentitäten](MAATSO10/ChannelIdentities.lean)
+
+Dieselben inneren Symmetrien und dieselben ersten drei Ableitungen nach statischer Elimination des schweren Feldes lassen unterschiedliche globale Minimalität zu. Der Bericht trennt den allgemeinen Satz vom festen Zahlenbeispiel. Die [archivierte Version 1.0.1](https://doi.org/10.5281/zenodo.25340168) und ihre Metadaten beziehen sich auf das erste Paper. Die Erweiterung ist unveröffentlicht.
+
+## Ursprüngliches Einfeldmodell
 
 Der [Hauptsatz](MAATSO10/Main.lean) gilt für \(v,a,\lambda>0\) und \(\sqrt{14}/4<|b|/a<8/3\). Für die beschriebenen SO(10)-invarianten reellen Polynome ist der kleinste mögliche Grad **sechs**. Das gilt sowohl bei vorgeschriebener Hesse-Matrix am globalen Minimum als auch bei vorgeschriebenem Wert und allen Ableitungen bis Ordnung drei auf der gesamten Bahn.
 
@@ -13,7 +19,7 @@ Für alle hinreichend großen \(K>0\) hat \(\widehat V_6=V_0+(K/v^2)C^2\) exakt 
 2. [Fortschrittsbericht zu den zehn Arbeitsschritten](docs/Fortschritt.md)
 3. [Entsprechung von PDF, Rechenskripten und Lean](docs/PDF-Lean.md)
 4. [Invariantenzählung](docs/Invariantenzahl.md), [Normalrichtungen](docs/Normalrichtungen.md) und [direkter Beweis der Normabschätzung](docs/Normabschaetzung.md)
-5. [Geprüfte Satztypen](logs/statements.txt), [104 Axiomenabfragen](logs/axioms.txt) und [Zweitbuild](logs/rebuild.txt)
+5. [Geprüfte Satztypen](logs/statements.txt), [155 Axiomenabfragen](logs/axioms.txt) und [Zweitbuild](logs/rebuild.txt)
 6. [Reichweite und offene Nebenfragen](docs/Offene-Lemmata.md)
 
 Im Hauptsatz gibt es keine offenen Beweislücken. Das Projekt verwendet keine zusätzlichen Axiome und keine Beweisplatzhalter. Die Zuordnung zwischen mathematischem Text und formaler Aussage bleibt der fachlichen Prüfung zugänglich. Die nachfolgenden physikalischen Abschnitte des Papers liegen außerhalb des Hauptsatzes.
@@ -26,7 +32,7 @@ In der vorbereiteten lokalen Projektkopie genügt folgender Aufruf im Projektver
 sh tools/check.sh
 ```
 
-Das ZIP enthält Quelltexte, Manifest, Prüfprogramme, Berichte und Protokolle. Compiler und Paketcache liegen außerhalb des Archivs. Eine neue Installation benötigt Elan, Git, Python 3 und beim ersten Bezug von Lean und Mathlib einen Netzzugang. Nach dem Entpacken im Verzeichnis `MAAT-SO10-Lean` die folgenden Befehle ausführen. Die Prüfsummen beziehen sich auf den Auslieferungszustand. Beim Neubau werden Protokolle samt Laufzeiten neu geschrieben.
+Das ZIP enthält Quelltexte, Manifest, Prüfprogramme, Berichte und Protokolle. Compiler und Paketcache liegen außerhalb des Archivs. Eine neue Installation benötigt Elan, Git, Python 3 und beim ersten Bezug von Lean und Mathlib einen Netzzugang. Für die optionale Neuerzeugung und die unabhängige Rangprüfung ist zusätzlich SymPy nötig. Getestet wurden Python 3.11.8 und SymPy 1.14.0. Nach dem Entpacken im Verzeichnis `MAAT-SO10-Lean` die folgenden Befehle ausführen. Die Prüfsummen beziehen sich auf den Auslieferungszustand. Beim Neubau werden Protokolle samt Laufzeiten neu geschrieben.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
@@ -34,6 +40,7 @@ shasum -a 256 -c SHA256SUMS
 lake exe cache get
 sh tools/check.sh
 python3 tools/regenerate.py
+python3 tools/check_channel_ranks.py
 python3 tools/cayley_coordinates.py
 ```
 
@@ -49,11 +56,11 @@ import MAATSO10
 #print axioms MAAT.paper_v11
 ```
 
-Die Bibliothek hat 81 Fachmodule unter `MAATSO10/`. `MAATSO10.lean` importiert sie transitiv. `tools/check.sh` prüft die Quelltexte auf Platzhalter, baut die Bibliothek und kontrolliert die Abhängigkeiten der in `tools/Audit.lean` aufgelisteten Sätze. Voraussetzungen im **Typ** eines Satzes erkennt eine Axiomenliste allein nicht. Deshalb gibt `tools/Statements.lean` zusätzlich die Definitionen, den vollständigen Zieltyp und den Beweisterm des kompakten Hauptsatzes aus.
+Die Bibliothek hat 107 Fachmodule unter `MAATSO10/`. `MAATSO10.lean` importiert sie transitiv. `tools/check.sh` prüft die Quelltexte auf Platzhalter, baut die Bibliothek und kontrolliert die Abhängigkeiten der in `tools/Audit.lean` aufgelisteten Sätze. Voraussetzungen im **Typ** eines Satzes erkennt eine Axiomenliste allein nicht. Deshalb gibt `tools/Statements.lean` zusätzlich die Definitionen, den vollständigen Zieltyp und den Beweisterm des kompakten Hauptsatzes aus.
 
 ## Rechenzertifikate
 
-`tools/rows.py` und `tools/probes.py` erzeugen Vorschläge für dünn besetzte Matrizen. `tools/wedge.py` erzeugt die expliziten Summen und Beweise für das äußere Produkt. `tools/encode.py` schreibt die wiederkehrenden Beweise für alternierende Tensoren vom Grad drei, vier und acht. Die zwölf erzeugten Lean-Dateien liegen bei. `tools/regenerate.py` erzeugt alle zwölf in einem temporären Verzeichnis neu und prüft sie auf Bytegleichheit. Ihre Beweise werden wie jeder andere Teil der Bibliothek durch Lean kontrolliert.
+`tools/rows.py` und `tools/probes.py` erzeugen Vorschläge für dünn besetzte Matrizen. `tools/wedge.py` erzeugt die expliziten Summen und Beweise für das äußere Produkt. `tools/encode.py` schreibt die wiederkehrenden Beweise für alternierende Tensoren vom Grad drei, vier und acht. `tools/diagrams.py` liefert die Summenbeweise für die Projektionen. Die 23 erzeugten Lean-Dateien liegen bei. `tools/regenerate.py` erzeugt alle 23 in einem temporären Verzeichnis neu und prüft sie auf Bytegleichheit. Ihre Beweise werden wie jeder andere Teil der Bibliothek durch Lean kontrolliert.
 
 Für den Cayley-Zeugen steht zusätzlich eine langsame, direkte Summation ohne dünn besetzte Hilfstabellen zur Verfügung. Sie verwendet `decide +kernel` und kann getrennt übersetzt werden.
 

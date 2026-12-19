@@ -148,3 +148,229 @@ MAAT.paper_v11 (v a b l : ℝ) (hv : 0 < v) (ha : 0 < a) (hl : 0 < l) (lo : √1
                 MAAT.DegreeLE 6 F ∧ ¬MAAT.DegreeLE 5 F
 theorem MAAT.theorem_one : ∀ {v a b l : ℝ}, MAAT.Conditions v a b l → MAAT.TheoremOne v a b l :=
 fun {v a b l} h => MAAT.theorem_one_of_wedge h MAAT.wedge_le_defect
+@[reducible] def MAAT.Heavy.Fields : Type :=
+MAAT.Four × MAAT.Four
+def MAAT.Heavy.dot : MAAT.Four → MAAT.Four → ℝ :=
+fun x y => ∑ i, x i * y i
+def MAAT.Heavy.U : MAAT.Four → MAAT.Four :=
+fun x => 2⁻¹ • MAAT.grad6 x
+def MAAT.Heavy.radius : MAAT.Heavy.Fields → ℝ :=
+fun z => MAAT.N z.1 + MAAT.N z.2
+def MAAT.Heavy.energy : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → MAAT.Heavy.Fields → ℝ :=
+fun v a b l M g k z =>
+  MAAT.V v a b l z.1 + MAAT.N (M • z.2 - g • MAAT.Heavy.U z.1) / 2 + k * MAAT.Heavy.dot z.1 z.2 ^ 2 / 2
+def MAAT.Heavy.shifted : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → MAAT.Heavy.Fields → ℝ :=
+fun v a b l M g k δ z => MAAT.Heavy.energy v a b l M g k z + δ * MAAT.N (MAAT.Heavy.U z.1) / 2
+def MAAT.Heavy.Symmetry : (MAAT.Heavy.Fields → ℝ) → (MAAT.Heavy.Fields → MAAT.Heavy.Fields) → Prop :=
+fun F f =>
+  Function.Surjective f ∧
+    (∀ (x y : MAAT.Heavy.Fields), MAAT.Heavy.radius (f x - f y) = MAAT.Heavy.radius (x - y)) ∧
+      ∀ (x : MAAT.Heavy.Fields), F (f x) = F x
+def MAAT.Heavy.Kinetic : (MAAT.Heavy.Fields → MAAT.Heavy.Fields) → Prop :=
+fun f => Differentiable ℝ f ∧ ∀ (z w : MAAT.Heavy.Fields), MAAT.Heavy.radius ((fderiv ℝ f z) w) = MAAT.Heavy.radius w
+def MAAT.Heavy.Canonical : MAAT.Heavy.Fields ≃ MAAT.Heavy.Fields → Prop :=
+fun f => MAAT.Heavy.Kinetic ⇑f ∧ Differentiable ℝ ⇑f.symm
+def MAAT.Heavy.best : ℝ → ℝ → ℝ → MAAT.Four → MAAT.Four :=
+fun M g k x => (g / M) • (MAAT.Heavy.U x - (k * MAAT.C x / (2 * (M ^ 2 + k * MAAT.N x))) • x)
+def MAAT.Heavy.reduced : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → MAAT.Four → ℝ :=
+fun v a b l M g k x => MAAT.V v a b l x + k * g ^ 2 / (8 * (M ^ 2 + k * MAAT.N x)) * MAAT.C x ^ 2
+def MAAT.Heavy.trial : MAAT.Four :=
+(-4 / 15) • MAAT.phi
+def MAAT.Heavy.Minimum : (MAAT.Heavy.Fields → ℝ) → MAAT.Heavy.Fields → Prop :=
+fun F z => ∀ (w : MAAT.Heavy.Fields), F z ≤ F w
+def MAAT.Heavy.ExactPair : ℝ → (MAAT.Heavy.Fields → ℝ) → Prop :=
+fun v F => ∀ (z : MAAT.Heavy.Fields), MAAT.Heavy.Minimum F z ↔ MAAT.Orbit v z.1 ∧ z.2 = 0
+structure MAAT.Channels.Shape (T : MAAT.Eight) : Prop
+number of parameters: 1
+fields:
+  MAAT.Channels.Shape.s0 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (b, a, c, d, e, f, g, h)
+  MAAT.Channels.Shape.s1 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, c, b, d, e, f, g, h)
+  MAAT.Channels.Shape.s2 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, d, c, e, f, g, h)
+  MAAT.Channels.Shape.s4 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, c, d, f, e, g, h)
+  MAAT.Channels.Shape.s5 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, c, d, e, g, f, h)
+  MAAT.Channels.Shape.s6 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, c, d, e, f, h, g)
+  MAAT.Channels.Shape.turn : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = T (e, f, g, h, a, b, c, d)
+constructor:
+  MAAT.Channels.Shape.mk {T : MAAT.Eight}
+    (s0 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (b, a, c, d, e, f, g, h))
+    (s1 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, c, b, d, e, f, g, h))
+    (s2 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, d, c, e, f, g, h))
+    (s4 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, c, d, f, e, g, h))
+    (s5 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, c, d, e, g, f, h))
+    (s6 : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = -T (a, b, c, d, e, f, h, g))
+    (turn : ∀ (a b c d e f g h : MAAT.Axis), T (a, b, c, d, e, f, g, h) = T (e, f, g, h, a, b, c, d)) :
+    MAAT.Channels.Shape T
+def MAAT.Channels.L : MAAT.Eight → MAAT.Eight :=
+fun T => 1 • MAAT.Channels.capAll T + -1 • MAAT.Channels.swapOne T
+def MAAT.Channels.R : MAAT.Eight → MAAT.Eight :=
+fun T => (1 / 4) • MAAT.Channels.swapOne (MAAT.Channels.swapOne T) + 1 • ((3 / 2) • MAAT.Channels.swapOne T + -4 • T)
+def MAAT.Channels.joint : ℝ → ℝ → MAAT.Eight → Prop :=
+fun l r T => MAAT.Channels.Shape T ∧ MAAT.Channels.L T = l • T ∧ MAAT.Channels.R T = r • T
+def MAAT.Channels.Projects : (MAAT.Eight → MAAT.Eight) → ℝ → ℝ → Prop :=
+fun A l r =>
+  ∀ (T : MAAT.Eight),
+    MAAT.Channels.Shape T →
+      MAAT.Channels.joint l r (A T) ∧ ∀ (W : MAAT.Eight), MAAT.Channels.joint l r W → MAAT.ip W (A T) = MAAT.ip W T
+def MAAT.Channels.proj5940 : MAAT.Eight → MAAT.Eight :=
+fun T =>
+  MAAT.Channels.factor MAAT.Channels.L 2 6 (MAAT.Channels.factor MAAT.Channels.L 2 12 (MAAT.Channels.selectMinus T))
+def MAAT.Channels.proj2100 : MAAT.Eight → MAAT.Eight :=
+fun T =>
+  MAAT.Channels.factor MAAT.Channels.L 6 2 (MAAT.Channels.factor MAAT.Channels.L 6 12 (MAAT.Channels.selectMinus T))
+def MAAT.Channels.proj45 : MAAT.Eight → MAAT.Eight :=
+fun T => MAAT.Channels.factor MAAT.Channels.R 36 6 (MAAT.Channels.factor MAAT.Channels.R 36 (-6) T)
+def MAAT.Channels.squaredProjection : (MAAT.Eight → MAAT.Eight) → MAAT.Four → ℝ :=
+fun A X => (∑ p, A (MAAT.block X) p ^ 2) / 576
+def MAAT.Channels.J5940 : MAAT.Four → ℝ :=
+MAAT.Channels.squaredProjection MAAT.Channels.proj5940
+def MAAT.Channels.J2100 : MAAT.Four → ℝ :=
+MAAT.Channels.squaredProjection MAAT.Channels.proj2100
+def MAAT.Channels.J45 : MAAT.Four → ℝ :=
+MAAT.Channels.squaredProjection MAAT.Channels.proj45
+MAAT.Heavy.U_derivative (x y : MAAT.Four) : MAAT.Heavy.dot (MAAT.Heavy.U x) y = (fderiv ℝ MAAT.C x) y / 6
+MAAT.Heavy.U_sq (x : MAAT.Four) : MAAT.N (MAAT.Heavy.U x) = MAAT.Z4 x
+MAAT.Heavy.U_euler (x : MAAT.Four) : MAAT.Heavy.dot (MAAT.Heavy.U x) x = MAAT.C x / 2
+MAAT.Heavy.nontrivial_U : 0 < MAAT.N (MAAT.Heavy.U (MAAT.XC 1 1))
+MAAT.Heavy.origin {v a b l M g k : ℝ} (ha : 0 < a) (hl : 0 < l) (hM : 0 < M) (hk : 0 ≤ k)
+  {f : MAAT.Heavy.Fields → MAAT.Heavy.Fields} (hf : MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k) f) : f 0 = 0
+MAAT.Heavy.split_of_symmetry {v a b l M g k : ℝ} {f : MAAT.Heavy.Fields → MAAT.Heavy.Fields} (ha : 0 < a) (hl : 0 < l)
+  (hM : 0 < M) (hk : 0 ≤ k) (hf : MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k) f) : MAAT.Heavy.Split v b M g f
+MAAT.Heavy.Split.intertwine {v b M g : ℝ} {f : MAAT.Heavy.Fields → MAAT.Heavy.Fields} (h : MAAT.Heavy.Split v b M g f)
+  (hM : 0 < M) (hg : 0 < g) (z : MAAT.Heavy.Fields) : (f (0, MAAT.Heavy.U z.1)).2 = MAAT.Heavy.U (f z).1
+MAAT.Heavy.no_go {v a b l M g k : ℝ} {f : MAAT.Heavy.Fields → MAAT.Heavy.Fields} (ha : 0 < a) (hl : 0 < l) (hM : 0 < M)
+  (hg : 0 < g) (hk : 0 ≤ k) (hf : MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k) f) (δ : ℝ) :
+  MAAT.Heavy.Symmetry (MAAT.Heavy.shifted v a b l M g k δ) f
+MAAT.Heavy.genuine_detuning (v a b l M g k : ℝ) {δ : ℝ} (hd : 0 < δ) :
+  ∃ z, MAAT.Heavy.energy v a b l M g k z < MAAT.Heavy.shifted v a b l M g k δ z
+MAAT.Heavy.determinant_gap {M : ℝ} (g : ℝ) (hM : 0 < M) {δ : ℝ} (hd : 0 < δ) : 0 < M ^ 2 * (g ^ 2 + δ) - (M * g) ^ 2
+MAAT.Heavy.kappa_transport {v a b l M g k : ℝ} {f : MAAT.Heavy.Fields → MAAT.Heavy.Fields} (ha : 0 < a) (hl : 0 < l)
+  (hM : 0 < M) (hg : 0 < g) (hk : 0 < k) (hf : MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k) f) (r : ℝ) :
+  MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g r) f
+MAAT.Heavy.same_symmetries {v a b l M g k k' : ℝ} {f : MAAT.Heavy.Fields → MAAT.Heavy.Fields} (ha : 0 < a) (hl : 0 < l)
+  (hM : 0 < M) (hg : 0 < g) (hk : 0 < k) (hr : 0 < k') :
+  MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k) f ↔ MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k') f
+MAAT.Heavy.benchmark (f : MAAT.Heavy.Fields → MAAT.Heavy.Fields) :
+  MAAT.Heavy.Symmetry (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 (1 / 2)) f ↔
+    MAAT.Heavy.Symmetry (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 4) f
+MAAT.Heavy.global_distance {f : MAAT.Heavy.Fields ≃ MAAT.Heavy.Fields} (h : MAAT.Heavy.Canonical f)
+  (x y : MAAT.Heavy.Fields) : MAAT.Heavy.radius (f x - f y) = MAAT.Heavy.radius (x - y)
+MAAT.Heavy.kinetic_no_go {v a b l M g k : ℝ} {f : MAAT.Heavy.Fields ≃ MAAT.Heavy.Fields} (ha : 0 < a) (hl : 0 < l)
+  (hM : 0 < M) (hg : 0 < g) (hk : 0 ≤ k) (hf : MAAT.Heavy.Canonical f)
+  (he : ∀ (z : MAAT.Heavy.Fields), MAAT.Heavy.energy v a b l M g k (f z) = MAAT.Heavy.energy v a b l M g k z) (δ : ℝ)
+  (z : MAAT.Heavy.Fields) : MAAT.Heavy.shifted v a b l M g k δ (f z) = MAAT.Heavy.shifted v a b l M g k δ z
+MAAT.Heavy.potential_only_fails :
+  ∃ b f,
+    b ≠ 0 ∧
+      Function.Bijective f ∧
+        (∀ (z : MAAT.Heavy.Fields), MAAT.Heavy.energy 1 1 b 1 1 1 0 (f z) = MAAT.Heavy.energy 1 1 b 1 1 1 0 z) ∧
+          MAAT.Heavy.shifted 1 1 b 1 1 1 0 1 (f 0) ≠ MAAT.Heavy.shifted 1 1 b 1 1 1 0 1 0
+MAAT.Heavy.square {v a b l M g k : ℝ} (hM : 0 < M) (hk : 0 ≤ k) (x w : MAAT.Four) :
+  MAAT.Heavy.energy v a b l M g k (x, w + MAAT.Heavy.best M g k x) =
+    MAAT.Heavy.reduced v a b l M g k x + M ^ 2 * MAAT.N w / 2 + k * MAAT.Heavy.dot x w ^ 2 / 2
+MAAT.Heavy.lower {v a b l M g k : ℝ} (hM : 0 < M) (hk : 0 ≤ k) (x y : MAAT.Four) :
+  MAAT.Heavy.reduced v a b l M g k x ≤ MAAT.Heavy.energy v a b l M g k (x, y)
+MAAT.Heavy.energy_orbit {v a b l M g k : ℝ} {x : MAAT.Four} (hx : MAAT.Orbit v x) (y : MAAT.Four) :
+  MAAT.Heavy.energy v a b l M g k (x, y) = M ^ 2 * MAAT.N y / 2 + k * MAAT.Heavy.dot x y ^ 2 / 2
+MAAT.Heavy.zero_reference (v a b l M g k : ℝ) : MAAT.Heavy.energy v a b l M g k (MAAT.X₀ v, 0) = 0
+MAAT.Heavy.low_benchmark :
+  MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 (1 / 2)
+      (MAAT.Heavy.trial, (1 / 2) • MAAT.Heavy.U MAAT.Heavy.trial) <
+    -63 / 1000
+MAAT.Heavy.large_g {v a b l M k : ℝ} (h : MAAT.Conditions v a b l) (hM : 0 < M) (hk : 0 < k) :
+  ∃ G, 0 < G ∧ ∀ g ≥ G, MAAT.Heavy.ExactPair v (MAAT.Heavy.energy v a b l M g k)
+MAAT.Heavy.small_k {v a b l M k : ℝ} (h : MAAT.Conditions v a b l) (hM : 0 < M) (g : ℝ) (hk : 0 < k) :
+  ∃ r, 0 < r ∧ r < k ∧ ∃ z, MAAT.Heavy.energy v a b l M g r z < 0
+MAAT.Heavy.separation {v a b l M k : ℝ} (h : MAAT.Conditions v a b l) (hM : 0 < M) (hk : 0 < k) :
+  ∃ G,
+    0 < G ∧
+      ∀ g ≥ G,
+        ∃ r,
+          0 < r ∧
+            r < k ∧
+              (∀ (f : MAAT.Heavy.Fields → MAAT.Heavy.Fields),
+                  MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g r) f ↔
+                    MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k) f) ∧
+                (∃ z, MAAT.Heavy.energy v a b l M g r z < MAAT.Heavy.energy v a b l M g r (MAAT.X₀ v, 0)) ∧
+                  MAAT.Heavy.ExactPair v (MAAT.Heavy.energy v a b l M g k)
+MAAT.Heavy.reduced_jet {v a b l M g k : ℝ} (hM : 0 < M) (hk : 0 ≤ k) {x : MAAT.Four} (hx : MAAT.Orbit v x) :
+  MAAT.SameJet 3 (MAAT.Heavy.reduced v a b l M g k) (MAAT.V v a b l) x
+MAAT.Heavy.heavy_response {v a b l M g k r : ℝ} {x : MAAT.Four} (hx : MAAT.Orbit v x) (t : ℝ) :
+  MAAT.Heavy.energy v a b l M g k (x, t • x) - MAAT.Heavy.energy v a b l M g r (x, t • x) = (k - r) * v ^ 4 * t ^ 2 / 2
+MAAT.Heavy.same_symmetry_same_light_jet {v a b l M k : ℝ} (h : MAAT.Conditions v a b l) (hM : 0 < M) (hk : 0 < k) :
+  ∃ G,
+    0 < G ∧
+      ∀ g ≥ G,
+        ∃ r,
+          0 < r ∧
+            r < k ∧
+              (∀ (f : MAAT.Heavy.Fields → MAAT.Heavy.Fields),
+                  MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g r) f ↔
+                    MAAT.Heavy.Symmetry (MAAT.Heavy.energy v a b l M g k) f) ∧
+                (∀ (x : MAAT.Four),
+                    MAAT.Orbit v x →
+                      MAAT.SameJet 3 (MAAT.Heavy.reduced v a b l M g r) (MAAT.Heavy.reduced v a b l M g k) x) ∧
+                  (∃ z, MAAT.Heavy.energy v a b l M g r z < MAAT.Heavy.energy v a b l M g r (MAAT.X₀ v, 0)) ∧
+                    MAAT.Heavy.ExactPair v (MAAT.Heavy.energy v a b l M g k)
+MAAT.Channels.input (X : MAAT.Four) : MAAT.Channels.Shape (MAAT.block X)
+MAAT.Channels.L_planes (T : MAAT.Eight) : MAAT.Channels.L T = MAAT.Channels.byPlanes T
+MAAT.Channels.R_pair {F T : MAAT.Eight} (hf : MAAT.Channels.Shape F) (ht : MAAT.Channels.Shape T) :
+  MAAT.ip F (MAAT.Channels.R T) = 36 * MAAT.Channels.d022 F T
+MAAT.Channels.R_compression {T : MAAT.Eight} (ht : MAAT.Channels.Shape T) :
+  MAAT.Channels.Shape (MAAT.Channels.R T) ∧
+    ∀ (F : MAAT.Eight),
+      MAAT.Channels.Shape F → MAAT.ip F (MAAT.Channels.R T) = MAAT.ip F (36 • MAAT.Channels.swapPair T)
+MAAT.Channels.commute {T : MAAT.Eight} (ht : MAAT.Channels.Shape T) :
+  MAAT.Channels.L (MAAT.Channels.R T) = MAAT.Channels.R (MAAT.Channels.L T)
+MAAT.Channels.resolve_ip (F T : MAAT.Eight) :
+  MAAT.ip F T =
+    MAAT.Channels.component MAAT.Channels.Label.one F T + MAAT.Channels.component MAAT.Channels.Label.two F T +
+                  MAAT.Channels.component MAAT.Channels.Label.three F T +
+                MAAT.Channels.component MAAT.Channels.Label.four F T +
+              MAAT.Channels.component MAAT.Channels.Label.five F T +
+            MAAT.Channels.component MAAT.Channels.Label.six F T +
+          MAAT.Channels.component MAAT.Channels.Label.seven F T +
+        MAAT.Channels.component MAAT.Channels.Label.eight F T +
+      MAAT.Channels.component MAAT.Channels.Label.nine F T
+MAAT.Channels.component_swap (i : MAAT.Channels.Label) {F T : MAAT.Eight} (hf : MAAT.Channels.Shape F)
+  (ht : MAAT.Channels.Shape T) :
+  MAAT.Channels.component i F (MAAT.Channels.swapOne T) = MAAT.Channels.exchange i * MAAT.Channels.component i F T
+MAAT.Channels.component_cap (i : MAAT.Channels.Label) {F T : MAAT.Eight} (hf : MAAT.Channels.Shape F)
+  (ht : MAAT.Channels.Shape T) :
+  MAAT.Channels.component i F (MAAT.Channels.capAll T) = MAAT.Channels.traceIn i * MAAT.Channels.component i F T
+MAAT.Channels.orthogonal5940 : MAAT.Channels.Projects MAAT.Channels.proj5940 2 (-6)
+MAAT.Channels.orthogonal2100 : MAAT.Channels.Projects MAAT.Channels.proj2100 6 (-6)
+MAAT.Channels.orthogonal45 : MAAT.Channels.Projects MAAT.Channels.proj45 16 36
+MAAT.Channels.normalized (X : MAAT.Four) : MAAT.Channels.squaredProjection id X = MAAT.N X ^ 2
+MAAT.Channels.P_channels (X : MAAT.Four) :
+  MAAT.P X = 10 * MAAT.Channels.J5940 X + 18 * MAAT.Channels.J2100 X + 10 * MAAT.Channels.J45 X
+MAAT.Channels.U_channels (X : MAAT.Four) :
+  MAAT.N (MAAT.Heavy.U X) = -15 / 4 * MAAT.Channels.J5940 X + 45 / 4 * MAAT.Channels.J2100 X + 75 * MAAT.Channels.J45 X
+MAAT.Channels.gradient_channels (X : MAAT.Four) :
+  ∑ i, ((fderiv ℝ MAAT.C X) (Pi.single i 1) / 6) ^ 2 =
+    -15 / 4 * MAAT.Channels.J5940 X + 45 / 4 * MAAT.Channels.J2100 X + 75 * MAAT.Channels.J45 X
+MAAT.Channels.retune (a δ : ℝ) (X : MAAT.Four) :
+  (10 * a - 15 * δ / 8) * MAAT.Channels.J5940 X + (18 * a + 45 * δ / 8) * MAAT.Channels.J2100 X +
+      (10 * a + 75 * δ / 2) * MAAT.Channels.J45 X =
+    a * MAAT.P X + δ * MAAT.N (MAAT.Heavy.U X) / 2
+MAAT.Channels.admissible_iff {a δ : ℝ} (ha : 0 < a) :
+  0 < 10 * a - 15 * δ / 8 ∧ 0 < 18 * a + 45 * δ / 8 ∧ 0 < 10 * a + 75 * δ / 2 ↔ -4 * a / 15 < δ ∧ δ < 16 * a / 3
+MAAT.Channels.exterior_channel (X : MAAT.Four) : 70 * MAAT.Channels.J45 X = MAAT.wedgeSq X
+MAAT.Channels.D_channels (X : MAAT.Four) :
+  MAAT.D X = 5 * MAAT.Channels.J5940 X + 9 * MAAT.Channels.J2100 X + 40 * MAAT.Channels.J45 X
+MAAT.Channels.independent {x y z : ℝ}
+  (h : ∀ (X : MAAT.Four), x * MAAT.Channels.J5940 X + y * MAAT.Channels.J2100 X + z * MAAT.Channels.J45 X = 0) :
+  x = 0 ∧ y = 0 ∧ z = 0
+MAAT.Channels.P_unique {x y z : ℝ}
+  (h : ∀ (X : MAAT.Four), MAAT.P X = x * MAAT.Channels.J5940 X + y * MAAT.Channels.J2100 X + z * MAAT.Channels.J45 X) :
+  x = 10 ∧ y = 18 ∧ z = 10
+MAAT.Channels.U_unique {x y z : ℝ}
+  (h :
+    ∀ (X : MAAT.Four),
+      MAAT.N (MAAT.Heavy.U X) = x * MAAT.Channels.J5940 X + y * MAAT.Channels.J2100 X + z * MAAT.Channels.J45 X) :
+  x = -15 / 4 ∧ y = 45 / 4 ∧ z = 75
+MAAT.Channels.wrong_sign :
+  ∃ x,
+    MAAT.N (MAAT.Heavy.U x) ≠ 15 / 4 * MAAT.Channels.J5940 x + 45 / 4 * MAAT.Channels.J2100 x + 75 * MAAT.Channels.J45 x
+MAAT.Channels.wrong_norm :
+  MAAT.P MAAT.phi ≠
+    24 * (10 * MAAT.Channels.J5940 MAAT.phi + 18 * MAAT.Channels.J2100 MAAT.phi + 10 * MAAT.Channels.J45 MAAT.phi)

@@ -9,7 +9,7 @@ if len(names)!=len(set(names)) or any(not (base/name).resolve().is_relative_to(b
 files={name:(base/name).read_bytes() for name in names}
 files['SHA256SUMS']=''.join(hashlib.sha256(blob).hexdigest()+'  '+name+'\n'
     for name,blob in files.items()).encode()
-out=base.parent/'MAAT-SO10-Lean_1.0.1_repacked.zip'
+out=base.parent/'MAAT-SO10-Lean_symmetry_repacked.zip'
 with zipfile.ZipFile(out,'x',compression=zipfile.ZIP_DEFLATED) as z:
     for name,blob in files.items():
         z.writestr('MAAT-SO10-Lean/'+name,blob)

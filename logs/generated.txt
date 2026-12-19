@@ -15,6 +15,17 @@ Alternating.lean identical
 Array3.lean identical
 Array4.lean identical
 Array8.lean identical
+ChannelBase.lean identical
+ChannelRow0.lean identical
+ChannelRow1.lean identical
+ChannelRow2.lean identical
+ChannelRow3.lean identical
+ChannelRow4.lean identical
+ChannelRow5.lean identical
+ChannelRow6.lean identical
+ChannelRow7.lean identical
+ChannelRow8.lean identical
+ChannelSpectrum.lean identical
 Rows.lean identical
 Shuffle.lean identical
 TableA.lean identical
