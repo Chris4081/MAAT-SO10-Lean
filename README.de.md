@@ -1,23 +1,50 @@
-# MAAT-SO10-Lean
+# Same Hessian, Different Ground States
 
-**Theorem 1 aus Christof Kriegs „Same Hessian, Different Ground States“, Version 1.1, in Lean 4 mit Mathlib.**  
-19. Dezember 2026 · Forschungszweig auf Basis von 1.0.1 · Lean 4.24.0 · Mathlib v4.24.0
+**Eine scharfe Gradschranke für SO(10)-Potentiale mit festen kubischen Kopplungen**
 
-**Erweiterung mit zwei Vierformen** · [Prüfbericht](docs/Symmetrie.md) · [Neuer Existenzsatz](MAATSO10/HeavyJets.lean) · [Ausschlusssatz](MAATSO10/SymmetryMetric.lean) · [Projektionsidentitäten](MAATSO10/ChannelIdentities.lean)
+Christof Krieg · Unabhängiger Forscher, Deutschland · Preprint v1.1 · Lean 4.24.0 · Mathlib v4.24.0
 
-Dieselben inneren Symmetrien und dieselben ersten drei Ableitungen nach statischer Elimination des schweren Feldes lassen unterschiedliche globale Minimalität zu. Auch das [feste Zahlenbeispiel](docs/Kappa4.md) ist für das statische Potential bewiesen. Bei M = 6 und g = 3 minimiert die Referenz für κ = 1/2 nur lokal, bei κ = 4 global. Die [archivierte Version 1.0.1](https://doi.org/10.5281/zenodo.25340168) und ihre Metadaten beziehen sich auf das erste Paper. Die Erweiterung ist unveröffentlicht.
+[Paper (PDF)](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) · [Deutsche Lesehilfe](sources/Krieg_Vierform_Lesehilfe_DE_v1.1_2026.pdf) · [Theorem 1 in Lean](MAATSO10/Paper.lean) · [English](README.md)
 
-**Globale Schwelle** · [Herleitung und offenes Problem](docs/KappaStar.md) · [Schwellensatz in Lean](MAATSO10/ThresholdLaw.lean). Bei der Schwelle $\kappa_*$ kommt mindestens ein weiterer Grundzustand hinzu. Lean beweist 0,76453729957994237228 < $\kappa_{\rm C}$ ≤ $\kappa_*$ < 1,376 und $\kappa_{\rm C}$ < 0,76453729957994237229. $\kappa_{\rm C}$ ist der genaue Wert auf der Cayley-Geraden. Ob er für alle 210 Koordinaten genügt, ist offen.
+Können zwei Potentiale auf einer ganzen Symmetriebahn im Wert und in allen Ableitungen bis zur dritten Ordnung übereinstimmen, obwohl diese Bahn nur bei einem der beiden das globale Minimum bildet? **Ja.** Das Beispiel verwendet eine reelle Vierform in zehn Dimensionen mit 210 unabhängigen Komponenten.
 
-**Projektion und Spektrum** · [Beweise und Gegenproben](docs/Seven.md) · [Lean-Ergebnisse](MAATSO10/EightResult.lean). Die siebte Bedingung schließt das erste Zahlentupel aus, zusätzliche Spektralschranken das zweite. Bei den festgelegten Parametern ist für κ ≥ 1,376 die einfache Einheitsbahn mit Y = 0 genau die Grundzustandsmenge des Zweifeldmodells. Im Einfeldmodell genügt konstantes K ≥ 0,04147. Für K = 0,03 bleibt [eine Lücke](MAATSO10/ProjectionFloor.lean).
+Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die Formalisierung des ursprünglichen Papers. Der [geprüfte Stand auf GitHub](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) enthält zusätzlich das Zweifeldmodell und die folgenden schärferen Schranken.
 
-**Früherer Cloud-Abgleich** · [Prüfbericht](docs/Transfer.md) · [Vollständiger Transfer bei 12/5](MAATSO10/TransferGeometry.lean) · [Strikte Obergrenze](MAATSO10/SharpStrict.lean). Die schärfere Ungleichung 4‖X∧X‖² ≤ 3D ist für alle reellen Vierformen in zehn Dimensionen in Lean bewiesen.
+## Theorem 1 im Preprint
 
-## Ursprüngliches Einfeldmodell
+Beim ursprünglichen Potential $V_0$ hat eine Cayley-Form eine niedrigere Energie als die Referenzbahn. Der Zusatz $(K/v^2)C^2$ mit der kubischen Invariante $C$ macht die Bahn für hinreichend großes $K$ zur genauen Menge aller globalen Minima. Der Wert und alle Ableitungen bis zur dritten Ordnung auf der Bahn bleiben dabei erhalten.
 
-Der [Hauptsatz](MAATSO10/Main.lean) gilt für \(v,a,\lambda>0\) und \(\sqrt{14}/4<|b|/a<8/3\). Für die beschriebenen SO(10)-invarianten reellen Polynome ist der kleinste mögliche Grad **sechs**. Das gilt sowohl bei vorgeschriebener Hesse-Matrix am globalen Minimum als auch bei vorgeschriebenem Wert und allen Ableitungen bis Ordnung drei auf der gesamten Bahn.
+Unter den [fünf Parameterbedingungen](MAATSO10/Paper.lean) auf Seite 2 ist **sechs der kleinstmögliche Polynomgrad**. Das gilt bereits bei vorgeschriebener Hesse-Matrix am Referenzminimum und ebenso bei vorgeschriebenem Wert und allen Ableitungen bis zur dritten Ordnung auf der gesamten Bahn.
 
-Für alle hinreichend großen \(K>0\) hat \(\widehat V_6=V_0+(K/v^2)C^2\) exakt die einfache Bahn als globale Minimierermenge. Lean beweist die Existenz einer Schwelle, ohne einen konkreten Zahlenwert festzulegen.
+## Erweiterungen auf GitHub · 19. Dezember 2026
+
+Der [Zweifeldsatz](MAATSO10/HeavyJets.lean) konstruiert zwei Potentiale mit denselben inneren Symmetrien. Nach Minimierung über das schwere Feld $Y$ stimmen die reduzierten Potentiale auf der Referenzbahn bis zur dritten Ordnung überein. Nur bei einem der beiden vollständigen Potentiale bildet diese Bahn mit $Y=0$ die Menge der Grundzustände. Der [Prüfbericht](docs/Symmetrie.md) erläutert den Unterschied zwischen den Ableitungen des vollständigen und des reduzierten Potentials.
+
+### Festes Zahlenbeispiel
+
+Die folgenden Schranken gelten für $v=1$, $\lambda=3$, $a=0{,}08355109347883612$ und $b=0{,}14786264428575807$. Im Zweifeldmodell kommen $M=6$ und $g=3$ hinzu.
+
+| Modell | In Lean bewiesen | Offene Frage |
+|---|---|---|
+| Ein Feld mit konstantem $K$ | Für **$K \ge 0{,}04147$** ist die einfache Einheitsbahn genau die Menge aller Grundzustände. | Genügt $K=0{,}03$? |
+| Zwei Felder mit Kopplung $\kappa$ | Für **$\kappa \ge 1{,}376$** ist dieselbe Bahn bei $Y=0$ genau die Menge aller Grundzustände. | Bestimmt die Cayley-Gerade die globale Schwelle? |
+
+[Lean-Beweise beider Schranken](MAATSO10/EightResult.lean) · [Vergleich bei κ = 1/2 und κ = 4](docs/Kappa4.md) · [Herleitung der Schwelle](docs/KappaStar.md)
+
+Für die [Schwelle auf der Cayley-Geraden](MAATSO10/CayleyLine.lean) $\kappa_{\rm C}$ und die globale Schwelle $\kappa_*$ gilt
+
+$$
+0{,}76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1{,}376,
+\qquad \kappa_{\rm C} < 0{,}76453729957994237229.
+$$
+
+Bei $\kappa_*$ kommt [mindestens ein weiterer Grundzustand](MAATSO10/ThresholdLaw.lean) hinzu. Die beiden Werte in der Tabelle sind hinreichend. Die genauen globalen Schwellen bleiben offen.
+
+### Was die besseren Schranken ermöglicht
+
+Die [siebte Bedingung](MAATSO10/SevenGeometry.lean) berücksichtigt eine zweite orthogonale Projektion und schließt das erste vorgeschlagene Zahlentupel aus. [Spektralschranken](MAATSO10/EightGeometry.lean) schließen das zweite aus und liefern die besseren globalen Grenzen. Bei $K=0{,}03$ erfüllt [ein weiteres Tupel](MAATSO10/ProjectionFloor.lean) alle bisherigen skalaren Tests bei negativer Energie. Ob eine Vierform diese Werte gleichzeitig annehmen kann, ist offen. Der [Bericht zu Projektion und Spektrum](docs/Seven.md) enthält die Rechnung. Eine [hinreichende Bedingung](MAATSO10/FixedShape.lean) beschreibt den noch offenen Beweisschritt.
+
+Weitere Beweise behandeln den [Ausschlusssatz für innere Symmetrien](MAATSO10/SymmetryMetric.lean), die [beiden Projektionsidentitäten](MAATSO10/ChannelIdentities.lean) und die [geometrische Herleitung](docs/Transfer.md) der Schranke $4\lVert X\wedge X\rVert^2\le 3D$ in zehn Dimensionen. Die Rangzahlen der Projektoren wurden separat rechnerisch geprüft.
 
 ## Einstieg für die Prüfung
 
@@ -32,26 +59,36 @@ Im Hauptsatz gibt es keine offenen Beweislücken. Das Projekt verwendet keine zu
 
 ## Reproduktion
 
-In der vorbereiteten lokalen Projektkopie genügt folgender Aufruf im Projektverzeichnis.
+Der [Prüfbericht zu den beiden Builds](logs/primary.txt) umfasst **152 Lean-Module** und **446 Axiomenabfragen**. Die beiden stufenweisen lokalen Builds nutzten getrennte Ausgabeverzeichnisse und dieselbe Werkzeugkette. Die [Kontrolle](tools/check_audit.py) lässt ausschließlich `propext`, `Classical.choice` und `Quot.sound` zu. Welche Annahmen ein Satz voraussetzt, steht in seinem [Typ](logs/statements.txt).
 
-```sh
-sh tools/check.sh
-```
-
-Das ZIP enthält Quelltexte, Manifest, Prüfprogramme, Berichte und Protokolle. Compiler und Paketcache liegen außerhalb des Archivs. Eine neue Installation benötigt Elan, Git, Python 3 und beim ersten Bezug von Lean und Mathlib einen Netzzugang. Für die optionale Neuerzeugung und die unabhängige Rangprüfung ist zusätzlich SymPy nötig. Getestet wurden Python 3.11.8 und SymPy 1.14.0. Nach dem Entpacken im Verzeichnis `MAAT-SO10-Lean` die folgenden Befehle ausführen. Die Prüfsummen beziehen sich auf den Auslieferungszustand. Beim Neubau werden Protokolle samt Laufzeiten neu geschrieben.
+Für eine schnelle Kontrolle der Dateien, des gespeicherten Axiomenprotokolls und der rationalen Nachrechnung genügen im Projektverzeichnis die folgenden Befehle mit Python 3. Die Prüfsummen vor dem Neubau kontrollieren, da dieser Protokolle neu schreibt. Unter Linux funktioniert auch `sha256sum -c SHA256SUMS`.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
+python3 tools/check_audit.py
+python3 tools/check_seven.py
+```
+
+Für eine erneute Übersetzung der Beweise und eine neue Axiomenprüfung werden Elan und Git benötigt. Beim ersten Durchlauf lädt das Projekt Lean und Mathlib herunter.
+
+```sh
 . ./tools/env.sh
 lake exe cache get
 sh tools/check.sh
+```
+
+Die folgenden Zusatzprüfungen benötigen Python 3. Für die Neuerzeugung und die Rangprüfung ist zusätzlich SymPy nötig. Getestet wurden Python 3.11.8 und SymPy 1.14.0. Weitere Tests stehen im [Prüfleitfaden](REVIEW.md).
+
+```sh
 python3 tools/regenerate.py
 python3 tools/check_channel_ranks.py
 python3 tools/benchmark.py
 python3 tools/cayley_coordinates.py
+python3 tools/check_transfer.py
+python3 tools/check_six.py
 ```
 
-`lean-toolchain` und `lake-manifest.json` fixieren die Versionen. Mathlib ist auf Commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` festgelegt. `tools/env.sh` bevorzugt die Installation in `.local/elan`, wenn sie vorhanden ist. Im ZIP greift das Skript auf Elan im Suchpfad zurück. Der erste Build kann wegen der exakten Summen mehrere Minuten dauern.
+`lean-toolchain` und `lake-manifest.json` fixieren die Versionen. Mathlib ist auf Commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` festgelegt. `tools/env.sh` bevorzugt die Installation in `.local/elan`, wenn sie vorhanden ist. Andernfalls greift das Skript auf Elan im Suchpfad zurück. Der erste Build kann wegen der exakten Summen mehrere Minuten dauern.
 
 Für eine kurze Kontrolle in einer eigenen Lean-Datei nach dem Build genügen diese Zeilen.
 
@@ -63,7 +100,7 @@ import MAATSO10
 #print axioms MAAT.paper_v11
 ```
 
-Die Bibliothek hat 152 Fachmodule unter `MAATSO10/`. `MAATSO10.lean` importiert sie transitiv. `tools/check.sh` prüft die Quelltexte auf Platzhalter, baut die Bibliothek und kontrolliert die Abhängigkeiten der in `tools/Audit.lean` aufgelisteten Sätze. Voraussetzungen im **Typ** eines Satzes erkennt eine Axiomenliste allein nicht. Deshalb gibt `tools/Statements.lean` zusätzlich die Definitionen, den vollständigen Zieltyp und den Beweisterm des kompakten Hauptsatzes aus.
+`MAATSO10.lean` importiert alle Fachmodule unter `MAATSO10/` transitiv. `tools/check.sh` prüft die Quelltexte auf Platzhalter, baut die Bibliothek und kontrolliert die Abhängigkeiten der in `tools/Audit.lean` aufgelisteten Sätze. Voraussetzungen im **Typ** eines Satzes erkennt eine Axiomenliste allein nicht. Deshalb gibt `tools/Statements.lean` zusätzlich die Definitionen, den vollständigen Zieltyp und den Beweisterm des kompakten Hauptsatzes aus.
 
 ## Rechenzertifikate
 
@@ -77,3 +114,12 @@ lake env lean tools/Direct.lean
 ```
 
 Das Paper und sein Supplement werden für den Build nicht benötigt. [Die Quellprüfsummen](docs/paper.sha256) beziehen sich auf die Originaldateien im Ordner `sources/`. Es wurden keine Dateien des Papers verändert.
+
+## Beiträge und Zitation
+
+Christof Krieg initiierte die Studie im MAAT-Projekt. OpenAI Codex unterstützte Herleitungen, Literaturrecherche, Programmierung, interne Prüfungen und Redaktion und erstellte die Lean-Formalisierung. Maatis Cloud schlug die gemischte radiale Gegenprobe zum Vergleichspotential V+ vor und lieferte skalare Beweise und geometrische Argumente zur [sechsten](docs/Six.md) und [siebten Bedingung](docs/Seven.md). Eine unabhängige fachliche Begutachtung steht aus.
+
+- **Ursprüngliche Arbeit** — Christof Krieg (2026), *Same Hessian, Different Ground States*, Preprint v1.1. Die archivierte Formalisierung ist [MAAT-SO10-Lean v1.0.1](https://doi.org/10.5281/zenodo.25340168). [CITATION.cff](CITATION.cff) und [.zenodo.json](.zenodo.json) beschreiben diese Version.
+- **Erweiterungen** — Bitte den verwendeten GitHub-Commit angeben, für die obigen Schranken beispielsweise [`0bc5c44`](https://github.com/Chris4081/MAAT-SO10-Lean/commit/0bc5c4419b66a1f99aa572967abf75cc9950d59e).
+
+Die Software steht unter der [MIT-Lizenz](LICENSE). Für Paper, eigene Abbildungen, Lesehilfe und Dokumentation gilt [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Details zur Namensnennung](ATTRIBUTION.md).

@@ -1,25 +1,50 @@
 # Same Hessian, Different Ground States
 
-**A sharp degree bound with fixed cubic couplings in SO(10)**  
-Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Research branch based on Lean v1.0.1
+**A sharp degree bound with fixed cubic couplings in SO(10)**
 
-**Two-field extension · 19 December 2026** · [Results and limits](docs/Symmetry.md) · [Deutscher Prüfbericht](docs/Symmetrie.md)
+Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Lean 4.24.0 · Mathlib v4.24.0
 
-Two real scalar four-forms can have the same internal symmetries and the same reduced derivatives through order three while the reference is a global minimum for only one of the two potentials. See the [family theorem](MAATSO10/HeavyJets.lean), [no-go theorem](MAATSO10/SymmetryMetric.lean) and [two projection identities](MAATSO10/ChannelIdentities.lean). This branch is unpublished. The [fixed parameter comparison](MAATSO10/BenchmarkGlobal.lean) is now proved. At M = 6 and g = 3, the reference is a local minimum with a lower competitor at κ = 1/2, and the entire reference orbit at Y = 0 is exactly the ground set at κ = 4. The projector ranks are separate arithmetic checks.
+[Paper (PDF)](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) · [Theorem 1 in Lean](MAATSO10/Paper.lean) · [Review guide](REVIEW.md) · [Deutsch](README.de.md)
 
-**Threshold update** · [Proof and open problem](docs/KappaStar.md) · [Transition in Lean](MAATSO10/ThresholdLaw.lean). The exact threshold is an attained maximum. The reference ties with a second ground state at the threshold. In Lean, 0.76453729957994237228 < $\kappa_{\rm C}$ ≤ $\kappa_*$ < 1.376 and $\kappa_{\rm C}$ < 0.76453729957994237229. The signed Cayley line has threshold $\kappa_{\rm C}$. Equality with the global threshold $\kappa_*$ is open.
+Can two potentials agree in value and in every derivative through third order along an entire orbit, yet disagree on whether that orbit contains the ground states? **Yes.** This repository gives an explicit example for a real four-form in ten dimensions, with 210 independent components.
 
-**Projection and spectrum** · [Proof and counterexamples in German](docs/Seven.md) · [Lean theorems](MAATSO10/EightResult.lean). The seventh condition excludes the first scalar tuple. Additional spectral bounds exclude the second. For the fixed parameters the full two-field result holds for every κ ≥ 1.376. The separate constant-coefficient model has the exact reference ground set for every K ≥ 0.04147. The question for K = 0.03 remains open. See the [remaining obstruction](MAATSO10/ProjectionFloor.lean) and [conditional criterion](MAATSO10/FixedShape.lean).
+The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [verified code on GitHub](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) also includes the two-field extension and the tighter bounds below.
 
-**Earlier geometric transfer** · [Full proof at 12/5](MAATSO10/TransferGeometry.lean) · [Strict upper bound](MAATSO10/SharpStrict.lean) · [Review in German](docs/Transfer.md). The two Lean files supplied by Maatis Cloud are included unchanged. The proof of the geometric hypotheses includes the sharper inequality 4‖X∧X‖² ≤ 3D on the full real four-form space.
+## Theorem 1 in the preprint
 
-## Original one-field result
+A Cayley form has lower energy than the reference orbit for the initial quartic potential $V_0$. Adding $(K/v^2)C^2$, where $C$ is a cubic invariant, makes that orbit exactly the set of global minima for all sufficiently large $K$. The value, Hessian and all other derivatives through third order on the orbit stay fixed.
 
-[Read the paper](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) · [Read Theorem 1 in Lean](MAATSO10/Paper.lean) · [Review guide](REVIEW.md) · [Deutsch](README.de.md)
+Under the [five parameter inequalities](MAATSO10/Paper.lean) on page 2, **six is the least possible polynomial degree**. This holds both when only the Hessian is prescribed at the reference minimum and when the value and derivatives through order three are prescribed on the entire orbit.
 
-Can two scalar potentials agree through the third derivative along a whole orbit and still have different ground states? For a real four-form in ten dimensions, the answer is yes. A Cayley form has lower energy than the reference orbit for the initial quartic potential. Adding a sufficiently large multiple of the square of a cubic invariant makes the orbit exactly the set of global minima.
+## Results added on GitHub · 19 December 2026
 
-Under the parameter conditions on page 2, **six is the least possible polynomial degree**. This holds even when just the Hessian is prescribed at the reference minimum. It also holds with the value and all derivatives through order three fixed along the orbit.
+The [two-field theorem](MAATSO10/HeavyJets.lean) gives two potentials with the same internal symmetries. After minimizing over the heavy field $Y$, their reduced potentials agree through third order on the reference orbit. Only one full potential has that orbit at $Y=0$ as its ground set. The [proof guide](docs/Symmetry.md) explains why the distinction between full and reduced derivatives matters.
+
+### Fixed parameters
+
+The bounds below use $v=1$, $\lambda=3$, $a=0.08355109347883612$ and $b=0.14786264428575807$. The two-field model also fixes $M=6$ and $g=3$.
+
+| Model | Proved in Lean | Open question |
+|---|---|---|
+| One field, constant $K$ | For every **$K \ge 0.04147$**, the simple unit orbit is exactly the ground set. | Does $K=0.03$ suffice? |
+| Two fields, coupling $\kappa$ | For every **$\kappa \ge 1.376$**, the same orbit at $Y=0$ is exactly the ground set. | Does the Cayley line determine the global threshold? |
+
+[Lean proofs of both bounds](MAATSO10/EightResult.lean) · [Fixed example at κ = 1/2 and κ = 4](MAATSO10/BenchmarkGlobal.lean) · [Threshold derivation in German](docs/KappaStar.md)
+
+The [Cayley threshold](MAATSO10/CayleyLine.lean) $\kappa_{\rm C}$ and the global threshold $\kappa_*$ satisfy
+
+$$
+0.76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1.376,
+\qquad \kappa_{\rm C} < 0.76453729957994237229.
+$$
+
+At $\kappa_*$, an [additional ground state](MAATSO10/ThresholdLaw.lean) ties with the reference. The table gives sufficient values for the stated parameters. The exact global thresholds remain open.
+
+### Why the bounds improved
+
+The [seventh condition](MAATSO10/SevenGeometry.lean) keeps a second orthogonal projection and rules out the first proposed scalar counterexample. [Spectral bounds](MAATSO10/EightGeometry.lean) rule out the second and give the improved global estimates. At $K=0.03$, [another tuple](MAATSO10/ProjectionFloor.lean) still passes the scalar tests with negative energy. Whether a four-form realizes it is unknown. The [German proof report](docs/Seven.md) gives the calculations and the [conditional criterion](MAATSO10/FixedShape.lean) identifies a sufficient next step.
+
+Other proofs cover the [symmetry obstruction](MAATSO10/SymmetryMetric.lean), [two projection identities](MAATSO10/ChannelIdentities.lean) and [geometric transfer](docs/Transfer.md), including the bound $4\lVert X\wedge X\rVert^2\le 3D$ in ten dimensions. The projector ranks are separate arithmetic checks.
 
 ## What to check
 
@@ -34,31 +59,46 @@ Under the parameter conditions on page 2, **six is the least possible polynomial
 
 Read the type of each theorem alongside its axiom report. Earlier conditional lemmas can still require geometric or rank hypotheses. The final statement `MAAT.paper_v11` takes the five parameter inequalities on page 2. The proof uses a direct operator argument for the exterior-square bound. It does not depend on the alternative nine-dimensional normal-form hypothesis.
 
-## Run the checks
+## Reproduce the checks
 
-Install Elan, Git and Python 3. The optional generator and rank checks also require SymPy (tested with Python 3.11.8 and SymPy 1.14.0). Run from the repository root in a POSIX shell. Allow network access for the initial Lean and Mathlib downloads. The pinned versions are Lean 4.24.0 and Mathlib v4.24.0.
+The [build report](logs/primary.txt) covers **152 Lean modules** and **446 axiom queries** in two staged local builds with separate output directories and a shared toolchain. The [audit](tools/check_audit.py) allows only `propext`, `Classical.choice` and `Quot.sound`. A theorem's hypotheses are visible in its [type](logs/statements.txt).
+
+Run these checks in the repository root with Python 3. Check the original files before rebuilding, since a build refreshes the logs. On Linux, `sha256sum -c SHA256SUMS` also works.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
+python3 tools/check_audit.py
+python3 tools/check_seven.py
+```
+
+These commands check the file inventory, the saved audit and the rational calculations. To compile the proofs and regenerate the audit, install Elan and Git. The first run downloads Lean and Mathlib.
+
+```sh
 . ./tools/env.sh
 lake exe cache get
 sh tools/check.sh
+```
+
+The following additional checks use Python 3 and, for the generator and rank checks, SymPy. The [review guide](REVIEW.md) lists further tests. See also the [German reading guide](sources/Krieg_Vierform_Lesehilfe_DE_v1.1_2026.pdf) and [PDF-to-Lean correspondence](docs/PDF-Lean.md).
+
+```sh
 python3 tools/regenerate.py
 python3 tools/check_channel_ranks.py
 python3 tools/benchmark.py
 python3 tools/cayley_coordinates.py
+python3 tools/check_transfer.py
+python3 tools/check_six.py
 ```
-
-On Linux, `sha256sum -c SHA256SUMS` is an alternative. Check the original files before the build refreshes the logs. The [English review guide](REVIEW.md) and [German correspondence table](docs/PDF-Lean.md) explain the scope. A [German reading guide](sources/Krieg_Vierform_Lesehilfe_DE_v1.1_2026.pdf) accompanies the paper.
 
 ## Research status and AI use
 
 This is a discussion preprint. Independent review is welcome, especially of the correspondence between the mathematical text and the Lean definitions. For the original paper, verification covers the mathematical statement of Theorem 1. It does not establish novelty, the numerical example K = 1400, or the later physical interpretation.
 
-Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed substantially to the derivations, literature search, code, internal checks and writing. It generated the Lean formalization, including alternative proof arguments, and ran the local builds. The contribution signed Maatis Cloud proposed the mixed radial test for the separate comparison potential V+ described in the paper. These checks were internal.
+Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed to the derivations, literature search, code, internal checks and writing. It generated the Lean formalization, including alternative proof arguments, and ran the local builds. Maatis Cloud proposed the mixed radial test for the separate comparison potential V+ and contributed scalar proofs and geometric arguments for the [sixth](docs/Six.md) and [seventh](docs/Seven.md) conditions. These checks were internal.
 
 ## Citation and attribution
 
-Please cite **Christof Krieg (2026), Same Hessian, Different Ground States**, preprint v1.1, and identify the formalization as **MAAT-SO10-Lean v1.0.1**. The [archived release](https://doi.org/10.5281/zenodo.25340168) predates the extension. Cite this research branch separately by commit. CITATION.cff and .zenodo.json describe the archived version.
+- **Original work** — Christof Krieg (2026), *Same Hessian, Different Ground States*, preprint v1.1. The archived formalization is [MAAT-SO10-Lean v1.0.1](https://doi.org/10.5281/zenodo.25340168). [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json) describe that release.
+- **Later results** — Cite the GitHub commit used for the extension, for example [`0bc5c44`](https://github.com/Chris4081/MAAT-SO10-Lean/commit/0bc5c4419b66a1f99aa572967abf75cc9950d59e) for the bounds above.
 
-The software is under [MIT](LICENSE). The paper, original illustrations, reading guide and documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [Attribution and license scope](ATTRIBUTION.md) and [CITATION.cff](CITATION.cff).
+The software is under [MIT](LICENSE). The paper, original illustrations, reading guide and documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [Attribution and license scope](ATTRIBUTION.md).
