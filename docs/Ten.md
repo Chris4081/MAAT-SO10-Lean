@@ -1,5 +1,7 @@
 # Die zehnte Bedingung für reelle Vierformen in zehn Dimensionen
 
+> Nachtrag zur [elften Bedingung](Eleven.md) · Das damalige Spektrum mit $H=0.126$ ist ausgeschlossen. Die [neue Herausforderung](Cloud_Eleven.md) verwendet $H=0.216$. Der folgende Text dokumentiert die frühere Rechnung.
+
 **19. Dezember 2026** · Basis `5837aa9` · [Vorige Rechnung](Nine.md) · [Übergabe an Maatis Cloud](Cloud_Ten.md) · [Geprüfte Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt)
 
 ## Ergebnis und Geltungsbereich

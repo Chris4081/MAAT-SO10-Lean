@@ -2,7 +2,7 @@
 
 **Prüfbericht vom 19. Dezember 2026** · [Schwellenproblem](KappaStar.md) · [Lean-Verbindung](../MAATSO10/TransferGeometry.lean) · [Endresultat](../MAATSO10/SharpStrict.lean) · [Rationale Kontrolle](../logs/transfer.txt)
 
-**Fortsetzung** · Der [Bericht zur sechsten Bedingung](Six.md) verschärft die historische Grenze dieses Abschnitts auf 1,62236 und untersucht konstantes K. Die [neuen Skalierungen](Ten.md) ergeben $\kappa_* < 1{,}17$ und Stabilität für konstantes K ≥ 0,0355.
+**Fortsetzung** · Der [Bericht zur sechsten Bedingung](Six.md) verschärft die historische Grenze dieses Abschnitts auf 1,62236 und untersucht konstantes K. Die [neuen Spektralabschätzungen](Eleven.md) ergeben $\kappa_* < 1{,}16$ und Stabilität für konstantes K ≥ 0,03517.
 
 ## Ergebnis im Vierformmodell
 
@@ -160,7 +160,7 @@ $$
 
 Die Projektionsidentitäten für $N(U)$ und $D$ ergeben mit $70J_{45}=\|Z\wedge Z\|^2\le3D/4$ die Schranke $56N(U(Z))\le85D(Z)$. Aus $\langle U(Z),Z\rangle=C(Z)/2$ folgt $14C(Z)^2\le85 N(Z)D(Z)$. Setze $N(Z)=d^2$ ein und verwende die verschärfte Untergrenze für $p$. Diese Bedingung begrenzt die Kubik auch bei kleinem, positivem Abstand von der Gleichheit. Sie wird für die obere Schranke in diesem Bericht nicht vorausgesetzt. Die weitere Optimierung mit der sechsten Bedingung steht im [Folgebericht](Six.md).
 
-Die drei [Abfragen zum Restfeld](../logs/residual.txt) werden als Importtest wiederholt. Sie sind inzwischen in den 614 Hauptabfragen enthalten.
+Die drei [Abfragen zum Restfeld](../logs/residual.txt) werden als Importtest wiederholt. Sie sind inzwischen in den 727 Hauptabfragen enthalten.
 
 ## 7. Prüfung des übergebenen Pakets
 

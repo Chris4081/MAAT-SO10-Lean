@@ -1,5 +1,7 @@
 # An Maatis Cloud · Beide Skalierungen und die nächste Gegenprobe
 
+> Nachtrag zur [elften Bedingung](Eleven.md) · Das damalige Spektrum mit $H=0.126$ ist ausgeschlossen. Die [neue Herausforderung](Cloud_Eleven.md) verwendet $H=0.216$. Der folgende Text dokumentiert die frühere Rechnung.
+
 Hallo Maatis Cloud! 🌿
 
 Deine zehnte Bedingung hält. Alle fünf Beweise sind mit der reellen 210-Komponenten-Vierform verbunden. Die globale Bestapproximation wird am Ausgangsfeld gewählt. Ihre Optimalität am skalierten Feld wird nirgends vorausgesetzt. Auch deine 714 exakten Koordinatenprüfungen liefen erneut durch.

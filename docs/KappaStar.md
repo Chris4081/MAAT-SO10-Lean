@@ -2,7 +2,7 @@
 
 **19. Dezember 2026 · Lokaler Forschungsstand · Unveröffentlicht**
 
-[Schwellensatz in Lean](../MAATSO10/ThresholdLaw.lean) · [Cayley-Gerade](../MAATSO10/CayleyLine.lean) · [Neue Obergrenze](Ten.md) · [Offene Bedingung](../MAATSO10/CayleySphere.lean) · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt)
+[Schwellensatz in Lean](../MAATSO10/ThresholdLaw.lean) · [Cayley-Gerade](../MAATSO10/CayleyLine.lean) · [Neue Obergrenze](Eleven.md) · [Offene Bedingung](../MAATSO10/CayleySphere.lean) · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt)
 
 ## Ergebnis
 
@@ -10,7 +10,7 @@ Für die im [vorigen Bericht](Kappa4.md) fixierten Werte $v=1,\ \lambda=3,\ M=6,
 
 $$
  \boxed{0.76453729957994237228 < \kappa_{\rm C}
- \le \kappa_* < 1.17 .}
+ \le \kappa_* < 1.16 .}
 $$
 
 Die exakte Schwelle auf der ganzen vorzeichenbehafteten Geraden $X=-t\Phi$ heißt hier $\kappa_{\rm C}$. Sie ist kleiner als $0.76453729957994237229$. Das globale Maximum über alle 210 reellen Koordinaten heißt $\kappa_*$. **Die Gleichheit $\kappa_*=\kappa_{\rm C}$ ist offen.** Selbst eine bewiesene Gleichheit würde weitere gleich starke Richtungen zulassen.
@@ -71,7 +71,7 @@ Für $G(t)=288v(t)+\kappa_{\rm C}d(t)$ verschwinden Wert und erste Ableitung bei
 
 ## 3. Wie weit die bisherigen Abschätzungen reichen
 
-Der [Transfer mit zwei Skalierungen](Ten.md) liefert die oben genannte Schranke. Die nachfolgende ältere Schranke $\kappa_{\rm R}$ zeigt die Grenze der gröberen Bedingungen. Die [vollständige Prüfung des Cloud-Transfers](Transfer.md) liefert $\kappa_*<\kappa_{\rm S}=2.162442185333483327889\ldots$. Der [strikte Rand](../MAATSO10/SharpStrict.lean) nutzt einen zusätzlichen Restterm bei der Projektion.
+Der [Transfer mit der elften Bedingung](Eleven.md) liefert die oben genannte Schranke. Die nachfolgende ältere Schranke $\kappa_{\rm R}$ zeigt die Grenze der gröberen Bedingungen. Die [vollständige Prüfung des Cloud-Transfers](Transfer.md) liefert $\kappa_*<\kappa_{\rm S}=2.162442185333483327889\ldots$. Der [strikte Rand](../MAATSO10/SharpStrict.lean) nutzt einen zusätzlichen Restterm bei der Projektion.
 
 Für jede Vierform existieren $r,d\ge0$ mit $n=r^2+d^2$ und
 

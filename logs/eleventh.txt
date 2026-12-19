@@ -1,0 +1,23 @@
+eleven_0 67 positive terms, 67 exact coefficient checks
+eleven_1 65 positive terms, 67 exact coefficient checks
+eleven_2 63 positive terms, 67 exact coefficient checks
+eleven_3 67 positive terms, 67 exact coefficient checks
+strict completion margins (display rounded) 2.194845848923662e-05 4.349115032338789e-05
+retuned case rejected, largest Bernstein coefficient 272493971/390000000
+second case passes sector tests and residual scaling for every real parameter
+Retuned (before the weighted exclusion)
+negative discriminants for Wt and 3Dt-4Wt -534075879699/61035156250000 -2319006437749693821591/15625000000000000000000
+extra spectral test sign and exact slack True 22822802801/500000000000
+120 coordinate triples pass the projected inequalities
+scalar witness only, N P C energy 1521/1600 163553338377/80000000000 -7058961/3200000 -4127660208770009791049319/2000000000000000000000000000
+thresholds of this tuple only (rounded) 0.03042412349812561 0.9992613467133364
+LastThree
+negative discriminants for Wt and 3Dt-4Wt -34619120843/7629394531250 -263790976749441263/1907348632812500000
+extra spectral test sign and exact slack True 435517177/62500000000
+120 coordinate triples pass the projected inequalities
+scalar witness only, N P C energy 1521/1600 661789872783/320000000000 -177957/80000 -2902176472577467356366951/8000000000000000000000000000
+thresholds of this tuple only (rounded) 0.030073313449210513 0.987438775019887
+300 product tests in dimension seven, equality for disjoint blades
+dimension-eight control fails with 36 > 24 as expected
+isotropic pair field, maximum possible correction at most 25/12
+7200 integer coordinate cuts including the zero field and dense fields

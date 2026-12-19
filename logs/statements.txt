@@ -2039,3 +2039,439 @@ MAAT.Cone.Further.obstruction :
                             MAAT.Benchmark.b * MAAT.Cone.Further.c +
                           3e-2 * MAAT.Cone.Further.c ^ 2 <
                         -205e-5
+def MAAT.Fock.Tail.H : MAAT.Four → ℝ :=
+fun X => MAAT.T X 7 7 + MAAT.T X 8 8 + MAAT.T X 9 9
+def MAAT.Fock.Tail.L : MAAT.Four → ℝ :=
+fun X =>
+  MAAT.Fock.en (MAAT.Fock.portion X 0) + MAAT.Fock.en (MAAT.Fock.portion X 1) + MAAT.Fock.en (MAAT.Fock.portion X 2) +
+          MAAT.Fock.en (MAAT.Fock.portion X 3) +
+        MAAT.Fock.en (MAAT.Fock.portion X 4) +
+      MAAT.Fock.en (MAAT.Fock.portion X 5) +
+    MAAT.Fock.en (MAAT.Fock.portion X 6)
+def MAAT.Fock.Tail.m : MAAT.Four → ℕ → ℝ :=
+fun X j => MAAT.Fock.Tail.mass j (MAAT.Fock.oct0 X)
+Eleventh.overlap (W m1 m2 m3 L : ℝ) (mass : W = m1 + m2 + m3) (count : L = 7 * m1 + 6 * m2 + 5 * m3) (pos : 0 ≤ m3) :
+  L - 6 * W ≤ m1
+Eleventh.first (a b c d N H : ℝ) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (total : N = a + b + c + d)
+  (tail : H = b + 2 * c + 3 * d) (small : 2 * H ≤ N) : 4 * a * b ≤ 4 * (N - H) * H
+Eleventh.rest (u D W : ℝ) (traceBound : 5 * D ≤ 12 * u ^ 2) (sharp : 4 * W ≤ 3 * D) : 5 * W ≤ 9 * u ^ 2
+Eleventh.tailBound (a b c d N H W m1 B2 B3 WU : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+  (total : N = a + b + c + d) (tail : H = b + 2 * c + 3 * d) (one : m1 ≤ 4 * a * b) (two : B2 ≤ a * c)
+  (three : B3 ≤ a * d) (young : W - m1 ≤ 8 * (B2 + B3) + 2 * WU) (restBound : 5 * WU ≤ 9 * (b + c + d) ^ 2) :
+  W ≤ 4 * N * H - 2 / 5 * H ^ 2
+Eleventh.jointTest (W L m1 : ℝ) (w : W = 71 / 100) (l : L = 7 * (709 / 1000)) (lower : L - 6 * W ≤ m1)
+  (upper : m1 ≤ 4 * (1 - 3 * (42 / 1000)) * (3 * (42 / 1000))) : False
+Eleventh.spectrumTest (W H : ℝ) (h : H = 3 * (42 / 1000)) (bound : W ≤ 4 * 1 * H - 2 / 5 * H ^ 2) :
+  W ≤ 622062 / 1250000 ∧ W < 71 / 100
+MAAT.Fock.Tail.eplus (X Y : MAAT.Four) (i j k l : MAAT.Axis) :
+  MAAT.e (X + Y) i j k l = MAAT.e X i j k l + MAAT.e Y i j k l
+MAAT.Fock.Tail.eat_plus (X Y : MAAT.Four) (y : MAAT.Fock.Space) :
+  MAAT.Fock.eat (X + Y) y = MAAT.Fock.eat X y + MAAT.Fock.eat Y y
+MAAT.Fock.Tail.eat_times (X : MAAT.Four) (c : ℝ) (y : MAAT.Fock.Space) : MAAT.Fock.eat (c • X) y = c • MAAT.Fock.eat X y
+MAAT.Fock.Tail.amp_plus (X Y : MAAT.Four) : MAAT.Fock.amp0 (X + Y) = MAAT.Fock.amp0 X + MAAT.Fock.amp0 Y
+MAAT.Fock.Tail.amp_times (c : ℝ) (X : MAAT.Four) : MAAT.Fock.amp0 (c • X) = c • MAAT.Fock.amp0 X
+MAAT.Fock.Tail.mix_br (X Y : MAAT.Four) (y : MAAT.Fock.Space) :
+  MAAT.Fock.br (MAAT.Fock.Tail.mix X Y) y =
+    MAAT.Fock.br (MAAT.Fock.eat X y) (MAAT.Fock.amp0 Y) + MAAT.Fock.br (MAAT.Fock.eat Y y) (MAAT.Fock.amp0 X)
+MAAT.Fock.Tail.mix_comm (X Y : MAAT.Four) : MAAT.Fock.Tail.mix X Y = MAAT.Fock.Tail.mix Y X
+MAAT.Fock.Tail.mix_add (X Y Z : MAAT.Four) :
+  MAAT.Fock.Tail.mix (X + Y) Z = MAAT.Fock.Tail.mix X Z + MAAT.Fock.Tail.mix Y Z
+MAAT.Fock.Tail.mix_times (c : ℝ) (X Y : MAAT.Four) : MAAT.Fock.Tail.mix (c • X) Y = c • MAAT.Fock.Tail.mix X Y
+MAAT.Fock.Tail.oct_times (c : ℝ) (X : MAAT.Four) : MAAT.Fock.oct0 (c • X) = (c * c) • MAAT.Fock.oct0 X
+MAAT.Fock.Tail.part_sum (X : MAAT.Four) (i : MAAT.Axis) :
+  MAAT.Fock.Tail.part X i false + MAAT.Fock.Tail.part X i true = X
+MAAT.Fock.Tail.part_at (X : MAAT.Four) (i : MAAT.Axis) (b : Bool) (s : MAAT.Blade) :
+  MAAT.Fock.Tail.part X i b s = if decide (i ∈ ↑s) = b then X s else 0
+MAAT.Fock.Tail.amp_part (X : MAAT.Four) (i : MAAT.Axis) (b : Bool) (s : MAAT.Fock.Face) :
+  MAAT.Fock.amp0 (MAAT.Fock.Tail.part X i b) s = if decide (i ∈ s) = b then MAAT.Fock.amp0 X s else 0
+MAAT.Fock.Tail.part_dilate (X : MAAT.Four) (i : MAAT.Axis) (u : ℝ) :
+  MAAT.Fock.dilate X i u = MAAT.Fock.Tail.part X i false + u • MAAT.Fock.Tail.part X i true
+MAAT.Fock.Tail.dil_mix (X Y : MAAT.Four) (i : MAAT.Axis) (u : ℝ) (s : MAAT.Fock.Face) :
+  MAAT.Fock.Tail.mix (MAAT.Fock.dilate X i u) (MAAT.Fock.dilate Y i u) s =
+    if i ∈ s then u * MAAT.Fock.Tail.mix X Y s else MAAT.Fock.Tail.mix X Y s
+MAAT.Fock.Tail.oct_miss (X : MAAT.Four) {i : MAAT.Axis} {s : MAAT.Fock.Face} (h : i ∉ s) :
+  MAAT.Fock.oct0 X s = MAAT.Fock.oct0 (MAAT.Fock.Tail.part X i false) s
+MAAT.Fock.Tail.mix_miss (X Y : MAAT.Four) {i : MAAT.Axis} {s : MAAT.Fock.Face} (h : i ∉ s) :
+  MAAT.Fock.Tail.mix X Y s = MAAT.Fock.Tail.mix (MAAT.Fock.Tail.part X i false) (MAAT.Fock.Tail.part Y i false) s
+MAAT.Fock.Tail.oct_hit (X : MAAT.Four) {i : MAAT.Axis} {s : MAAT.Fock.Face} (h : i ∈ s) :
+  MAAT.Fock.oct0 X s = MAAT.Fock.Tail.mix (MAAT.Fock.Tail.part X i false) (MAAT.Fock.Tail.part X i true) s
+MAAT.Fock.Tail.mix_hit (X Y : MAAT.Four) {i : MAAT.Axis} {s : MAAT.Fock.Face} (h : i ∈ s) :
+  MAAT.Fock.Tail.mix X Y s =
+    MAAT.Fock.Tail.mix (MAAT.Fock.Tail.part X i false) (MAAT.Fock.Tail.part Y i true) s +
+      MAAT.Fock.Tail.mix (MAAT.Fock.Tail.part X i true) (MAAT.Fock.Tail.part Y i false) s
+MAAT.Fock.Tail.Pure.part_eq {X : MAAT.Four} {i : MAAT.Axis} {b : Bool} (h : MAAT.Fock.Tail.Pure X i b) :
+  MAAT.Fock.Tail.part X i b = X
+MAAT.Fock.Tail.Pure.other {X : MAAT.Four} {i : MAAT.Axis} {b : Bool} (h : MAAT.Fock.Tail.Pure X i b) :
+  (MAAT.Fock.Tail.part X i !b) = 0
+MAAT.Fock.Tail.Pure.amp {X : MAAT.Four} {i : MAAT.Axis} {b : Bool} (h : MAAT.Fock.Tail.Pure X i b) (s : MAAT.Fock.Face)
+  (hs : decide (i ∈ s) ≠ b) : MAAT.Fock.amp0 X s = 0
+MAAT.Fock.Tail.Pure.no {X : MAAT.Four} {i : MAAT.Axis} (h : MAAT.Fock.Tail.Pure X i false) (s : MAAT.Fock.Face)
+  (hs : i ∈ s) : MAAT.Fock.amp0 X s = 0
+MAAT.Fock.Tail.Pure.yes {X : MAAT.Four} {i : MAAT.Axis} (h : MAAT.Fock.Tail.Pure X i true) (s : MAAT.Fock.Face)
+  (hs : i ∉ s) : MAAT.Fock.amp0 X s = 0
+MAAT.Fock.Tail.mix_zero (X : MAAT.Four) : MAAT.Fock.Tail.mix X 0 = 0
+MAAT.Fock.Tail.cross_slice {X Y : MAAT.Four} {i : MAAT.Axis} (hx : MAAT.Fock.Tail.Pure X i false)
+  (hy : MAAT.Fock.Tail.Pure Y i true) :
+  MAAT.Fock.en (MAAT.Fock.Tail.mix X Y) = MAAT.Fock.en (MAAT.Fock.portion (X + Y) i) ∧
+    MAAT.T (X + Y) i i = MAAT.N Y ∧ MAAT.N (X + Y) - MAAT.T (X + Y) i i = MAAT.N X
+MAAT.Fock.Tail.missing_product {X Y : MAAT.Four} {i j : MAAT.Axis} (hij : i ≠ j) (hx : MAAT.Fock.Tail.Pure X i false)
+  (hy : MAAT.Fock.Tail.Pure Y i true) (ha : MAAT.Fock.Tail.Pure X j false) (hb : MAAT.Fock.Tail.Pure Y j false) :
+  MAAT.Fock.en (MAAT.Fock.Tail.mix X Y) ≤ 4 * MAAT.N X * MAAT.N Y
+MAAT.Fock.Tail.vanish {x : MAAT.Fock.Space} (h : MAAT.Fock.en x = 0) : x = 0
+MAAT.Fock.Tail.complete {x : MAAT.Fock.Space} {i : MAAT.Axis}
+  (h : MAAT.Fock.en ((MAAT.Fock.put i) x) = MAAT.Fock.en x) : (MAAT.Fock.take i) ((MAAT.Fock.put i) x) = x
+MAAT.Fock.Tail.simple_take {X : MAAT.Four} {i j k : MAAT.Axis}
+  (ht : MAAT.Fock.en (MAAT.Fock.amp3 X i j k) = MAAT.T X i i) {y : MAAT.Fock.Space} (hy : MAAT.Fock.direct.level 8 y) :
+  MAAT.Fock.en (MAAT.Fock.take3 X i y) ≤ MAAT.Fock.en y * MAAT.T X i i
+MAAT.Fock.Tail.scalar_cancel {x a b u v : ℝ} (hx : 0 ≤ x) (ha : 0 ≤ a) (hb : 0 ≤ b) (he : x = 2 * u)
+  (hl : u ^ 2 ≤ v * a) (hm : v ≤ x * b) : x ≤ 4 * a * b
+MAAT.Fock.Tail.triple_product {X Y : MAAT.Four} {i j k : MAAT.Axis} (h : i ≠ j) (l : i ≠ k) (m : j ≠ k)
+  (hx : MAAT.Fock.Tail.Pure X i false) (hy : MAAT.Fock.Tail.Pure Y i true) (hj : MAAT.Fock.Tail.Pure Y j true)
+  (hk : MAAT.Fock.Tail.Pure Y k true) : MAAT.Fock.en (MAAT.Fock.Tail.mix X Y) ≤ 4 * MAAT.N X * MAAT.N Y
+MAAT.Fock.Tail.piece_weight (X : MAAT.Four) (f : ℕ → ℝ) (i j k : Bool) :
+  MAAT.Fock.Tail.piece (MAAT.Fock.Tail.reweight X f) i j k = f (MAAT.Fock.Tail.wt i j k) • MAAT.Fock.Tail.piece X i j k
+MAAT.Fock.Tail.piece_rest (X : MAAT.Four) (v : ℝ) (i j k : Bool) :
+  MAAT.Fock.Tail.piece (MAAT.Fock.Tail.rest X v) i j k =
+    (if MAAT.Fock.Tail.wt i j k = 1 then 1 else if MAAT.Fock.Tail.wt i j k = 2 then v else 0) •
+      MAAT.Fock.Tail.piece X i j k
+MAAT.Fock.Tail.amp_piece (X : MAAT.Four) (i j k : Bool) (s : MAAT.Fock.Face) :
+  MAAT.Fock.amp0 (MAAT.Fock.Tail.piece X i j k) s =
+    if decide (9 ∈ s) = k then if decide (8 ∈ s) = j then if decide (7 ∈ s) = i then MAAT.Fock.amp0 X s else 0 else 0
+    else 0
+MAAT.Fock.Tail.total (X : MAAT.Four) :
+  MAAT.N X = MAAT.Fock.Tail.a X + MAAT.Fock.Tail.b X + MAAT.Fock.Tail.c X + MAAT.Fock.Tail.d X
+MAAT.Fock.Tail.tail (X : MAAT.Four) :
+  MAAT.Fock.Tail.H X = MAAT.Fock.Tail.b X + 2 * MAAT.Fock.Tail.c X + 3 * MAAT.Fock.Tail.d X
+MAAT.Fock.Tail.rest_mass (X : MAAT.Four) (v : ℝ) :
+  MAAT.N (MAAT.Fock.Tail.rest X v) = MAAT.Fock.Tail.b X + v ^ 2 * MAAT.Fock.Tail.c X
+MAAT.Fock.Tail.empty_oct (X : MAAT.Four) (s : MAAT.Fock.Face) (h : 7 ∉ s) (i : 8 ∉ s) (j : 9 ∉ s) :
+  MAAT.Fock.oct0 X s = 0
+MAAT.Fock.Tail.mix_both (v w : ℝ) (X Y : MAAT.Four) :
+  MAAT.Fock.Tail.mix (v • X) (w • Y) = (v * w) • MAAT.Fock.Tail.mix X Y
+MAAT.Fock.Tail.expansion (X : MAAT.Four) (s : MAAT.Fock.Face) :
+  MAAT.Fock.oct0 X s = (if MAAT.Fock.Tail.degree s = 0 then 0 else MAAT.Fock.Tail.main X s) + MAAT.Fock.Tail.rem X s
+MAAT.Fock.Tail.mixed_right (X Y : MAAT.Four) (v : ℝ) : MAAT.Fock.Tail.mix X (v • Y) = v • MAAT.Fock.Tail.mix X Y
+MAAT.Fock.Tail.zero_mix (Y : MAAT.Four) : MAAT.Fock.Tail.mix 0 Y = 0
+MAAT.Fock.Tail.rem_scale (X : MAAT.Four) (v : ℝ) (s : MAAT.Fock.Face) :
+  MAAT.Fock.oct0 (MAAT.Fock.Tail.rest X v) s =
+    if MAAT.Fock.Tail.degree s = 3 then v * MAAT.Fock.Tail.rem X s else MAAT.Fock.Tail.rem X s
+MAAT.Fock.Tail.rem_low (X : MAAT.Four) (s : MAAT.Fock.Face) (h0 : MAAT.Fock.Tail.degree s ≤ 1) :
+  MAAT.Fock.Tail.rem X s = 0
+MAAT.Fock.Tail.degree_le (s : MAAT.Fock.Face) : MAAT.Fock.Tail.degree s ≤ 3
+MAAT.Fock.Tail.positive (j : ℕ) (x : MAAT.Fock.Space) : 0 ≤ MAAT.Fock.Tail.mass j x
+MAAT.Fock.Tail.weight (X : MAAT.Four) :
+  MAAT.wedgeSq X = MAAT.Fock.Tail.m X 1 + MAAT.Fock.Tail.m X 2 + MAAT.Fock.Tail.m X 3
+MAAT.Fock.Tail.incident_mass (X : MAAT.Four) (i : MAAT.Axis) :
+  MAAT.Fock.en (MAAT.Fock.portion X i) = ∑ s, if i ∈ s then MAAT.Fock.oct0 X s * MAAT.Fock.oct0 X s else 0
+MAAT.Fock.Tail.count (X : MAAT.Four) :
+  MAAT.Fock.Tail.L X = 7 * MAAT.Fock.Tail.m X 1 + 6 * MAAT.Fock.Tail.m X 2 + 5 * MAAT.Fock.Tail.m X 3
+MAAT.Fock.Tail.first_eq (X : MAAT.Four) : MAAT.Fock.Tail.m X 1 = MAAT.Fock.Tail.p X 1
+MAAT.Fock.Tail.young (X : MAAT.Four) {j : ℕ} (hj : 0 < j) (v : ℝ) (hv : 0 < v) :
+  MAAT.Fock.Tail.m X j ≤ (1 + v) * MAAT.Fock.Tail.p X j + (1 + 1 / v) * MAAT.Fock.Tail.q X j
+MAAT.Fock.Tail.scaled_rest (X : MAAT.Four) (v : ℝ) :
+  MAAT.wedgeSq (MAAT.Fock.Tail.rest X v) = MAAT.Fock.Tail.q X 2 + v ^ 2 * MAAT.Fock.Tail.q X 3
+MAAT.Fock.Tail.rest_bound (X : MAAT.Four) {v : ℝ} (hv : 0 ≤ v) :
+  5 * (MAAT.Fock.Tail.q X 2 + v * MAAT.Fock.Tail.q X 3) ≤ 9 * (MAAT.Fock.Tail.b X + v * MAAT.Fock.Tail.c X) ^ 2
+MAAT.Fock.Tail.bounds (X : MAAT.Four) :
+  0 ≤ MAAT.Fock.Tail.a X ∧ 0 ≤ MAAT.Fock.Tail.b X ∧ 0 ≤ MAAT.Fock.Tail.c X ∧ 0 ≤ MAAT.Fock.Tail.d X
+MAAT.Fock.Tail.pure7 (X : MAAT.Four) (i j k : Bool) : MAAT.Fock.Tail.Pure (MAAT.Fock.Tail.piece X i j k) 7 i
+MAAT.Fock.Tail.pure8 (X : MAAT.Four) (i j k : Bool) : MAAT.Fock.Tail.Pure (MAAT.Fock.Tail.piece X i j k) 8 j
+MAAT.Fock.Tail.pure9 (X : MAAT.Four) (i j k : Bool) : MAAT.Fock.Tail.Pure (MAAT.Fock.Tail.piece X i j k) 9 k
+MAAT.Fock.Tail.collect_one (F : Bool → Bool → Bool → MAAT.Fock.Space) :
+  MAAT.Fock.Tail.mass 1 (MAAT.Fock.Tail.collect F) ≤
+    MAAT.Fock.en (F true false false) + MAAT.Fock.en (F false true false) + MAAT.Fock.en (F false false true)
+MAAT.Fock.Tail.collect_two (F : Bool → Bool → Bool → MAAT.Fock.Space) :
+  MAAT.Fock.Tail.mass 2 (MAAT.Fock.Tail.collect F) ≤
+    MAAT.Fock.en (F false true true) + MAAT.Fock.en (F true false true) + MAAT.Fock.en (F true true false)
+MAAT.Fock.Tail.collect_three (F : Bool → Bool → Bool → MAAT.Fock.Space) :
+  MAAT.Fock.Tail.mass 3 (MAAT.Fock.Tail.collect F) ≤ MAAT.Fock.en (F true true true)
+MAAT.Fock.Tail.one (X : MAAT.Four) : MAAT.Fock.Tail.m X 1 ≤ 4 * MAAT.Fock.Tail.a X * MAAT.Fock.Tail.b X
+MAAT.Fock.Tail.two (X : MAAT.Four) : MAAT.Fock.Tail.p X 2 ≤ 4 * MAAT.Fock.Tail.a X * MAAT.Fock.Tail.c X
+MAAT.Fock.Tail.three (X : MAAT.Four) : MAAT.Fock.Tail.p X 3 ≤ 4 * MAAT.Fock.Tail.a X * MAAT.Fock.Tail.d X
+MAAT.Fock.Tail.pairs (X : MAAT.Four) : 3 * MAAT.Fock.Tail.q X 2 ≤ 4 * MAAT.Fock.Tail.b X ^ 2
+MAAT.Fock.Tail.joint (X : MAAT.Four) (small : 2 * MAAT.Fock.Tail.H X ≤ MAAT.N X) :
+  MAAT.Fock.Tail.L X - 6 * MAAT.wedgeSq X ≤ MAAT.Fock.Tail.m X 1 ∧
+    MAAT.Fock.Tail.m X 1 ≤ 4 * (MAAT.N X - MAAT.Fock.Tail.H X) * MAAT.Fock.Tail.H X
+MAAT.Fock.Tail.cloud (X : MAAT.Four) :
+  MAAT.wedgeSq X ≤ 4 * MAAT.N X * MAAT.Fock.Tail.H X - 2 / 5 * MAAT.Fock.Tail.H X ^ 2
+MAAT.Fock.Tail.joint_rejected {X : MAAT.Four} (hn : MAAT.N X = 1) (hh : MAAT.Fock.Tail.H X = 0.126)
+  (hw : MAAT.wedgeSq X = 0.71) (hl : MAAT.Fock.Tail.L X = 7 * 0.709) : False
+MAAT.Fock.Tail.spectrum_rejected {X : MAAT.Four} (hn : MAAT.N X = 1) (hh : MAAT.Fock.Tail.H X = 0.126) :
+  MAAT.wedgeSq X ≤ 0.4976496 ∧ MAAT.wedgeSq X < 0.71
+MAAT.Fock.Tail.correction {b c u v : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) (pairs : 3 * u ≤ 4 * b ^ 2)
+  (test : ∀ (t : ℝ), 0 ≤ t → 5 * (u + t * v) ≤ 9 * (b + t * c) ^ 2) :
+  2 * u + 3 / 2 * v ≤ 2.8 * b ^ 2 + 7.2 * b * c + 3.2 * c ^ 2
+MAAT.Fock.Tail.strengthened (X : MAAT.Four) :
+  MAAT.wedgeSq X ≤ 4 * MAAT.N X * MAAT.Fock.Tail.H X - 6 / 5 * MAAT.Fock.Tail.H X ^ 2
+MAAT.Fock.Tail.new_test {X : MAAT.Four} (hn : MAAT.N X = 1) (hw : MAAT.wedgeSq X = 0.71) : 0.188 < MAAT.Fock.Tail.H X
+MAAT.Cone.last_three {X : MAAT.Four} {g : MAAT.Rotation} (hg : g * Matrix.transpose g = 1) {t : MAAT.Axis → ℝ}
+  (he : MAAT.TM (MAAT.changeAxes g X) = Matrix.diagonal t) :
+  MAAT.wedgeSq X ≤ 4 * MAAT.N X * (t 7 + t 8 + t 9) - 6 / 5 * (t 7 + t 8 + t 9) ^ 2
+MAAT.Cone.further_impossible {X : MAAT.Four} {g : MAAT.Rotation} (hg : g * Matrix.transpose g = 1)
+  (he : MAAT.TM (MAAT.changeAxes g X) = Matrix.diagonal MAAT.Cone.Further.occ) (hn : MAAT.N X = MAAT.Cone.Further.n)
+  (hw : MAAT.wedgeSq X = MAAT.Cone.Further.W₁) : False
+MAAT.Fock.Tail.joint_residual {b c u v : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) (pairs : 3 * u ≤ 4 * b ^ 2)
+  (test : ∀ (t : ℝ), 0 ≤ t → 5 * (u + t * v) ≤ 9 * (b + t * c) ^ 2) :
+  84 / 5 * u + 72 / 5 * v ≤ 24 * (b + c) * (b + 2 * c)
+MAAT.Fock.Tail.joint_all (X : MAAT.Four) : 13 * MAAT.wedgeSq X - MAAT.Fock.Tail.L X ≤ 24 * MAAT.N X * MAAT.Fock.Tail.H X
+MAAT.Fock.Tail.fourth_axis (X : MAAT.Four) :
+  7 * MAAT.wedgeSq X ≤ 24 * MAAT.N X * MAAT.Fock.Tail.H X + 6 * MAAT.T X 6 6 * (MAAT.N X - MAAT.T X 6 6)
+MAAT.Cone.eleven_0 (n a b c d e f g h i j R W : ℝ) (ht : a + b + c + d + e + f + g + h + i + j = 4 * n) (u : a ≤ n)
+  (ab : b ≤ a) (bc : c ≤ b) (cd : d ≤ c) (de : e ≤ d) (ef : f ≤ e) (fg : g ≤ f) (gh : h ≤ g) (hi : i ≤ h) (ij : j ≤ i)
+  (lo : 0 ≤ j) (s : a + b + c ≤ 2 * n + R) (v : a + b + c + d + e ≤ 3 * n + R) (low : 0 * n ≤ R) (high : R ≤ 0.22 * n)
+  (cap : W ≤ 6 * a * (n - a) + (n - a) ^ 2)
+  (tail6 : 2 * W ≤ 6 * (g * (n - g) + h * (n - h) + i * (n - i) + j * (n - j)))
+  (dim9 :
+    2 * W ≤
+      4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2) +
+        (4 * n + 6 * a - 8 * j) * j)
+  (cl075 :
+    4 * (1 + 0.75) * W ≤
+      (7 - 0.75) *
+        (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2) -
+          4 * (1 - 0.75 ^ 2) * R * (n - R)))
+  (last3 : W ≤ 4 * n * (h + i + j) - 6 / 5 * (h + i + j) ^ 2) :
+  1.962 * n ^ 2 ≤ 2 * (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2)) - W
+MAAT.Cone.eleven_1 (n a b c d e f g h i j R W : ℝ) (ht : a + b + c + d + e + f + g + h + i + j = 4 * n) (u : a ≤ n)
+  (ab : b ≤ a) (bc : c ≤ b) (cd : d ≤ c) (de : e ≤ d) (ef : f ≤ e) (fg : g ≤ f) (gh : h ≤ g) (hi : i ≤ h) (ij : j ≤ i)
+  (lo : 0 ≤ j) (s : a + b + c ≤ 2 * n + R) (v : a + b + c + d + e ≤ 3 * n + R) (low : 0.22 * n ≤ R)
+  (high : R ≤ 0.26 * n) (cap : W ≤ 6 * a * (n - a) + (n - a) ^ 2)
+  (tail6 : 2 * W ≤ 6 * (g * (n - g) + h * (n - h) + i * (n - i) + j * (n - j)))
+  (cl05 :
+    4 * (1 + 0.5) * W ≤
+      (7 - 0.5) *
+        (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2) -
+          4 * (1 - 0.5 ^ 2) * R * (n - R)))
+  (last3 : W ≤ 4 * n * (h + i + j) - 6 / 5 * (h + i + j) ^ 2) :
+  1.962 * n ^ 2 ≤ 2 * (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2)) - W
+MAAT.Cone.eleven_2 (n a b c d e f g h i j R W : ℝ) (ht : a + b + c + d + e + f + g + h + i + j = 4 * n) (u : a ≤ n)
+  (ab : b ≤ a) (bc : c ≤ b) (cd : d ≤ c) (de : e ≤ d) (ef : f ≤ e) (fg : g ≤ f) (gh : h ≤ g) (hi : i ≤ h) (ij : j ≤ i)
+  (lo : 0 ≤ j) (s : a + b + c ≤ 2 * n + R) (v : a + b + c + d + e ≤ 3 * n + R) (low : 0.26 * n ≤ R) (high : R ≤ 0.3 * n)
+  (cap : W ≤ 6 * a * (n - a) + (n - a) ^ 2)
+  (tail6 : 2 * W ≤ 6 * (g * (n - g) + h * (n - h) + i * (n - i) + j * (n - j)))
+  (cl045 :
+    4 * (1 + 0.45) * W ≤
+      (7 - 0.45) *
+        (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2) -
+          4 * (1 - 0.45 ^ 2) * R * (n - R)))
+  (last3 : W ≤ 4 * n * (h + i + j) - 6 / 5 * (h + i + j) ^ 2) :
+  1.962 * n ^ 2 ≤ 2 * (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2)) - W
+MAAT.Cone.eleven_3 (n a b c d e f g h i j R W : ℝ) (ht : a + b + c + d + e + f + g + h + i + j = 4 * n) (u : a ≤ n)
+  (ab : b ≤ a) (bc : c ≤ b) (cd : d ≤ c) (de : e ≤ d) (ef : f ≤ e) (fg : g ≤ f) (gh : h ≤ g) (hi : i ≤ h) (ij : j ≤ i)
+  (lo : 0 ≤ j) (s : a + b + c ≤ 2 * n + R) (v : a + b + c + d + e ≤ 3 * n + R) (low : 0.3 * n ≤ R) (high : R ≤ 0.44 * n)
+  (cap : W ≤ 6 * a * (n - a) + (n - a) ^ 2)
+  (dim9 :
+    2 * W ≤
+      4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2) +
+        (4 * n + 6 * a - 8 * j) * j)
+  (cl025 :
+    4 * (1 + 0.25) * W ≤
+      (7 - 0.25) *
+        (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2) -
+          4 * (1 - 0.25 ^ 2) * R * (n - R)))
+  (cl045 :
+    4 * (1 + 0.45) * W ≤
+      (7 - 0.45) *
+        (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2) -
+          4 * (1 - 0.45 ^ 2) * R * (n - R)))
+  (last3 : W ≤ 4 * n * (h + i + j) - 6 / 5 * (h + i + j) ^ 2) :
+  1.962 * n ^ 2 ≤ 2 * (4 * n ^ 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2)) - W
+MAAT.Cone.eleven_axes {X : MAAT.Four} (h : MAAT.Nearest 1 X (MAAT.X₀ 1)) :
+  ∃ t w,
+    MAAT.Cone.AxisData (MAAT.N X) (X MAAT.first ^ 2) (MAAT.D X) (MAAT.wedgeSq X) t ∧
+      MAAT.Cone.AxisProfile (MAAT.N X) (MAAT.wedgeSq X) t w ∧
+        2 * MAAT.wedgeSq X ≤ MAAT.D X + (4 * MAAT.N X + 6 * t 0 - 8 * t 9) * t 9 ∧
+          MAAT.wedgeSq X ≤ 4 * MAAT.N X * (t 7 + t 8 + t 9) - 6 / 5 * (t 7 + t 8 + t 9) ^ 2
+MAAT.Cone.eleven_floor {n p r z D W : ℝ} (h : MAAT.Cone.NinthData n p r z D W)
+  (bounds :
+    ∃ t w,
+      MAAT.Cone.AxisData n (r ^ 2) D W t ∧
+        MAAT.Cone.AxisProfile n W t w ∧
+          2 * W ≤ D + (4 * n + 6 * t 0 - 8 * t 9) * t 9 ∧ W ≤ 4 * n * (t 7 + t 8 + t 9) - 6 / 5 * (t 7 + t 8 + t 9) ^ 2)
+  (cloud : ∀ (t : ℝ), -1 ≤ t → t ≤ 1 → 4 * (1 + t) * W ≤ (7 - t) * (D - 4 * (1 - t ^ 2) * r ^ 2 * (n - r ^ 2)))
+  (hr : r ^ 2 ≤ 0.44 * n) : 1.962 * n ^ 2 ≤ p
+MAAT.Cone.eleven_nearest {X x : MAAT.Four} (hx : MAAT.Nearest 1 X x) :
+  MAAT.Heavy.dot X x ^ 2 ≤ 0.44 * MAAT.N X → 1.962 * MAAT.N X ^ 2 ≤ MAAT.P X
+MAAT.Benchmark.Eleven.radius {n p r L : ℝ} (h : MAAT.Benchmark.Eleven.Envelope n L)
+  (sp : r ^ 2 ≤ 0.44 * n → 1.962 * n ^ 2 ≤ p) (hf : 8 * r ^ 2 * (n - r ^ 2) ≤ p)
+  (he : 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p ≤ MAAT.Benchmark.b ^ 2 * L) : 0.49 < r ^ 2 ∧ 0.56 * n ≤ r ^ 2
+MAAT.Benchmark.Eleven.positive {n p c r d k L : ℝ} (hp : 0 < p) (s : MAAT.Cone.Six n p c r d)
+  (sp : r ^ 2 ≤ 0.44 * n → 1.962 * n ^ 2 ≤ p) (cube : |c| ≤ 3 * r * d ^ 2 + 3.85 * d ^ 3)
+  (h : MAAT.Benchmark.Eleven.Envelope n L) (hL : 0 < L) (hk : 1 ≤ 4 * k * L) :
+  0 < 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + k * c ^ 2
+MAAT.Benchmark.Eleven.upper_positive (X : MAAT.Four) (hx : ¬MAAT.Orbit 1 X) : 0 < MAAT.Benchmark.W 1.16 X
+MAAT.Benchmark.Eleven.strict_upper : MAAT.Benchmark.star < 1.16
+MAAT.Benchmark.Eleven.interval :
+  0.76453729957994237228 < MAAT.Benchmark.Ray.critical ∧
+    MAAT.Benchmark.Ray.critical ≤ MAAT.Benchmark.star ∧ MAAT.Benchmark.star < 1.16
+MAAT.Benchmark.Eleven.two_field {k : ℝ} (hk : 1.16 ≤ k) :
+  MAAT.Heavy.ExactPair 1 (MAAT.Heavy.energy 1 8355109347883612e-17 0.14786264428575807 3 6 3 k)
+MAAT.Benchmark.Eleven.constant {k : ℝ} (hk : 3517e-5 ≤ k) :
+  MAAT.ExactGround 1 (MAAT.Vhat 1 8355109347883612e-17 0.14786264428575807 3 k)
+MAAT.Cone.Retuned.axes :
+  MAAT.Cone.AxisData MAAT.Cone.Further.n (MAAT.Cone.Further.r ^ 2) MAAT.Cone.Further.D₁ MAAT.Cone.Further.W₁
+      MAAT.Cone.Retuned.occ ∧
+    MAAT.Cone.AxisProfile MAAT.Cone.Further.n MAAT.Cone.Further.W₁ MAAT.Cone.Retuned.occ MAAT.Cone.Retuned.mass ∧
+      (∀ (i : MAAT.Axis),
+          2 * (MAAT.Cone.Further.W₁ - MAAT.Cone.Retuned.mass i) ≤
+            MAAT.Cone.Further.D₁ - (8 * MAAT.Cone.Further.n - 6 * MAAT.Cone.Retuned.occ 0) * MAAT.Cone.Retuned.occ i +
+              4 * MAAT.Cone.Retuned.occ i ^ 2) ∧
+        ∀ (i : MAAT.Axis),
+          8 * (MAAT.Cone.Further.W₁ - MAAT.Cone.Retuned.mass i) ≤
+            4 * (MAAT.Cone.Further.D₁ - MAAT.Cone.Retuned.occ i * (MAAT.Cone.Further.n - MAAT.Cone.Retuned.occ i))
+MAAT.Cone.Retuned.triple (u : ℝ) :
+  have a :=
+    2 * MAAT.Cone.Further.n -
+        (1 - u ^ 4) * (MAAT.Cone.Retuned.occ 0 + MAAT.Cone.Retuned.occ 1 + MAAT.Cone.Retuned.occ 2) +
+      (1 - 3 * u ^ 4 + 2 * u ^ 6) * MAAT.Cone.Further.r ^ 2;
+  0 ≤ a ∧ 20 * u ^ 6 * MAAT.Cone.Further.W₁ ≤ 9 * a ^ 2
+MAAT.Cone.Retuned.gaps (i : Fin 9) :
+  MAAT.Cone.gapTest (MAAT.Cone.Further.r ^ 2) MAAT.Cone.Further.z MAAT.Cone.Further.s0 MAAT.Cone.Further.s1
+    (MAAT.Cone.Further.q - MAAT.Cone.Further.s0 - MAAT.Cone.Further.s1) (MAAT.Cone.Retuned.occ i.succ)
+    (MAAT.Cone.Retuned.occ i.castSucc)
+MAAT.Cone.Retuned.passes :
+  MAAT.Cone.Retuned.H = 0.193 * MAAT.Cone.Further.n ∧
+    MAAT.Cone.Retuned.L = 4.61 * MAAT.Cone.Further.n ^ 2 ∧
+      2 * MAAT.Cone.Retuned.H ≤ MAAT.Cone.Further.n ∧
+        MAAT.Cone.Retuned.L - 6 * MAAT.Cone.Further.W₁ ≤
+            4 * (MAAT.Cone.Further.n - MAAT.Cone.Retuned.H) * MAAT.Cone.Retuned.H ∧
+          MAAT.Cone.Further.W₁ ≤ 4 * MAAT.Cone.Further.n * MAAT.Cone.Retuned.H - 2 / 5 * MAAT.Cone.Retuned.H ^ 2 ∧
+            MAAT.Cone.Further.W₁ ≤ 4 * MAAT.Cone.Further.n * MAAT.Cone.Retuned.H - 6 / 5 * MAAT.Cone.Retuned.H ^ 2 ∧
+              13 * MAAT.Cone.Further.W₁ - MAAT.Cone.Retuned.L ≤ 24 * MAAT.Cone.Further.n * MAAT.Cone.Retuned.H ∧
+                7 * MAAT.Cone.Further.W₁ ≤
+                  24 * MAAT.Cone.Further.n * MAAT.Cone.Retuned.H +
+                    6 * MAAT.Cone.Retuned.occ 6 * (MAAT.Cone.Further.n - MAAT.Cone.Retuned.occ 6)
+MAAT.Cone.Retuned.obstruction :
+  have d := √MAAT.Cone.Further.q;
+  MAAT.Cone.Seven MAAT.Cone.Further.n MAAT.Cone.Further.p MAAT.Cone.Further.c MAAT.Cone.Further.r d
+      MAAT.Cone.Further.z ∧
+    MAAT.Cone.eighthBound MAAT.Cone.Further.n MAAT.Cone.Further.p MAAT.Cone.Further.r ∧
+      MAAT.Cone.NinthData MAAT.Cone.Further.n MAAT.Cone.Further.p MAAT.Cone.Further.r MAAT.Cone.Further.z
+          MAAT.Cone.Further.D₁ MAAT.Cone.Further.W₁ ∧
+        MAAT.Cone.AxisData MAAT.Cone.Further.n (MAAT.Cone.Further.r ^ 2) MAAT.Cone.Further.D₁ MAAT.Cone.Further.W₁
+            MAAT.Cone.Retuned.occ ∧
+          MAAT.Cone.AxisProfile MAAT.Cone.Further.n MAAT.Cone.Further.W₁ MAAT.Cone.Retuned.occ MAAT.Cone.Retuned.mass ∧
+            1.962 * MAAT.Cone.Further.n ^ 2 ≤ MAAT.Cone.Further.p ∧
+              (∀ (t : ℝ), 0 < MAAT.Cone.Further.Wt t ∧ 4 * MAAT.Cone.Further.Wt t < 3 * MAAT.Cone.Further.Dt t) ∧
+                (∀ (t : ℝ),
+                    -1 ≤ t →
+                      t ≤ 1 →
+                        MAAT.Cone.testScale MAAT.Cone.Further.D₁ (MAAT.Cone.Further.r ^ 2 * MAAT.Cone.Further.q)
+                          MAAT.Cone.Further.W₁ t) ∧
+                  (∀ (u : ℝ),
+                      have a :=
+                        2 * MAAT.Cone.Further.n -
+                            (1 - u ^ 4) *
+                              (MAAT.Cone.Retuned.occ 0 + MAAT.Cone.Retuned.occ 1 + MAAT.Cone.Retuned.occ 2) +
+                          (1 - 3 * u ^ 4 + 2 * u ^ 6) * MAAT.Cone.Further.r ^ 2;
+                      0 ≤ a ∧ 20 * u ^ 6 * MAAT.Cone.Further.W₁ ≤ 9 * a ^ 2) ∧
+                    MAAT.Cone.Further.W₁ ≤
+                        4 * MAAT.Cone.Further.n * MAAT.Cone.Retuned.H - 6 / 5 * MAAT.Cone.Retuned.H ^ 2 ∧
+                      13 * MAAT.Cone.Further.W₁ - MAAT.Cone.Retuned.L ≤ 24 * MAAT.Cone.Further.n * MAAT.Cone.Retuned.H ∧
+                        3 * (MAAT.Cone.Further.n - 1) ^ 2 + MAAT.Benchmark.a * MAAT.Cone.Further.p +
+                              MAAT.Benchmark.b * MAAT.Cone.Further.c +
+                            3e-2 * MAAT.Cone.Further.c ^ 2 <
+                          -205e-5
+MAAT.Fock.Tail.budget {a b c d n : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d) (ht : n = a + b + c + d)
+  (hh : b + 2 * c + 3 * d = 0.193 * n) (hb : 875e-4 * n ≤ b) :
+  0.65 * (4 * a * b) + 1.52 * (4 * a * c) + 2.7 * (4 * a * d) + (1 + 25 / 13 - 1.5) * (4 / 3 * b ^ 2) +
+        1.5 * (9 / 5 * (b + 1.8 * c) ^ 2) +
+      0.35 ^ 2 * n ^ 2 ≤
+    0.699 * n ^ 2
+MAAT.Fock.Tail.retuned_cap {X : MAAT.Four} (hn : 0 < MAAT.N X) (hh : MAAT.Fock.Tail.H X = 0.193 * MAAT.N X)
+  (hl : MAAT.Fock.Tail.L X - 6 * MAAT.wedgeSq X = 0.35 * MAAT.N X ^ 2) : MAAT.wedgeSq X ≤ 0.699 * MAAT.N X ^ 2
+MAAT.Fock.Tail.retuned_impossible {X : MAAT.Four} (hn : MAAT.N X = MAAT.Cone.Further.n)
+  (hh : MAAT.Fock.Tail.H X = MAAT.Cone.Retuned.H) (hl : MAAT.Fock.Tail.L X = MAAT.Cone.Retuned.L)
+  (hw : MAAT.wedgeSq X = MAAT.Cone.Further.W₁) : False
+MAAT.Cone.LastThree.axes :
+  MAAT.Cone.AxisData MAAT.Cone.LastThree.n (MAAT.Cone.LastThree.r ^ 2) MAAT.Cone.LastThree.D₁ MAAT.Cone.LastThree.W₁
+      MAAT.Cone.LastThree.occ ∧
+    MAAT.Cone.AxisProfile MAAT.Cone.LastThree.n MAAT.Cone.LastThree.W₁ MAAT.Cone.LastThree.occ
+        MAAT.Cone.LastThree.mass ∧
+      (∀ (i : MAAT.Axis),
+          2 * (MAAT.Cone.LastThree.W₁ - MAAT.Cone.LastThree.mass i) ≤
+            MAAT.Cone.LastThree.D₁ -
+                (8 * MAAT.Cone.LastThree.n - 6 * MAAT.Cone.LastThree.occ 0) * MAAT.Cone.LastThree.occ i +
+              4 * MAAT.Cone.LastThree.occ i ^ 2) ∧
+        ∀ (i : MAAT.Axis),
+          8 * (MAAT.Cone.LastThree.W₁ - MAAT.Cone.LastThree.mass i) ≤
+            4 *
+              (MAAT.Cone.LastThree.D₁ - MAAT.Cone.LastThree.occ i * (MAAT.Cone.LastThree.n - MAAT.Cone.LastThree.occ i))
+MAAT.Cone.LastThree.polynomials (t : ℝ) :
+  0 < MAAT.Cone.LastThree.Wt t ∧ 4 * MAAT.Cone.LastThree.Wt t < 3 * MAAT.Cone.LastThree.Dt t
+MAAT.Cone.LastThree.cloud (t : ℝ) (lo : -1 ≤ t) (hi : t ≤ 1) :
+  MAAT.Cone.testScale MAAT.Cone.LastThree.D₁ (MAAT.Cone.LastThree.r ^ 2 * MAAT.Cone.LastThree.q) MAAT.Cone.LastThree.W₁
+    t
+MAAT.Cone.LastThree.triple (u : ℝ) :
+  have a :=
+    2 * MAAT.Cone.LastThree.n -
+        (1 - u ^ 4) * (MAAT.Cone.LastThree.occ 0 + MAAT.Cone.LastThree.occ 1 + MAAT.Cone.LastThree.occ 2) +
+      (1 - 3 * u ^ 4 + 2 * u ^ 6) * MAAT.Cone.LastThree.r ^ 2;
+  0 ≤ a ∧ 20 * u ^ 6 * MAAT.Cone.LastThree.W₁ ≤ 9 * a ^ 2
+MAAT.Cone.LastThree.gaps (i : Fin 9) :
+  MAAT.Cone.gapTest (MAAT.Cone.LastThree.r ^ 2) MAAT.Cone.LastThree.z MAAT.Cone.LastThree.s0 MAAT.Cone.LastThree.s1
+    (MAAT.Cone.LastThree.q - MAAT.Cone.LastThree.s0 - MAAT.Cone.LastThree.s1) (MAAT.Cone.LastThree.occ i.succ)
+    (MAAT.Cone.LastThree.occ i.castSucc)
+MAAT.Cone.LastThree.obstruction :
+  have d := √MAAT.Cone.LastThree.q;
+  MAAT.Cone.Seven MAAT.Cone.LastThree.n MAAT.Cone.LastThree.p MAAT.Cone.LastThree.c MAAT.Cone.LastThree.r d
+      MAAT.Cone.LastThree.z ∧
+    MAAT.Cone.eighthBound MAAT.Cone.LastThree.n MAAT.Cone.LastThree.p MAAT.Cone.LastThree.r ∧
+      MAAT.Cone.LastThree.D₁ +
+            4 * MAAT.Cone.LastThree.r ^ 2 * (3 * |MAAT.Cone.LastThree.z| - 2 * MAAT.Cone.LastThree.q) ≤
+          MAAT.Cone.LastThree.p ∧
+        MAAT.Cone.NinthData MAAT.Cone.LastThree.n MAAT.Cone.LastThree.p MAAT.Cone.LastThree.r MAAT.Cone.LastThree.z
+            MAAT.Cone.LastThree.D₁ MAAT.Cone.LastThree.W₁ ∧
+          |MAAT.Cone.LastThree.c| ≤ 3 * MAAT.Cone.LastThree.r * d ^ 2 + 3.85 * d ^ 3 ∧
+            |MAAT.Cone.LastThree.z| ≤ MAAT.Cone.LastThree.q - MAAT.Cone.LastThree.s0 - MAAT.Cone.LastThree.s1 ∧
+              1.962 * MAAT.Cone.LastThree.n ^ 2 ≤ MAAT.Cone.LastThree.p ∧
+                (∀ (t : ℝ),
+                    0 < MAAT.Cone.LastThree.Wt t ∧ 4 * MAAT.Cone.LastThree.Wt t < 3 * MAAT.Cone.LastThree.Dt t) ∧
+                  (∀ (t : ℝ),
+                      -1 ≤ t →
+                        t ≤ 1 →
+                          MAAT.Cone.testScale MAAT.Cone.LastThree.D₁ (MAAT.Cone.LastThree.r ^ 2 * MAAT.Cone.LastThree.q)
+                            MAAT.Cone.LastThree.W₁ t) ∧
+                    (∀ (u : ℝ),
+                        have a :=
+                          2 * MAAT.Cone.LastThree.n -
+                              (1 - u ^ 4) *
+                                (MAAT.Cone.LastThree.occ 0 + MAAT.Cone.LastThree.occ 1 + MAAT.Cone.LastThree.occ 2) +
+                            (1 - 3 * u ^ 4 + 2 * u ^ 6) * MAAT.Cone.LastThree.r ^ 2;
+                        0 ≤ a ∧ 20 * u ^ 6 * MAAT.Cone.LastThree.W₁ ≤ 9 * a ^ 2) ∧
+                      3 * (MAAT.Cone.LastThree.n - 1) ^ 2 + MAAT.Benchmark.a * MAAT.Cone.LastThree.p +
+                            MAAT.Benchmark.b * MAAT.Cone.LastThree.c +
+                          3e-2 * MAAT.Cone.LastThree.c ^ 2 <
+                        -36e-5
+MAAT.Cone.LastThree.passes :
+  MAAT.Cone.LastThree.H = 0.216 * MAAT.Cone.LastThree.n ∧
+    MAAT.Cone.LastThree.L = 4.5835 * MAAT.Cone.LastThree.n ^ 2 ∧
+      2 * MAAT.Cone.LastThree.H ≤ MAAT.Cone.LastThree.n ∧
+        MAAT.Cone.LastThree.L - 6 * MAAT.Cone.LastThree.W₁ ≤
+            4 * (MAAT.Cone.LastThree.n - MAAT.Cone.LastThree.H) * MAAT.Cone.LastThree.H ∧
+          MAAT.Cone.LastThree.W₁ ≤
+              4 * MAAT.Cone.LastThree.n * MAAT.Cone.LastThree.H - 2 / 5 * MAAT.Cone.LastThree.H ^ 2 ∧
+            MAAT.Cone.LastThree.W₁ ≤
+                4 * MAAT.Cone.LastThree.n * MAAT.Cone.LastThree.H - 6 / 5 * MAAT.Cone.LastThree.H ^ 2 ∧
+              13 * MAAT.Cone.LastThree.W₁ - MAAT.Cone.LastThree.L ≤ 24 * MAAT.Cone.LastThree.n * MAAT.Cone.LastThree.H ∧
+                7 * MAAT.Cone.LastThree.W₁ ≤
+                  24 * MAAT.Cone.LastThree.n * MAAT.Cone.LastThree.H +
+                    6 * MAAT.Cone.LastThree.occ 6 * (MAAT.Cone.LastThree.n - MAAT.Cone.LastThree.occ 6)
+MAAT.Cone.LastThree.sectors :
+  have a := 0.831;
+  have b := 0.128;
+  have c := 35e-3;
+  have d := 6e-3;
+  have m₁ := 0.4035;
+  have m₂ := 0.2265;
+  have m₃ := 8e-2;
+  have u := 2e-2;
+  have v := 21e-3;
+  a + b + c + d = 1 ∧
+    MAAT.Cone.LastThree.H = (b + 2 * c + 3 * d) * MAAT.Cone.LastThree.n ∧
+      MAAT.Cone.LastThree.W₁ = (m₁ + m₂ + m₃) * MAAT.Cone.LastThree.n ^ 2 ∧
+        MAAT.Cone.LastThree.L = (7 * m₁ + 6 * m₂ + 5 * m₃) * MAAT.Cone.LastThree.n ^ 2 ∧
+          m₁ ≤ 4 * a * b ∧
+            3 * u ≤ 4 * b ^ 2 ∧
+              (m₂ - 4 * a * c - u) ^ 2 ≤ 16 * a * c * u ∧
+                (m₃ - 4 * a * d - v) ^ 2 ≤ 16 * a * d * v ∧ ∀ (t : ℝ), 5 * (u + t * v) ≤ 9 * (b + t * c) ^ 2
