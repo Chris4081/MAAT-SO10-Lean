@@ -1,0 +1,25 @@
+seed 19310841 k 0.7645372995799424
+Hessian eigenvalues and multiplicities at the Cayley point
+ 0.000000  23
+ 0.155456  27
+ 0.383712  35
+ 0.592536  7
+ 0.759304  96
+ 1.026424  21
+ 27.807416  1
+Gradient norm there 1.2202592906849722e-15
+Largest gradient discrepancy 1.537003718743435e-10
+Family / starts / solver flags / Cayley-like N,P,C / simple-like / other / min W / max ratio (|C|>.05)
+dense 160 1 160 0 0 -1.11e-16 0.76453729957994
+near simple 160 0 0 160 0 -3.94e-16 0
+near Cayley 160 0 160 0 0 -1.39e-16 0.76453729957994
+Kahler 6/8/10 160 0 121 6 33 -2.69e-16 0.76453729957994
+Cayley signs 160 0 156 4 0 -1.67e-16 0.76453729957994
+sparse 160 0 42 118 0 -3.55e-16 0.76453729957994
+support 8/9 160 1 123 37 0 -1.16e-16 0.76453729957994
+simple+Cayley 160 0 107 53 0 -3.05e-16 0.76453729957994
+shifted coordinates 160 0 160 0 0 -1.39e-16 0.76453729957994
+Candidates with W < -1e-9: 0
+Follow-up visits / BFGS runs / flags / other / lower: 35 105 1 99 0
+Other energies 0.046221957675752615 0.046221957675785685
+This finite search cannot decide global optimality or orbit equivalence.

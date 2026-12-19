@@ -8,6 +8,8 @@ See [the branch guide](docs/Symmetry.md) for precise quantifiers and exclusions.
 
 For the fixed benchmark inspect [the proof of constant 1/10](MAATSO10/BenchmarkTenth.lean), [the transfer to κ = 4](MAATSO10/BenchmarkGlobal.lean) and [the equality case](MAATSO10/BenchmarkChecks.lean). A universal comparison with constant 1/10 fails at half the Cayley form. The transfer only uses the comparison for N ≤ 2.
 
+For the [threshold update](docs/KappaStar.md), distinguish reference minimality at the threshold from the exact ground set strictly above it. Check the [unconditional interval](MAATSO10/ThresholdUpper.lean) and [conditional criterion](MAATSO10/CayleySphere.lean) separately. The [spinor argument](docs/CubicMoment.md) still needs a formal bridge to the coordinate space. The quartic inequality on the full sphere is open. The matrix and coordinate checks use SymPy. The searches require NumPy and SciPy.
+
 ## The question for a reviewer of the original paper
 
 Please compare Theorem 1 on page 2 of the [paper](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) with [MAAT.paper_v11](MAATSO10/Paper.lean). Does the formal statement capture both minimization problems and the intended SO(10) action on real four-forms? Please report any mismatch in quantifiers, normalization, symmetry or degree.
@@ -38,4 +40,4 @@ python3 tools/cayley_coordinates.py
 
 The two local builds used the same compiler and Mathlib packages. Independent reproduction and mathematical review of the translation are welcome. The proof does not certify novelty, a particular numerical threshold for K, or the later physical discussion.
 
-The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. All 81 original library modules are unchanged. The root imports now also expose 33 additional modules.
+The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. All 81 original library modules are unchanged. The root imports now also expose 42 additional modules.

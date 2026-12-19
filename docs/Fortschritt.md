@@ -40,7 +40,7 @@ Die [Zuordnung zum PDF](PDF-Lean.md) dokumentiert alternative Beweiswege, Normie
 
 ## Ergebnis der Kontrollen
 
-- Die [ersten 104 von 199 Axiomenabfragen](../logs/axioms.txt) melden jeweils ausschließlich `propext`, `Classical.choice` und `Quot.sound`. Die beiden Hauptfassungen stehen an Position 103 und 104. Die [Definitionen und Satztypen](../logs/statements.txt) erlauben die gesonderte Prüfung, welche Voraussetzungen der jeweilige Satz hat.
+- Die [ersten 104 von 279 Axiomenabfragen](../logs/axioms.txt) melden jeweils ausschließlich `propext`, `Classical.choice` und `Quot.sound`. Die beiden Hauptfassungen stehen an Position 103 und 104. Die [Definitionen und Satztypen](../logs/statements.txt) erlauben die gesonderte Prüfung, welche Voraussetzungen der jeweilige Satz hat.
 - Der Quelltext enthält weder zusätzliche Projektaxiome noch `sorry` oder `admit`. Die numerischen Zertifikate verwenden keine externe Entscheidungsprozedur als Beweisgrundlage. `decide +kernel` rechnet im Lean-Kernel.
 - Die [Hauptkopie](../logs/build.txt) und der [Zweitbuild](../logs/rebuild.txt) wurden mit derselben Lean-Werkzeugkette und denselben Mathlib-Paketen geprüft. Die zweite Kopie startete ohne Projektkompilate. Für Version 1.0.1 wurden alle 81 Projektmodule in der zweiten Kopie neu gebaut. Die 104 Axiomenlisten und die ausgegebenen Satztypen stimmen in beiden Läufen mit denen der Vorgängerversion überein.
 - Alle [23 erzeugten Lean-Dateien einschließlich der Erweiterung](../logs/generated.txt) sind bytegenau reproduzierbar. Die 13 Feldwerte für die Hesse-Matrix und die Interpolation werden in Lean kontrolliert. Für den Cayley-Zeugen wurden die ganzzahligen Summen zusätzlich ohne dünn besetzte Tabellen geprüft.
@@ -50,5 +50,7 @@ Die [Zuordnung zum PDF](PDF-Lean.md) dokumentiert alternative Beweiswege, Normie
 ## Formulierung für eine Forschungsnotiz
 
 > Theorem 1 von „Same Hessian, Different Ground States“ v1.1 wurde in einer expliziten Koordinatendarstellung von \(\Lambda^4\mathbb R^{10}\) in Lean 4 mit Mathlib formalisiert und maschinell geprüft. Der Beweis umfasst die Graduntergrenze, die Übereinstimmung aller Ableitungen bis einschließlich Ordnung drei auf der Bahn und die globale Stabilisierung für hinreichend große \(K\). Die mathematische Übersetzung ist separat dokumentiert. Die physikalischen Folgerungen späterer Abschnitte sind von der Verifikation des Hauptsatzes ausgenommen.
+
+Die spätere Zweifeld-Erweiterung wird getrennt dokumentiert. Siehe [Schwellensatz, verifizierte Teilresultate und offene Cayley-Vermutung](KappaStar.md).
 
 [Zur PDF-Zuordnung](PDF-Lean.md) · [Zum Projekt](../README.md)

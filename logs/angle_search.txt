@@ -1,0 +1,5 @@
+cubic starts 1440 solver flags 54 minimum -8.881784197001252e-16 below -1e-9 0
+Tangent gradient norm, max and count above 1e-6 1.5100835431587085e-07 0
+arc starts 1440 solver flags 166 minimum -7.110925132362465e-15 below -1e-9 0
+Tangent gradient norm, max and count above 1e-6 7.946662921623651e-07 0
+Numerical tests only. A violation would concern a sufficient condition.

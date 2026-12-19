@@ -5,7 +5,9 @@
 
 **Erweiterung mit zwei Vierformen** · [Prüfbericht](docs/Symmetrie.md) · [Neuer Existenzsatz](MAATSO10/HeavyJets.lean) · [Ausschlusssatz](MAATSO10/SymmetryMetric.lean) · [Projektionsidentitäten](MAATSO10/ChannelIdentities.lean)
 
-Dieselben inneren Symmetrien und dieselben ersten drei Ableitungen nach statischer Elimination des schweren Feldes lassen unterschiedliche globale Minimalität zu. Auch das [feste Zahlenbeispiel](docs/Kappa4.md) ist für das statische Potential bewiesen. Bei M = 6 und g = 3 minimiert die Referenz für κ = 1/2 nur lokal, bei κ = 4 global. Die exakten Tests sichern eine tiefere Konkurrenz von κ = 0 bis 0,764532 und die vollständige Minimierermenge ab κ = 3,56. Die [archivierte Version 1.0.1](https://doi.org/10.5281/zenodo.25340168) und ihre Metadaten beziehen sich auf das erste Paper. Die Erweiterung ist unveröffentlicht.
+Dieselben inneren Symmetrien und dieselben ersten drei Ableitungen nach statischer Elimination des schweren Feldes lassen unterschiedliche globale Minimalität zu. Auch das [feste Zahlenbeispiel](docs/Kappa4.md) ist für das statische Potential bewiesen. Bei M = 6 und g = 3 minimiert die Referenz für κ = 1/2 nur lokal, bei κ = 4 global. Die [archivierte Version 1.0.1](https://doi.org/10.5281/zenodo.25340168) und ihre Metadaten beziehen sich auf das erste Paper. Die Erweiterung ist unveröffentlicht.
+
+**Globale Schwelle** · [Herleitung und offenes Problem](docs/KappaStar.md) · [Schwellensatz in Lean](MAATSO10/ThresholdLaw.lean). Bei der Schwelle $\kappa_*$ kommt mindestens ein weiterer Grundzustand hinzu. Lean beweist 0,76453729957994237228 < $\kappa_{\rm C}$ ≤ $\kappa_*$ < 2,625316266159519 und $\kappa_{\rm C}$ < 0,76453729957994237229. $\kappa_{\rm C}$ ist der genaue Wert auf der Cayley-Geraden. Ob er für alle 210 Koordinaten genügt, ist offen.
 
 ## Ursprüngliches Einfeldmodell
 
@@ -19,7 +21,7 @@ Für alle hinreichend großen \(K>0\) hat \(\widehat V_6=V_0+(K/v^2)C^2\) exakt 
 2. [Fortschrittsbericht zu den zehn Arbeitsschritten](docs/Fortschritt.md)
 3. [Entsprechung von PDF, Rechenskripten und Lean](docs/PDF-Lean.md)
 4. [Invariantenzählung](docs/Invariantenzahl.md), [Normalrichtungen](docs/Normalrichtungen.md) und [direkter Beweis der Normabschätzung](docs/Normabschaetzung.md)
-5. [Geprüfte Satztypen](logs/statements.txt), [199 Axiomenabfragen](logs/axioms.txt) und [Zweitbuild](logs/rebuild.txt)
+5. [Geprüfte Satztypen](logs/statements.txt), [279 Axiomenabfragen](logs/axioms.txt) und [Zweitbuild](logs/rebuild.txt)
 6. [Reichweite und offene Nebenfragen](docs/Offene-Lemmata.md)
 
 Im Hauptsatz gibt es keine offenen Beweislücken. Das Projekt verwendet keine zusätzlichen Axiome und keine Beweisplatzhalter. Die Zuordnung zwischen mathematischem Text und formaler Aussage bleibt der fachlichen Prüfung zugänglich. Die nachfolgenden physikalischen Abschnitte des Papers liegen außerhalb des Hauptsatzes.
@@ -57,7 +59,7 @@ import MAATSO10
 #print axioms MAAT.paper_v11
 ```
 
-Die Bibliothek hat 114 Fachmodule unter `MAATSO10/`. `MAATSO10.lean` importiert sie transitiv. `tools/check.sh` prüft die Quelltexte auf Platzhalter, baut die Bibliothek und kontrolliert die Abhängigkeiten der in `tools/Audit.lean` aufgelisteten Sätze. Voraussetzungen im **Typ** eines Satzes erkennt eine Axiomenliste allein nicht. Deshalb gibt `tools/Statements.lean` zusätzlich die Definitionen, den vollständigen Zieltyp und den Beweisterm des kompakten Hauptsatzes aus.
+Die Bibliothek hat 123 Fachmodule unter `MAATSO10/`. `MAATSO10.lean` importiert sie transitiv. `tools/check.sh` prüft die Quelltexte auf Platzhalter, baut die Bibliothek und kontrolliert die Abhängigkeiten der in `tools/Audit.lean` aufgelisteten Sätze. Voraussetzungen im **Typ** eines Satzes erkennt eine Axiomenliste allein nicht. Deshalb gibt `tools/Statements.lean` zusätzlich die Definitionen, den vollständigen Zieltyp und den Beweisterm des kompakten Hauptsatzes aus.
 
 ## Rechenzertifikate
 

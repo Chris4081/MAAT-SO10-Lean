@@ -473,3 +473,263 @@ MAAT.Benchmark.local_but_not_global :
   (∀ᶠ (z : MAAT.Heavy.Fields) in nhds (MAAT.X₀ 1, 0),
       MAAT.Benchmark.E (1 / 2) (MAAT.X₀ 1, 0) ≤ MAAT.Benchmark.E (1 / 2) z) ∧
     ¬MAAT.Heavy.Minimum (MAAT.Benchmark.E (1 / 2)) (MAAT.X₀ 1, 0)
+def MAAT.Benchmark.bare : MAAT.Four → ℝ :=
+MAAT.V 1 MAAT.Benchmark.a MAAT.Benchmark.b 3
+def MAAT.Benchmark.slope : MAAT.Four → ℝ :=
+fun X => 9 * MAAT.C X ^ 2 + 8 * MAAT.N X * MAAT.Benchmark.bare X
+def MAAT.Benchmark.need : MAAT.Four → ℝ :=
+fun X => -288 * MAAT.Benchmark.bare X / MAAT.Benchmark.slope X
+def MAAT.Benchmark.zone : Set MAAT.Four :=
+closure {X | MAAT.Benchmark.bare X < 0}
+def MAAT.Benchmark.star : ℝ :=
+sSup (MAAT.Benchmark.need '' MAAT.Benchmark.zone)
+def MAAT.Benchmark.Ray.X : ℝ → MAAT.Four :=
+fun t => -t • MAAT.phi
+def MAAT.Benchmark.Ray.A : ℝ :=
+588 * (1 + MAAT.Benchmark.a)
+def MAAT.Benchmark.Ray.B : ℝ :=
+168 * MAAT.Benchmark.b
+def MAAT.Benchmark.Ray.v : ℝ → ℝ :=
+fun t => MAAT.Benchmark.Ray.A * t ^ 4 - MAAT.Benchmark.Ray.B * t ^ 3 - 84 * t ^ 2 + 3
+def MAAT.Benchmark.Ray.d : ℝ → ℝ :=
+fun t => (254016 + 112 * MAAT.Benchmark.Ray.A) * t ^ 6 - 112 * MAAT.Benchmark.Ray.B * t ^ 5 - 9408 * t ^ 4 + 336 * t ^ 2
+def MAAT.Benchmark.Ray.q : ℝ → ℝ :=
+fun t => -288 * MAAT.Benchmark.Ray.v t / MAAT.Benchmark.Ray.d t
+def MAAT.Benchmark.Ray.dv : ℝ → ℝ :=
+fun t => 4 * MAAT.Benchmark.Ray.A * t ^ 2 - 3 * MAAT.Benchmark.Ray.B * t - 168
+def MAAT.Benchmark.Ray.dd : ℝ → ℝ :=
+fun t => 6 * (254016 + 112 * MAAT.Benchmark.Ray.A) * t ^ 4 - 560 * MAAT.Benchmark.Ray.B * t ^ 3 - 37632 * t ^ 2 + 672
+def MAAT.Benchmark.Ray.eqn : ℝ → ℝ :=
+fun t => MAAT.Benchmark.Ray.dv t * MAAT.Benchmark.Ray.d t - MAAT.Benchmark.Ray.v t * MAAT.Benchmark.Ray.dd t
+def MAAT.Benchmark.Ray.left : ℝ :=
+0.25808139045131233211842875
+def MAAT.Benchmark.Ray.right : ℝ :=
+0.25808139045131233211842876
+def MAAT.Benchmark.Ray.Root : ℝ → Prop :=
+fun t => t ∈ Set.Icc MAAT.Benchmark.Ray.left MAAT.Benchmark.Ray.right ∧ MAAT.Benchmark.Ray.eqn t = 0
+def MAAT.Benchmark.Ray.root : ℝ :=
+Classical.choose MAAT.Benchmark.Ray.exists_root
+def MAAT.Benchmark.Ray.critical : ℝ :=
+MAAT.Benchmark.Ray.q MAAT.Benchmark.Ray.root
+def MAAT.Benchmark.Ray.lo : ℝ :=
+0.76453729957994237228
+def MAAT.Benchmark.Ray.hi : ℝ :=
+0.76453729957994237229
+def MAAT.Benchmark.Relax.center : ℝ :=
+(6 + 2 * MAAT.Benchmark.b ^ 2 / 9) / (6 + 7 * MAAT.Benchmark.a / 4)
+def MAAT.Benchmark.Relax.top : ℝ :=
+8 * MAAT.Benchmark.b ^ 2 / (3 - (3 + 7 * MAAT.Benchmark.a / 8) * MAAT.Benchmark.Relax.center ^ 2)
+def MAAT.Benchmark.Ray.Angular : MAAT.Four → Prop :=
+fun x =>
+  ∃ t s,
+    0 ≤ t ∧ 0 ≤ s ∧ s ≤ 1 ∧ MAAT.N x = 14 * t ^ 2 ∧ |MAAT.C x| = 168 * t ^ 3 * s ∧ 588 * t ^ 4 * s * (2 - s) ≤ MAAT.P x
+def MAAT.Benchmark.Ray.Shape : MAAT.Four → Prop :=
+fun y => |MAAT.C y| ≤ 168 ∧ 7 * |MAAT.C y| - MAAT.C y ^ 2 / 48 ≤ MAAT.P y
+structure MAAT.Benchmark.Moment.Data (c : ℝ) : Type
+number of parameters: 1
+fields:
+  MAAT.Benchmark.Moment.Data.l : ℝ
+  MAAT.Benchmark.Moment.Data.x : Fin 15 → ℝ
+  MAAT.Benchmark.Moment.Data.w : Fin 15 → ℝ
+  MAAT.Benchmark.Moment.Data.largest : ∀ (i : Fin 15), self.x i ≤ self.l
+  MAAT.Benchmark.Moment.Data.lower : ∀ (i : Fin 15), 0 ≤ self.w i
+  MAAT.Benchmark.Moment.Data.upper : ∀ (i : Fin 15), self.w i ≤ 1
+  MAAT.Benchmark.Moment.Data.rank : ∑ i, self.w i = 7
+  MAAT.Benchmark.Moment.Data.orthogonal : ∑ i, self.w i * self.x i = -self.l
+  MAAT.Benchmark.Moment.Data.second : self.l ^ 2 + ∑ i, self.x i ^ 2 = 224
+  MAAT.Benchmark.Moment.Data.third : self.l ^ 3 + ∑ i, self.x i ^ 3 = 16 * c
+constructor:
+  MAAT.Benchmark.Moment.Data.mk {c : ℝ} (l : ℝ) (x w : Fin 15 → ℝ) (largest : ∀ (i : Fin 15), x i ≤ l)
+    (lower : ∀ (i : Fin 15), 0 ≤ w i) (upper : ∀ (i : Fin 15), w i ≤ 1) (rank : ∑ i, w i = 7)
+    (orthogonal : ∑ i, w i * x i = -l) (second : l ^ 2 + ∑ i, x i ^ 2 = 224) (third : l ^ 3 + ∑ i, x i ^ 3 = 16 * c) :
+    MAAT.Benchmark.Moment.Data c
+def MAAT.Benchmark.Ray.Family : MAAT.Four → Prop :=
+fun x =>
+  ∃ s d z,
+    MAAT.N x = 2 * (s ^ 2 + d ^ 2 + 6 * z ^ 2) ∧
+      MAAT.C x = 24 * z ^ 2 * (3 * s + 4 * z) ∧ MAAT.P x = 3 * MAAT.N x ^ 2 - 48 * d ^ 2 * (s ^ 2 - 2 * z ^ 2)
+MAAT.Benchmark.budget (k : ℝ) (X : MAAT.Four) (hk : 0 ≤ k) :
+  8 * (36 + k * MAAT.N X) * MAAT.Benchmark.W k X = 288 * MAAT.Benchmark.bare X + k * MAAT.Benchmark.slope X
+MAAT.Benchmark.attainment_Y (k : ℝ) (hk : 0 ≤ k) (X : MAAT.Four) :
+  MAAT.Benchmark.E k (X, MAAT.Heavy.best 6 3 k X) = MAAT.Benchmark.W k X
+MAAT.Benchmark.zone_props {X : MAAT.Four} (h : X ∈ MAAT.Benchmark.zone) : MAAT.Benchmark.bare X ≤ 0 ∧ ¬MAAT.Orbit 1 X
+MAAT.Benchmark.compact_zone : IsCompact MAAT.Benchmark.zone
+MAAT.Benchmark.slope_pos {X : MAAT.Four} (h : X ∈ MAAT.Benchmark.zone) : 0 < MAAT.Benchmark.slope X
+MAAT.Benchmark.sign_rule {X : MAAT.Four} (h : X ∈ MAAT.Benchmark.zone) {k : ℝ} (hk : 0 ≤ k) :
+  (MAAT.Benchmark.W k X < 0 ↔ k < MAAT.Benchmark.need X) ∧
+    (MAAT.Benchmark.W k X = 0 ↔ k = MAAT.Benchmark.need X) ∧ (0 < MAAT.Benchmark.W k X ↔ MAAT.Benchmark.need X < k)
+MAAT.Benchmark.outside_pos {X : MAAT.Four} (ho : ¬MAAT.Orbit 1 X) (h : X ∉ MAAT.Benchmark.zone) {k : ℝ} (hk : 0 < k) :
+  0 < MAAT.Benchmark.W k X
+MAAT.Benchmark.probe_zone : MAAT.Benchmark.probe ∈ MAAT.Benchmark.zone
+MAAT.Benchmark.maximum_on {S : Set MAAT.Four} (hc : IsCompact S) (hs : S.Nonempty) {f : MAAT.Four → ℝ}
+  (h : ContinuousOn f S) : ∃ X ∈ S, f X = sSup (f '' S) ∧ ∀ Y ∈ S, f Y ≤ sSup (f '' S)
+MAAT.Benchmark.star_max :
+  ∃ X ∈ MAAT.Benchmark.zone,
+    MAAT.Benchmark.need X = MAAT.Benchmark.star ∧ ∀ Y ∈ MAAT.Benchmark.zone, MAAT.Benchmark.need Y ≤ MAAT.Benchmark.star
+MAAT.Benchmark.star_bounds : 0.764532 < MAAT.Benchmark.star ∧ MAAT.Benchmark.star < 3.56
+MAAT.Benchmark.star_pos : 0 < MAAT.Benchmark.star
+MAAT.Benchmark.upper_side {k : ℝ} (hk : MAAT.Benchmark.star < k) : MAAT.Heavy.ExactPair 1 (MAAT.Benchmark.E k)
+MAAT.Benchmark.lower_side {k : ℝ} (hk : 0 ≤ k) (ht : k < MAAT.Benchmark.star) :
+  ∃ z, MAAT.Benchmark.E k z < MAAT.Benchmark.E k (MAAT.X₀ 1, 0)
+MAAT.Benchmark.star_nonneg (X : MAAT.Four) : 0 ≤ MAAT.Benchmark.W MAAT.Benchmark.star X
+MAAT.Benchmark.star_transition :
+  MAAT.Heavy.Minimum (MAAT.Benchmark.E MAAT.Benchmark.star) (MAAT.X₀ 1, 0) ∧
+    ∃ X Y,
+      ¬MAAT.Orbit 1 X ∧
+        MAAT.Benchmark.E MAAT.Benchmark.star (X, Y) = 0 ∧
+          MAAT.Heavy.Minimum (MAAT.Benchmark.E MAAT.Benchmark.star) (X, Y)
+MAAT.Benchmark.exact_threshold {k : ℝ} (hk : 0 ≤ k) :
+  MAAT.Heavy.ExactPair 1 (MAAT.Benchmark.E k) ↔ MAAT.Benchmark.star < k
+MAAT.Benchmark.reference_threshold {k : ℝ} (hk : 0 ≤ k) :
+  MAAT.Heavy.Minimum (MAAT.Benchmark.E k) (MAAT.X₀ 1, 0) ↔ MAAT.Benchmark.star ≤ k
+MAAT.Benchmark.reduced_threshold {k : ℝ} (hk : 0 ≤ k) :
+  (∀ (X : MAAT.Four), 0 ≤ MAAT.Benchmark.W k X) ↔ MAAT.Benchmark.star ≤ k
+MAAT.Benchmark.Ray.data (t : ℝ) :
+  MAAT.N (MAAT.Benchmark.Ray.X t) = 14 * t ^ 2 ∧
+    MAAT.P (MAAT.Benchmark.Ray.X t) = 588 * t ^ 4 ∧ MAAT.C (MAAT.Benchmark.Ray.X t) = -168 * t ^ 3
+MAAT.Benchmark.Ray.restrict_bare (t : ℝ) : MAAT.Benchmark.bare (MAAT.Benchmark.Ray.X t) = MAAT.Benchmark.Ray.v t
+MAAT.Benchmark.Ray.restrict_slope (t : ℝ) : MAAT.Benchmark.slope (MAAT.Benchmark.Ray.X t) = MAAT.Benchmark.Ray.d t
+MAAT.Benchmark.Ray.restrict_need (t : ℝ) : MAAT.Benchmark.need (MAAT.Benchmark.Ray.X t) = MAAT.Benchmark.Ray.q t
+MAAT.Benchmark.Ray.exists_root : ∃ t, MAAT.Benchmark.Ray.Root t
+MAAT.Benchmark.Ray.root_spec : MAAT.Benchmark.Ray.Root MAAT.Benchmark.Ray.root
+MAAT.Benchmark.Ray.radius {t : ℝ} (ht : MAAT.Benchmark.Ray.Root t) : 1 / 4 < t ∧ t < 0.26
+MAAT.Benchmark.Ray.enclosure {t : ℝ} (h : MAAT.Benchmark.Ray.Root t) :
+  0 < MAAT.Benchmark.Ray.d t ∧
+    MAAT.Benchmark.Ray.lo < MAAT.Benchmark.Ray.q t ∧ MAAT.Benchmark.Ray.q t < MAAT.Benchmark.Ray.hi
+MAAT.Benchmark.Ray.critical_bounds :
+  MAAT.Benchmark.Ray.lo < MAAT.Benchmark.Ray.critical ∧ MAAT.Benchmark.Ray.critical < MAAT.Benchmark.Ray.hi
+MAAT.Benchmark.Ray.certificate (k u t : ℝ) :
+  MAAT.Benchmark.Ray.G k t =
+    MAAT.Benchmark.Ray.G k u + (t ^ 2 - u ^ 2) / 2 * MAAT.Benchmark.Ray.DG k u +
+      (t - u) ^ 2 * MAAT.Benchmark.Ray.remainder k u t
+MAAT.Benchmark.Ray.rem_pos {k u t : ℝ} (hk : 0 < k) (hl : k < 1) (hu : 1 / 4 < u) (ht : 0 ≤ t) :
+  0 < MAAT.Benchmark.Ray.remainder k u t
+MAAT.Benchmark.Ray.stationary {u : ℝ} (h : MAAT.Benchmark.Ray.Root u) :
+  MAAT.Benchmark.Ray.G (MAAT.Benchmark.Ray.q u) u = 0 ∧ MAAT.Benchmark.Ray.DG (MAAT.Benchmark.Ray.q u) u = 0
+MAAT.Benchmark.Ray.line_certificate {u : ℝ} (h : MAAT.Benchmark.Ray.Root u) (t : ℝ) :
+  0 ≤ MAAT.Benchmark.Ray.G (MAAT.Benchmark.Ray.q u) t ∧ (MAAT.Benchmark.Ray.G (MAAT.Benchmark.Ray.q u) t = 0 ↔ t = u)
+MAAT.Benchmark.Ray.critical_pos : 0 < MAAT.Benchmark.Ray.critical
+MAAT.Benchmark.Ray.line_minimum (t : ℝ) :
+  0 ≤ MAAT.Benchmark.W MAAT.Benchmark.Ray.critical (MAAT.Benchmark.Ray.X t) ∧
+    (MAAT.Benchmark.W MAAT.Benchmark.Ray.critical (MAAT.Benchmark.Ray.X t) = 0 ↔ t = MAAT.Benchmark.Ray.root)
+MAAT.Benchmark.Ray.root_zone {u : ℝ} (h : MAAT.Benchmark.Ray.Root u) : MAAT.Benchmark.Ray.X u ∈ MAAT.Benchmark.zone
+MAAT.Benchmark.Ray.line_max {t : ℝ} (hx : MAAT.Benchmark.Ray.X t ∈ MAAT.Benchmark.zone) :
+  MAAT.Benchmark.need (MAAT.Benchmark.Ray.X t) ≤ MAAT.Benchmark.Ray.critical ∧
+    (MAAT.Benchmark.need (MAAT.Benchmark.Ray.X t) = MAAT.Benchmark.Ray.critical ↔ t = MAAT.Benchmark.Ray.root)
+MAAT.Benchmark.Ray.critical_le_star : MAAT.Benchmark.Ray.critical ≤ MAAT.Benchmark.star
+MAAT.Benchmark.Ray.global_interval : MAAT.Benchmark.Ray.lo < MAAT.Benchmark.star ∧ MAAT.Benchmark.star < 3.56
+MAAT.Benchmark.Ray.cayley_iff :
+  MAAT.Benchmark.star = MAAT.Benchmark.Ray.critical ↔
+    ∀ (x : MAAT.Four), 0 ≤ MAAT.Benchmark.W MAAT.Benchmark.Ray.critical x
+MAAT.Benchmark.Ray.refutation_iff :
+  MAAT.Benchmark.Ray.critical < MAAT.Benchmark.star ↔ ∃ x, MAAT.Benchmark.W MAAT.Benchmark.Ray.critical x < 0
+MAAT.Benchmark.Ray.line_threshold {k : ℝ} (hk : 0 ≤ k) :
+  (∀ (t : ℝ), 0 ≤ MAAT.Benchmark.W k (MAAT.Benchmark.Ray.X t)) ↔ MAAT.Benchmark.Ray.critical ≤ k
+MAAT.Benchmark.Ray.root_unique {u : ℝ} (h : MAAT.Benchmark.Ray.Root u) : u = MAAT.Benchmark.Ray.root
+MAAT.Benchmark.Relax.top_bounds :
+  2.625316266159518 < MAAT.Benchmark.Relax.top ∧ MAAT.Benchmark.Relax.top < 2.625316266159519
+MAAT.Benchmark.Relax.identity (n : ℝ) :
+  3 * (n - 1) ^ 2 + MAAT.Benchmark.a * (7 / 8 * n ^ 2) - MAAT.Benchmark.Relax.loss n =
+    (3 + 7 * MAAT.Benchmark.a / 8) * (n - MAAT.Benchmark.Relax.center) ^ 2
+MAAT.Benchmark.Relax.top_pos : 0 < MAAT.Benchmark.Relax.top
+MAAT.Benchmark.Relax.square_bound (n c : ℝ) (hn : 0 ≤ n) :
+  0 ≤ MAAT.Benchmark.b * c + MAAT.Benchmark.K MAAT.Benchmark.Relax.top n * c ^ 2 + MAAT.Benchmark.Relax.loss n
+MAAT.Benchmark.Relax.radius {n p R : ℝ} (hn : 0 ≤ n) (hd : n * (n - R) ≤ p) (hp : 8 * R * (n - R) ≤ p)
+  (h : 3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p < MAAT.Benchmark.Relax.loss n) : 0.82 < R
+MAAT.Benchmark.Relax.small {d u : ℝ} (hu : 0 ≤ u) (h : u ≤ 0.415 + 0.915 * d) :
+  0 < 835e-4 - 0.148 * u + 73e-3 * 6.56 * (u * d) ^ 2
+MAAT.Benchmark.Relax.positive {n p c r d : ℝ} (hn : 0 ≤ n) (hr : 0 ≤ r) (hs : 0 ≤ d) (he : n = r ^ 2 + d ^ 2)
+  (pp : 0 < p) (hd : n * (n - r ^ 2) ≤ p) (hp : 8 * r ^ 2 * d ^ 2 ≤ p) (hc : |c| ≤ (3 * r + 6 * d) * d ^ 2) :
+  0 ≤
+    3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c + MAAT.Benchmark.K MAAT.Benchmark.Relax.top n * c ^ 2
+MAAT.Benchmark.Relax.upper : MAAT.Benchmark.star ≤ MAAT.Benchmark.Relax.top
+MAAT.Benchmark.Relax.bracket :
+  MAAT.Benchmark.Ray.lo < MAAT.Benchmark.star ∧ MAAT.Benchmark.star ≤ MAAT.Benchmark.Relax.top
+MAAT.Benchmark.Relax.scalar_obstruction :
+  ∃ n p c r d,
+    0 ≤ n ∧
+      0 ≤ r ∧
+        0 ≤ d ∧
+          n = r ^ 2 + d ^ 2 ∧
+            0 < p ∧
+              n * (n - r ^ 2) ≤ p ∧
+                8 * r ^ 2 * d ^ 2 ≤ p ∧
+                  |c| ≤ (3 * r + 6 * d) * d ^ 2 ∧
+                    3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c +
+                          MAAT.Benchmark.K MAAT.Benchmark.Relax.top n * c ^ 2 =
+                        0 ∧
+                      ∀ (k : ℝ),
+                        0 ≤ k →
+                          k < MAAT.Benchmark.Relax.top →
+                            3 * (n - 1) ^ 2 + MAAT.Benchmark.a * p + MAAT.Benchmark.b * c +
+                                MAAT.Benchmark.K k n * c ^ 2 <
+                              0
+MAAT.Benchmark.Ray.endpoint (t : ℝ) :
+  MAAT.Benchmark.Ray.curve t 1 = MAAT.Benchmark.W MAAT.Benchmark.Ray.critical (MAAT.Benchmark.Ray.X t)
+MAAT.Benchmark.Ray.alternative {t : ℝ} (ht : 0 ≤ t) : MAAT.Benchmark.Ray.quad t ≤ 0 ∨ 0 < MAAT.Benchmark.Ray.linear t
+MAAT.Benchmark.Ray.curve_nonneg {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) (hu : s ≤ 1) : 0 ≤ MAAT.Benchmark.Ray.curve t s
+MAAT.Benchmark.Ray.angular_nonneg {x : MAAT.Four} (h : MAAT.Benchmark.Ray.Angular x) :
+  0 ≤ MAAT.Benchmark.W MAAT.Benchmark.Ray.critical x
+MAAT.Benchmark.Ray.sufficient (h : ∀ (x : MAAT.Four), MAAT.Benchmark.Ray.Angular x) :
+  MAAT.Benchmark.star = MAAT.Benchmark.Ray.critical
+MAAT.Benchmark.Ray.necessary_for_refutation {x : MAAT.Four} (h : MAAT.Benchmark.W MAAT.Benchmark.Ray.critical x < 0) :
+  ¬MAAT.Benchmark.Ray.Angular x
+MAAT.Benchmark.Ray.search_region {x : MAAT.Four} (h : MAAT.Benchmark.W MAAT.Benchmark.Ray.critical x < 0) :
+  0.71 < MAAT.N x ∧ MAAT.N x < 1.29 ∧ MAAT.C x < 0 ∧ ¬MAAT.Benchmark.Ray.Angular x
+MAAT.Benchmark.Ray.equality_phi :
+  MAAT.N MAAT.phi = 14 ∧ |MAAT.C MAAT.phi| = 168 ∧ 7 * |MAAT.C MAAT.phi| - MAAT.C MAAT.phi ^ 2 / 48 = MAAT.P MAAT.phi
+MAAT.Benchmark.Ray.from_shape (y : MAAT.Four) (hy : MAAT.N y = 14) (hs : MAAT.Benchmark.Ray.Shape y) (t : ℝ)
+  (ht : 0 ≤ t) : MAAT.Benchmark.Ray.Angular (t • y)
+MAAT.Benchmark.Ray.normalize (x : MAAT.Four) (hx : x ≠ 0) : ∃ y t, MAAT.N y = 14 ∧ 0 < t ∧ x = t • y
+MAAT.Benchmark.Ray.sphere_sufficient (h : ∀ (y : MAAT.Four), MAAT.N y = 14 → MAAT.Benchmark.Ray.Shape y) :
+  MAAT.Benchmark.star = MAAT.Benchmark.Ray.critical
+MAAT.Benchmark.Ray.sphere_obstruction (h : MAAT.Benchmark.Ray.critical < MAAT.Benchmark.star) :
+  ∃ y, MAAT.N y = 14 ∧ (168 < |MAAT.C y| ∨ MAAT.P y < 7 * |MAAT.C y| - MAAT.C y ^ 2 / 48)
+MAAT.Benchmark.Ray.cayley_tie :
+  ¬MAAT.Orbit 1 (MAAT.Benchmark.Ray.X MAAT.Benchmark.Ray.root) ∧
+    MAAT.Benchmark.E MAAT.Benchmark.Ray.critical
+        (MAAT.Benchmark.Ray.X MAAT.Benchmark.Ray.root,
+          MAAT.Heavy.best 6 3 MAAT.Benchmark.Ray.critical (MAAT.Benchmark.Ray.X MAAT.Benchmark.Ray.root)) =
+      0
+MAAT.Benchmark.Ray.global_cayley_iff :
+  MAAT.Heavy.Minimum (MAAT.Benchmark.E MAAT.Benchmark.Ray.critical)
+      (MAAT.Benchmark.Ray.X MAAT.Benchmark.Ray.root,
+        MAAT.Heavy.best 6 3 MAAT.Benchmark.Ray.critical (MAAT.Benchmark.Ray.X MAAT.Benchmark.Ray.root)) ↔
+    MAAT.Benchmark.star = MAAT.Benchmark.Ray.critical
+MAAT.Benchmark.Ray.transverse_sign :
+  0 <
+    MAAT.Benchmark.b -
+      2 * MAAT.Benchmark.K MAAT.Benchmark.Ray.critical (14 * MAAT.Benchmark.Ray.root ^ 2) *
+        (168 * MAAT.Benchmark.Ray.root ^ 3)
+MAAT.Benchmark.Ray.transverse {p c : ℝ} (hp : 168 ≤ p) (hc : c ≤ 36) (hs : p ≠ 168 ∨ c ≠ 36) :
+  0 <
+    MAAT.Benchmark.a * MAAT.Benchmark.Ray.root ^ 2 * (p - 168) +
+      MAAT.Benchmark.Ray.root *
+          (MAAT.Benchmark.b -
+            2 * MAAT.Benchmark.K MAAT.Benchmark.Ray.critical (14 * MAAT.Benchmark.Ray.root ^ 2) *
+              (168 * MAAT.Benchmark.Ray.root ^ 3)) *
+        (36 - c)
+MAAT.Benchmark.Moment.defect_nonneg {w : ℝ} (hw : 0 ≤ w) (hu : w ≤ 1) (m x : ℝ) : 0 ≤ MAAT.Benchmark.Moment.defect m x w
+MAAT.Benchmark.Moment.total {c : ℝ} (z : MAAT.Benchmark.Moment.Data c) :
+  ∑ i, MAAT.Benchmark.Moment.defect (z.l / 7) (z.x i) (z.w i) = 224 - 8 * z.l ^ 2 / 7
+MAAT.Benchmark.Moment.small_bound {c : ℝ} (z : MAAT.Benchmark.Moment.Data c) (h : z.l ≤ 12) : c ≤ 168
+MAAT.Benchmark.Moment.remaining {c : ℝ} (z : MAAT.Benchmark.Moment.Data c) (h : 12 < z.l) (i : Fin 15) : z.x i ≤ 8
+MAAT.Benchmark.Moment.majorant {m x w : ℝ} (hm : 0 ≤ m) (hx : x ≤ 8) (hw : 0 ≤ w) (hu : w ≤ 1) :
+  x ^ 3 ≤ 8 * MAAT.Benchmark.Moment.defect m x w + 3 * m ^ 2 * (w * x) + 2 * m ^ 3 * w
+MAAT.Benchmark.Moment.sharp {c : ℝ} (z : MAAT.Benchmark.Moment.Data c) : c ≤ 168
+MAAT.Benchmark.Moment.conditional_threshold
+  (spectra : ∀ (y : MAAT.Four), MAAT.N y = 14 → Nonempty (MAAT.Benchmark.Moment.Data |MAAT.C y|))
+  (quartic : ∀ (y : MAAT.Four), MAAT.N y = 14 → 7 * |MAAT.C y| - MAAT.C y ^ 2 / 48 ≤ MAAT.P y) :
+  MAAT.Benchmark.star = MAAT.Benchmark.Ray.critical
+MAAT.Benchmark.Ray.sos (s z : ℝ) (hl : 0 ≤ 7 - 8 * z ^ 2) :
+  0 ≤ MAAT.Benchmark.Ray.gap s z ^ 2 - 4 * (7 - s ^ 2 - 6 * z ^ 2) * (s ^ 2 - 2 * z ^ 2)
+MAAT.Benchmark.Ray.signed {s d z : ℝ} (hn : s ^ 2 + d ^ 2 + 6 * z ^ 2 = 7) :
+  |24 * z ^ 2 * (3 * s + 4 * z)| ≤ 168 ∧
+    7 * |24 * z ^ 2 * (3 * s + 4 * z)| - (24 * z ^ 2 * (3 * s + 4 * z)) ^ 2 / 48 ≤
+      588 - 48 * d ^ 2 * (s ^ 2 - 2 * z ^ 2)
+MAAT.Benchmark.Ray.family_shape {x : MAAT.Four} (hx : MAAT.Benchmark.Ray.Family x) (h : MAAT.N x = 14) :
+  MAAT.Benchmark.Ray.Shape x
+MAAT.Benchmark.Ray.family_scale {x : MAAT.Four} (hx : MAAT.Benchmark.Ray.Family x) (r : ℝ) :
+  MAAT.Benchmark.Ray.Family (r • x)
+MAAT.Benchmark.Ray.family_safe {x : MAAT.Four} (hx : MAAT.Benchmark.Ray.Family x) :
+  0 ≤ MAAT.Benchmark.W MAAT.Benchmark.Ray.critical x

@@ -1,0 +1,17 @@
+SymPy 1.14.0
+Cayley coordinates agree with all 14 signed masks of Coordinates.lean
+One root in Lean interval (Sturm count)
+Midpoint estimates for t, k, N
+0.258081390451312332118428758173517073 0.764537299579942372287610924423491479 0.932484057361958194775000174421513313
+Scalar upper endpoint 2.62531626615951876911630794523
+Three-parameter family: all polynomial coefficients of N, C and P agree
+hP hC joint dimension
+168 -12 27
+168 36 23
+216 0 35
+264 18 7
+280 -6 96
+328 -6 21
+504 72 1
+Infinitesimal rotations span the (168,36) block of dimension 23.
+One radial and 186 transverse directions remain.

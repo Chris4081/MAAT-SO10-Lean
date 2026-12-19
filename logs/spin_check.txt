@@ -1,0 +1,5 @@
+Clifford relations, traces of all 512 even words on the even half checked
+All quadratic trace coefficients and 18900 nonzero ordered cubics agree
+The volume term has zero real trace. Degree 4 is trace-orthogonal to degrees 0 and 2.
+Annihilator polynomial identity checked in the scalar chart and the F=0 case
+Even Clifford products send each of the 16 basis words to the scalar up to phase

@@ -4,6 +4,8 @@
 
 [Hauptsatz und Modellvergleich](../MAATSO10/BenchmarkGlobal.lean) · [Gegenproben](../MAATSO10/BenchmarkChecks.lean) · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt) · [Rechenkontrolle](../logs/benchmark.txt)
 
+Der [Folgebericht zur Schwelle](KappaStar.md) verschärft beide Schranken und trennt den globalen Übergang vom Cayley-Wert.
+
 ## Ergebnis und Bedeutung
 
 Für die im Folgeentwurf angegebenen exakten Dezimalwerte beweist Lean
