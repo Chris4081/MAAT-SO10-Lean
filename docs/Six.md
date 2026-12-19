@@ -1,6 +1,6 @@
 # Die sechste Bedingung und die globalen Grundzustände
 
-**Fortsetzung** · Der Bericht [Projektion und Spektrum](Seven.md) verbessert die folgenden Grenzen auf $\kappa_*<1.376$ und $K\ge0.04147$.
+**Fortsetzung** · Auf [Projektion und Spektrum](Seven.md) folgt der Bericht zur [neunten Bedingung](Nine.md). Dieser verbessert die folgenden Grenzen auf $\kappa_*<1.256$ und $K\ge0.038$.
 
 **19. Dezember 2026 · Lokaler Forschungszweig** · [Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt) · [Rechenkontrolle](../logs/six_fractions.txt) · [Suche](../logs/six_search.txt)
 

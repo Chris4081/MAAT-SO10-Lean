@@ -8,3 +8,7 @@ import MAATSO10.BenchmarkChecks
 import MAATSO10.SharpStrict
 import MAATSO10.SixChecks
 import MAATSO10.ProjectionFloor
+import MAATSO10.NinthLimit
+import MAATSO10.ErasedAxis
+import MAATSO10.NinthNext
+import MAATSO10.ErasedResult

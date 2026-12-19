@@ -1,0 +1,20 @@
+factor 2 additional cut False P/N^2 >= 1.79
+  reconstructed coefficient 1290965430286070/720416083588017 terms 67 common denominator 56408579344941731100
+  reconstructed coefficient 2877187208697877/1599491985683750 terms 64 common denominator 22392887799572500
+  square-completion cutoffs only 0.0383689505 1.2690497426
+factor 1 additional cut False P/N^2 >= 1.798
+  reconstructed coefficient 2488273094709080/1383415585876587 terms 67 common denominator 541607201870683810500
+  reconstructed coefficient 5492849744125567/3050310830341250 terms 64 common denominator 42704351624777500
+  square-completion cutoffs only 0.0382063387 1.2634825313
+factor 2 additional cut True P/N^2 >= 1.796
+  reconstructed coefficient 25875784513380340/14403267004612173 terms 63 common denominator 626542114700629525500
+  reconstructed coefficient 1267084623937367/703977519621250 terms 63 common denominator 128123908571067500
+  square-completion cutoffs only 0.0382468558 1.2648695288
+factor 1 additional cut True P/N^2 >= 1.804
+  reconstructed coefficient 15699098205472/8692212033753 terms 65 common denominator 1134333670404766500
+  reconstructed coefficient 94498718677656832/52372399461354275 terms 65 common denominator 3142343967681256500
+  square-completion cutoffs only 0.0380853263 1.2593406059
+factor 1 additional cut deletion P/N^2 >= 1.81
+  reconstructed coefficient 205335832166283/113077807252940 terms 67 common denominator 24594423077514450
+  reconstructed coefficient 62137462930117568/34325263495445725 terms 67 common denominator 137301053981782900
+  square-completion cutoffs only 0.0379651162 1.2552270528

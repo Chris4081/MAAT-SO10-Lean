@@ -1,0 +1,17 @@
+nine_low 65 positive terms, 67 exact coefficient checks
+nine_mid 65 positive terms, 67 exact coefficient checks
+erased_low 67 positive terms, 67 exact coefficient checks
+erased_mid 67 positive terms, 67 exact coefficient checks
+energy at 2.104, C=-2, K=0.03 413825674719103/6250000000000000000 6.621210795505648e-05
+scalar obstruction only 311/200 111/100 -86231016138439/10000000000000000
+excluded by the separate saturation theorem, C would be zero
+scalar obstruction only 994/625 738/625 -86231016138439/10000000000000000
+spectrum excluded by deletion even with maximal w10 924/625 > 832/625
+scalar obstruction only 19/12 7/6 -86231016138439/10000000000000000
+survives the deletion tests on all ten axes
+thresholds forced by this relaxation witness only 0.03215577540346098 1.0592615932540301
+strict completion margins 0.00013216389235877276 8.575211383762855e-05
+sharp Hodge control: W-w10 = (N-t10)^2 = 4
+projection control z = 2 s2 = 2
+integer fields: 4 controls + 64 general + 64 normal pairs, all tests passed
+seed 9019. Normal support alone does not certify a nearest blade.

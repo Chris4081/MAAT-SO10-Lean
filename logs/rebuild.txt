@@ -208,3 +208,59 @@ info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axiom
 ✔ [3287/3289] Built MAATSO10.ProjectionFloor (3.7s)
 ✔ [3288/3289] Built MAATSO10 (2.6s)
 Build completed successfully (3289 jobs).
+
+ℹ [3262/3300] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3263/3300] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3288/3300] Built MAATSO10.NinthScalar (10s)
+✔ [3289/3300] Built MAATSO10.WedgePairing (12s)
+✔ [3290/3300] Built MAATSO10.WedgeAxis (4.5s)
+✔ [3291/3300] Built MAATSO10.WedgeHodge (3.2s)
+✔ [3292/3300] Built MAATSO10.Hyperplane (3.5s)
+✔ [3293/3300] Built MAATSO10.NinthAxes (3.4s)
+✔ [3294/3300] Built MAATSO10.NinthGeometry (3.5s)
+✔ [3295/3300] Built MAATSO10.NinthProducts (8.4s)
+✔ [3296/3300] Built MAATSO10.NinthCost (16s)
+✔ [3297/3300] Built MAATSO10.NinthResult (4.7s)
+✔ [3298/3300] Built MAATSO10.NinthChecks (6.6s)
+✔ [3299/3300] Built MAATSO10 (2.9s)
+Build completed successfully (3300 jobs).
+
+ℹ [3226/3301] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3227/3301] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3299/3301] Built MAATSO10.NinthLimit (7.7s)
+✔ [3300/3301] Built MAATSO10 (2.8s)
+Build completed successfully (3301 jobs).
+
+ℹ [3262/3303] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3263/3303] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3300/3303] Built MAATSO10.ErasedAxis (4.4s)
+✔ [3301/3303] Built MAATSO10.NinthNext (7.1s)
+✔ [3302/3303] Built MAATSO10 (2.7s)
+Build completed successfully (3303 jobs).
+
+ℹ [3226/3305] Replayed MAATSO10.Transfer
+info: MAATSO10/Transfer.lean:83:0: 'Transfer.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:84:0: 'Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/Transfer.lean:97:0: 'Transfer.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3227/3305] Replayed MAATSO10.CloudCayley
+info: MAATSO10/CloudCayley.lean:50:0: 'CayleyCertificate.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MAATSO10/CloudCayley.lean:51:0: 'CayleyCertificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3302/3305] Built MAATSO10.ErasedProducts (8.4s)
+✔ [3303/3305] Built MAATSO10.ErasedResult (5.4s)
+✔ [3304/3305] Built MAATSO10 (2.7s)
+Build completed successfully (3305 jobs).

@@ -1,6 +1,6 @@
 # Same Hessian, Different Ground States
 
-Christof Krieg · Paper v1.1 · MAAT-SO10-Lean 1.0.1
+Christof Krieg · Paper v1.1 · Research extension of MAAT-SO10-Lean 1.0.1
 
 ## Two-field extension
 
@@ -8,13 +8,15 @@ See [the branch guide](docs/Symmetry.md) for precise quantifiers and exclusions.
 
 For the fixed benchmark inspect [the proof of constant 1/10](MAATSO10/BenchmarkTenth.lean), [the transfer to κ = 4](MAATSO10/BenchmarkGlobal.lean) and [the equality case](MAATSO10/BenchmarkChecks.lean). A universal comparison with constant 1/10 fails at half the Cayley form. The transfer only uses the comparison for N ≤ 2.
 
-For the [threshold update](docs/KappaStar.md), distinguish reference minimality at the threshold from the exact ground set strictly above it. Check the [unconditional interval](MAATSO10/EightResult.lean) and [conditional criterion](MAATSO10/CayleySphere.lean) separately. The [spinor argument](docs/CubicMoment.md) still needs a formal bridge to the coordinate space. The quartic inequality on the full sphere is open. The matrix and coordinate checks use SymPy. The searches require NumPy and SciPy.
+For the [threshold update](docs/KappaStar.md), distinguish reference minimality at the threshold from the exact ground set strictly above it. Check the [unconditional interval](MAATSO10/ErasedResult.lean) and [conditional criterion](MAATSO10/CayleySphere.lean) separately. The [spinor argument](docs/CubicMoment.md) still needs a formal bridge to the coordinate space. The quartic inequality on the full sphere is open. The matrix and coordinate checks use SymPy. The searches require NumPy and SciPy.
 
 For the [geometric transfer](docs/Transfer.md), verify the occupied-axis hypothesis, the factor 45 in the cubic bound, and the same projection for all the inequalities. The exact endpoint of the four scalar conditions can be reached by an abstract tuple. The additional residual estimate rules it out in the field space. The two received certificates retain the original bytes. Run `python3 -B tools/check_transfer.py` for the rational checks.
 
 For the [six-condition transfer](docs/Six.md), check [the global maximizer](MAATSO10/SixGeometry.lean), [the orthogonal completion](MAATSO10/Triple.lean), [the count in the eigenframe](MAATSO10/Occupancy.lean), and [the nonmaximal frame control](MAATSO10/SixChecks.lean). The four contractions refer to one common maximum. [The residual estimate](MAATSO10/Residual.lean) is part of the proof. Its [three repeated queries](logs/residual.txt) already appear in the main audit.
 
-For the [seventh condition](docs/Seven.md), trace the signed projection from [the residual](MAATSO10/SevenProjection.lean) to [any global nearest blade](MAATSO10/SevenGeometry.lean). Check [the three- and five-axis caps](MAATSO10/OccupancyFive.lean), [the rational identities](MAATSO10/SpectralProducts.lean) and [the exclusion independent of z](MAATSO10/EightGeometry.lean). The global bounds use the spectral estimate at 3/10. The [joint bound](MAATSO10/ProjectionFloor.lean) uses the projection again and still admits negative scalar energy at K = 0.03.
+For the [seventh condition](docs/Seven.md), trace the signed projection from [the residual](MAATSO10/SevenProjection.lean) to [any global nearest blade](MAATSO10/SevenGeometry.lean). Check [the three- and five-axis caps](MAATSO10/OccupancyFive.lean), [the rational identities](MAATSO10/SpectralProducts.lean) and [the exclusion independent of z](MAATSO10/EightGeometry.lean). The earlier bounds used the spectral estimate at 3/10. The [joint bound](MAATSO10/ProjectionFloor.lean) uses the projection again and still admits negative scalar energy at K = 0.03.
+
+For the [ninth condition](docs/Nine.md), compare [the scalar proof](MAATSO10/NinthScalar.lean) and [the transfer for each global nearest blade](MAATSO10/NinthGeometry.lean). Verify [the factor of two in the local pairing](MAATSO10/WedgeAxis.lean), [the Hodge bound](MAATSO10/WedgeHodge.lean), [the hyperplane estimate](MAATSO10/Hyperplane.lean), [the stronger deletion bound](MAATSO10/ErasedAxis.lean) and [the ordered eigenframe](MAATSO10/NinthAxes.lean). The [two rational identities](MAATSO10/ErasedProducts.lean) cover $r^2\le0.36N$. The [remaining energy estimate](MAATSO10/NinthCost.lean) and [final transfer](MAATSO10/ErasedResult.lean) prove the two sufficient bounds. The [new counterexample](MAATSO10/NinthNext.lean) concerns only the scalar tests. Its realization by a four-form is open. The optional [coefficient search](tools/derive_ninth.py) uses NumPy, SciPy and SymPy.
 
 Check [the received scalar argument](MAATSO10/Sixth.lean) separately from [the new tangent estimate](MAATSO10/SixTangent.lean). The negative scalar tuples need not be realizable. The type of [the conditional theorem at 0.03](MAATSO10/FixedShape.lean) explicitly requires the unproved polynomial bound. The numerical search has no role in the Lean build.
 
@@ -43,12 +45,13 @@ sh tools/check.sh
 lake env lean tools/Residual.lean
 python3 -B tools/check_six.py
 python3 -B tools/check_seven.py
+python3 -B tools/check_ninth.py
 python3 tools/regenerate.py
 python3 tools/check_channel_ranks.py
 python3 tools/benchmark.py
 python3 tools/cayley_coordinates.py
 ```
 
-The two local builds used the same compiler and Mathlib packages. Independent reproduction and mathematical review of the translation are welcome. The proof does not certify novelty, a particular numerical threshold for K, or the later physical discussion.
+The two local builds used the same compiler and Mathlib packages. Independent reproduction and mathematical review of the translation are welcome. Novelty, the exact threshold for K and the later physical interpretation remain outside these proofs.
 
-The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. All 81 original library modules are unchanged. The root imports now also expose 51 additional modules.
+The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. All 81 original library modules are unchanged. The root imports now also expose 87 additional modules.

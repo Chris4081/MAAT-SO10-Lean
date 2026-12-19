@@ -8,7 +8,7 @@ Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Lean 4.24.
 
 Can two potentials agree in value and in every derivative through third order along an entire orbit, yet disagree on whether that orbit contains the ground states? **Yes.** This repository gives an explicit example for a real four-form in ten dimensions, with 210 independent components.
 
-The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [verified code on GitHub](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) also includes the two-field extension and the tighter bounds below.
+The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [previous GitHub snapshot](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) includes the two-field extension through the eighth condition. This research version adds the [ninth condition and stronger bounds](docs/Nine.md).
 
 ## Theorem 1 in the preprint
 
@@ -16,7 +16,7 @@ A Cayley form has lower energy than the reference orbit for the initial quartic 
 
 Under the [five parameter inequalities](MAATSO10/Paper.lean) on page 2, **six is the least possible polynomial degree**. This holds both when only the Hessian is prescribed at the reference minimum and when the value and derivatives through order three are prescribed on the entire orbit.
 
-## Results added on GitHub · 19 December 2026
+## Research extension · 19 December 2026
 
 The [two-field theorem](MAATSO10/HeavyJets.lean) gives two potentials with the same internal symmetries. After minimizing over the heavy field $Y$, their reduced potentials agree through third order on the reference orbit. Only one full potential has that orbit at $Y=0$ as its ground set. The [proof guide](docs/Symmetry.md) explains why the distinction between full and reduced derivatives matters.
 
@@ -26,15 +26,15 @@ The bounds below use $v=1$, $\lambda=3$, $a=0.08355109347883612$ and $b=0.147862
 
 | Model | Proved in Lean | Open question |
 |---|---|---|
-| One field, constant $K$ | For every **$K \ge 0.04147$**, the simple unit orbit is exactly the ground set. | Does $K=0.03$ suffice? |
-| Two fields, coupling $\kappa$ | For every **$\kappa \ge 1.376$**, the same orbit at $Y=0$ is exactly the ground set. | Does the Cayley line determine the global threshold? |
+| One field, constant $K$ | For every **$K \ge 0.038$**, the simple unit orbit is exactly the ground set. | Does $K=0.03$ suffice? |
+| Two fields, coupling $\kappa$ | For every **$\kappa \ge 1.256$**, the same orbit at $Y=0$ is exactly the ground set. | Does the Cayley line determine the global threshold? |
 
-[Lean proofs of both bounds](MAATSO10/EightResult.lean) · [Fixed example at κ = 1/2 and κ = 4](MAATSO10/BenchmarkGlobal.lean) · [Threshold derivation in German](docs/KappaStar.md)
+[Lean proofs of both bounds](MAATSO10/ErasedResult.lean) · [Fixed example at κ = 1/2 and κ = 4](MAATSO10/BenchmarkGlobal.lean) · [Threshold derivation in German](docs/KappaStar.md)
 
 The [Cayley threshold](MAATSO10/CayleyLine.lean) $\kappa_{\rm C}$ and the global threshold $\kappa_*$ satisfy
 
 $$
-0.76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1.376,
+0.76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1.256,
 \qquad \kappa_{\rm C} < 0.76453729957994237229.
 $$
 
@@ -42,7 +42,7 @@ At $\kappa_*$, an [additional ground state](MAATSO10/ThresholdLaw.lean) ties wit
 
 ### Why the bounds improved
 
-The [seventh condition](MAATSO10/SevenGeometry.lean) keeps a second orthogonal projection and rules out the first proposed scalar counterexample. [Spectral bounds](MAATSO10/EightGeometry.lean) rule out the second and give the improved global estimates. At $K=0.03$, [another tuple](MAATSO10/ProjectionFloor.lean) still passes the scalar tests with negative energy. Whether a four-form realizes it is unknown. The [German proof report](docs/Seven.md) gives the calculations and the [conditional criterion](MAATSO10/FixedShape.lean) identifies a sufficient next step.
+The [ninth condition](MAATSO10/NinthGeometry.lean) tracks how the components of $X\wedge X$ are distributed among the ten axes. It excludes the $P=2$ candidate from the [previous calculation](docs/Seven.md) at $N=1$, $r=9/20$ and $|z|\ge 3/4$. The [sharp Hodge bound](MAATSO10/WedgeHodge.lean) and [additional axis estimate](MAATSO10/ErasedAxis.lean) improve the global bounds. At $K=0.03$, a [new scalar example](MAATSO10/NinthNext.lean) at $r=0.56$ passes the tests with negative energy. Whether a four-form realizes it is unknown. The [German proof report](docs/Nine.md) separates the exact theorems from the numerical search.
 
 Other proofs cover the [symmetry obstruction](MAATSO10/SymmetryMetric.lean), [two projection identities](MAATSO10/ChannelIdentities.lean) and [geometric transfer](docs/Transfer.md), including the bound $4\lVert X\wedge X\rVert^2\le 3D$ in ten dimensions. The projector ranks are separate arithmetic checks.
 
@@ -61,7 +61,7 @@ Read the type of each theorem alongside its axiom report. Earlier conditional le
 
 ## Reproduce the checks
 
-The [build report](logs/primary.txt) covers **152 Lean modules** and **446 axiom queries** in two staged local builds with separate output directories and a shared toolchain. The [audit](tools/check_audit.py) allows only `propext`, `Classical.choice` and `Quot.sound`. A theorem's hypotheses are visible in its [type](logs/statements.txt).
+The [build report](logs/primary.txt) covers **168 Lean modules** and **535 axiom queries** in two staged local builds with separate output directories and a shared toolchain. The [audit](tools/check_audit.py) allows only `propext`, `Classical.choice` and `Quot.sound`. A theorem's hypotheses are visible in its [type](logs/statements.txt).
 
 Run these checks in the repository root with Python 3. Check the original files before rebuilding, since a build refreshes the logs. On Linux, `sha256sum -c SHA256SUMS` also works.
 
@@ -69,6 +69,7 @@ Run these checks in the repository root with Python 3. Check the original files 
 shasum -a 256 -c SHA256SUMS
 python3 tools/check_audit.py
 python3 tools/check_seven.py
+python3 tools/check_ninth.py
 ```
 
 These commands check the file inventory, the saved audit and the rational calculations. To compile the proofs and regenerate the audit, install Elan and Git. The first run downloads Lean and Mathlib.
@@ -94,11 +95,11 @@ python3 tools/check_six.py
 
 This is a discussion preprint. Independent review is welcome, especially of the correspondence between the mathematical text and the Lean definitions. For the original paper, verification covers the mathematical statement of Theorem 1. It does not establish novelty, the numerical example K = 1400, or the later physical interpretation.
 
-Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed to the derivations, literature search, code, internal checks and writing. It generated the Lean formalization, including alternative proof arguments, and ran the local builds. Maatis Cloud proposed the mixed radial test for the separate comparison potential V+ and contributed scalar proofs and geometric arguments for the [sixth](docs/Six.md) and [seventh](docs/Seven.md) conditions. These checks were internal.
+Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed to the derivations, literature search, code, internal checks and writing. It generated the Lean formalization, including alternative proof arguments, and ran the local builds. Maatis Cloud proposed the mixed radial test for the separate comparison potential V+ and contributed scalar proofs and geometric arguments for the [sixth](docs/Six.md), [seventh](docs/Seven.md) and [ninth](docs/Nine.md) conditions. These checks were internal.
 
 ## Citation and attribution
 
 - **Original work** — Christof Krieg (2026), *Same Hessian, Different Ground States*, preprint v1.1. The archived formalization is [MAAT-SO10-Lean v1.0.1](https://doi.org/10.5281/zenodo.25340168). [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json) describe that release.
-- **Later results** — Cite the GitHub commit used for the extension, for example [`0bc5c44`](https://github.com/Chris4081/MAAT-SO10-Lean/commit/0bc5c4419b66a1f99aa572967abf75cc9950d59e) for the bounds above.
+- **Later results** — Cite the exact research commit used for the calculation (`git rev-parse HEAD` in a checkout). The Zenodo DOI above refers to the original release.
 
 The software is under [MIT](LICENSE). The paper, original illustrations, reading guide and documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [Attribution and license scope](ATTRIBUTION.md).

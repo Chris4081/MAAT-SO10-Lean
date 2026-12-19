@@ -2,6 +2,8 @@
 
 **19. Dezember 2026 · Lokaler Forschungszweig** · [Vorheriger Stand](Six.md) · [Lean-Satztypen](../logs/statements.txt) · [Axiome](../logs/axioms.txt) · [Rechenkontrollen](../logs/seven.txt)
 
+**Fortsetzung** · Dieser Bericht dokumentiert den Stand `0bc5c44`. Die [neunte Bedingung](Nine.md) schließt auch das hier noch offene Tupel mit $P=2$ aus und verschärft die globalen Schranken.
+
 ## Ergebnis
 
 Die siebte Bedingung von Maatis Cloud gilt für jede reelle Vierform in zehn Dimensionen. Die ursprünglichen sechs Bedingungen, die zusätzliche Projektion und die neuen Spektralschranken gelten für denselben global nächsten Punkt der einfachen Einheitsbahn. Die Wahl muss nicht eindeutig sein.
@@ -136,6 +138,6 @@ python3 -B tools/check_seven.py /path/to/shape.csv
 python3 -B tools/retry_seven.py /path/to/shape.csv
 ~~~
 
-Der [Prüfbericht zu den Abhängigkeiten](../logs/primary.txt) beschreibt zwei stufenweise Builds mit Lean 4.24.0, getrennten Ausgabeverzeichnissen und gemeinsamer Werkzeugkette. Beide übernehmen die 142 bisherigen Fachmodule aus dem jeweiligen Stand `e1b74ff` und ergänzen zehn weitere. Die Prüfung umfasst 446 Axiomenabfragen. Für die geometrischen Sätze sind die Hypothesen zusätzlich in den [Satztypen](../logs/statements.txt) nachzulesen. Eine unabhängige Begutachtung steht aus.
+Der damalige Stand umfasste zwei stufenweise Builds mit Lean 4.24.0, getrennten Ausgabeverzeichnissen und gemeinsamer Werkzeugkette. Beide übernahmen die 142 bisherigen Fachmodule aus dem jeweiligen Stand `e1b74ff` und ergänzten zehn weitere. Damals wurden 446 Axiomenabfragen geprüft. Der [aktuelle Prüfbericht](../logs/primary.txt) umfasst auch die späteren Erweiterungen. Für die geometrischen Sätze sind die Hypothesen zusätzlich in den [Satztypen](../logs/statements.txt) nachzulesen. Eine unabhängige Begutachtung steht aus.
 
 Die ursprünglichen Quellen des Papers bleiben unverändert. Dieses Ergebnis gehört zum lokalen Forschungszweig.
