@@ -19,11 +19,13 @@ At fixed one-particle purity $p_1=7/54$, how large can the two-particle purity $
 | All normalized real four-forms in ten orbitals | [Global bounds](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
 | Ten real or complex amplitudes on five disjoint orbital pairs, with $L$ free | [Sharp maximum](Fermion/FreeL/README.md) $\max p_2=89/972$ |
 
+The [phase classification and spectrum](Fermion/Proof28/README.md) characterize complex pair maximizers up to orbital changes. The audit includes 59 additional theorem statements.
+
 **The pair proof now determines $L$.** Every maximizer in this family has $L=8/3$, the sum of the four largest natural occupations. Lean proves the [real](Fermion/FreeL/Endpoint.lean) and [complex](Fermion/FreeL/Complex.lean) maxima. Whether the same maximum holds for arbitrary four-fermion states with 210 amplitudes remains open.
 
 At fixed $L$ there is a separate question about local maxima. At $L\approx 2.562045564859208$, [two stationary pair states](Fermion/SymCheck/LocalData.lean) have the same purity and different occupation spectra. The local maximality and branch crossing are supported by [separate interval and second-variation calculations](Fermion/Analysis.md).
 
-The optional Lean target is `lake build FermionPurity`. [Instructions](Fermion/README.md#reproduction) cover the 148 additional axiom checks, the rational certificate and the numerical tests. This extension is separate from the archived v1.0.1 release.
+The optional Lean target is `lake build FermionPurity`. [Instructions](Fermion/README.md#reproduction) cover the 207 additional axiom checks, the rational certificate and the numerical tests. This extension is separate from the archived v1.0.1 release.
 
 ## Theorem 1 in the preprint
 

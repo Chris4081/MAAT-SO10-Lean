@@ -67,7 +67,7 @@ $$
 \operatorname{tr}(\Gamma_2^2)=W+2\operatorname{tr}(T^2)-2N^2.
 $$
 
-This calculation is separate from Lean, which starts at the explicit pair equations.
+This calculation is independent of the [signed two-particle coordinate proof](../Proof28/Coordinates.lean) in Lean.
 
 ## 2. A quantitative gap
 
@@ -111,7 +111,7 @@ Replacing $x_e$ by $u_e=|x_e|$ preserves both constraints and all ten losses. Fo
 
 At the maximum each $y_e$ is $1/18$ or $1/2$. If $r$ edges have mass $1/2$, normalization gives $1=r/2+(10-r)/18$, hence $r=1$. Relabeling that edge as $01$ gives degrees $(2/3,2/3,2/9,2/9,2/9)$ and therefore $L=8/3$. For the positive witness, two of the $h_k$ equal $3/18$ and the remaining three equal $5/18$, yielding $W=31/27$.
 
-For these magnitudes, equality holds precisely when the three products have the same phase on each complementary four-set. This follows analytically from equality in all five triangle inequalities, since every magnitude is positive. Lean proves the necessary magnitudes and attainment by the positive witness. The phase criterion is an additional analytical observation.
+For these magnitudes, equality holds precisely when the three products on each complementary four-set have the same phase. The [Lean extension](../Proof28/README.md) proves the equivalent vertex factorization, sharp phase loss and spectrum.
 
 ## 4. Separate boundary and differential checks
 

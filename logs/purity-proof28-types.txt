@@ -1,0 +1,152 @@
+MAAT.Fock.Cap.AB.closest (x : ℝ) : 40 * |x - MAAT.Fock.Cap.AB.nearest x| ≤ |MAAT.Fock.Cap.AB.poly x|
+MAAT.Fock.Cap.AB.err_sq (e : MAAT.Fock.Cap.AB.Levels) (d : MAAT.Fock.Cap.AB.defect45 e ≤ 1 / 12) :
+  |∑ i, MAAT.Fock.Cap.AB.nearest (e i) ^ 2 - ∑ i, e i ^ 2| ≤ 3
+MAAT.Fock.Cap.AB.four_values (e : MAAT.Fock.Cap.AB.Levels) (f : ℝ → ℝ) :
+  ∑ i, f (MAAT.Fock.Cap.AB.nearest (e i)) =
+    f 25 * ↑(MAAT.Fock.Cap.AB.count45 e 25) + f 9 * ↑(MAAT.Fock.Cap.AB.count45 e 9) +
+        f 1 * ↑(MAAT.Fock.Cap.AB.count45 e 1) +
+      f 0 * ↑(MAAT.Fock.Cap.AB.count45 e 0)
+MAAT.Fock.Cap.AB.moment_gate (p : ℝ) (a b c d : ℕ) (dim : a + b + c + d = 45)
+  (tr : |25 * ↑a + 9 * ↑b + ↑c - 108| ≤ 1 / 20) (sq : |625 * ↑a + 81 * ↑b + ↑c - 11664 * p| ≤ 3) (lo : 89 / 972 ≤ p)
+  (hi : p < 118373 / 1215000) : a = 1 ∧ b = 5 ∧ c = 38 ∧ d = 1
+MAAT.Fock.Cap.AB.near_sum (e : MAAT.Fock.Cap.AB.Levels) (d : MAAT.Fock.Cap.AB.defect45 e ≤ 1 / 12) :
+  ∑ i, |e i - MAAT.Fock.Cap.AB.nearest (e i)| ≤ 1 / 20
+MAAT.Fock.Cap.AB.real_clusters (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54)
+  (lo : 89 / 972 ≤ MAAT.Fermion.p₂ X) (e : MAAT.Fock.Cap.AB.Levels) (h : ∑ i, e i = 108)
+  (s : ∑ i, e i ^ 2 = 11664 * MAAT.Fermion.p₂ X) (d : MAAT.Fock.Cap.AB.defect45 e ≤ 1 / 12) :
+  MAAT.Fock.Cap.AB.count45 e 25 = 1 ∧
+    MAAT.Fock.Cap.AB.count45 e 9 = 5 ∧ MAAT.Fock.Cap.AB.count45 e 1 = 38 ∧ MAAT.Fock.Cap.AB.count45 e 0 = 1
+MAAT.Fock.Cap.AB.real_moment_gate (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54)
+  (lo : 89 / 972 ≤ MAAT.Fermion.p₂ X) (a b c d : ℕ) (dim : a + b + c + d = 45)
+  (tr : |25 * ↑a + 9 * ↑b + ↑c - 108| ≤ 1 / 20) (sq : |625 * ↑a + 81 * ↑b + ↑c - 11664 * MAAT.Fermion.p₂ X| ≤ 3) :
+  a = 1 ∧ b = 5 ∧ c = 38 ∧ d = 1
+MAAT.Fock.Cap.AB.real_roots_top (X : MAAT.Four) (n : MAAT.N X = 1) (p : MAAT.Fermion.p₁ X = 7 / 54)
+  (lo : 89 / 972 ≤ MAAT.Fermion.p₂ X) (a b c d : ℕ) (dim : a + b + c + d = 45) (tr : 25 * ↑a + 9 * ↑b + ↑c = 108)
+  (sq : 625 * ↑a + 81 * ↑b + ↑c = 11664 * MAAT.Fermion.p₂ X) :
+  MAAT.Fermion.p₂ X = 89 / 972 ∧ a = 1 ∧ b = 5 ∧ c = 38 ∧ d = 1
+MAAT.Fock.Cap.AB.unique_counts (a b c d : ℕ) (dim : a + b + c + d = 45) (tr : 25 * a + 9 * b + c = 108)
+  (lo : 1065 ≤ 625 * a + 81 * b + c) (hi : 625 * a + 81 * b + c < 1140) : a = 1 ∧ b = 5 ∧ c = 38 ∧ d = 1
+PairBox.Free.at_top (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : PairBox.Free.cv z = 89 / 972) (i : PairBox.Free.V) : PairBox.Free.err z i = 0
+PairBox.Free.best_1080 (k : ℝ) :
+  (∀ (z : PairBox.Free.CPair),
+      PairBox.Free.Feasible (PairBox.Free.mag z) →
+        ∑ i, PairBox.Free.loss ‖z i‖ + k * PairBox.Free.penalty z ≤ 9720 * (89 / 972 - PairBox.Free.cv z)) ↔
+    k ≤ 1080
+PairBox.Free.blade_blocks (i j : PairBox.Free.Two) : PairBox.Free.blade i j = PairBox.Free.blockTag i j
+PairBox.Free.block_square (z : PairBox.Free.CPair) :
+  (PairBox.Free.gammaRaw z ^ 2).trace =
+    (PairBox.Free.gram (PairBox.Free.amplitudes z) ^ 2).trace + 4 * ∑ i, PairBox.Free.mass z i ^ 2
+PairBox.Free.block_trace (a : Matrix PairBox.Free.V PairBox.Free.V ℂ)
+  (b : Matrix PairBox.Free.Cross PairBox.Free.Cross ℂ) : (Matrix.fromBlocks a 0 0 b).trace = a.trace + b.trace
+PairBox.Free.changeOrder (x : PairBox.PairAmp) (p : PairBox.Free.G) :
+  (18 • PairBox.Free.gram (PairBox.Free.realA x)).charpoly =
+    (18 • PairBox.Free.gram (PairBox.Free.realA (PairBox.Free.rel x p))).charpoly
+PairBox.Free.changePhase (z : PairBox.Free.CPair) (u : PairBox.Free.Vertex (PairBox.Free.phase z)) :
+  (18 • PairBox.Free.gram (PairBox.Free.amplitudes z)).charpoly =
+    (18 • PairBox.Free.gram (PairBox.Free.realA (PairBox.Free.mag z))).charpoly
+PairBox.Free.chord_zero {a b c : ℝ} {u v w : ℂ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+  (e : PairBox.Free.chord a b c u v w = 0) : u = v ∧ u = w
+PairBox.Free.complex_iff (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z)) :
+  PairBox.Free.cv z = 89 / 972 ↔
+    (∃ p, PairBox.Free.rel (PairBox.Free.mag z) p = PairBox.witness √(1 / 18)) ∧
+      PairBox.Free.Vertex (PairBox.Free.phase z)
+PairBox.Free.count_quartets (p m : Multiset ℂ) : m.card ≤ ∑ t ∈ (p + 4 • m).toFinset, Multiset.count t (p + 4 • m) / 4
+PairBox.Free.diag5 : PairBox.Free.right5 * PairBox.Free.left5 = Matrix.diagonal PairBox.Free.eig5
+PairBox.Free.enhanced_gap (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z)) :
+  ∑ i, PairBox.Free.loss ‖z i‖ + 1080 * PairBox.Free.penalty z ≤ 9720 * (89 / 972 - PairBox.Free.cv z)
+PairBox.Free.err_nonneg (z : PairBox.Free.CPair) (i : PairBox.Free.V) : 0 ≤ PairBox.Free.err z i
+PairBox.Free.expand3 (a b c : ℝ) (u v w : ℂ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
+  (a + b + c) ^ 2 - ‖↑a * u + ↑b * v + ↑c * w‖ ^ 2 = PairBox.Free.chord a b c u v w
+PairBox.Free.factorization (u : PairBox.Free.CPair) (unit : ∀ (i : Fin 10), ‖u i‖ = 1) :
+  PairBox.Free.Flat u ↔ PairBox.Free.Vertex u
+PairBox.Free.flat_top (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : PairBox.Free.cv z = 89 / 972) : PairBox.Free.Flat (PairBox.Free.phase z)
+PairBox.Free.flip_witness (t : ℝ) (s : t ^ 2 = 1 / 18) (p : 0 ≤ t) :
+  PairBox.Free.Feasible (PairBox.Free.mag (PairBox.Free.flipped t)) ∧
+    PairBox.Free.cv (PairBox.Free.flipped t) = 65 / 972 ∧ PairBox.Free.penalty (PairBox.Free.flipped t) = 2 / 9
+PairBox.Free.fock_gamma (z : PairBox.Free.CPair) :
+  (1 / 6) • PairBox.Free.gram (PairBox.Free.fockQ z) = PairBox.Free.gamma2 z
+PairBox.Free.gram_blocks (z : PairBox.Free.CPair) :
+  PairBox.Free.gammaRaw z =
+    Matrix.fromBlocks (PairBox.Free.gram (PairBox.Free.amplitudes z)) 0 0
+      (Matrix.diagonal fun i => PairBox.Free.mass z i.1)
+PairBox.Free.mass_factor (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : PairBox.Free.cv z = 89 / 972) :
+  ∏ i, (Polynomial.X - Polynomial.C (18 * PairBox.Free.mass z i)) = (Polynomial.X - 9) * (Polynomial.X - 1) ^ 9
+PairBox.Free.mixed_gram (z : PairBox.Free.CPair) :
+  PairBox.Free.gram (PairBox.Free.mixed z) = Matrix.diagonal fun i => PairBox.Free.mass z i.1
+PairBox.Free.necessary (z : PairBox.Free.CPair) (s : ℂ) (U : Matrix PairBox.Free.Two PairBox.Free.Two ℂ)
+  (h : U.conjTranspose * U = 1) : 10 ≤ PairBox.Free.quartets (U * s • PairBox.Free.gammaRaw z * U.conjTranspose)
+PairBox.Free.norm_product (x : ℂ) : ↑‖x‖ ^ 2 = x * (starRingEnd ℂ) x
+PairBox.Free.normalized_trace (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z)) :
+  (PairBox.Free.gamma2 z).trace = 1
+PairBox.Free.one_set (z : PairBox.Free.CPair) (i : PairBox.Free.V) :
+  PairBox.haf (PairBox.Free.mag z) i ^ 2 - ‖PairBox.Free.hafC z i‖ ^ 2 = PairBox.Free.err z i
+PairBox.Free.orbital_unitary (p : PairBox.Free.G) (v : PairBox.Free.V → ℂ) (h : ∀ (i : PairBox.Free.V), ‖v i‖ = 1) :
+  PairBox.Free.orbU p v * (PairBox.Free.orbU p v).conjTranspose = 1 ∧
+    (PairBox.Free.orbU p v).conjTranspose * PairBox.Free.orbU p v = 1
+PairBox.Free.pair_spectrum (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : PairBox.Free.cv z = 89 / 972) :
+  (18 • PairBox.Free.gram (PairBox.Free.amplitudes z)).charpoly =
+    ∏ i, (Polynomial.X - Polynomial.C (PairBox.Free.eig5 i))
+PairBox.Free.partner_inj : Function.Injective PairBox.Free.partner
+PairBox.Free.penalty_zero (z : PairBox.Free.CPair) (h : PairBox.Free.Vertex (PairBox.Free.phase z)) :
+  PairBox.Free.penalty z = 0
+PairBox.Free.ph_unit (z : ℂ) : ‖PairBox.Free.ph z‖ = 1
+PairBox.Free.phase_identity (z : PairBox.Free.CPair) :
+  PairBox.W (PairBox.Free.mag z) - PairBox.Free.cw z = 4 * PairBox.Free.penalty z
+PairBox.Free.phase_remove (z : PairBox.Free.CPair) (v : PairBox.Free.V → ℂ) (h : ∀ (i : PairBox.Free.V), ‖v i‖ = 1)
+  (e : PairBox.Free.phase z = PairBox.Free.factors v) (i j : PairBox.Free.V) :
+  (starRingEnd ℂ) (v i) * (starRingEnd ℂ) (v j) * PairBox.Free.amplitudes z i j =
+    ↑(PairBox.Free.edge (PairBox.Free.mag z) i j)
+PairBox.Free.polar (z : ℂ) : ↑‖z‖ * PairBox.Free.ph z = z
+PairBox.Free.polar_prod (z : PairBox.Free.CPair) (m : PairBox.Free.Match2) :
+  ↑(PairBox.Free.prod2 (PairBox.Free.mag z) m) * PairBox.Free.prod2 (PairBox.Free.phase z) m = PairBox.Free.prod2 z m
+PairBox.Free.product5 (t : ℝ) (s : t ^ 2 = 1 / 18) :
+  18 • PairBox.Free.gram (PairBox.Free.realA (PairBox.witness t)) = PairBox.Free.left5 * PairBox.Free.right5
+PairBox.Free.purity_trace (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z)) :
+  (PairBox.Free.gamma2 z ^ 2).trace = ↑(PairBox.Free.cv z)
+PairBox.Free.quartet_factor (z : PairBox.Free.CPair) :
+  (PairBox.Free.gammaRaw z).charpoly =
+    (PairBox.Free.gram (PairBox.Free.amplitudes z)).charpoly *
+      (∏ i, (Polynomial.X - Polynomial.C (PairBox.Free.mass z i))) ^ 4
+PairBox.Free.quartet_similarity (z : PairBox.Free.CPair) (U : Matrix PairBox.Free.Two PairBox.Free.Two ℂ)
+  (h : U.conjTranspose * U = 1) :
+  (U * PairBox.Free.gammaRaw z * U.conjTranspose).charpoly =
+    (PairBox.Free.gram (PairBox.Free.amplitudes z)).charpoly *
+      (∏ i, (Polynomial.X - Polynomial.C (PairBox.Free.mass z i))) ^ 4
+PairBox.Free.raw_square (z : PairBox.Free.CPair) :
+  (PairBox.Free.gammaRaw z ^ 2).trace =
+    ↑(PairBox.Free.cw z) + 4 * ↑(PairBox.Free.D (PairBox.Free.mag z)) - 2 * ↑(PairBox.Free.N (PairBox.Free.mag z)) ^ 2
+PairBox.Free.raw_trace (z : PairBox.Free.CPair) :
+  (PairBox.Free.gammaRaw z).trace = 6 * ↑(PairBox.Free.N (PairBox.Free.mag z))
+PairBox.Free.row_complete (i j : Fin 10) : i < j → ∃ k, PairBox.Free.row k = (↑i, ↑j)
+PairBox.Free.row_sorted (i : PairBox.Free.Two) :
+  (PairBox.Free.row i).1 < (PairBox.Free.row i).2 ∧ (PairBox.Free.row i).2 < 10
+PairBox.Free.scaled_factor (z : PairBox.Free.CPair) (s : ℂ) :
+  (s • PairBox.Free.gammaRaw z).charpoly =
+    (s • PairBox.Free.gram (PairBox.Free.amplitudes z)).charpoly *
+      (∏ i, (Polynomial.X - Polynomial.C (s * PairBox.Free.mass z i))) ^ 4
+PairBox.Free.scaled_roots (z : PairBox.Free.CPair) (s : ℂ) :
+  (s • PairBox.Free.gammaRaw z).charpoly.roots =
+    (s • PairBox.Free.gram (PairBox.Free.amplitudes z)).charpoly.roots +
+      4 • Multiset.map (fun i => s * PairBox.Free.mass z i) Finset.univ.val
+PairBox.Free.signed_blocks (z : PairBox.Free.CPair) : PairBox.Free.fockQ z = PairBox.Free.contraction z
+PairBox.Free.slot_order (e : PairBox.Free.E) :
+  PairBox.Free.slot (3 * 4 ^ ↑(PairBox.Free.lo e) + 3 * 4 ^ ↑(PairBox.Free.hi e)) = some e
+PairBox.Free.spectrum108 (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : PairBox.Free.cv z = 89 / 972) :
+  (108 • PairBox.Free.gamma2 z).charpoly =
+    (Polynomial.X - 25) * (Polynomial.X - 9) ^ 5 * (Polynomial.X - 1) ^ 38 * Polynomial.X
+PairBox.Free.ten_quartets (z : PairBox.Free.CPair) (U : Matrix PairBox.Free.Two PairBox.Free.Two ℂ)
+  (h : U.conjTranspose * U = 1) : 10 ≤ PairBox.Free.quartets (U * PairBox.Free.gamma2 z * U.conjTranspose)
+PairBox.Free.to_canonical (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : PairBox.Free.cv z = 89 / 972) :
+  ∃ p u,
+    PairBox.Free.orbU p u * (PairBox.Free.orbU p u).conjTranspose = 1 ∧
+      (PairBox.Free.orbU p u).conjTranspose * PairBox.Free.orbU p u = 1 ∧
+        ∀ (i j : PairBox.Free.V),
+          PairBox.Free.pairImage (PairBox.Free.orbU p u) p z i j = ↑(PairBox.Free.edge (PairBox.witness √(1 / 18)) i j)
+PairBox.Free.unit_prod (z : PairBox.Free.CPair) (m : PairBox.Free.Match2) :
+  ‖PairBox.Free.prod2 (PairBox.Free.phase z) m‖ = 1

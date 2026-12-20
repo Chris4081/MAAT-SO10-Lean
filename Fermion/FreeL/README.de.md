@@ -127,7 +127,7 @@ $$1=r/2+(10-r)/18,$$
 
 also $r=1$. Liegt diese Kante zwischen 0 und 1, so ergeben sich $d_0=d_1=2/3$ und $d_2=d_3=d_4=2/9$. Damit folgt $L=8/3$. Die fünf Größen $h_k$ des nichtnegativen Kandidaten sind zweimal $3/18$ und dreimal $5/18$, also $W=31/27$.
 
-Für die komplexen Phasen ist bei diesen Beträgen Gleichheit genau dann möglich, wenn auf jedem Viererset die drei Paarprodukte dieselbe Phase haben. Das folgt direkt aus der Gleichheit in den fünf Dreiecksungleichungen, da alle Beträge positiv sind. Diese zusätzliche Phasenbeschreibung ist hier eine analytische Folgerung. Lean formalisiert die notwendige Betragsstruktur und die Erreichbarkeit mit positiven Amplituden.
+Bei diesen Beträgen ist Gleichheit genau dann möglich, wenn auf jedem Viererset die drei Paarprodukte dieselbe Phase haben. Die [Lean-Erweiterung](../Proof28/README.md) beweist die äquivalente Faktorisierung, den scharfen Phasenverlust und das Spektrum.
 
 **Stationäre Lösungen.** Schon $W\ge31/27$ erzwingt im nichtnegativen zulässigen Paarraum die Kandidatenform bis auf Umnummerierung. Die gesamte Menge positiver stationärer Lösungen oberhalb oder auf dieser Schwelle ist damit klassifiziert. Stationäre Lösungen darunter sind für das Maximum unerheblich und in dieser Untersuchung nicht vollständig aufgelistet.
 

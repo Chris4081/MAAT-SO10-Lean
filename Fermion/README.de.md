@@ -15,6 +15,8 @@ Wir fixieren die Einteilchenreinheit $p_1=7/54$ und untersuchen die größtmögl
 | Zweite Variation bei festem $N,S,L$ | Beide Zustände sind lokal maximal bis auf Orbitalrotationen | [Analytischer Nachweis und Intervallrechnung](Analysis.md), außerhalb von Lean |
 | Symmetrische Restmatrix | Alle fünf verschobenen Quadrate können gleichzeitig verschwinden | [Beispiel](SymCheck/Cycle.lean), [Matrixrest](SymCheck/Symmetric.lean) und [Parität](SymCheck/Joint.lean) |
 
+Die [Phasenklassifikation und das Spektrum](Proof28/README.md) bestimmen die komplexen Paarmaximierer bis auf Orbitalwechsel. Die 59 zusätzlichen Satztypen sind im Prüfprotokoll enthalten.
+
 **Das Maximum im gesamten Raum mit 210 Amplituden bleibt offen.** Ein Nachweis, dass sich mindestens ein globaler Maximierer in Paarform schreiben lässt, würde die Lücke schließen. Die obere Schranke für den reellen Raum lässt sich aus dieser Rechnung allein nicht auf den gesamten komplexen Raum übertragen. Die beiden lokal maximalen Zweige schneiden sich unterhalb von $89/972$. Weitere stationäre Lösungen sind möglich.
 
 ## Gleichheit und Abstand zum Maximum in der Paarfamilie
@@ -29,7 +31,7 @@ Jede fehlende Kante kostet mindestens $1/9720$ an Reinheit. Die [Beweisanleitung
 
 ## Reproduktion
 
-Alle Befehle im Hauptverzeichnis des Repositorys ausführen. Die gespeicherten [148 zusätzlichen Axiomenabfragen](../logs/purity-axioms.txt) lassen sich mit Python 3 kontrollieren.
+Alle Befehle im Hauptverzeichnis des Repositorys ausführen. Die gespeicherten [207 zusätzlichen Axiomenabfragen](../logs/purity-axioms.txt) lassen sich mit Python 3 kontrollieren.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
@@ -45,7 +47,7 @@ lake exe cache get
 python3 tools/check_purity.py --live
 ```
 
-Der letzte Befehl baut das zusätzliche Ziel `FermionPurity` mit [174 importierten Modulen](FermionPurity.lean) und führt die Axiomenabfragen erneut aus. Er vergleicht auch die [32 Satztypen für freies $L$](../logs/purity-free-types.txt) mit der aktuellen Lean-Ausgabe. Das bisherige Standardziel bleibt unverändert.
+Der letzte Befehl baut das zusätzliche Ziel `FermionPurity` mit [187 importierten Modulen](FermionPurity.lean) und führt die Axiomenabfragen erneut aus. Er vergleicht auch die [32 Satztypen für freies $L$](../logs/purity-free-types.txt) mit der aktuellen Lean-Ausgabe. Das bisherige Standardziel bleibt unverändert.
 
 Der [Rechenlauf](reproduce.py) prüft zuerst den [Beweis bei freiem $L$](FreeL/reproduce.py) samt exakter Hesse-Matrix im Tangentialraum. Für den Zweigwechsel prüft er anschließend in einem temporären Verzeichnis das ganzzahlige Zertifikat, die sechs erzeugten Lean-Dateien, die weiteren stationären Lösungen, die vier Matrizenarchive und 120 Störungen. Die zusätzliche Suche mit `--search` ist explorativ. Python ohne Optimierung starten. Getestet wurde CPython 3.11.8.
 

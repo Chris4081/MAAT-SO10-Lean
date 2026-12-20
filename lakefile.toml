@@ -26,6 +26,7 @@ globs = [
   "FreeL.+",
   "OrbitCheck.+",
   "Paper89",
+  "Proof28.+",
   "Purity.+",
   "Purity89",
   "SymCheck.+",

@@ -74,7 +74,14 @@ def main():
     if expected != AUDIT.read_text():
         raise ValueError("PurityAudit.lean does not match the per-module queries.")
     validate(LOG.read_text(), names)
-    free_names = [name for name in names if name.startswith("PairBox.Free.")]
+    extra = ROOT / "tools" / "Proof28Statements.lean"
+    extra_log = (ROOT / "logs" / "purity-proof28-types.txt").read_text()
+    extra_names = sorted(re.findall(r"^#print axioms (\S+)$",
+                                    (PACKAGE / "Proof28" / "Audit.lean").read_text(), re.M))
+    if (not extra_names or re.findall(r"^#check (\S+)$", extra.read_text(), re.M) != extra_names
+            or re.findall(r"^((?:PairBox\.Free|MAAT\.Fock\.Cap\.AB)\.\w+)\b", extra_log, re.M) != extra_names):
+        raise ValueError("The phase and spectrum statement inventory has changed.")
+    free_names = [name for name in names if name.startswith("PairBox.Free.") and name not in extra_names]
     free_types = TYPE_LOG.read_text(encoding="utf-8")
     if (
         not free_names
@@ -102,6 +109,12 @@ def main():
         )
         if statements.stdout != free_types:
             raise ValueError("Live free-occupation statements differ from the log.")
+        live_extra = subprocess.check_output(
+            ["lake", "env", "lean", "tools/Proof28Statements.lean"], cwd=ROOT, encoding="utf-8"
+        )
+        if live_extra != extra_log:
+            raise ValueError("Live phase and spectrum statements differ from the log.")
+    print(f"Verified {len(extra_names)} phase and spectrum statement entries.")
     mode = "saved and live" if args.live else "saved"
     print(f"Verified {count} source modules and {len(names)} {mode} axiom reports.")
     print(f"Verified {len(free_names)} {mode} free-occupation statement entries.")

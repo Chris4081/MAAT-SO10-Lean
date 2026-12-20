@@ -15,6 +15,8 @@ How much two-particle purity is compatible with a prescribed one-particle purity
 | Are the two states local maxima at fixed $N,S,L$ in the full space? | The transverse second variation is negative for each, modulo orbital rotations | [Analytical argument and interval computations](Analysis.md), outside Lean |
 | Do all five shifted residuals have to be nonzero? | They can all vanish while a symmetric matrix residual survives | [Explicit real four-form](SymCheck/Cycle.lean) and [variance identity](SymCheck/Symmetric.lean) |
 
+The [phase classification and spectrum](Proof28/README.md) characterize complex pair maximizers up to orbital changes. The audit includes 59 additional theorem statements.
+
 **The maximum over all 210 amplitudes remains open.** A reduction of an unrestricted maximizer to five orbital pairs would suffice. The pair theorem proves the value for the entire ten-amplitude family. The full real-space upper bound does not establish a corresponding complex upper bound. The existence of a local crossing does not rule out a higher third branch.
 
 ## Equality and the purity gap in the pair family
@@ -34,7 +36,7 @@ Each missing edge costs at least $1/9720$ in purity. The [proof guide](FreeL/REA
 3. [Contraction.lean](SymCheck/Contraction.lean) proves a general fixed-point criterion. [Crossing.lean](SymCheck/Crossing.lean) checks its integer data. [Polynomial.lean](SymCheck/Polynomial.lean), [Inverse.lean](SymCheck/Inverse.lean) and [Lift.lean](SymCheck/Lift.lean) return to the original equations. The [localized theorem](SymCheck/LocalData.lean) includes distinct spectra, equal values and different multipliers. The interpretation as intersecting smooth branches uses the implicit function theorem separately.
 4. [Joint.lean](SymCheck/Joint.lean) and [ParityRows.lean](SymCheck/ParityRows.lean) connect the symmetric residuals and parity. These refinements are independent of the latest improvement of the full-space upper bound.
 
-The optional library has [174 source imports](FermionPurity.lean). Earlier conditional estimates retain their hypotheses. The [148 supplemental axiom reports](../logs/purity-axioms.txt) supplement the [original audit](../logs/axioms.txt). Read each formal statement before using it.
+The optional library has [187 source imports](FermionPurity.lean). Earlier conditional estimates retain their hypotheses. The [207 supplemental axiom reports](../logs/purity-axioms.txt) supplement the [original audit](../logs/axioms.txt). Read each formal statement before using it.
 
 ## Reproduction
 

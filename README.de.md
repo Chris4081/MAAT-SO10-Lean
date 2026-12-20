@@ -19,11 +19,13 @@ Wie groß kann die Zweiteilchenreinheit $p_2$ bei vorgegebener Einteilchenreinhe
 | Alle normierten reellen Vierformen in zehn Orbitalen | [Globale Schranken](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
 | Zehn reelle oder komplexe Amplituden auf fünf disjunkten Orbitalpaaren bei freiem $L$ | [Scharfes Maximum](Fermion/FreeL/README.de.md) $\max p_2=89/972$ |
 
+Die [Phasenklassifikation und das Spektrum](Fermion/Proof28/README.md) bestimmen die komplexen Paarmaximierer bis auf Orbitalwechsel. Die 59 zusätzlichen Satztypen sind im Prüfprotokoll enthalten.
+
 **Der Beweis bestimmt jetzt auch $L$.** In der Paarfamilie beträgt die Summe der vier größten natürlichen Besetzungen an jedem Maximum $L=8/3$. Lean beweist das Maximum für [reelle](Fermion/FreeL/Endpoint.lean) und [komplexe](Fermion/FreeL/Complex.lean) Amplituden. Ob es für beliebige Vierfermionenzustände mit 210 Amplituden gilt, bleibt offen.
 
 Bei festem $L$ lassen sich außerdem lokale Maxima vergleichen. Bei $L\approx 2{,}562045564859208$ haben [zwei stationäre Paarzustände](Fermion/SymCheck/LocalData.lean) dieselbe Reinheit und verschiedene Besetzungsspektren. Die lokale Maximalität und der Zweigwechsel beruhen auf [separaten Intervallrechnungen und der zweiten Variation](Fermion/Analysis.md).
 
-Die Erweiterung wird mit `lake build FermionPurity` separat gebaut. Die [Anleitung](Fermion/README.de.md#reproduktion) erklärt die 148 zusätzlichen Axiomenprüfungen, das rationale Zertifikat und die numerischen Tests. Die archivierte Version v1.0.1 bleibt unverändert.
+Die Erweiterung wird mit `lake build FermionPurity` separat gebaut. Die [Anleitung](Fermion/README.de.md#reproduktion) erklärt die 207 zusätzlichen Axiomenprüfungen, das rationale Zertifikat und die numerischen Tests. Die archivierte Version v1.0.1 bleibt unverändert.
 
 ## Theorem 1 im Preprint
 
