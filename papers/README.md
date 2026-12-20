@@ -43,6 +43,6 @@ Use Python 3 and pdfLaTeX with the packages listed in [purity.sty](purity.sty), 
 python3 -B papers/build.py
 ~~~
 
-Use the option --check to compare an existing build without replacing it. Binary equality may vary between TeX distributions. The reference build used TeX Live 2025. The appendix of II is generated from [the rational coefficient table](../Fermion/FreeL/squares.txt) using [quartics.py](quartics.py). The build checks that the typeset appendix agrees with the table.
+Use the option --check to compare an existing build without replacing it. Binary equality may vary between TeX distributions. The reference build used TeX Live 2025. The appendix of II is generated from [the rational coefficient table](../Fermion/FreeL/squares.txt) using [quartics.py](quartics.py). The build checks that the typeset appendix agrees with the table. With Poppler’s `pdftotext` installed, the build also checks that both commands on page 5 of Paper II copy as plain ASCII, including the two hyphens in `--live`.
 
 Manuscripts and original figures are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The accompanying original software uses the [MIT license](../LICENSE).

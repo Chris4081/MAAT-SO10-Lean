@@ -1,6 +1,7 @@
 """Rebuild or compare the three PDFs using pdfLaTeX, with no shell escape."""
 from pathlib import Path
 import argparse
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,20 @@ import re
 here = Path(__file__).resolve().parent
 output = here.parent / "output" / "pdf"
 names = {"01_Affine_Purity": 15, "02_Pair_Maximum": 7, "03_Local_Crossing": 7}
+
+def check_commands(pdf):
+    """Catch TeX ligatures that break pasted commands in Paper II."""
+    if not shutil.which("pdftotext"):
+        print("Skipping command extraction (pdftotext unavailable).")
+        return
+    page = subprocess.check_output(
+        ["pdftotext", "-layout", "-f", "5", "-l", "5", pdf, "-"], encoding="utf-8"
+    )
+    lines = [line.strip() for line in page.splitlines() if "python3" in line]
+    if lines != ["python3 Fermion/FreeL/reproduce.py", "python3 tools/check_purity.py --live"]:
+        raise SystemExit(f"Paper II commands did not copy correctly: {lines!r}")
+    print("Paper II: both commands extract as plain ASCII.")
+
 
 def build(compare):
     if not __debug__:
@@ -30,6 +45,8 @@ def build(compare):
                 raise SystemExit("Layout or reference warning in " + name)
             if f"({count} pages," not in log:
                 raise SystemExit("Check pagination for " + name)
+            if name == "02_Pair_Maximum":
+                check_commands(Path(work) / (name + ".pdf"))
             print(name, count, "pages")
         for name in names:
             dest = output / (name + ".pdf")

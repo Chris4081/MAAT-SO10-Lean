@@ -159,7 +159,10 @@ The \folder{Fermion/FreeL}{FreeL proofs} give (5) on the constraint set. The \fo
 \sub{References}
 \dociref{1}
 \refitem{2}{K. Gatermann and P. A. Parrilo. \href{https://arxiv.org/abs/math/0211450}{Symmetry groups, semidefinite programs, and sums of squares}. arXiv:math/0211450.}
-\sourceinfo{\par Run \texttt{python3 Fermion/FreeL/reproduce.py} and \texttt{python3 tools/check\_purity.py --live}.}
+% Separate the hyphens to prevent a T1 en-dash ligature in copied commands.
+\sourceinfo{Run from the repository root after setup.\par
+{\ttfamily python3 Fermion/FreeL/reproduce.py\newline
+python3 tools/check\_purity.py -{}-live}}
 
 \input{quartics.tex}
 \label{lastpage}
