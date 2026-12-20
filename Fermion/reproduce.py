@@ -1,4 +1,4 @@
-"""Reproduce the crossing certificate, interval tests and matrices in a temporary directory."""
+"""Reproduce the free-L and crossing certificates, interval tests and matrices in a temporary directory."""
 
 import argparse
 import os
@@ -65,6 +65,10 @@ def main():
         help="also repeat the exploratory multistart search",
     )
     args = parser.parse_args()
+    subprocess.run(
+        [sys.executable, "-B", SOURCE.parent / "FreeL" / "reproduce.py", "--hessian"],
+        check=True,
+    )
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         for path in SOURCE.glob("*.py"):

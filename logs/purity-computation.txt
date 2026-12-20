@@ -1,3 +1,15 @@
+OK: 120 permutations, 28 positive rational weights, 1690 admissible monomials, zero residual.
+Integer denominator 2785069321403670731518465 multipliers -256977062348320431418917 14741225878603788460150624 3184386167267617281834238 20512821363940551813643848
+All squares vanish on every one of the ten heavy-edge witnesses.
+Independent graph count: {'isolated': 106, 'star': 5, 'path': 862, 'disconnected': 40, '2x3': 10, 'complete': 1}
+Exact complex polynomial check: 10 pair coordinates in 210 determinants.
+One- and two-particle Gram matrices of sizes 10 and 45, traces 4N and 6N.
+tr(T^2) = 2 sum d_i^2; exterior norm equals 4 sum |haf|^2.
+tr(Gamma_2^2) = W + 2 tr(T^2) - 2 N^2. All coefficients agree.
+Verified the readable certificate and 11 generated Lean files.
+Full multiplier gradient = 0. Rational tangent projector rank 8.
+Restricted characteristic polynomial: (9*r + 32)**4*(9*r + 56)**3*(45*r + 184)/215233605
+Two extra projector zeros are normal directions. Inertia on tangent space (-,0,+)=(8,0,0).
 Running root.py
 integer certificate. contraction 5.267086044175809e-22 shift/r 3.937347691209916e-09 box radius 1e-28
 0 0.64821933612787364917401724712508261332

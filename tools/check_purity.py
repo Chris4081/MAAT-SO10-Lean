@@ -10,6 +10,8 @@ PACKAGE = ROOT / "Fermion"
 ENTRY = PACKAGE / "FermionPurity.lean"
 AUDIT = ROOT / "tools" / "PurityAudit.lean"
 LOG = ROOT / "logs" / "purity-axioms.txt"
+TYPES = ROOT / "tools" / "FreeLStatements.lean"
+TYPE_LOG = ROOT / "logs" / "purity-free-types.txt"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = re.compile(
     r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide|implemented_by)\b"
@@ -72,6 +74,14 @@ def main():
     if expected != AUDIT.read_text():
         raise ValueError("PurityAudit.lean does not match the per-module queries.")
     validate(LOG.read_text(), names)
+    free_names = [name for name in names if name.startswith("PairBox.Free.")]
+    free_types = TYPE_LOG.read_text(encoding="utf-8")
+    if (
+        not free_names
+        or re.findall(r"^#check (\S+)$", TYPES.read_text(), re.M) != free_names
+        or re.findall(r"^(PairBox\.Free\.\w+)\b", free_types, re.M) != free_names
+    ):
+        raise ValueError("The free-occupation statement inventory has changed.")
     if args.live:
         subprocess.run(["lake", "build", "FermionPurity"], cwd=ROOT, check=True)
         result = subprocess.run(
@@ -82,8 +92,19 @@ def main():
             text=True,
         )
         validate(result.stdout, names)
+        statements = subprocess.run(
+            ["lake", "env", "lean", "tools/FreeLStatements.lean"],
+            cwd=ROOT,
+            check=True,
+            stdout=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+        )
+        if statements.stdout != free_types:
+            raise ValueError("Live free-occupation statements differ from the log.")
     mode = "saved and live" if args.live else "saved"
     print(f"Verified {count} source modules and {len(names)} {mode} axiom reports.")
+    print(f"Verified {len(free_names)} {mode} free-occupation statement entries.")
 
 
 if __name__ == "__main__":

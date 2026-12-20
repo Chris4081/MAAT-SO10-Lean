@@ -4,9 +4,11 @@ Christof Krieg · Paper v1.1 · Research extension of MAAT-SO10-Lean 1.0.1
 
 ## Four-fermion supplement
 
-Start with the [claim and proof map](Fermion/README.md). Check the domains of [the global real bracket](Fermion/SymCheck/Global.lean) and [the sharp pair endpoint](Fermion/SymCheck/Attained.lean) separately. In the latter theorem `admissible` fixes the sum for two designated pairs. Ordering is needed when interpreting it as the four largest occupations.
+Start with the [claim and proof map](Fermion/README.md). The [global real bracket](Fermion/SymCheck/Global.lean) concerns 210 coordinates. The [sharp pair result](Fermion/FreeL/README.md) concerns ten real or complex amplitudes. In the [earlier endpoint theorem](Fermion/SymCheck/Attained.lean), `admissible` fixes the sum for two designated pairs. In [`all_free_L`](Fermion/FreeL/Endpoint.lean), the sum is existentially quantified. Check that `Feasible` imposes only the norm and one-particle purity constraints. The degrees at equality identify the two largest pairs after relabeling.
 
-For the crossing, [inspect the amplitude equations](Fermion/SymCheck/PairModel.lean) and [the exact localization](Fermion/SymCheck/LocalData.lean). The [second variation](Fermion/Analysis.md) must include the derivative of the moving spectral projector. Verify the orbit directions and the transverse inertia separately. The [116 additional dependency lists](logs/purity-axioms.txt) cover Lean declarations. The field matrices and local branch argument are separate calculations.
+Check [the constrained sum of squares](Fermion/FreeL/Sharp.lean), the [purity gap](Fermion/FreeL/Quantitative.lean) and [complex domination](Fermion/FreeL/Complex.lean). Run `python3 Fermion/FreeL/reproduce.py` to test the homogeneous identity, regenerate the sources and compare the pair formulas with the exterior algebra calculation. The identification with the Fock basis, the phase criterion for equality and the tangent Hessian require separate review outside Lean.
+
+For the crossing, [inspect the amplitude equations](Fermion/SymCheck/PairModel.lean) and [the exact localization](Fermion/SymCheck/LocalData.lean). The [second variation](Fermion/Analysis.md) must include the derivative of the moving spectral projector. Verify the orbit directions and the transverse inertia separately. The [148 additional dependency lists](logs/purity-axioms.txt) cover Lean declarations. The field matrices and local branch argument are separate calculations.
 
 ## Two-field extension
 
@@ -65,6 +67,7 @@ python3 -B tools/check_eleventh.py
 python3 -B tools/check_twelfth.py
 python3 -B tools/check_fermion.py  # NumPy
 python3 -B tools/check_purity.py --live
+python3 Fermion/FreeL/reproduce.py
 python3 tools/regenerate.py
 python3 tools/check_channel_ranks.py
 python3 tools/benchmark.py
@@ -73,4 +76,4 @@ python3 tools/cayley_coordinates.py
 
 The two local builds used the same compiler and Mathlib packages. Independent reproduction and mathematical review of the translation are welcome. Novelty, the exact threshold for K and the later physical interpretation remain outside these proofs.
 
-The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. The existing MAATSO10 library contains 205 source modules. The optional FermionPurity library imports 155 additional source modules through its own entry point.
+The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. The existing MAATSO10 library contains 205 source modules. The optional FermionPurity library imports 174 additional source modules through its own entry point.

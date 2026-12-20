@@ -17,11 +17,13 @@ Wie groß kann die Zweiteilchenreinheit $p_2$ bei vorgegebener Einteilchenreinhe
 | Bereich | Ergebnis in Lean |
 |---|---|
 | Alle normierten reellen Vierformen in zehn Orbitalen | [Globale Schranken](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
-| Zehn reelle Amplituden auf fünf Orbitalpaaren bei $L=8/3$ | [Scharfes Maximum](Fermion/SymCheck/Attained.lean) $\max p_2=89/972$ |
+| Zehn reelle oder komplexe Amplituden auf fünf disjunkten Orbitalpaaren bei freiem $L$ | [Scharfes Maximum](Fermion/FreeL/README.de.md) $\max p_2=89/972$ |
 
-$L$ ist die Summe der vier größten natürlichen Besetzungen. **Das uneingeschränkte Maximum bleibt offen.** Bei $L\approx 2{,}562045564859208$ haben [zwei stationäre Paarzustände](Fermion/SymCheck/LocalData.lean) dieselbe Reinheit und verschiedene Besetzungsspektren. Die lokale Maximalität und der Zweigwechsel beruhen auf [separaten Intervallrechnungen und der zweiten Variation](Fermion/Analysis.md).
+**Der Beweis bestimmt jetzt auch $L$.** In der Paarfamilie beträgt die Summe der vier größten natürlichen Besetzungen an jedem Maximum $L=8/3$. Lean beweist das Maximum für [reelle](Fermion/FreeL/Endpoint.lean) und [komplexe](Fermion/FreeL/Complex.lean) Amplituden. Ob es für beliebige Vierfermionenzustände mit 210 Amplituden gilt, bleibt offen.
 
-Die Erweiterung wird mit `lake build FermionPurity` separat gebaut. Die [Anleitung](Fermion/README.de.md#reproduktion) erklärt die 116 zusätzlichen Axiomenprüfungen und die numerischen Tests. Die archivierte Version v1.0.1 bleibt unverändert.
+Bei festem $L$ lassen sich außerdem lokale Maxima vergleichen. Bei $L\approx 2{,}562045564859208$ haben [zwei stationäre Paarzustände](Fermion/SymCheck/LocalData.lean) dieselbe Reinheit und verschiedene Besetzungsspektren. Die lokale Maximalität und der Zweigwechsel beruhen auf [separaten Intervallrechnungen und der zweiten Variation](Fermion/Analysis.md).
+
+Die Erweiterung wird mit `lake build FermionPurity` separat gebaut. Die [Anleitung](Fermion/README.de.md#reproduktion) erklärt die 148 zusätzlichen Axiomenprüfungen, das rationale Zertifikat und die numerischen Tests. Die archivierte Version v1.0.1 bleibt unverändert.
 
 ## Theorem 1 im Preprint
 
@@ -83,12 +85,14 @@ Für eine schnelle Kontrolle der Dateien, des gespeicherten Axiomenprotokolls un
 ```sh
 shasum -a 256 -c SHA256SUMS
 python3 tools/check_audit.py
+python3 tools/check_purity.py
 python3 tools/check_seven.py
 python3 tools/check_ninth.py
 python3 -B tools/check_tenth.py
 python3 -B tools/check_eleventh.py
 python3 -B tools/check_twelfth.py
 python3 -B tools/check_fermion.py  # NumPy
+python3 Fermion/FreeL/reproduce.py
 ```
 
 Für eine erneute Übersetzung der Beweise und eine neue Axiomenprüfung werden Elan und Git benötigt. Beim ersten Durchlauf lädt das Projekt Lean und Mathlib herunter.

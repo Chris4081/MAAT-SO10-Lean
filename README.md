@@ -17,11 +17,13 @@ At fixed one-particle purity $p_1=7/54$, how large can the two-particle purity $
 | Domain | Result in Lean |
 |---|---|
 | All normalized real four-forms in ten orbitals | [Global bounds](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
-| Ten real amplitudes on five orbital pairs, with $L=8/3$ | [Sharp maximum](Fermion/SymCheck/Attained.lean) $\max p_2=89/972$ |
+| Ten real or complex amplitudes on five disjoint orbital pairs, with $L$ free | [Sharp maximum](Fermion/FreeL/README.md) $\max p_2=89/972$ |
 
-Here $L$ is the sum of the four largest natural occupations. **The unrestricted maximum remains open.** At $L\approx 2.562045564859208$, [two stationary pair states](Fermion/SymCheck/LocalData.lean) have the same purity and different occupation spectra. The local maximality and branch crossing are supported by [separate interval and second-variation calculations](Fermion/Analysis.md).
+**The pair proof now determines $L$.** Every maximizer in this family has $L=8/3$, the sum of the four largest natural occupations. Lean proves the [real](Fermion/FreeL/Endpoint.lean) and [complex](Fermion/FreeL/Complex.lean) maxima. Whether the same maximum holds for arbitrary four-fermion states with 210 amplitudes remains open.
 
-The optional Lean target is `lake build FermionPurity`. [Instructions](Fermion/README.md#reproduction) cover the 116 additional axiom checks and the numerical tests. This extension is separate from the archived v1.0.1 release.
+At fixed $L$ there is a separate question about local maxima. At $L\approx 2.562045564859208$, [two stationary pair states](Fermion/SymCheck/LocalData.lean) have the same purity and different occupation spectra. The local maximality and branch crossing are supported by [separate interval and second-variation calculations](Fermion/Analysis.md).
+
+The optional Lean target is `lake build FermionPurity`. [Instructions](Fermion/README.md#reproduction) cover the 148 additional axiom checks, the rational certificate and the numerical tests. This extension is separate from the archived v1.0.1 release.
 
 ## Theorem 1 in the preprint
 
@@ -85,12 +87,14 @@ Run these checks in the repository root with Python 3. Check the original files 
 ```sh
 shasum -a 256 -c SHA256SUMS
 python3 tools/check_audit.py
+python3 tools/check_purity.py
 python3 tools/check_seven.py
 python3 tools/check_ninth.py
 python3 -B tools/check_tenth.py
 python3 -B tools/check_eleventh.py
 python3 -B tools/check_twelfth.py
 python3 -B tools/check_fermion.py  # NumPy
+python3 Fermion/FreeL/reproduce.py
 ```
 
 These commands check the file inventory, the saved audit and the rational calculations. To compile the proofs and regenerate the audit, install Elan and Git. The first run downloads Lean and Mathlib.

@@ -23,6 +23,7 @@ globs = [
   "FermionPurity",
   "Fourth",
   "FourthCheck.+",
+  "FreeL.+",
   "OrbitCheck.+",
   "Paper89",
   "Purity.+",

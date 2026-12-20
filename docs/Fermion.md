@@ -27,7 +27,9 @@ $$
 - Besonders nah liegt [Dave Goel, v1, Abschnitt 4.7](https://hexagonmath.org/pdf/2612.01753v1). Gleichung (4.16) enthält die allgemeine alternierende Produktidentität. Goel verwendet auch die Zerlegung längs natürlicher Orbitale. Für vier Teilchen entspricht (4.17) der dimensionsunabhängigen Grenze $6-36p_2\ge(3/2-13\sqrt6/24)D$. In zehn Orbitalen ergibt unsere Rechnung $6-36p_2\ge(5/4)D$. Die Richtung der Ungleichung und die auf Spur eins normierten Matrizen sind bei diesem Vergleich wesentlich.
 - [D. C. Youla, 1961](https://doi.org/10.4153/CJM-1961-059-8) liefert die unitäre Normalform komplexer schiefsymmetrischer Matrizen. Die im Entwurf benutzte Paarblockrechnung liefert damit die lokale Konstante einschließlich der Sättigungsbedingungen auch direkt.
 
-Die beiden aktuellen Vorabdrucke wurden als Version 1 auf dem angegebenen Spiegel gelesen. Die direkten arXiv-Abstractseiten waren über das Recherchewerkzeug nicht abrufbar. Die dort angeführten allgemeinen Sätze wurden für den Vergleich herangezogen, ihre vollständigen Beweise wurden nicht nachbegutachtet. Die Suche erfasste zusätzlich Arbeiten zu Yang-Paarung, äußeren Produktnormen, fermionischer Reinheit und Stabilität. Ein Prioritätsnachweis liegt nicht vor.
+**Quellenkorrektur vom 20. Dezember 2026.** Die Einträge [Fei, Hexagon 2612.02191v1](https://hexagonmath.org/2612.02191v1) und [Goel, Hexagon 2612.01753v1](https://hexagonmath.org/2612.01753v1) beziehen sich auf die dort hinterlegte erste Fassung. Die gleichlautenden Nummern führen bei arXiv zu anderen Arbeiten über [Impedanztomographie](https://arxiv.org/pdf/2612.02191) und [Variationsungleichungen](https://arxiv.org/abs/2612.01753). Die Einträge 4 und 5 im Begleitentwurf sind entsprechend berichtigt.
+
+Der Vergleich nutzt die in den beiden Vorabdrucken angegebenen Sätze. Eine unabhängige Prüfung ihrer vollständigen Beweise steht aus. Die Suche erfasste zusätzlich Arbeiten zu Yang-Paarung, äußeren Produktnormen, fermionischer Reinheit und Stabilität. Ein Prioritätsnachweis liegt nicht vor.
 
 ## Gleichheit und Widerlegungsversuch
 

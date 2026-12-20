@@ -1,0 +1,99 @@
+@[reducible] def PairBox.PairAmp : Type :=
+Fin 10 → ℝ
+def PairBox.admissible : PairBox.PairAmp → ℝ → Prop :=
+fun x L => ∑ i, x i ^ 2 = 1 ∧ 27 * ∑ i, PairBox.degree x i ^ 2 = 28 ∧ 2 * (PairBox.degree x 0 + PairBox.degree x 1) = L
+def PairBox.Free.N : PairBox.PairAmp → ℝ :=
+fun x => ∑ i, x i ^ 2
+def PairBox.Free.D : PairBox.PairAmp → ℝ :=
+fun x => ∑ i, PairBox.degree x i ^ 2
+def PairBox.Free.Feasible : PairBox.PairAmp → Prop :=
+fun x => PairBox.Free.N x = 1 ∧ 27 * PairBox.Free.D x = 28
+def PairBox.W : PairBox.PairAmp → ℝ :=
+fun x => 4 * ∑ i, PairBox.haf x i ^ 2
+def PairBox.value : PairBox.PairAmp → ℝ :=
+fun x => (PairBox.W x + 58 / 27) / 36
+@[reducible] def PairBox.Free.CPair : Type :=
+Fin 10 → ℂ
+def PairBox.Free.mag : PairBox.Free.CPair → PairBox.PairAmp :=
+fun z i => ‖z i‖
+def PairBox.Free.cw : PairBox.Free.CPair → ℝ :=
+fun z => 4 * ∑ i, ‖PairBox.Free.hafC z i‖ ^ 2
+def PairBox.Free.cv : PairBox.Free.CPair → ℝ :=
+fun z => (PairBox.Free.cw z + 58 / 27) / 36
+def PairBox.witness : ℝ → PairBox.PairAmp :=
+fun t => ![3 * t, t, t, t, t, t, t, t, t, t]
+def PairBox.Free.loss : ℝ → ℝ :=
+fun t => ((18 * t ^ 2 - 1) * (2 * t ^ 2 - 1)) ^ 2
+PairBox.Free.all_free_L : IsGreatest {p | ∃ x, (∃ L, PairBox.admissible x L) ∧ PairBox.value x = p} (89 / 972)
+PairBox.Free.bipartite (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (m0 : x 0 = 0) (m7 : x 7 = 0) (m8 : x 8 = 0)
+  (m9 : x 9 = 0) : PairBox.W x ≤ 208 / 189
+PairBox.Free.boundW (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) : PairBox.W x ≤ 31 / 27
+PairBox.Free.boundary_gap (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) :
+  PairBox.value x ≤ 89 / 972 - ↑{i | x i = 0}.card / 9720
+PairBox.Free.candidate (t : ℝ) (s : t ^ 2 = 1 / 18) : PairBox.normal (PairBox.witness t) (29 / 18) (-1) 0 = 0
+PairBox.Free.candidate_multipliers (t : ℝ) (s : t ^ 2 = 1 / 18) (a b : ℝ)
+  (h : PairBox.normal (PairBox.witness t) a b 0 = 0) : a = 29 / 18 ∧ b = -1
+PairBox.Free.complex_gap (x : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag x)) :
+  ∑ i, PairBox.Free.loss ‖x i‖ ≤ 9720 * (89 / 972 - PairBox.Free.cv x)
+PairBox.Free.complex_max :
+  IsGreatest {p | ∃ z, PairBox.Free.Feasible (PairBox.Free.mag z) ∧ PairBox.Free.cv z = p} (89 / 972)
+PairBox.Free.complex_shape (z : PairBox.Free.CPair) (h : PairBox.Free.Feasible (PairBox.Free.mag z))
+  (v : 89 / 972 ≤ PairBox.Free.cv z) : ∃ p, PairBox.Free.rel (PairBox.Free.mag z) p = PairBox.witness √(1 / 18)
+PairBox.Free.dominate (z : PairBox.Free.CPair) : PairBox.Free.cw z ≤ PairBox.W (PairBox.Free.mag z)
+PairBox.Free.exclude_1023 (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (m : Fin 10 → Bool)
+  (b : m ∈ PairBox.Free.boundaryMasks) (support : ∀ (i : Fin 10), m i = true ↔ x i ≠ 0) : PairBox.value x ≤ 889 / 9720
+PairBox.Free.exclude_boundary (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (missing : ∃ i, x i = 0) :
+  PairBox.value x < 89 / 972
+PairBox.Free.gap (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) :
+  ∑ i, PairBox.Free.loss (x i) ≤ 9720 * (89 / 972 - PairBox.value x)
+PairBox.Free.invariants (x : PairBox.PairAmp) (p : PairBox.Free.G) :
+  PairBox.Free.N (PairBox.Free.rel x p) = PairBox.Free.N x ∧
+    PairBox.Free.D (PairBox.Free.rel x p) = PairBox.Free.D x ∧ PairBox.W (PairBox.Free.rel x p) = PairBox.W x
+PairBox.Free.lag_derivative (x z : PairBox.PairAmp) (a b : ℝ) :
+  HasDerivAt (fun t => PairBox.Free.lag a b (PairBox.Free.lineAt x z t))
+    (8 * PairBox.Free.dot (PairBox.normal x a b 0) z) 0
+PairBox.Free.levels (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (w : 31 / 27 ≤ PairBox.W x) (i : Fin 10) :
+  x i ^ 2 = 1 / 2 ∨ x i ^ 2 = 1 / 18
+PairBox.Free.mask_count : PairBox.Free.boundaryMasks.card = 1023
+PairBox.Free.no_flat (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) :
+  ¬∀ (i : Fin 10), x i = 0 ∨ PairBox.Free.degSum x i = 28 / 27
+PairBox.Free.occupations (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (w : 31 / 27 ≤ PairBox.W x) :
+  ∃ p,
+    PairBox.degree (PairBox.Free.rel x p) = ![2 / 3, 2 / 3, 2 / 9, 2 / 9, 2 / 9] ∧
+      PairBox.admissible (PairBox.Free.rel x p) (8 / 3)
+PairBox.Free.path_rule (x : PairBox.PairAmp) (nn : ∀ (i : Fin 10), 0 ≤ x i) (a b : ℝ) (st : PairBox.normal x a b 0 = 0)
+  (i r s j : PairBox.Free.V) (ne : i ≠ j) (u : 0 < PairBox.Free.edge x i r) (v : 0 < PairBox.Free.edge x r s)
+  (w : 0 < PairBox.Free.edge x s j) : 0 < PairBox.Free.edge x i j
+PairBox.Free.positive_shape (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (w : 31 / 27 ≤ PairBox.W x)
+  (nn : ∀ (i : Fin 10), 0 ≤ x i) : ∃ p, PairBox.Free.rel x p = PairBox.witness √(1 / 18)
+PairBox.Free.regular (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (a b : ℝ)
+  (r : ∀ (i : Fin 10), a * PairBox.Free.gradN x i + b * PairBox.Free.gradS x i = 0) : a = 0 ∧ b = 0
+PairBox.Free.regular_derivatives (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (a b : ℝ)
+  (test :
+    ∀ (z : PairBox.PairAmp),
+      a * deriv (fun t => PairBox.Free.N (PairBox.Free.lineAt x z t)) 0 +
+          b * deriv (fun t => 2 * PairBox.Free.D (PairBox.Free.lineAt x z t)) 0 =
+        0) :
+  a = 0 ∧ b = 0
+PairBox.Free.rigid (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (w : 31 / 27 ≤ PairBox.W x) :
+  ∃ p, (fun i => |PairBox.Free.rel x p i|) = PairBox.witness √(1 / 18)
+PairBox.Free.sharp_free : IsGreatest {p | ∃ x, PairBox.Free.Feasible x ∧ PairBox.value x = p} (89 / 972)
+PairBox.Free.sharp_nonnegative (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (nn : ∀ (i : Fin 10), 0 ≤ x i) :
+  PairBox.value x = 89 / 972 ↔ ∃ p, PairBox.Free.rel x p = PairBox.witness √(1 / 18)
+PairBox.Free.sixtieths (x : PairBox.PairAmp) (h : ∀ (i : Fin 10), x i = 0 ∨ PairBox.Free.degSum x i = 28 / 27)
+  (i : PairBox.Free.V) : ∃ k, 60 * PairBox.Free.q x i = ↑k
+PairBox.Free.stability (x : PairBox.PairAmp) (hyp : PairBox.Free.Feasible x) :
+  (PairBox.Free.M x fun y => PairBox.Free.defect y ^ 2) ≤ (31 - 27 * PairBox.W x) * PairBox.Free.M x fun x => 1
+PairBox.Free.stationarity (x : PairBox.PairAmp) (a b : ℝ) :
+  (∀ (z : PairBox.PairAmp), deriv (fun t => PairBox.Free.lag a b (PairBox.Free.lineAt x z t)) 0 = 0) ↔
+    PairBox.normal x a b 0 = 0
+PairBox.Free.strict_patch (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (pos : ∀ (i : Fin 10), 0 < x i)
+  (hi : 1 / 2 < x 0) (ne : x ≠ PairBox.witness √(1 / 18)) : PairBox.value x < 89 / 972
+PairBox.Free.top_stationary (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (w : 31 / 27 ≤ PairBox.W x)
+  (nn : ∀ (i : Fin 10), 0 ≤ x i) :
+  ∃ p,
+    PairBox.Free.rel x p = PairBox.witness √(1 / 18) ∧
+      ∀ (z : PairBox.PairAmp),
+        deriv (fun t => PairBox.Free.lag (29 / 18) (-1) (PairBox.Free.lineAt (PairBox.Free.rel x p) z t)) 0 = 0
+PairBox.Free.unique (x : PairBox.PairAmp) (h : PairBox.Free.Feasible x) (w : 31 / 27 ≤ PairBox.W x) :
+  ∃! i, x i ^ 2 = 1 / 2
