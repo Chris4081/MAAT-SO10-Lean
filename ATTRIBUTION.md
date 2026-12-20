@@ -19,3 +19,7 @@ Include the link to the actual archived version when citing it. Add a descriptio
 ## Scope
 
 The software license in the citation and archival metadata describes the code. The text and illustration terms above apply separately. These notices apply only to rights held by the licensor. Dependencies such as Lean and Mathlib and third-party material retain their own terms. A reference to a tool or organization does not imply its endorsement.
+
+## Four-fermion discussion papers
+
+The three [discussion preprints](papers/README.md), their manuscript sources and original figures are by Christof Krieg, version 1.0, 20 December 2026, CC BY 4.0. See the [individual BibTeX records](papers/papers.bib). The original supporting software is covered by the MIT license. The archived SO(10) release has a separate citation.

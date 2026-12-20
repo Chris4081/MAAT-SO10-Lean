@@ -12,6 +12,8 @@ Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die
 
 ## Vier Fermionen · 20. Dezember 2026
 
+[Drei englische Diskussionspaper mit Beweisen und Quellen](papers/README.md) · [I · Affine Schranke](output/pdf/01_Affine_Purity.pdf) · [II · Paarmaximum](output/pdf/02_Pair_Maximum.pdf) · [III · Lokaler Zweigwechsel](output/pdf/03_Local_Crossing.pdf)
+
 Wie groß kann die Zweiteilchenreinheit $p_2$ bei vorgegebener Einteilchenreinheit $p_1=7/54$ werden? Die [neuen Beweise und Rechnungen](Fermion/README.de.md) unterscheiden zwei Fälle.
 
 | Bereich | Ergebnis in Lean |
@@ -23,7 +25,7 @@ Die [Phasenklassifikation und das Spektrum](Fermion/Proof28/README.md) bestimmen
 
 **Der Beweis bestimmt jetzt auch $L$.** In der Paarfamilie beträgt die Summe der vier größten natürlichen Besetzungen an jedem Maximum $L=8/3$. Lean beweist das Maximum für [reelle](Fermion/FreeL/Endpoint.lean) und [komplexe](Fermion/FreeL/Complex.lean) Amplituden. Ob es für beliebige Vierfermionenzustände mit 210 Amplituden gilt, bleibt offen.
 
-Bei festem $L$ lassen sich außerdem lokale Maxima vergleichen. Bei $L\approx 2{,}562045564859208$ haben [zwei stationäre Paarzustände](Fermion/SymCheck/LocalData.lean) dieselbe Reinheit und verschiedene Besetzungsspektren. Die lokale Maximalität und der Zweigwechsel beruhen auf [separaten Intervallrechnungen und der zweiten Variation](Fermion/Analysis.md).
+Bei festem $L$ lassen sich außerdem lokale Maxima vergleichen. Bei $L\approx 2{,}562045564859208$ haben [zwei stationäre Paarzustände](Fermion/SymCheck/LocalData.lean) dieselbe Reinheit und verschiedene Besetzungsspektren. Die lokale Maximalität und der Zweigwechsel beruhen auf [separaten Intervallrechnungen und der zweiten Variation](Fermion/Analysis.md). Die [Intervallprüfung aller 64 Blöcke](Fermion/Window/README.md) gilt für $|L-2{,}562045564859|\le10^{-8}$.
 
 Die Erweiterung wird mit `lake build FermionPurity` separat gebaut. Die [Anleitung](Fermion/README.de.md#reproduktion) erklärt die 207 zusätzlichen Axiomenprüfungen, das rationale Zertifikat und die numerischen Tests. Die archivierte Version v1.0.1 bleibt unverändert.
 
@@ -63,7 +65,7 @@ Die [zwölfte Bedingung](docs/Twelve.md) betrachtet die vier kleinsten Eigenwert
 
 ### Vier Fermionen in zehn Orbitalen
 
-Die [reelle Äquivalenz](MAATSO10/Fermion.lean) von $4W\le3D$ mit der linearen Reinheitsungleichung ist in Lean bewiesen. [Literatur und Prüfgrenzen](docs/Fermion.md) sowie der [englische Entwurf](output/pdf/Fermion.pdf) behandeln die komplexe Erweiterung und Gleichheitsfälle analytisch. Die Neuheit ist offen.
+Die [reelle Äquivalenz](MAATSO10/Fermion.lean) von $4W\le3D$ mit der linearen Reinheitsungleichung ist in Lean bewiesen. [Literatur und Prüfgrenzen](docs/Fermion.md) sowie [Paper I](output/pdf/01_Affine_Purity.pdf) behandeln die komplexe Erweiterung und Gleichheitsfälle analytisch. Die Neuheit ist offen.
 
 Weitere Beweise behandeln den [Ausschlusssatz für innere Symmetrien](MAATSO10/SymmetryMetric.lean), die [beiden Projektionsidentitäten](MAATSO10/ChannelIdentities.lean) und die [geometrische Herleitung](docs/Transfer.md) der Schranke $4\lVert X\wedge X\rVert^2\le 3D$ in zehn Dimensionen. Die Rangzahlen der Projektoren wurden separat rechnerisch geprüft.
 

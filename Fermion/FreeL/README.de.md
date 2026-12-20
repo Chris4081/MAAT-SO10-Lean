@@ -70,7 +70,7 @@ $$
 \operatorname{tr}(\Gamma_2^2)=W+2\operatorname{tr}(T^2)-2N^2 .
 $$
 
-Diese Zuordnung ist eine separate exakte Rechnung. Der Lean-Beweis beginnt bei den expliziten Gleichungen des Paarmodells.
+Diese Zuordnung ist eine separate exakte Rechnung. Inzwischen prüft [Proof28](../Proof28/README.md) auch die signierten Zweiteilchenkoordinaten, die Spur und die Reinheit in Lean.
 
 ## 2. Der zentrale Abstandssatz
 

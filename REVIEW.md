@@ -4,6 +4,8 @@ Christof Krieg · Paper v1.1 · Research extension of MAAT-SO10-Lean 1.0.1
 
 ## Four-fermion supplement
 
+See the [three preprints and verification map](papers/README.md). Check the [uniform continuation](Fermion/Window/README.md) separately from the Lean localization.
+
 Start with the [claim and proof map](Fermion/README.md). The [global real bracket](Fermion/SymCheck/Global.lean) concerns 210 coordinates. The [sharp pair result](Fermion/FreeL/README.md) concerns ten real or complex amplitudes. In the [earlier endpoint theorem](Fermion/SymCheck/Attained.lean), `admissible` fixes the sum for two designated pairs. In [`all_free_L`](Fermion/FreeL/Endpoint.lean), the sum is existentially quantified. Check that `Feasible` imposes only the norm and one-particle purity constraints. The degrees at equality identify the two largest pairs after relabeling.
 
 Check [the constrained sum of squares](Fermion/FreeL/Sharp.lean), the [purity gap](Fermion/FreeL/Quantitative.lean) and [complex domination](Fermion/FreeL/Complex.lean). Run `python3 Fermion/FreeL/reproduce.py` to test the homogeneous identity, regenerate the sources and compare the pair formulas with the exterior algebra calculation. See the [signed contractions and phase criterion](Fermion/Proof28/README.md) in Lean. The exterior-power interpretation and the tangent Hessian require separate review.

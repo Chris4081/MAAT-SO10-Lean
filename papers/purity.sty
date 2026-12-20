@@ -1,0 +1,52 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{purity}[2026/12/20 Four-fermion discussion papers]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath,amssymb,mathpazo}
+\RequirePackage[scale=.90]{tgheros}
+\RequirePackage{microtype,booktabs,xcolor,fancyhdr,tikz}
+\RequirePackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=22pt,headsep=15pt]{geometry}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006660}
+\definecolor{slate}{HTML}{425C6A}
+\definecolor{fog}{HTML}{EDF5F4}
+\definecolor{rust}{HTML}{9F4522}
+\RequirePackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={Christof Krieg},pdfdisplaydoctitle=true]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newcommand{\proofrev}{391694cafe822f9ce5d205b2b8a9da6447193437}
+\newcommand{\repo}{https://github.com/Chris4081/MAAT-SO10-Lean}
+\newcommand{\code}[2]{\href{\repo/blob/\proofrev/#1}{#2}}
+\newcommand{\folder}[2]{\href{\repo/tree/\proofrev/#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak\vspace{1pt}}
+\newcommand{\sect}[2]{\newpage\pdfbookmark[1]{#2}{s#1}\noindent{\color{sea}\sffamily\bfseries\large #1\hspace{10pt}}{\fontsize{19}{23}\selectfont\bfseries\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+\noindent\colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\startpaper}[4]{%
+\hypersetup{pdftitle={#2},pdfkeywords={#4},pdfsubject={Four fermions in ten orbitals, discussion paper #1}}
+\pdfbookmark[0]{#2}{title}
+{\footnotesize\sffamily\bfseries\color{sea}\textls[95]{DISCUSSION PAPER\quad #1\qquad DECEMBER 2026}}\par\vspace{6pt}
+{\raggedright\fontsize{23}{26}\selectfont\color{ink}\bfseries #3\par}\vspace{4pt}
+{\sffamily\bfseries Christof Krieg}\hspace{9pt}{\small\sffamily\color{slate}Independent researcher, Germany\quad $\cdot$\quad\href{https://maat-research.com}{maat-research.com}}\par
+\vspace{5pt}}
+\newcommand{\keys}[1]{{\footnotesize\sffamily\color{slate}\textbf{Keywords}\quad #1\par}}
+\newcommand{\note}[1]{{\small\color{slate}#1\par}}
+\newcommand{\sourceinfo}[1]{\par\addvspace{7pt}{\footnotesize\color{slate}
+\textbf{Research materials.} \href{\repo/tree/\proofrev}{Chris4081/MAAT-SO10-Lean, snapshot \texttt{391694cafe}}. #1\par
+\textbf{Disclosure.} Christof Krieg used OpenAI ChatGPT and Codex for mathematical exploration, code, verification and drafting. This discussion preprint invites independent review. No priority claim is made.\par}}
+\newcommand{\refitem}[2]{\par\begingroup\small\raggedright\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}#2\par\endgroup}
+\newcommand{\clrref}[1]{\refitem{#1}{E. A. Carlen, E. H. Lieb and R. Reuvers. \href{https://arxiv.org/abs/1403.3816}{Entropy and entanglement bounds for reduced density matrices of fermionic states}. arXiv:1403.3816.}}
+\newcommand{\dociref}[1]{\refitem{#1}{A. Rubio-Garcia, D. R. Alcoba, P. Capuzzi and J. Dukelsky. \href{https://arxiv.org/abs/1805.01322}{Benchmarking the variational reduced density matrix theory in the doubly-occupied configuration interaction space with integrable pairing models}. arXiv:1805.01322.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}Four fermions in ten orbitals\quad / \quad \textbf{\running}}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Christof Krieg}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Preprint v1.0\quad / \quad 20 December 2026\quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}\thepage\ / \pageref*{lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.035}\raggedbottom
+\renewcommand{\arraystretch}{1.2}
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{4pt}}

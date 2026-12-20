@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{purity}
+\newcommand{\running}{The local crossing}
+\newcommand{\dd}{\mathrm{D}}
+\newcommand{\spec}{\operatorname{spec}}
+\begin{document}
+\startpaper{III}{A Transverse Crossing of Two Local Purity Maxima for Four Fermions}{A Transverse Crossing of Two Local\\Purity Maxima for Four Fermions}{Fermions, natural occupations, constrained Hessians, interval arithmetic, Lean}
+\textbf{Abstract.} Can two inequivalent four-fermion states exchange their order as local maxima of the two-particle purity? We construct two such branches in ten orbitals at fixed one-particle purity. A Lean certificate localizes an equal-value stationary pair. Rational bounds continue the two solutions over an explicit interval. A constrained second-variation calculation on all 210 complex amplitudes verifies strict local maximality modulo orbital rotations. The two branches have distinct occupation spectra and different positive slopes.
+
+\keys{Fermionic purity, natural occupations, constrained extrema, interval arithmetic}
+
+\sub{1\quad The control parameter}
+Let $X\in\Lambda^4\C^{10}$ be a unit vector. Use marginals of trace one, $p_j=\tr(\gamma_j^2)$ and $T=4\gamma_1$. With the eigenvalues of $T$ in decreasing order, let
+\[
+ L=\sum_{i=1}^{4}t_i,\qquad p_1=7/54,\qquad
+ I=[L_0-10^{-8},L_0+10^{-8}],\quad L_0=2.562045564859 .
+\]
+Indeed, for any rank-four projector $P$, $\tr(PT)=\sum_i t_i P_{ii}\le\sum_{i=1}^4 t_i$ because $0\le P_{ii}\le1$ and $\sum_i P_{ii}=4$. The top spectral projector attains equality. Thus $L$ measures occupancy of the most populated four-dimensional subspace. This subspace can move with the state.
+
+\panel{\textbf{Theorem 1 (computer-assisted).} There are two real-analytic branches $X_-(L),X_+(L)$ on $I$ of real states with the specified constraints. For every $L\in I$, each is a strict local maximum of $p_2$ modulo the unitary orbital action on the complex constraint surface, and modulo orthogonal rotations on its real part. They are spectrally distinct. Their values $P_\pm(L)=p_2(X_\pm(L))$ cross exactly once on $I$, at
+\[
+ 2.56204556485920824162892578<L_*<2.56204556485920824162892580 .
+\]
+The minus branch is higher for $L<L_*$, the plus branch for $L>L_*$.}
+
+\sub{Why local maximality matters}
+A crossing of stationary values alone could involve saddle points. A maximum in the paired sector could also admit an improving variation that breaks a pair. We check all complex variations under the three real constraints. Both slopes are positive, so allowing $L$ to increase improves either state locally. The analysis leaves open whether a third branch lies higher at fixed $L$. The theorem compares two particular local maxima.
+
+\sect{2}{Stationarity in pair coordinates}
+\sub{The objective and its homogeneous extension}
+Let $N=\norm{X}^2$, $S=\tr T^2$, $W=\norm{X\wedge X}^2$, with increasing determinant blades orthonormal. Extend $T$ before differentiating by taking the Gram matrix of the one-orbital contractions, with trace $4N$. On the unit sphere,
+\[
+ W=2-32p_1+36p_2,\qquad S=16p_1.
+\]
+To see the first identity, antisymmetrize $X\otimes X$. Group the permutations according to the number $j$ of slots exchanged between copies. Each group contributes $(-1)^j\binom4j^2 p_j$ to the exterior norm squared, since a partial swap has expectation $p_j$ and the exterior normalization cancels the factor $(4!)^2/8!$. Use $p_0=p_4=1$ and $p_3=p_1$ by the complementary Schmidt spectra. See also [1, Eq.~(4.16)]. Thus we impose
+\[
+ N=1,\quad S=56/27,\quad L=\ell,\qquad 36p_2=W+58/27. \tag{1}
+\]
+Here $\ell$ denotes the prescribed parameter. We also use $L$ for its value along a branch.
+
+\sub{A polynomial chart}
+Pair the orbitals into five consecutive pairs $f_i=e_{2i+1}\wedge e_{2i+2}$, $0\le i\le4$. We first seek $X=\sum_{i<j}x_{ij} f_i\wedge f_j$ with real amplitudes. This is the fully paired sector [2]. The degree $d_i=\sum_{j\ne i}x_{ij}^2$ occurs twice in the spectrum of $T$ since no two distinct determinants differ by one orbital. For the complement $\{i,j,l,m\}$ of vertex $k$ put $h_k=x_{ij}x_{lm}+x_{il}x_{jm}+x_{im}x_{jl}$. In the chart $d_0,d_1>1/2>d_2,d_3,d_4$,
+\[
+ N=\sum_{i<j}x_{ij}^2,\quad S=2\sum_i d_i^2,\quad L=2(d_0+d_1),\quad W=4\sum_k h_k^2.
+\]
+The last formula counts both orders of two disjoint edges. All signs are positive because whole pairs commute in the exterior algebra.
+
+\sub{Ten independent stationarity equations}
+Define $F=W-4aN-bS-2cL$. For $e=ij$, let $m_e$ count endpoints in $\{0,1\}$. The pair derivative $\partial_e F/8$ equals
+\[
+ \sum_{k\notin e}h_k\, x_{\{0,\dots,4\}\setminus(e\cup\{k\})}
+ -\big(a+b(d_i+d_j)+c\,m_e\big)x_e . \tag{2}
+\]
+The subscript on the first $x$ is the remaining two-element set. Append $N-1$, $27\sum_i d_i^2-28$ and $2(d_0+d_1)-\ell$ to the ten expressions (2). Call the resulting 13-component map $G(y,\ell)$ for $y=(x,a,b,c)$. The three multipliers refer to the unscaled $F$ throughout.
+
+\sect{3}{An isolated equal-value solution}
+Use the lexicographic order $01,02,03,04,12,13,14,23,24,34$. Seek two states with the following patterns, using separate letters on each row.
+\[
+ \begin{array}{c|cccccccccc}
+ - & A&B&C&C&D&E&E&F_1&F_1&G_1\\
+ + & A&B&C&C&B&C&C&D&D&E
+ \end{array}
+\]
+Both patterns have symmetry under exchanging vertices 3 and 4. The plus pattern also allows exchanging 0 and 1. Within each pattern the equivalent gradient entries coincide. Retain one equation (2) per independent entry, impose the three constraints for each state and add $(W_--W_+)/4=0$. These are 19 equations for 12 amplitudes, six multipliers and the shared occupation. Substitution back into all 20 gradient entries is checked in \code{Fermion/SymCheck/PairModel.lean}{\texttt{PairModel.lean}}.
+
+\sub{The certificate in Lean}
+Let $C$ denote the integer center in \code{Fermion/SymCheck/cert.json}{\texttt{cert.json}}. The substitution $z=(C+10^8u)/10^{36}$ maps the unit sup-norm ball into a box of radius $10^{-28}$. A scaled inverse Jacobian gives a polynomial fixed-point equation for $u$. On the unit ball a monomial of degree $k$ is bounded by one and is $k$-Lipschitz by telescoping. The integer check bounds the sums of absolute coefficients weighted by $1+k$, with the triangle inequality for factored rows, below half the common denominator. The map preserves the ball and contracts there.
+
+The \code{Fermion/SymCheck/Crossing.lean}{fixed-point check} gives a unique fixed point in that ball. The \code{Fermion/SymCheck/Lift.lean}{lifting step} uses injectivity of the preconditioning matrix and polynomial identities to recover the original equations. The theorem \code{Fermion/SymCheck/LocalData.lean}{\texttt{PairBox.localized}} gives the occupation interval on page 1, positivity of all amplitudes, the chart inequalities, $0<c_-<c_+$ and
+\[
+ 0.08879461406121816<P_-(L_*)=P_+(L_*)<0.08879461406121817 .
+\]
+Euler's identity $W=2a+(56/27)b+cL$ at stationarity also checks the common value.
+
+\sub{Two spectra at the same purity}
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Branch & $d_0$ & $d_1$ & $d_2$ & $d_3=d_4$ & $c/18$\\
+\midrule
+Minus & .721248 & .559775 & .383838 & .167570 & .014752154\\
+Plus & .640511 & .640511 & .067966 & .325506 & .021572784\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Entries are rounded and ordered by orbital pair. Each degree occurs twice. At the minus state one degree exceeds $0.7$. At the plus state both top degrees coincide and are below $0.65$. This excludes unitary equivalence. The interpretation of the last column as a slope follows on page 4.}
+
+\sect{4}{A finite interval of continuation}
+The next argument uses rational arithmetic outside Lean. For each sign, round the center from page 3 to the nearest multiple of $10^{-12}$, expand the pattern to all ten entries and append its multipliers. This gives $m$ in the following table, using the letter order on page 3.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Coordinate of $10^{12}m$ & Minus & Plus\\
+\midrule
+$A$ &648219336128&689904592804\\
+$B$ &463628636026&126734605234\\
+$C$ &207494671656&272471451604\\
+$D$ &234046338116&133869982678\\
+$E$ &205923394627&398877450125\\
+$F_1,\ G_1$ &238860211585,\ 158294421708& ---\\
+$a$ &2092332883977&2134231944461\\
+$b$ &$-1840112788204$&$-2032171451180$\\
+$c$ &265538765906&388310108043\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=10^{-7}$, $\delta=10^{-8}$ and $A_0=(\dd_yG(m,L_0))^{-1}$, use $\Psi_\ell(y)=y-A_0G(y,\ell)$ on $\norm{y-m}_\infty\le r$. Bound the relative center displacement by $\sigma$ and the Lipschitz constant by $\lambda$. Only the last component depends explicitly on $\ell$, so
+\[
+ \sigma=\max_i\frac{|(A_0G(m,L_0))_i|+\delta|(A_0)_{i,13}|}{r},
+ \qquad \lambda=\max_i\sum_j |(A_0)_{ij}|\,E_j .
+\]
+Here $E_j$ bounds the sum of absolute changes in row $j$ of the Jacobian. For each derivative monomial $a\prod_{k\in J} y_k$, with repetitions, add $|a|(\prod_{k\in J}(|m_k|+r)-\prod_{k\in J}|m_k|)$ to that row. Expanding around $m$ proves the bound. The \code{Fermion/Window/crossing_window.py}{exact fraction calculation} gives
+\[
+ (\sigma_-,\lambda_-)\le(0.527554,0.000292),\quad
+ (\sigma_+,\lambda_+)\le(0.218793,0.000360).
+\]
+Since $\sigma+\lambda<1$, each cube contains exactly one solution for each $\ell\in I$. The derivative bound implies invertibility of $\dd_yG$ there. The implicit function theorem gives real-analytic branches. Each cube contains the respective solution from page 3 and is invariant under its pattern symmetries, so uniqueness preserves those symmetries. The degree separations persist by squaring the positive endpoint bounds.
+
+Differentiating $W$ along either branch gives $W'=2c$ by stationarity. Hence $P'=c/18$. The two cubes imply
+\[
+ .014752148<P_-'<.014752160,\qquad .021572778<P_+'<.021572790 .
+\]
+Thus $P_+-P_-$ increases strictly and vanishes exactly once on $I$.
+
+\sect{5}{The full constrained second variation}
+\sub{Leaving the ten-dimensional subspace}
+Simultaneously reversing both orbitals in any single pair preserves either reference state and all four functions $W,N,S,L$. A determinant changes sign precisely when it contains a single orbital of that pair. Therefore every derivative of first order vanishes on determinants with any singly occupied pair. For the remaining real directions use (2), and for imaginary directions use complex conjugation at a real state. Thus $\dd F=0$ for every variation in the full complex space, viewed as a real vector space.
+
+The sign patterns also separate the Hessian. For each real or imaginary block, the empty pattern gives ten determinants. Two singly occupied pairs give $\binom52$ blocks of size $2^2\cdot3=12$. Four singly occupied pairs give five blocks of size $2^4=16$. The count is $10+120+80=210$. Conjugation eliminates the mixed real-imaginary part. Only the real empty pattern carries first derivatives of the constraints.
+
+\sub{The spectral projector moves}
+Use a natural orbital basis at $X$ and let $\Pi$ project onto the upper four-dimensional eigenspace. Since $t_4>t_5$, the projector is analytic even with repeated occupations inside either cluster [3]. Put $Z=\dd T[X]Y$. Along the line $X+sY$ with $s$ real, $T(X+sY)=T(X)+sZ+s^2T(Y)$. Direct differentiation gives
+\begin{align*}
+ \dd^2N[Y,Y]&=2\norm Y^2,\\
+ \dd^2W[Y,Y]&=8\norm{X\wedge Y}^2+4\operatorname{Re}\langle X\wedge X,Y\wedge Y\rangle,\\
+ \dd^2S[Y,Y]&=2\tr(Z^2)+4\tr(T(X)T(Y)),\\
+ \dd^2L[Y,Y]&=2\tr(\Pi T(Y))+2\sum_{i\le4<j}\frac{|Z_{ij}|^2}{t_i-t_j}. \tag{3}
+\end{align*}
+Indeed, differentiating $\Pi^2=\Pi$ kills the diagonal blocks of $\Pi'$. Differentiating $T\Pi=\Pi T$ gives $\Pi'_{ij}=Z_{ij}/(t_i-t_j)$ across the gap for upper $i$. Use $\dd L=\tr(\Pi Z)$ to get the last line. Freezing the upper subspace would lose its positive second term. For $Y=iY_0$ with $Y_0$ real, the second term of $\dd^2W$ changes sign, and $Z$ is purely imaginary and Hermitian.
+
+\sub{The quadratic form to test}
+Combine (3) as $H=\dd^2 W-4a\dd^2N-b\dd^2S-2c\dd^2L$. Restrict $H$ to the common kernel of the three constraint gradients. On this space $H/36$ is the constrained Hessian of $p_2$ by (1). Invariance of $F$ and $\dd F=0$ imply that every infinitesimal orbital motion lies in the kernel of $H$ and is tangent to the constraints.
+
+\sect{6}{Certifying every transverse direction}
+The \code{Fermion/Window/window_inertia.py}{interval calculation} encloses every branch coordinate about its original rational center with radius $10^{-7}+10^{-12}$. This includes the rounding error on page 4. It uses the symmetric patterns, justified by uniqueness. Products and reciprocals are rounded outwards on a grid of mesh $10^{-36}$, and every division requires an interval separated from zero. The test treats both branches, each with sixteen real and sixteen imaginary blocks.
+
+\sub{How the nullity is established}
+An infinitesimal real skew generator mixes two orbitals. The imaginary generators use $i$ times a real symmetric matrix, including diagonal terms. Acting on a paired state, each generator is supported in a single sign pattern. For each block, select candidate independent orbit columns by numerical QR and verify positive definiteness of their Gram matrix. Call the verified count $r_0$.
+
+Append $r_0$ coordinate constraints to the original gradient rows in the block. Interval elimination checks full row rank and gives a basis of the resulting slice by solving for pivot coordinates. Restrict $H$ to this basis. Negative definiteness excludes any nonzero kernel vector from the slice. The slice has codimension $r_0$ in the constrained tangent block and there are already $r_0$ independent orbital null vectors. Hence these exhaust the kernel, and the slice is a complement. The real pair block also verifies rank three for the original constraints.
+
+Each definiteness test uses interval elimination and a second check. For a test matrix $B$, take trial eigenvectors of its midpoint, scale by $10^9$ and round to an integer matrix $U$. Verify strict row diagonal dominance of $\pm U^{\mathsf T}BU$ with positive diagonal by interval arithmetic. This proves definiteness and forces $U$ to have full rank. The two checks share the same assembly of $H$.
+
+\sub{Inertia on the constraint tangent space}
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Branch & Directions & Negative & Zero & Positive\\
+\midrule
+Minus & Real &169&38&0\\
+& Imaginary &167&43&0\\
+& \textbf{Combined} &\textbf{336}&\textbf{81}&\textbf{0}\\
+\midrule
+Plus & Real &171&36&0\\
+& Imaginary &169&41&0\\
+& \textbf{Combined} &\textbf{340}&\textbf{77}&\textbf{0}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The combined dimension is $420-3=417$. The coordinate slice in the constraint manifold has a strict local maximum by the negative second derivative test. Acting on the slice with the selected orbital generators gives an invertible differential onto the constraint tangent space. The inverse function theorem and orbital invariance therefore give strict local maximality modulo rotations. This completes the proof of Theorem 1. \hfill$\square$
+
+\sect{7}{How to interpret and reproduce the crossing}
+\sub{A difference that can be resolved}
+The derivative bounds give $0.006820618<(P_+-P_-)'<0.006820642$ on $I$. Consequently, for $L\ne L_*$ in $I$,
+\[
+ 0.006820618 < \frac{P_+(L)-P_-(L)}{L-L_*} < 0.006820642 .
+\]
+At either endpoint of $I$ the absolute difference is about $6.82\cdot10^{-11}$. Reporting the two purities to eight decimal places there would conceal the ordering. The graph below uses the slope bounds, with the separation of the two bounds smaller than the line width.
+
+\begin{center}
+\begin{tikzpicture}[x=4.5cm,y=.202cm,font=\small]
+\draw[slate] (-1.09,0)--(1.09,0);
+\draw[slate] (0,-8)--(0,8);
+\foreach \x in {-1,1}{\draw[slate] (\x,.3)--(\x,-.3) node[below] {$\x$};}
+\foreach \y in {-6,6}{\draw[slate] (-.015,\y)--(.015,\y) node[right] {$\y$};}
+\draw[very thick,rust] (-1,-6.82063)--(0,0);
+\draw[very thick,sea] (0,0)--(.99997,6.820425);
+\fill[ink] (0,0) circle[radius=2pt];
+\node[rust] at (-.58,4.0) {$P_->P_+$};
+\node[sea] at (.6,-4.0) {$P_+>P_-$};
+\end{tikzpicture}
+\end{center}
+\note{\textbf{Figure 1.} Horizontal coordinate $10^8(L-L_*)$. Vertical coordinate $10^{11}(P_+-P_-)$. The figure depicts a local comparison. The width of $I$ was selected after testing several enclosures. Failed tests on wider boxes give no evidence of an actual change in inertia.}
+
+\sub{Verification and limits}
+The equal-value solution and the ordering of its multipliers are formal in Lean 4. The interval continuation, orbital geometry and the Hessian argument are separate. The \code{logs/purity-window.txt}{interval log} records all block counts. Independent of the uniform tests, a \code{Fermion/SymCheck/probe.py}{finite-difference check} uses 120 perturbations with constraints restored. A \code{Fermion/SymCheck/search.py}{search from 850 starts} found three further stationary values near $0.0886183$, $0.0883549$ and $0.0871942$. The \code{Fermion/SymCheck/extra.py}{bordered Hessian test} gives respectively one, two and two positive directions in the seven-dimensional real pair tangent space. This search does not enumerate every solution.
+
+\sub{References}
+\refitem{1}{D. Goel. \href{https://hexagonmath.org/pdf/2612.01753v1}{The Carlen-Lieb-Reuvers (2016) purity and entropy conjectures are true for fermionic reduced density matrices}. Hexagon 2612.01753v1 (2026), Section 4.7.}
+\dociref{2}
+\refitem{3}{T. Kato. \href{https://doi.org/10.1007/978-3-662-12678-3}{Perturbation Theory for Linear Operators}. Springer, Chapter II.}
+\sourceinfo{See the \folder{Fermion/Window}{uniform tests} and the \code{Fermion/README.md}{Lean and Python instructions}.}
+\label{lastpage}
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{purity}
+\newcommand{\running}{The five-pair maximum}
+\begin{document}
+\startpaper{II}{An Exact Two-Particle Purity Maximum in the Five-Pair Model}{An Exact Two-Particle Purity Maximum\\in the Five-Pair Model}{Four fermions, two-particle purity, rational sums of squares, Lean}
+\textbf{Abstract.} We determine the largest two-particle purity at one-particle purity $7/54$ for four fermions occupying two of five disjoint orbital pairs. A rational certificate with 28 weighted quartic squares averaged over pair permutations gives the exact maximum $89/972$. An exact identity for the phase loss extends the estimate to complex amplitudes and identifies a single unitary orbit of maximizers. We also obtain their full two-particle spectrum. The certificate is printed in the appendix.
+
+\keys{Fermions, seniority zero, reduced density matrices, sums of squares, Lean 4}
+
+\sub{1\quad A constrained ten-amplitude problem}
+Let $e_1,\ldots,e_{10}$ be orthonormal orbitals, $f_i=e_{2i+1}\wedge e_{2i+2}$ for $0\le i\le4$ and
+\[
+ X(z)=\sum_{0\le i<j\le4}z_{ij}\,f_i\wedge f_j,\qquad
+ \sum_{i<j}|z_{ij}|^2=1 .
+\]
+This is the fully paired sector, often called seniority zero for a prescribed pairing [1]. Use increasing determinant blades of norm one, trace-one particle marginals $\gamma_j$ and $p_j=\tr(\gamma_j^2)$. Write $L$ for the sum of the four largest eigenvalues of $T=4\gamma_1$.
+
+\panel{\textbf{Theorem 1.} For real or complex amplitudes with $p_1=7/54$ and $L$ free,
+\[
+ \boxed{\max p_2=89/972.}
+\]
+After relabeling, all maximizers have $z_{ij}=v_i v_j x^*_{ij}$ for $|v_i|=1$, where $x^*_{01}=3/\sqrt{18}$ and the other nine entries are $1/\sqrt{18}$. Every maximizer has $L=8/3$. The phase description allows complex $v_i$ even for real $z$.}
+
+\sub{Why test this state?}
+Multiply a single edge of the uniform pairing state by $\sqrt t$ and normalize by $\sqrt{t+9}$. The pair occupations are $(t+3)/(t+9)$ twice and $4/(t+9)$ three times. If $D$ denotes their sum of squares, then $p_1=D/8$ and
+\[
+ 27D-28=\frac{2(t-9)(13t+27)}{(t+9)^2}.
+\]
+Thus $t=9$ is forced \emph{within this ansatz}. Theorem 1 compares that state with all ten-amplitude competitors, including missing edges and arbitrary phases. The unrestricted 210-amplitude problem remains open.
+
+The proof uses permutation averaging to reduce the amount of certificate data, a standard approach to symmetric sums of squares [2]. The final verification uses rational coefficients throughout.
+
+\sect{2}{Particle marginals in edge coordinates}
+View the five pairs as vertices of $K_5$. Put $y_{ij}=|z_{ij}|^2$, extend the edge labels symmetrically and set
+\[
+ N=\sum_{i<j}y_{ij},\quad d_i=\sum_{j\ne i}y_{ij},\quad
+ D=\sum_i d_i^2,\quad S=\tr T^2=2D.
+\]
+For unnormalized $X$, $T$ denotes the homogeneous contraction with trace $4N$. No two distinct determinants in this family differ by a single orbital. Thus $T$ is diagonal, with each $d_i$ occurring twice, and $p_1=S/16$ when $N=1$.
+
+\sub{A sum of three matching products}
+If $\{i,j,l,m\}$ is the complement of $k$, define
+\[
+ h_k=z_{ij}z_{lm}+z_{il}z_{jm}+z_{im}z_{jl},\qquad
+ W=\norm{X\wedge X}^2=4\sum_k|h_k|^2. \tag{1}
+\]
+Two complete pairs commute under exterior multiplication. Each partition into disjoint edges contributes in both orders. These two observations give the signs and the factor four.
+
+\sub{The two-particle block decomposition}
+Let $Q_{ab,cd}=X_{abcd}$ in the increasing orbital-pair basis, with the alternating extension of the coefficients. Antisymmetrization on each side of the two-versus-two split converts the ordered normalization $1/\sqrt{24}$ to $1/\sqrt6$. Thus $\gamma_2=QQ^\dagger/6$ at $N=1$. Write $M_{ii}=0$ and $M_{ij}=z_{ij}$ for distinct pair labels. Then
+\[
+ \Gamma_2=QQ^\dagger=MM^\dagger\ \oplus\
+ \bigoplus_{i<j}y_{ij} I_4 . \tag{2}
+\]
+Indeed, five rows select complete orbital pairs and give the block $M$ in $Q$. For each edge there are four mixed rows, choosing one orbital from each endpoint. Each has a unique complementary column with coefficient $\pm z_{ij}$. The signed permutation disappears in the Gram matrix. This accounts for all $5+10\cdot4=45$ rows.
+
+\sub{The trace identity}
+The block traces sum to $2N+4N=6N$. Squaring gives $\tr\Gamma_2^2=W+4D-2N^2$. To check the last equality, set $A=\sum_e y_e^2$ and let $B_{\rm a}, B_{\rm d}$ sum $y_e y_f$ over unordered adjacent and disjoint edge pairs. Let $J$ sum the real cross products of distinct matchings in each $|h_k|^2$, once each. Then
+\[
+ D=2A+2B_{\rm a},\quad W=4B_{\rm d}+8J,\quad
+ \tr\Gamma_2^2=D+2B_{\rm a}+8J+4A .
+\]
+Each pair of matchings contributes through two opposite vertex pairs in the off-diagonal entries of $MM^\dagger$. Substitution of $N^2=A+2B_{\rm a}+2B_{\rm d}$ proves the formula. Hence on our constraint set
+\[
+ N=1,\quad 27D=28,\qquad 36p_2=W+58/27. \tag{3}
+\]
+
+\sect{3}{The rational certificate}
+For this section the amplitudes $x$ are real. Let $\mathcal A F(x)=\frac1{120}\sum_{\pi\in S_5}F(\pi x)$, with permutations acting on vertices and hence on edges. Write
+\[
+ B(x)=\sum_e [(18x_e^2-1)(2x_e^2-1)]^2 .
+\]
+\panel{\textbf{Lemma 2.} The invariant quartic $T_4$, the 28 quartics $R_j$ and the positive weights $w_j$ in Appendix A satisfy the polynomial identity
+\[
+ (31N^2-27W)N^2-(27D-28N^2)T_4
+ =\mathcal A\left(\sum_{j=0}^{27}w_jR_j^2\right).\tag{4}
+\]
+All variables in this identity are unconstrained.}
+
+\sub{A finite coefficient check}
+For a sorted list $I$ of edge labels let $[I]F$ denote its monomial coefficient. With $q$ the common denominator in Appendix A and $U$ the left side of (4), it suffices to check the integer equality below for every multiset $I$ of eight edges.
+\[
+ 120[I](qU)=\sum_{\pi,j}(qw_j)
+ \sum_{\substack{A,B\ {\rm sorted},\ |A|=|B|=4\\
+                   {\rm sort}(\pi A,\pi B)=I}}[A]R_j\,[B]R_j .
+\]
+The inner sum uses ordered pairs of lists. Each $R_j$ has a common vertex parity within its support, so only even incidence at every vertex can contribute on either side. For clarity, one can implement the entire comparison as follows.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Represent an edge monomial by a sorted tuple. Multiply polynomials by adding products of coefficients at sorted concatenations.
+\item Expand $120qU$ from (1) and the four orbit sums. For each square, multiply its coefficient dictionary by itself and scale by $qw_j$.
+\item For every permutation, replace each edge by the index of its permuted endpoints and sort each tuple. Subtract the accumulated values from $120qU$.
+\end{enumerate}
+All residual coefficients vanish. There are 1,690 admissible tuples, of which 1,540 carry a nonzero coefficient on either expanded side. The \code{Fermion/FreeL/check.py}{integer checker} performs this comparison. The \code{Fermion/FreeL/Sharp.lean}{Lean proof} certifies the constrained inequality separately. \hfill$\square$
+
+\sub{Why the first square matters}
+Under (3) the multiplier term vanishes. Keep just $w_0=1$ and $R_0=(18x_{01}^2-N)(2x_{01}^2-N)$. Each edge appears in slot $01$ twelve times, so
+\[
+ 31-27W\ \ge\ \mathcal A R_0^2=B(x)/10. \tag{5}
+\]
+This retained square also controls zeros among the amplitudes.
+
+\sect{4}{Complex phases and the equality orbit}
+Write $z_e=x_e u_e$ with $x_e=|z_e|$ and $|u_e|=1$. A zero edge may be assigned phase one. On each four-set write the three matching products in (1) as $r_{ks}U_{ks}$, using the product of the two edge phases, and define
+\[
+ \Phi=\sum_{k=0}^4\sum_{1\le s<t\le3}r_{ks}r_{kt}|U_{ks}-U_{kt}|^2 .
+\]
+Expansion of the squared modulus gives $W(x)-W(z)=4\Phi$ exactly, including zero terms. Both constraints in (3) depend only on $x$. Applying (5) to $x$ gives the quantitative form of Theorem 1,
+\[
+ \boxed{B(x)+1080\Phi\ \le\ 9720\left(\frac{89}{972}-p_2(z)\right).}\tag{6}
+\]
+Each missing edge costs at least $1/9720$ in purity. No claim of optimality is needed for this boundary penalty.
+
+\sub{Magnitudes and attainment}
+Equality at the maximum requires every mass $x_e^2$ to equal $1/18$ or $1/2$. If $m$ masses equal $1/2$, then $m/2+(10-m)/18=1$, so $m=1$. Relabel this edge as $01$. The resulting degrees are $2/3,2/3,2/9,2/9,2/9$, proving $L=8/3$. They satisfy (3). At the positive representative $x^*$, two matching sums are $3/18$ and three are $5/18$, yielding $W=31/27$ and $p_2=89/972$.
+
+\sub{Phase recovery}
+All magnitudes are now positive. Thus $\Phi=0$ precisely when on every four-set
+\[
+ u_{ij}u_{lm}=u_{il}u_{jm}=u_{im}u_{jl}.
+\]
+Choose a unit square root $v_0$ of $u_{01}u_{02}/u_{12}$ and put $v_i=u_{0i}/v_0$ for $i>0$. For distinct $i,j>0$, the ratios $u_{0i}u_{0j}/u_{ij}$ are invariant under replacing one of $i,j$ by another nonzero vertex by the displayed equations. Since the edges among the four remaining vertices are connected by such replacements, the ratios all equal $v_0^2$. Hence $u_{ij}=v_i v_j$. The converse follows by multiplication.
+
+Multiply the first orbital in pair $i$ by $\overline{v_i}$. This removes all phases, and exchanging complete pairs has positive sign. Thus every maximizer is unitarily equivalent to $x^*$. This proves Theorem 1. \hfill$\square$
+
+\sub{Sharpness of the phase coefficient}
+Reverse the sign of the heavy edge alone. The three matching sums $5/18$ become $-1/18$. Then $B=0$, $\Phi=2/9$ and $p_2=65/972$, so (6) reads $240=240$. No larger coefficient of $\Phi$ works with this normalization.
+
+\sect{5}{What the spectrum reveals}
+\textbf{Corollary 3.} At every maximizer of Theorem 1,
+\[
+ \det(tI-108\gamma_2)=t(t-1)^{38}(t-9)^5(t-25).
+\]
+At $x^*$, put $A=\sqrt{18}M$. On vectors constant on the two endpoints of the heavy edge and on the remaining three vertices, the action is given by the rows $(3,3)$ and $(2,2)$. The eigenvalues there are 5 and 0. On the two within-group zero-sum subspaces the eigenvalues are $-3$ once and $-1$ twice. Squaring and using (2) gives the table.
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Eigenvalue of $108\gamma_2$ & 25 & 9 & 1 & 0\\
+\midrule
+Complete pairs & 1&1&2&1\\
+Mixed pairs & 0&4&36&0\\
+\midrule
+Total multiplicity &1&5&38&1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The eigenvalues sum to 108 and their squares to $625+405+38=1068$. Thus $p_2=1068/108^2=89/972$ independently. Orbital unitaries preserve this spectrum.
+
+\sub{A necessary test with a false converse}
+For eigenvalue multiplicities $m_\lambda$ of $\gamma_2$, including zero, (2) implies $\sum_\lambda\lfloor m_\lambda/4\rfloor\ge10$ in any orbital basis. To see the limitation, set $b=1/3+\sqrt3/27$, $a=1-2b$, and take
+\[
+ X=\sqrt a\,e_{1234}+\sqrt b\,e_{1567}+\sqrt b\,e_{2589}.
+\]
+Each pair of determinants shares one orbital. Thus $\tr T^2=1+3(a^2+2b^2)=56/27$, and $6\gamma_2$ is diagonal with multiplicities $6,12,27$ for $a,b,0$. The test gives $1+3+6=10$, yet the rank of $T$ is nine. A paired state has even one-particle rank. This counterexample rules out using the quartet test alone to extend Theorem 1.
+
+\sub{The remaining gap and verification}
+For unrestricted real states at the same $p_1$, the \code{Fermion/SymCheck/Global.lean}{separate real-space bound} gives $89/972\le\max p_2<118373/1215000$. The upper endpoint uses real coefficients. Theorem 1 provides a lower bound for either field. The general upper problem is open here.
+
+The \folder{Fermion/FreeL}{FreeL proofs} give (5) on the constraint set. The \folder{Fermion/Proof28}{Proof28 extension} checks (2), (6), the phase criterion, the coordinate change and the characteristic polynomial. Interpreting that change as an exterior power and the counterexample above are analytic steps.
+\sub{References}
+\dociref{1}
+\refitem{2}{K. Gatermann and P. A. Parrilo. \href{https://arxiv.org/abs/math/0211450}{Symmetry groups, semidefinite programs, and sums of squares}. arXiv:math/0211450.}
+\sourceinfo{\par Run \texttt{python3 Fermion/FreeL/reproduce.py} and \texttt{python3 tools/check\_purity.py --live}.}
+
+\input{quartics.tex}
+\label{lastpage}
+\end{document}

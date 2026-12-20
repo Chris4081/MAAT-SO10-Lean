@@ -12,6 +12,8 @@ The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains t
 
 ## Four fermions · 20 December 2026
 
+[Three discussion papers with proofs and sources](papers/README.md) · [I · Affine bound](output/pdf/01_Affine_Purity.pdf) · [II · Pair maximum](output/pdf/02_Pair_Maximum.pdf) · [III · Local crossing](output/pdf/03_Local_Crossing.pdf)
+
 At fixed one-particle purity $p_1=7/54$, how large can the two-particle purity $p_2$ be? The [new proofs and reproducible calculations](Fermion/README.md) give two results with different domains.
 
 | Domain | Result in Lean |
@@ -23,7 +25,7 @@ The [phase classification and spectrum](Fermion/Proof28/README.md) characterize 
 
 **The pair proof now determines $L$.** Every maximizer in this family has $L=8/3$, the sum of the four largest natural occupations. Lean proves the [real](Fermion/FreeL/Endpoint.lean) and [complex](Fermion/FreeL/Complex.lean) maxima. Whether the same maximum holds for arbitrary four-fermion states with 210 amplitudes remains open.
 
-At fixed $L$ there is a separate question about local maxima. At $L\approx 2.562045564859208$, [two stationary pair states](Fermion/SymCheck/LocalData.lean) have the same purity and different occupation spectra. The local maximality and branch crossing are supported by [separate interval and second-variation calculations](Fermion/Analysis.md).
+At fixed $L$ there is a separate question about local maxima. At $L\approx 2.562045564859208$, [two stationary pair states](Fermion/SymCheck/LocalData.lean) have the same purity and different occupation spectra. The local maximality and branch crossing are supported by [separate interval and second-variation calculations](Fermion/Analysis.md). The [uniform verification of all 64 blocks](Fermion/Window/README.md) covers $|L-2.562045564859|\le10^{-8}$.
 
 The optional Lean target is `lake build FermionPurity`. [Instructions](Fermion/README.md#reproduction) cover the 207 additional axiom checks, the rational certificate and the numerical tests. This extension is separate from the archived v1.0.1 release.
 
@@ -63,7 +65,7 @@ The [twelfth condition](docs/Twelve.md) uses the sum $H_4$ of the four smallest 
 
 ### Four fermions in ten orbitals
 
-The [real equivalence](MAATSO10/Fermion.lean) between $4W\le3D$ and the linear purity bound is proved in Lean. The [English draft](output/pdf/Fermion.pdf) gives a separate analytic argument for the complex extension and the equality cases. [Scope and literature review](docs/Fermion.md) in German. Priority remains open.
+The [real equivalence](MAATSO10/Fermion.lean) between $4W\le3D$ and the linear purity bound is proved in Lean. [Paper I](output/pdf/01_Affine_Purity.pdf) gives a separate analytic argument for the complex extension and the equality cases. [Scope and literature review](docs/Fermion.md) in German. Priority remains open.
 
 Other proofs cover the [symmetry obstruction](MAATSO10/SymmetryMetric.lean), [two projection identities](MAATSO10/ChannelIdentities.lean) and [geometric transfer](docs/Transfer.md), including the bound $4\lVert X\wedge X\rVert^2\le 3D$ in ten dimensions. The projector ranks are separate arithmetic checks.
 

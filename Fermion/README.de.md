@@ -1,6 +1,6 @@
 # Vier Fermionen in zehn Orbitalen
 
-Christof Krieg · 20. Dezember 2026 · [English](README.md) · [Mathematische Details](Analysis.md) · [Hauptprojekt](../README.de.md)
+Christof Krieg · 20. Dezember 2026 · [Paper I–III](../papers/README.md) · [English](README.md) · [Mathematische Details](Analysis.md) · [Hauptprojekt](../README.de.md)
 
 Wir fixieren die Einteilchenreinheit $p_1=7/54$ und untersuchen die größtmögliche Zweiteilchenreinheit $p_2$. Beide reduzierten Dichtematrizen haben Spur eins. $L$ bezeichnet die Summe der vier größten natürlichen Besetzungen, also der vier größten Eigenwerte von $T=4\gamma_1$.
 
