@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper]{article}
+\newcommand{\paperver}{1.2}
 \usepackage{purity}
 \newcommand{\running}{The affine bound}
 \begin{document}
@@ -64,8 +65,10 @@ In an eigenbasis of $T$, write $X=e_i\wedge\alpha_i+\beta_i$ with both forms on 
  \le 6\sum_i t_i(1-t_i)=6D.\tag{4}
 \]
 Apply (5) on the next page to each summand to get the inequality in (4). Together with (3), this proves (1).
-\sub{Where the dimension enters}
-The marginal identity uses only the particle number. For example, replacing $X$ by $e^{i\theta}X$ leaves both marginals unchanged and multiplies $X\wedge X$ by $e^{2i\theta}$. Replacing $QQ^\dagger$ by $Q^2$ would already fail this phase test. The constant in (4) depends on the nine orbitals left after contraction. Their decomposition into four pairs and one remaining orbital also controls equality.
+The particle number determines (3). The dimension first affects the estimate (4), through the nine orbitals left after contraction. An overall phase $e^{i\theta}$ preserves $QQ^\dagger$, whereas $Q^2$ would acquire a spurious factor $e^{2i\theta}$.
+
+\sub{Same one-particle data, different purities}
+Take the five-pair sum (2), change the coefficient of $f_1\wedge f_2$ to $\pm3$ relative to the other nine coefficients of one, and divide by $\sqrt{18}$. Both choices give diagonal $T$ with four entries $2/3$ and six entries $2/9$, so $p_1=7/54$. In the exterior square, two coefficients are $6/18$ and three are $2(\pm3+2)/18$. Hence (3) gives $p_2=89/972$ for the plus sign and $65/972$ for the minus sign. Even the entire one-particle matrix misses the difference.
 
 \sect{3}{The sharp estimate on nine orbitals}
 \textbf{Lemma.} For a three-form $\alpha$ and a four-form $\beta$ on a nine-dimensional complex Hilbert space,
@@ -141,6 +144,8 @@ Goel [5, Sec.~4.7] gives (3) and the contraction method of (4). In his notation 
 
 \sub{What has been formally checked}
 The Lean 4 proof in \code{MAATSO10/Fermion.lean}{\texttt{MAAT.Fermion.bound}} treats arbitrary real coefficients in all 210 determinant coordinates. The theorem \texttt{equality} translates saturation into $4W=3D$. The \code{MAATSO10/SharpWedge.lean}{real wedge estimate} is also formal. The complex proof and both orbit classifications on pages 3--4 are analytic. The conclusion depends on purity of the full state, and no extension to mixed states is asserted.
+
+\note{\textbf{Revision history.} Version 1.2 refocuses the earlier v1.1 manuscript on the affine theorem. Companion paper II solves the five-pair problem of page 2 and gives the updated real-space bracket. Paper III studies local maxima with an additional occupation constraint. Neither result identifies the unrestricted maximum at $p_1=7/54$.}
 
 \sub{References}
 \refitem{1}{C. N. Yang. \href{https://doi.org/10.1103/RevModPhys.34.694}{Concept of Off-Diagonal Long-Range Order and the Quantum Phases of Liquid He and of Superconductors}. Rev. Mod. Phys. 34, 694 (1962).}

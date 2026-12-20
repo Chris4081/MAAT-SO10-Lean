@@ -1,6 +1,6 @@
 # Four fermions in ten orbitals
 
-Christof Krieg · Three discussion preprints · v1.0 · 20 December 2026 · [BibTeX](papers.bib) · [Deutsch](../README.de.md)
+Christof Krieg · Three discussion preprints · I v1.2, II and III v1.0 · 20 December 2026 · [BibTeX](papers.bib) · [Deutsch](../README.de.md)
 
 A pure four-fermion state has 210 complex determinant amplitudes. Can one particle marginal tell us how pure another can be? The first paper gives an affine bound. The second solves a restricted optimization problem. The third compares two local solutions under one additional constraint. All three use trace-one marginals and $p_j=\operatorname{tr}(\gamma_j^2)$.
 
@@ -12,7 +12,7 @@ A pure four-fermion state has 210 complex determinant amplitudes. Can one partic
 
 ## Scope of verification
 
-- **I.** Lean proves the real bound and the translation of equality into an exterior-square identity. The complex argument and the two equality orbits are analytic. The [earlier draft](../output/pdf/Fermion.pdf) is retained for comparison. Paper I supersedes that draft.
+- **I.** Lean proves the real bound and the translation of equality into an exterior-square identity. The complex argument and the two equality orbits are analytic. The [earlier draft](../output/pdf/Fermion.pdf) is retained for comparison. Paper I v1.2 is a focused revision of the earlier v1.1 preprint of the same title. The five-pair example is now solved in II. The fixed-occupation crossing is the subject of III.
 - **II.** Lean proves the constrained pair bound, equality phases, sharp phase loss and spectrum in the stated coordinates. The homogeneous polynomial identity has an independent integer check. The action on orbital blades is explained analytically. The letter $D$ in II denotes squared pair degrees, distinct from the defect in I.
 - **III.** Lean localizes an equal-value stationary solution with strict multiplier ordering. The analytic continuation and all 64 block tests use [additional computer-assisted arguments](../Fermion/Window/README.md) outside Lean. Strict local maximality is modulo orbital rotations. A different branch could be higher.
 - **Open problem.** At $p_1=7/54$, paper I gives $p_2\le97/972$. The [stronger real-space bound](../Fermion/SymCheck/Global.lean) gives $89/972\le\max p_2<118373/1215000$. Paper II does not determine the unrestricted real or complex maximum.
