@@ -1,0 +1,28 @@
+MAAT.Fermion.bound (x : MAAT.Four) (h : MAAT.N x = 1) :
+  36 * MAAT.Fermion.purity (MAAT.Fermion.gamma₂ x) ≤ 1 + 20 * MAAT.Fermion.purity (MAAT.Fermion.gamma₁ x)
+MAAT.Fermion.real_classification (X : MAAT.Four) (n : MAAT.N X = 1) :
+  36 * MAAT.Fermion.p₂ X = 1 + 20 * MAAT.Fermion.p₁ X ↔ MAAT.Orbit 1 X ∨ MAAT.Fermion.paired X
+MAAT.Sample.restricted_max :
+  IsGreatest
+    {v |
+      ∃ a b,
+        MAAT.N (MAAT.Sample.model a b) = 1 ∧
+          MAAT.Fermion.p₁ (MAAT.Sample.model a b) = 7 / 54 ∧ MAAT.Fermion.p₂ (MAAT.Sample.model a b) = v}
+    (89 / 972)
+MAAT.Fock.Cap.AB.bracket143 : ∃ m, IsGreatest (MAAT.Fermion.rangeAt (7 / 54)) m ∧ 89 / 972 ≤ m ∧ m < 143 / 1458
+'MAAT.Fermion.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fermion.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fermion.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fermion.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fermion.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fermion.real_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fermion.least_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Sample.signed_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Sample.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Sample.restricted_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fermion.interior_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fock.Cap.AB.cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fock.Cap.AB.weighted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fock.Cap.AB.weighted_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fock.Cap.AB.full143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.Fock.Cap.AB.bracket143' depends on axioms: [propext, Classical.choice, Quot.sound]

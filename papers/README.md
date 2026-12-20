@@ -6,13 +6,13 @@ A pure four-fermion state has 210 complex determinant amplitudes. Can one partic
 
 | Read | Question and answer | Sources |
 |---|---|---|
-| I · [A Sharp Affine Purity Bound for Four Fermions in Ten Orbitals](../output/pdf/01_Affine_Purity.pdf) · 5 pages | What holds for every pure state? $36p_2\le1+20p_1$, with Slater and uniform pairing equality orbits. | [LaTeX](01_Affine_Purity.tex) · [Lean for real amplitudes](../MAATSO10/Fermion.lean) |
+| I · [A sharp affine purity bound for four fermions in ten orbitals](../output/pdf/01_Affine_Purity.pdf) · 15 pages | What holds for every pure state? $36p_2\le1+20p_1$, with Slater and uniform pairing equality orbits. | [LaTeX](01_Affine_Purity.tex) · [Page guide](affine/README.md) · [Lean for real amplitudes](../MAATSO10/Fermion.lean) |
 | II · [An Exact Two-Particle Purity Maximum in the Five-Pair Model](../output/pdf/02_Pair_Maximum.pdf) · 7 pages | At $p_1=7/54$, how large can $p_2$ be with five disjoint pairs? Exactly $89/972$, with one complex orbit of maximizers. | [LaTeX](02_Pair_Maximum.tex) · [Appendix](quartics.tex) · [28 squares](../Fermion/FreeL/README.md) · [Phases and spectrum](../Fermion/Proof28/README.md) |
 | III · [A Transverse Crossing of Two Local Purity Maxima for Four Fermions](../output/pdf/03_Local_Crossing.pdf) · 7 pages | What changes when the sum $L$ of the four largest occupations is fixed as well? Two inequivalent local maxima exchange order near $L=2.562045564859208$. | [LaTeX](03_Local_Crossing.tex) · [Lean localization](../Fermion/SymCheck/LocalData.lean) · [Uniform checks](../Fermion/Window/README.md) |
 
 ## Scope of verification
 
-- **I.** Lean proves the real bound and the translation of equality into an exterior-square identity. The complex argument and the two equality orbits are analytic. The [earlier draft](../output/pdf/Fermion.pdf) is retained for comparison. Paper I v1.2 is a focused revision of the earlier v1.1 preprint of the same title. The five-pair example is now solved in II. The fixed-occupation crossing is the subject of III.
+- **I.** Lean proves the real bound and the translation of equality into an exterior-square identity. The complex argument and the two equality orbits are analytic. The [earlier draft](../output/pdf/Fermion.pdf) is retained for comparison. Paper I v1.2 retains the mathematical arguments and pagination of v1.1 on pages 1–10, including the $143/1458$ upper bound over both fields. Pages 11–15 extend the analysis. See the [original and new proof checks](affine/README.md).
 - **II.** Lean proves the constrained pair bound, equality phases, sharp phase loss and spectrum in the stated coordinates. The homogeneous polynomial identity has an independent integer check. The action on orbital blades is explained analytically. The letter $D$ in II denotes squared pair degrees, distinct from the defect in I.
 - **III.** Lean localizes an equal-value stationary solution with strict multiplier ordering. The analytic continuation and all 64 block tests use [additional computer-assisted arguments](../Fermion/Window/README.md) outside Lean. Strict local maximality is modulo orbital rotations. A different branch could be higher.
 - **Open problem.** At $p_1=7/54$, paper I gives $p_2\le97/972$. The [stronger real-space bound](../Fermion/SymCheck/Global.lean) gives $89/972\le\max p_2<118373/1215000$. Paper II does not determine the unrestricted real or complex maximum.
@@ -29,6 +29,7 @@ python3 -B tools/check_fermion.py
 python3 -B tools/check_purity.py --live
 python3 -B Fermion/reproduce.py --search
 python3 -B Fermion/Window/window_inertia.py
+python3 -B papers/affine/verify.py --lean
 python3 -B papers/check_tables.py
 ~~~
 
@@ -36,7 +37,7 @@ The main audit has 806 dependency reports and the supplement has 207. These coun
 
 ## Rebuild the PDFs
 
-Use Python 3 and pdfLaTeX with the packages listed in [purity.sty](purity.sty), including Mathpazo, TeX Gyre Heros, microtype and TikZ. No external images or network requests are needed. The command below builds twice in a temporary directory, checks page counts and writes the PDFs to the output directory.
+Use Python 3 and pdfLaTeX with the packages listed in [purity.sty](purity.sty), including Mathpazo, TeX Gyre Heros, microtype and TikZ. The [vector figure](affine/pairs.pdf) is included. No network requests are needed. The command below builds twice in a temporary directory, checks page counts and writes the PDFs to the output directory.
 
 ~~~sh
 python3 -B papers/build.py

@@ -1,0 +1,4 @@
+Normalized p1 = 7/54 p2 = 89/972 W = 31/27
+Affine slack = 8/27
+At the target purity. Exact difference from 89/972 = 0
+This state does not exceed the candidate.

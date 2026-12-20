@@ -1,0 +1,9 @@
+A1. Occupation and secant bounds passed.
+A2. Coefficients in (15) and equality ratio passed.
+A3. Coefficient margins for t = 9/50 1/1000, 13/10000, 107/119000, 1529/866000, 59537/54991000, 7/1000
+A3. Coefficient margins for t = 9/25 9/10000, 9/10000, 3029/3767500, 3034/2738125, 14035383/9828773500, 199/45500
+Corner maximum 80477/60000 1.3412833333333334 margin 67121/1620000
+Corner maximum 551541201/400000000 1.3788530025 margin 125162719/32400000000
+Corner maximum 552472929/400000000 1.3811823225 margin 49692751/32400000000
+Corner maximum 22039321/16000000 1.3774575625 margin 6814999/1296000000
+Both weighted lines, all endpoints and all corners passed.

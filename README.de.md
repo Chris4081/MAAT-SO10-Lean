@@ -12,6 +12,8 @@ Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die
 
 ## Vier Fermionen · 20. Dezember 2026
 
+**[Paper I v1.2 · vollständige Fassung](output/pdf/01_Affine_Purity.pdf)** umfasst 15 Seiten. Die bisherigen Beweise, Abbildung 1 und Gleichungen (1)–(15) bleiben auf den Seiten 1–10. Auf den Seiten 11–15 folgen die verbesserte reelle Schranke, die Lösung im Paarmodell und zwei lokale Maxima bei zusätzlicher Besetzungsbedingung. [Seitenvergleich und Prüfungen](papers/affine/README.md)
+
 [Drei englische Diskussionspaper mit Beweisen und Quellen](papers/README.md) · [I · Affine Schranke](output/pdf/01_Affine_Purity.pdf) · [II · Paarmaximum](output/pdf/02_Pair_Maximum.pdf) · [III · Lokaler Zweigwechsel](output/pdf/03_Local_Crossing.pdf)
 
 Wie groß kann die Zweiteilchenreinheit $p_2$ bei vorgegebener Einteilchenreinheit $p_1=7/54$ werden? Die [neuen Beweise und Rechnungen](Fermion/README.de.md) unterscheiden zwei Fälle.

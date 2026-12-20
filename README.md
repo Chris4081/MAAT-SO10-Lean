@@ -12,6 +12,8 @@ The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains t
 
 ## Four fermions · 20 December 2026
 
+**[Paper I v1.2 · complete edition](output/pdf/01_Affine_Purity.pdf)** has 15 pages. The original proofs, Figure 1 and equations (1)–(15) remain on pages 1–10. Pages 11–15 add the stronger real bound, the exact paired optimum and two local maxima under an additional occupation constraint. [Page guide and checks](papers/affine/README.md)
+
 [Three discussion papers with proofs and sources](papers/README.md) · [I · Affine bound](output/pdf/01_Affine_Purity.pdf) · [II · Pair maximum](output/pdf/02_Pair_Maximum.pdf) · [III · Local crossing](output/pdf/03_Local_Crossing.pdf)
 
 At fixed one-particle purity $p_1=7/54$, how large can the two-particle purity $p_2$ be? The [new proofs and reproducible calculations](Fermion/README.md) give two results with different domains.

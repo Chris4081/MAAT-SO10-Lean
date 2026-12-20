@@ -1,0 +1,7 @@
+Real variations
+even dim 104 negative 96 orbit 8 spectrum [(-648, 40), (-504, 11), (-1656/5, 1), (-288, 44), (0, 8)]
+odd dim 104 negative 80 orbit 24 spectrum [(-720, 28), (-648, 12), (-504, 40), (0, 24)]
+Imaginary variations
+even dim 106 negative 93 orbit 13 spectrum [(-720, 1), (-648, 44), (-504, 8), (-288, 40), (0, 13)]
+odd dim 104 negative 80 orbit 24 spectrum [(-720, 28), (-648, 12), (-504, 40), (0, 24)]
+All 88200 entries agree before projection.

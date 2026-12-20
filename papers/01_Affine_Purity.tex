@@ -1,159 +1,563 @@
 \documentclass[11pt,a4paper]{article}
-\newcommand{\paperver}{1.2}
-\usepackage{purity}
-\newcommand{\running}{The affine bound}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=.90]{tgheros}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,graphicx}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=22pt,headsep=13pt,footskip=32pt]{geometry}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{sea}{HTML}{006862}
+\definecolor{slate}{HTML}{415C6B}
+\definecolor{fog}{HTML}{EBF5F3}
+\definecolor{rulegray}{HTML}{B6CDD0}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdfdisplaydoctitle=true,
+pdftitle={A sharp affine purity bound for four fermions in ten orbitals},
+pdfauthor={Christof Krieg},pdfsubject={Discussion preprint v1.2, 20 December 2026},
+pdfkeywords={fermionic quantum information, reduced density matrices, purity, exterior algebra, Yang pairing, Lean 4}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\unit}{\Lambda^4\mathbb C^{10}}
+\newcommand{\sub}[1]{\par\addvspace{10pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak\vspace{1pt}}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\footnotesize\color{sea}\textls[95]{#1}}\par\nobreak}
+\newcommand{\sect}[3]{\pdfbookmark[1]{#2}{#1}\kicker{#1\quad /\quad #3}\vspace{2pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{ink}#2\par}\nobreak\vspace{4pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+\noindent\colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\gh}[2]{\href{https://github.com/Chris4081/MAAT-SO10-Lean/blob/391694cafe822f9ce5d205b2b8a9da6447193437/#1}{#2}}
+\newcommand{\ghroot}{\href{https://github.com/Chris4081/MAAT-SO10-Lean/tree/391694cafe822f9ce5d205b2b8a9da6447193437}{\texttt{Chris4081/MAAT-SO10-Lean} at \texttt{391694c}}}
+\newcommand{\companion}[2]{\href{https://github.com/Chris4081/MAAT-SO10-Lean/blob/6cc14fc8993071c18427cee9c93d6ae5c3654fba/output/pdf/#1.pdf}{#2}}
+\newcommand{\scripts}[1]{\href{https://github.com/Chris4081/MAAT-SO10-Lean/tree/main/papers/affine}{#1}}
+\newcommand{\fnote}[1]{\par{\small\color{slate}#1\par}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}Christof Krieg\hspace{8pt}\textcolor{sea}{/}\hspace{8pt}Fermionic quantum information}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Discussion preprint\quad v1.2}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Four fermions in ten orbitals\quad / \quad 20 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\ \textcolor{slate}{/}\ \pageref*{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .65pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .4pt\hfill}\vskip5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.045}\raggedbottom
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{1.4em}
 \begin{document}
-\startpaper{I}{A Sharp Affine Purity Bound for Four Fermions in Ten Orbitals}{A Sharp Affine Purity Bound for Four\\Fermions in Ten Orbitals}{Fermions, reduced density matrices, exterior algebra, equality cases}
-\textbf{Abstract.} For a pure state of four fermions in ten orbitals, we bound the purity of the two-particle marginal in terms of the one-particle purity. A contraction along natural orbitals reduces the problem to a sharp estimate for exterior multiplication in nine dimensions. Tracking equality through just one partially occupied orbital determines all extremizers. The resulting affine bound touches the attainable region at its two endpoints and is strict at every interior one-particle purity.
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\pdfbookmark[1]{The purity bound}{statement}
+\kicker{01\quad /\quad THE RESULT}
+\vspace{3pt}
+{\fontsize{25}{28}\selectfont\bfseries A sharp affine purity bound for\\four fermions in ten orbitals\par}
+\vspace{3pt}
+{\sffamily\textbf{Christof Krieg}\quad\textcolor{slate}{Independent researcher, Germany}\par}
+\vspace{4pt}
 
-\keys{Reduced density matrices, fermionic purity, exterior products, Yang pairing}
+\textbf{Abstract.} For four fermions in ten orbitals, I derive the least affine upper bound on two-particle purity and classify equality. A sign change can preserve the entire one-particle marginal while changing the two-particle purity. At one-particle purity $7/54$, the value $89/972$ is a strict local maximum modulo orbital unitaries and the exact maximum in the five-pair model. I give separate global bounds for real and complex states. The unrestricted maximum remains open.
 
-\sub{1\quad The endpoint problem}
-The absolute purity bound $1/6$, attained by a Slater determinant, gives little information when the one-particle marginal is close to maximally mixed. How much does fixing that marginal's purity improve the upper bound? We use trace-one marginals and the exterior norm in which increasing determinant blades are orthonormal.
-
-\panel{\textbf{Theorem.} Let $X$ be a unit vector in $\Lambda^4\mathbb C^{10}$ and let $\gamma_1,\gamma_2$ be its trace-one particle marginals. Write $p_j=\tr(\gamma_j^2)$. Then
+\panel{\textbf{Theorem 1.} Let $X$ be a unit vector in $\unit$. Write $\gamma_j$ for its trace-one $j$-particle reduced density matrix and $p_j=\tr(\gamma_j^2)$ for its purity. Then
 \[
-  \boxed{36p_2\le 1+20p_1.} \tag{1}
+  \color{sea}\boldsymbol{36p_2\ \le\ 1+20p_1.} \tag{1}
 \]
-Equality holds precisely for Slater determinants and the five-pair states in (2), up to a unitary change of orbitals and a global phase. Over the reals the corresponding changes are orthogonal, with an overall sign allowed.}
+Equality holds precisely for Slater determinants and the five-pair Yang state $Y_5$ below, up to unitary orbital changes and a global phase. Over the reals the corresponding freedoms are orthogonal changes and an overall sign.}
 
-\sub{The two extremizers}
-Set $f_i=e_{2i-1}\wedge e_{2i}$ for $1\le i\le5$. The normalized pairing state is
+\sub{What makes the line sharp?}
+Take an orthonormal orbital basis $e_1,\ldots,e_{10}$. Increasing exterior basis vectors have norm one. Write $e_{1234}=e_1\wedge e_2\wedge e_3\wedge e_4$ and $f_j=e_{2j-1}\wedge e_{2j}$. The two endpoint states are
 \[
- Y_5=\frac{1}{\sqrt{10}}\sum_{1\le i<j\le5} f_i\wedge f_j .\tag{2}
+ S=e_{1234},\qquad Y_5=\frac{1}{\sqrt{10}}\sum_{1\le i<j\le5} f_i\wedge f_j .\tag{2}
 \]
-The following values use $D=4-16p_1$ and $W=\norm{X\wedge X}^2$.
 \begin{center}
-\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
-State & $p_1$ & $p_2$ & $D$ & $W$\\
+State & $p_1$ & $p_2$ & $(1+20p_1)/36$\\
 \midrule
-$e_{1234}$ & $1/4$ & $1/6$ & $0$ & $0$\\
-$(e_{1234}+e_{5678})/\sqrt2$ & $1/8$ & $1/12$ & $2$ & $1$\\
-$Y_5$ & $1/10$ & $1/12$ & $12/5$ & $9/5$\\
+Yang pairing state $Y_5$ & $1/10$ & $1/12$ & $1/12$\\
+$(e_{1234}+e_{5678})/\sqrt2$ & $1/8$ & $1/12$ & $7/72$\\
+Slater determinant $S$ & $1/4$ & $1/6$ & $1/6$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-Indeed $1/10\le p_1\le1/4$ follows from the trace, dimension and Pauli bound. Any affine upper bound on $p_2$ must dominate the line in (1) at both endpoints and hence everywhere between them. The equality result makes the inequality strict at every interior value of $p_1$.
+An affine upper bound must dominate (1) at both endpoints, hence throughout $[1/10,1/4]$. At every interior value the maximum lies strictly below the line (page 5).
 
-\sect{2}{From marginal purity to a wedge product}
-Write $X_{ijkl}$ for the fully alternating extension of the increasing coefficients. In the ordered tensor basis the wave function has entries $X_{ijkl}/\sqrt{24}$. Thus
+\sub{Can any state do better?}
+Let $M(u)$ be the largest $p_2$ among pure states with $p_1=u$. At $u=7/54$, the line gives $97/972$. The example on page 2 and the appendix narrow the range to
 \[
- T_{ij}=\frac1{6}\sum_{a,b,c} X_{iabc}\overline{X_{jabc}},
- \qquad \gamma_1=T/4.
+  \color{sea}\boldsymbol{\frac{89}{972}\ \le\ M(7/54)\ <\ \frac{143}{1458}.}
 \]
-Let $Q_{ij,kl}=X_{ijkl}$ for $i<j$ and $k<l$. In the orthonormal exterior pair basis the two-particle coefficient matrix is $Q/\sqrt6$, because each exterior pair contributes a factor $\sqrt2$. Consequently
-\[
- \gamma_2=QQ^\dagger/6,\qquad
- \tr T=4,\qquad \tr(QQ^\dagger)=6.
-\]
-The full ordered-pair matrix $O_{ij,kl}=X_{ijkl}$ instead gives $OO^\dagger/24$ on the tensor square. If $J$ embeds $e_i\wedge e_j$ as $(e_i\otimes e_j-e_j\otimes e_i)/\sqrt2$, then $O=2JQJ^{\mathsf T}$ with real $J$. Both conventions have the same nonzero spectrum. In the complex case $Q$ is symmetric and may fail to be Hermitian.
+Page 6 tests local maximality. Pages 11--15 give the sharper real bound, the pair theorem and a local crossing. Can any pure state exceed $89/972$?
 
-\sub{The alternating overlap identity}
-For completeness, group the permutations in the eight-particle antisymmetrizer by the number $j$ of slots exchanged between the two copies of $X$. There are $\binom4j^2(4!)^2$ such permutations. Internal signs cancel by antisymmetry, leaving $(-1)^j$ and the expectation of the swap of $j$ particles, which equals $p_j$ by contracting the two copies. Multiplication by $\binom84$ converts the projected tensor norm squared to the exterior norm squared. This specializes the alternating overlap formula [5, Eq.~(4.16)]
+\fnote{\textbf{Verification.} Lean 4 checks the real bounds. The complex proof is analytic. The local test uses exact algebra. This discussion preprint awaits independent review.}
+
+\newpage
+\sect{02}{Same one-particle data, different purities}{A WORKED EXAMPLE}
+Change the sign of one term in $Y_5$. Every orbital still occurs with the same probability. The two-particle purity changes because contributions to the same coefficient can interfere. To see the effect over the whole interval, put $L=1+9s^2$ and let $-1\le s\le1$. Define
 \[
- W=\sum_{j=0}^4(-1)^j\binom4j^2p_j=2-32p_1+36p_2.\tag{3}
+ X_s=\frac{1}{\sqrt L}\left(f_1\wedge f_2+
+ s\!\!\!\!\sum_{\substack{1\le i<j\le5\\(i,j)\ne(1,2)}}\!\!\!\! f_i\wedge f_j\right).
+ \tag{3}
 \]
-Here $p_0=p_4=1$ and $p_3=p_1$ by the complementary Schmidt spectra. In particular
+The states $X_s$ and $X_{-s}$ differ, up to global sign, only in the first coefficient. No two distinct terms differ by just one orbital, so $\gamma_1$ is diagonal. Its entries are $(1+3s^2)/(4L)$ four times and $s^2/L$ six times. In particular $\gamma_1(X_s)=\gamma_1(X_{-s})$.
+
+\sub{Where the sign enters}
+A term of $X_s\wedge X_s$ uses four complete pairs. Three choices of four pairs include both $f_1$ and $f_2$ and give the coefficient $(2s+4s^2)/L$. The other two give $6s^2/L$. Squaring and summing, then using the identity (6) on page 3, yields
 \[
- 3D-4W=4(1+20p_1-36p_2),\qquad D=4-\tr T^2 .
+ p_1=\frac1{10}+\frac3{20}\left(\frac{1-s^2}{L}\right)^2,\qquad
+ 1+20p_1-36p_2=\frac{24s^2(1-s)^2}{L^2}.\tag{4}
 \]
-\sub{Contraction along natural orbitals}
-In an eigenbasis of $T$, write $X=e_i\wedge\alpha_i+\beta_i$ with both forms on $e_i^\perp$. If $t_i$ is the corresponding eigenvalue, their squared norms are $t_i$ and $1-t_i$. This also proves $0\le t_i\le1$ directly. The contraction of $X\wedge X$ is $2\alpha_i\wedge\beta_i$. Each coefficient is counted eight times, so
+\begin{center}
+\includegraphics[width=.98\linewidth]{affine/pairs.pdf}
+\end{center}
+\fnote{\textbf{Figure 1.} Two-particle purity $p_2$ against one-particle purity $p_1$. The solid and short-dashed curves trace (3) for $s\ge0$ and $s\le0$. They give attainable examples. The long-dashed line bounds all pure states of four fermions in ten orbitals. The vertical guide marks $s=\pm1/3$.}
+\panel{\textbf{A concrete challenge.} At $s=\pm1/3$, both states have
+$\gamma_1=\operatorname{diag}(\tfrac16 I_4,\tfrac1{18} I_6)$ and $p_1=7/54$. Their $p_2$ values are $89/972$ for the positive sign and $65/972$ for the negative sign. Can any pure state exceed $89/972$? Only $p_1$ is fixed in this question. The one-particle matrix itself may change.}
+
+\newpage
+\sect{03}{From reduced matrices to a wedge product}{PROOF OF THE BOUND}
+\sub{Trace-one conventions}
+Extend the coefficients $X_{ijkl}$ by antisymmetry to all ordered indices. In the full tensor product the wave function has entries $X_{ijkl}/\sqrt{24}$. Partial tracing gives
+\[
+ T_{ij}=\frac16\sum_{a,b,c}X_{iabc}\overline{X_{jabc}},\qquad
+ \gamma_1=T/4,\qquad \tr T=4.
+\]
+Write $Q_{ij,kl}=X_{ijkl}$ for increasing pairs $i<j$, $k<l$. Each normalized exterior pair contributes a factor $\sqrt2$ to the coefficient in the pair basis. Thus the two-particle coefficient matrix is $Q/\sqrt6$ and
+\[
+ \gamma_2=QQ^\dagger/6,\qquad \tr(QQ^\dagger)=6. \tag{5}
+\]
+With all ordered pairs, the $100\times100$ array $O_{ij,kl}=X_{ijkl}$ gives $OO^\dagger/24$ on the tensor square. Indeed $O=2JQJ^{\mathsf T}$ for the real isometry $J$ sending $e_i\wedge e_j$ to $(e_i\otimes e_j-e_j\otimes e_i)/\sqrt2$. Both conventions give the same nonzero spectrum. The adjoint matters. For $X=e^{i\pi/4}Y_5$, the ordinary square $Q^2/6$ has trace $i$.
+
+\sub{Alternating two copies}
+Set $W=\norm{X\wedge X}^2$ and $D=4-\tr(T^2)=4-16p_1$. The alternating product identity of Goel [5, Eq.~(4.16)] specializes to
+\[
+ W=\sum_{j=0}^4(-1)^j\binom4j^2 p_j
+   =2-32p_1+36p_2. \tag{6}
+\]
+To see this, project $X\otimes X$ onto the antisymmetric eight-particle space. In the permutation sum there are $\binom4j^2(4!)^2$ permutations moving $j$ slots from each copy to the other. The signs inside each copy cancel against antisymmetry. The remaining exchange has sign $(-1)^j$, and contracting the swapped slots gives $\tr(\gamma_j^2)$. The squared exterior norm is $\binom84$ times the squared projection norm. Finally $p_0=p_4=1$ and the complementary Schmidt spectra give $p_3=p_1$.
+
+\sub{Contraction along a natural orbital}
+In an eigenbasis of $T$, write $X=e_i\wedge\alpha_i+\beta_i$ with both forms on $e_i^\perp$. The corresponding eigenvalue is $t_i=\norm{\alpha_i}^2$ and $\norm{\beta_i}^2=1-t_i$. Thus $0\le t_i\le1$ and $\sum_i t_i=4$. These facts and Cauchy--Schwarz give $1/10\le p_1\le1/4$.
+
+Contracting $X\wedge X$ along $e_i$ gives $2\alpha_i\wedge\beta_i$. Each exterior coefficient occurs eight times in the sum of squared contraction norms. Applying the lemma on page 4 gives
 \[
  8W=4\sum_i\norm{\alpha_i\wedge\beta_i}^2
- \le 6\sum_i t_i(1-t_i)=6D.\tag{4}
+       \le 6\sum_i t_i(1-t_i)=6D.\tag{7}
 \]
-Apply (5) on the next page to each summand to get the inequality in (4). Together with (3), this proves (1).
-The particle number determines (3). The dimension first affects the estimate (4), through the nine orbitals left after contraction. An overall phase $e^{i\theta}$ preserves $QQ^\dagger$, whereas $Q^2$ would acquire a spurious factor $e^{2i\theta}$.
+This reduces the entire inequality to a product of a three-form and a four-form on a nine-dimensional space. Indeed, substituting (6) into the difference gives the exact identity
+\[
+  \boxed{1+20p_1-36p_2=\tfrac34D-W.}
+\]
+Thus equality in (1) is equivalent to equality in (7), including the case $D=0$.
 
-\sub{Same one-particle data, different purities}
-Take the five-pair sum (2), change the coefficient of $f_1\wedge f_2$ to $\pm3$ relative to the other nine coefficients of one, and divide by $\sqrt{18}$. Both choices give diagonal $T$ with four entries $2/3$ and six entries $2/9$, so $p_1=7/54$. In the exterior square, two coefficients are $6/18$ and three are $2(\pm3+2)/18$. Hence (3) gives $p_2=89/972$ for the plus sign and $65/972$ for the minus sign. Even the entire one-particle matrix misses the difference.
-
-\sect{3}{The sharp estimate on nine orbitals}
+\newpage
+\sect{04}{Why the constant is three halves}{THE NINE-DIMENSIONAL STEP}
 \textbf{Lemma.} For a three-form $\alpha$ and a four-form $\beta$ on a nine-dimensional complex Hilbert space,
 \[
- \norm{\alpha\wedge\beta}^2\le\tfrac32\norm{\alpha}^2\norm{\beta}^2 .\tag{5}
+ \norm{\alpha\wedge\beta}^2\le\tfrac32\norm{\alpha}^2\norm{\beta}^2.\tag{8}
 \]
-If both forms are nonzero, equality holds precisely when in a suitable orthonormal basis $\alpha$ is a multiple of $z\wedge\eta$ and $\beta$ a multiple of $\eta^2$, where $\eta$ is the sum of four disjoint unit pair blades and $z$ is the ninth orbital.
+For nonzero factors, equality forces a unitary basis with four pair blades $f_1,\ldots,f_4$ and one remaining orbital $z$ such that, writing $\eta=\sum_{i=1}^4 f_i$,
+\[
+ \alpha\ \propto\ z\wedge\eta,\qquad
+ \beta\ \propto\ \eta\wedge\eta .
+\]
 
-\sub{Duality and orthogonal sectors}
+\sub{Pairing with the complementary two-form}
+Choose a unit two-form $\omega$ that maximizes the absolute coefficient of $\omega\wedge\alpha\wedge\beta$ in a unit volume form. Complementary basis blades pair isometrically, so this maximum equals $\norm{\alpha\wedge\beta}$. It is at most $\norm{\omega\wedge\alpha}\norm{\beta}$. By the unitary normal form for a skew matrix [2], in adapted coordinates
+\[
+ \omega=\sum_{i=1}^4\lambda_i f_i,\qquad
+ \lambda_i\ge0,\qquad \sum_i\lambda_i^2=1 .
+\]
+Zero coefficients are allowed. The ninth orbital is $z$.
 
-Pair the seven-form with a unit two-form $\omega$ to obtain a top form of maximal modulus. By the isometric exterior duality pairing, this modulus is $\norm{\alpha\wedge\beta}$. It is at most $\norm{\omega\wedge\alpha}\norm{\beta}$. In a unitary basis the skew normal form [2] gives
-$\omega=\sum_{i=1}^4\lambda_i f_i$, with $\lambda_i\ge0$, $\sum\lambda_i^2=1$ and one leftover orbital $z$. Zero coefficients are allowed.
+\sub{Which components can attain equality?}
+Group the basis terms of $\alpha$ by the orbitals they contain singly, counting $z$ if present. Multiplying by $\omega$ adds a full unoccupied pair. It preserves every singleton, so distinct groups are orthogonal both before and after multiplication. For three singles the squared norm can grow by a factor of at most $\sum_i\lambda_i^2=1$.
 
-Group the blades of $\alpha$ by the singly occupied pair orbitals, including the possible singleton $z$. Wedging with $\omega$ preserves this grouping. With three singles each admissible full pair gives a different output blade, so the squared gain is at most $\sum\lambda_i^2=1$. With one single, a component has the form $v\wedge\sum_{j\in I}u_j f_j$, where $I$ excludes any pair containing $v$. Its squared output norm equals
+With one single $v$, write the component as $v\wedge\sum_{j\in I}u_j f_j$, excluding any pair containing $v$. Let $m=|I|$ and $\lambda_I=(\lambda_i)_{i\in I}$. Its squared output norm is
 \begin{align*}
- \sum_{i<j\in I}|\lambda_i u_j+\lambda_j u_i|^2
+ \sum_{\substack{i<j\\i,j\in I}}\!|\lambda_i u_j+\lambda_j u_i|^2
  &=\norm{\lambda_I}^2\norm{u}^2+|\langle\lambda_I,u\rangle|^2
        -2\sum_{i\in I}\lambda_i^2|u_i|^2\\
- &\le \norm{u}^2+\big(1-2/|I|\big)|\langle\lambda_I,u\rangle|^2
- \le \tfrac32\norm{u}^2 .
+ &\le \norm{u}^2+(1-2/m)|\langle\lambda_I,u\rangle|^2
+ \le (2-2/m)\norm{u}^2 .
 \end{align*}
-Here $|I|$ is three or four. The first inequality uses Cauchy--Schwarz on $\lambda_i u_i$.
-\sub{Equality in the two estimates}
-Equality for a nonzero component requires all four pairs, $v=z$, $u$ proportional to $\lambda$ and $\lambda_i u_i$ constant. Thus every $\lambda_i=1/2$. Writing $\eta=\sum_{i=1}^4f_i$, we have $\alpha\propto z\wedge\eta$. Equality in the top-form pairing forces $\beta$ to be proportional to the complementary conjugate of $z\wedge\eta^2$, hence to $\eta^2$. Indeed, the six complementary pair products have equal coefficients and the same sign under complementation. Complex conjugation affects only a common scalar. Conversely $\norm{z\wedge\eta}^2=4$, $\norm{\eta^2}^2=24$ and $\norm{z\wedge\eta^3}^2=144$, giving the required ratio $144/(4\cdot24)=3/2$. \hfill$\square$
+Cauchy--Schwarz first bounds $\sum|\lambda_i u_i|^2$ from below by $|\sum\lambda_i u_i|^2/m$. A paired singleton gives $m=3$ and factor $4/3$. Only $v=z$ gives $m=4$ and factor $3/2$. This proves (8). For equality every nonzero group must attain $3/2$, so only the $z$ group remains.
 
-\sub{Relation to the pairing theorem}
-The bound on the four-pair sector also follows by duality from Yang's theorem [1,3]. For a unit four-form on eight orbitals that theorem gives $\lambda_{\max}(\gamma_2)\le1/4$. The corresponding $Q$ therefore has squared operator norm at most $6/4$. Testing $\omega\wedge u$ against all such four-forms gives the same squared gain $3/2$ for two unit two-forms. Fewer available pairs embed in eight orbitals. This is a second route to the inequality. See also [6] for the exterior-product formulation of related norm questions.
+Both inequalities must then be equalities. Thus $u$ is proportional to $\lambda$ and the four $\lambda_i u_i$ are equal. Hence each $\lambda_i=1/2$ and $\alpha\propto z\wedge\eta$. In the top-degree pairing, equality requires $\beta$ to be the conjugate Hodge complement of $\omega\wedge\alpha$ up to a scalar. In the adapted volume form, complementation takes $z\wedge\eta^2$ to $\eta^2$ up to phase. It permutes the six pair products with the same sign because degree-two blocks commute. Conversely $\norm{z\wedge\eta}^2=4$, $\norm{\eta^2}^2=24$ and $\norm{z\wedge\eta^3}^2=144$, giving $144/(4\cdot24)=3/2$. \hfill$\square$
 
-\sect{4}{Rigidity from one fractional occupation}
-If $D=0$, each occupation is zero or one, which leaves exactly one blade. If $D>0$, select an orbital with $0<t_i<1$. Equality in (4) forces equality in the lemma for that orbital. With $f_0=e_i\wedge z$ this gives
+\sub{A second route through Yang's theorem}
+For a unit four-form $F$ on eight orbitals, [3, Prop.~3.1] gives $\lambda_{\max}(\gamma_2(F))\le1/4$. Thus $\norm{Q_F}_{\mathrm{op}}^2\le6/4$ by (5). Testing the product of two unit two-forms against $F$ gives the same squared bound by duality. This covers the one-singleton groups. The direct calculation distinguishes the equality sectors.
+
+\newpage
+\sect{05}{The two equality cases}{FROM ONE ORBITAL TO ALL TEN}
+\sub{Integral occupations}
+Suppose (1) is an equality. Since $D=\sum_i t_i(1-t_i)$, the case $D=0$ forces every occupation to be zero or one. Exactly four are one. Every basis term with nonzero coefficient must contain precisely those four orbitals. This gives a Slater determinant.
+
+\sub{A fractional occupation fixes the form}
+If $D>0$, choose $i$ with $0<t_i<1$. Equality in the sum (7) forces equality in each summand, and both factors for this $i$ are nonzero. Apply the lemma to $\alpha_i,\beta_i$ on $e_i^\perp$. In the resulting basis, set $f_0=e_i\wedge z$ and $\eta=\sum_{j=1}^4 f_j$. Absorbing scalar factors into $A,B$ gives
 \[
- X=A f_0\wedge\eta+B\sum_{1\le j<k\le4}f_j\wedge f_k .
+ X=A f_0\wedge\eta+B\!\!\sum_{1\le j<k\le4} f_j\wedge f_k,\qquad
+ x=|A|^2,\quad y=|B|^2 .\tag{9}
 \]
-Set $x=|A|^2$, $y=|B|^2$. The occupation matrix is diagonal since no two determinants in this expansion differ in just one orbital. The occupations are $4x$ twice and $x+3y$ eight times. The five nonzero eight-form coefficients have moduli $6y$ once and $6\sqrt{xy}$ four times. Since $4x+6y=1$,
+The squared norm is $4x+6y=1$. The first two orbitals have occupation $4x$, while each of the other eight has occupation $x+3y$. Off-diagonal entries vanish since no two terms are related by a single orbital replacement.
+
+There are five possible sets of four complete pairs in $X\wedge X$. Omitting $f_0$ gives coefficient $6B^2$. Omitting any other pair gives $6AB$. Keeping the norm factor explicit, we obtain
+\begin{align*}
+ D&=4(4x+6y)^2-2(4x)^2-8(x+3y)^2,\\
+ W&=36y^2+144xy,\\
+ 3D-4W&=72(x-y)^2 .
+\end{align*}
+Thus $x=y=1/10$. A global phase makes $B$ positive and rephasing one orbital of $f_0$ fixes the phase of $A$ without affecting $B$. Relabeling the five pairs gives $Y_5$. The real proof uses the real orthogonal skew normal form and signs in place of phases. Conversely, $S$ and $Y_5$ give equality by direct substitution. \hfill$\square$
+
+\sub{The maximum at a fixed purity}
+The path (3) from $s=0$ to $s=1$ realizes every $p_1$ in the interval. For each such $u$, the set of unit four-forms with $p_1=u$ is closed in a finite-dimensional unit sphere, hence compact. The continuous function $p_2$ attains its maximum $M(u)$ there. Neither equality orbit belongs to this level set when $1/10<u<1/4$. Consequently
 \[
- \begin{aligned}
- \tr T^2&=2(4x)^2+8(x+3y)^2, & W&=36y^2+144xy,\\
- 3D-4W&=3\big[4(4x+6y)^2-\tr T^2\big]-4W& &=72(x-y)^2.
- \end{aligned}
+ M(u)<\frac{1+20u}{36}\qquad (1/10<u<1/4). \tag{10}
 \]
-Hence $x=y=1/10$. A phase on $f_0$ and an overall phase give (2). The proof also works over the reals with signs. Conversely both states attain equality by direct substitution. \hfill$\square$
+The endpoint argument on page 1 shows that no affine upper bound can improve the line even at a single interior point. Determining the function $M$ requires additional information.
 
-\sub{What an affine bound can determine}
-At either endpoint the upper bound equals an attainable value. If $g$ is any affine majorant, the difference $g(s)-(1+20s)/36$ is nonnegative at $s=1/10$ and $s=1/4$. It is therefore nonnegative throughout the interval. This argument proves optimality \emph{among affine functions}. The purity level sets are compact and nonempty by continuity along a path between the extremizers. On every interior level the actual maximum lies strictly below the line.
+\sub{Why ten orbitals matter}
+In twelve orbitals extend the sum in (2) to all $1\le i<j\le6$, with normalization $1/\sqrt{15}$. Each orbital has occupation $1/3$, and each of the fifteen four-pair coefficients in the exterior square is $6/15$. Thus $D=8/3$ and $W=12/5$. Their ratio $9/10$ exceeds $3/4$, so (1) fails in this dimension.
 
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\draw[slate] (0,3.8) node[above] {$p_2$} -- (0,0) -- (10.4,0) node[right] {$p_1$};
-\draw[densely dashed,slate] (0,3.3) node[left] {$1/6$} -- (9.6,3.3);
-\draw[slate!45] (0,.5) node[left,slate] {$1/12$} -- (9.6,.5);
-\draw[slate!45,dotted] (9.6,0) node[below,slate] {$1/4$} -- (9.6,3.3);
-\node[below] at (0,0) {$1/10$};
-\draw[sea,very thick] (0,.5) -- (9.6,3.3);
-\node[sea,rotate=16.26,above] at (5.4,2.075) {$p_2=(1+20p_1)/36$};
-\fill[ink] (0,.5) circle (2.3pt) node[above right=4pt] {$Y_5$};
-\fill[ink] (9.6,3.3) circle (2.3pt) node[above left] {Slater};
-\fill[rust] (1.8963,.77654) circle (2.3pt);
-\draw[rust] (1.8963,.77654) -- (3,.32) node[right] {five-pair example};
-\end{tikzpicture}
+\newpage
+\sect{06}{How far does the example go?}{A FIXED ONE-PARTICLE PURITY}
+\panel{\textbf{Theorem 2.} Fix $p_1=7/54$ and let $M_{\mathbb K}$ denote the largest $p_2$ at that purity for coefficients in $\mathbb K$. For $\mathbb K=\mathbb R$ or $\mathbb C$,
+\[
+  \frac{89}{972}=\frac{267}{2916}\ \le\ M_{\mathbb K}\ <\
+  \frac{286}{2916}=\frac{143}{1458} .\tag{11}
+\]
+The state $X_{1/3}$ gives the lower bound. The appendix proves the upper bound without assuming a particular spectrum for $\gamma_1$.}
+
+In the family (3), fixing $p_1=7/54$ forces $s=\pm1/3$ by (4). The larger value is $89/972$. The full problem allows all $\binom{10}{4}=210$ complex coefficients. We can test every infinitesimal direction there, even those that break the pairing pattern.
+
+\sub{An exact test of local maximality}
+Use the integer vector $v=\sqrt{18}\,X_{1/3}$. For an unnormalized state set $N=\norm{X}^2$, $S_2=\tr(T^2)$ and $W=\norm{X\wedge X}^2$. At $v$ we have $(N,S_2,W)=(18,672,372)$. On the level set $N=18,\ S_2=672$, maximizing $p_2$ after normalization is equivalent by (6) to maximizing
+\[
+  \Phi=9(W+S_2)-29N^2=9\tr((QQ^\dagger)^2)-9S_2-11N^2.
+\]
+Exact arithmetic gives $d\Phi_v=0$ and two independent real constraint normals. To reproduce the Hessian, let $R$ be either the one-index flattening with $RR^\dagger=T$ or the pair matrix $Q$. For a variation with flattening $H$, the coefficient of $t^2$ in $\tr([ (R+tH)(R+tH)^\dagger ]^2)$ is
+\[
+  \norm{HR^\dagger+RH^\dagger}_{\rm F}^2+
+     2\tr(RR^\dagger HH^\dagger).
+\]
+Use the 210 increasing basis blades and their multiples by $i$ as a real basis. Conjugation at $v$ separates real and imaginary variations. Reversing the signs of the first four orbitals separates even and odd counts of indices in that set. Restricting to the joint tangent space gives the following counts.
+
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Variation & Dimension & Negative & Zero & Orbit rank\\\midrule
+Real, even &104&96&8&8\\
+Real, odd &104&80&24&24\\
+Imaginary, even &106&93&13&13\\
+Imaginary, odd &104&80&24&24\\\midrule
+Total &418&349&69&69\\\bottomrule
+\end{tabular*}
 \end{center}
-\note{\textbf{Figure 1.} The upper line and three attainable points. Giving one determinant of $Y_5$ triple amplitude and renormalizing yields $(7/54,89/972)$. The line there gives $97/972$. The gap $2/243$ concerns this particular state.}
+The infinitesimal action of the skew-Hermitian generators spans the kernel, including the phase direction. A local slice transverse to the orbit thus has negative definite Hessian. The second derivative test and unitary invariance give a \textbf{strict local maximum modulo $U(10)$}.
 
-\sub{A dimension check}
-For the unnormalized sum over six pairs in twelve dimensions, the squared norm is $15$, $T=5I$ and $W=540$. The homogeneous defect $4\norm{X}^4-\tr T^2$ equals $600$. The ratio $9/10$ violates the ten-orbital constant $3/4$. Here $W=15\cdot6^2$ counts one coefficient for each choice of four whole pairs.
+\fnote{Independent calculations from the exterior square and the two reduced matrices agree on all 88,200 entries of the two real blocks before restriction. The \scripts{reproduction scripts} are included with this revision.}
 
-\sect{5}{Comparison and verification}
-\sub{Largest eigenvalue and purity}
-Yang's theorem controls a largest eigenvalue [1,3]. For $Y_5$, the restriction of $Q$ to the five pair blades is the off-diagonal all-ones matrix divided by $\sqrt{10}$. Each of the other forty blades is mapped to a signed complementary blade divided by $\sqrt{10}$. Thus $\gamma_2$ has eigenvalue $4/15$ once and $1/60$ forty-four times. This saturates the pairing bound and gives $p_2=1/12$, strictly below the Slater value.
+\fnote{\textbf{Open question.} Can a state farther from the orbit do better? Ten real and five complex constrained searches found no excess above $2\times10^{-14}$ in $p_2$. The residual tolerance was $10^{-10}$. Local maximality leaves distant competitors possible.}
 
-Carlen, Lieb and Reuvers formulated the two-body entropy and purity conjectures [3]. Fei [4, Thm.~1.1] and Goel [5] report the general trace-one bound $p_2\le\binom{N}{2}^{-1}$, with pure Slater equality for $N\ge3$. At $N=4$ the scalar bound alone leaves $p_2$ as high as $1/6$ even when $p_1=1/10$. Equation (1) instead gives $1/12$ there.
-\sub{Overlap with prior arguments}
-Goel [5, Sec.~4.7] gives (3) and the contraction method of (4). In his notation $\Delta=D$ and $D_2=6-36p_2$. His dimension-independent coefficient in (4.17) is $3/2-13\sqrt6/24$. Here $D_2\ge(5/4)\Delta$ for ten orbitals. The difference comes from (5). The comparison with these preprints concerns their stated results. It does not settle whether an equivalent ten-orbital estimate was known earlier.
+\newpage
+\sect{07}{Comparison and verification}{CONTEXT AND SOURCES}
+\sub{A large pair eigenvalue and the sum of squares}
+Yang's theorem [1,3] bounds the largest eigenvalue of $\gamma_2$. For $Y_5$, the matrix $Q$ on the five pair blades has zero diagonal and off-diagonal entries $1/\sqrt{10}$. It maps each other blade to a signed complementary blade times $1/\sqrt{10}$. Hence $\gamma_2$ has one eigenvalue $4/15$ and forty-four equal to $1/60$. Its largest eigenvalue attains the pairing bound and exceeds the Slater value $1/6$, yet its purity is only $1/12$.
 
-\sub{What has been formally checked}
-The Lean 4 proof in \code{MAATSO10/Fermion.lean}{\texttt{MAAT.Fermion.bound}} treats arbitrary real coefficients in all 210 determinant coordinates. The theorem \texttt{equality} translates saturation into $4W=3D$. The \code{MAATSO10/SharpWedge.lean}{real wedge estimate} is also formal. The complex proof and both orbit classifications on pages 3--4 are analytic. The conclusion depends on purity of the full state, and no extension to mixed states is asserted.
+Carlen, Lieb and Reuvers [3, Conj.~2.5] ask whether Slater determinants maximize this sum of squares. Fei [4, Thm.~1.1] gives the dimension-independent bound $p_2\le1/6$ for four fermions. Equation (1) lowers this ceiling whenever $p_1<1/4$ in ten orbitals.
 
-\note{\textbf{Revision history.} Version 1.2 refocuses the earlier v1.1 manuscript on the affine theorem. Companion paper II solves the five-pair problem of page 2 and gives the updated real-space bracket. Paper III studies local maxima with an additional occupation constraint. Neither result identifies the unrestricted maximum at $p_1=7/54$.}
+\sub{Overlap with the exterior-product method}
+Goel [5, \S4.7] uses the alternating identity and orbital contractions in (6)--(7). With his $\Delta=D$ and $D_2=6-36p_2$, Eq.~(4.17) gives $D_2\ge(3/2-13\sqrt6/24)\Delta$ independently of dimension. For ten orbitals (1) gives $D_2\ge(5/4)\Delta$. I welcome references to an earlier equivalent bound or classification. This comparison makes no claim of priority.
+
+\sub{What has been formally checked?}
+The code at \ghroot{} gives the \gh{MAATSO10/Fermion.lean}{real inequality} in ordered coordinates. Its \texttt{equality} theorem identifies $4W=3D$. The \gh{logs/axioms.txt}{base audit} covers that library.
+
+In the additional Lean 4.24.0 library, \texttt{restricted\_max} treats the two-amplitude real family and \gh{Fermion/Coupled/Final.lean}{\texttt{bracket143}} proves (11) for arbitrary real four-forms. The formal real classification uses operator identities for paired states. Pages 4--5 identify the orbits analytically. The appendix on pages 8--10 treats both fields. The complex proof of Theorems 1 and 2 and the exact Hessian test are outside Lean. Page 15 describes the additional checks.
 
 \sub{References}
-\refitem{1}{C. N. Yang. \href{https://doi.org/10.1103/RevModPhys.34.694}{Concept of Off-Diagonal Long-Range Order and the Quantum Phases of Liquid He and of Superconductors}. Rev. Mod. Phys. 34, 694 (1962).}
-\refitem{2}{D. C. Youla. \href{https://doi.org/10.4153/CJM-1961-059-8}{A normal form for a matrix under the unitary congruence group}. Canad. J. Math. 13 (1961).}
-\clrref{3}
-\refitem{4}{F. D. Fei. \href{https://hexagonmath.org/pdf/2612.02191v1}{A proof of the two-body conjectures of Carlen, Lieb and Reuvers}. Hexagon 2612.02191v1 (2026), Theorem 1.1.}
-\refitem{5}{D. Goel. \href{https://hexagonmath.org/pdf/2612.01753v1}{The Carlen-Lieb-Reuvers (2016) purity and entropy conjectures are true for fermionic reduced density matrices}. Hexagon 2612.01753v1 (2026), Section 4.7.}
-\refitem{6}{Z. Luo. \href{https://arxiv.org/abs/1409.3931}{On maximum norm of exterior product and a conjecture of C. N. Yang}. arXiv:1409.3931.}
-\sourceinfo{Use \texttt{sh tools/check.sh} to check the real results.}
-\label{lastpage}
+\begingroup\small\raggedright\setlength{\parskip}{3.5pt}
+\newcommand{\entry}[2]{\par\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{[#1]}#2\par}
+\entry{1}{C.~N. Yang. \href{https://doi.org/10.1103/RevModPhys.34.694}{Concept of Off-Diagonal Long-Range Order and the Quantum Phases of Liquid He and of Superconductors}. \emph{Rev. Mod. Phys.} \textbf{34}, 694--704 (1962).}
+\entry{2}{D.~C. Youla. \href{https://doi.org/10.4153/CJM-1961-059-8}{A Normal Form for a Matrix under the Unitary Congruence Group}. \emph{Canad. J. Math.} \textbf{13}, 694--704 (1961).}
+\entry{3}{E.~A. Carlen, E.~H. Lieb and R. Reuvers. \href{https://doi.org/10.1007/s00220-016-2651-6}{Entropy and Entanglement Bounds for Reduced Density Matrices of Fermionic States}. \emph{Commun. Math. Phys.} \textbf{344}, 655--671 (2016). References to Conj.~2.5 and Prop.~3.1 use \href{https://arxiv.org/pdf/1403.3816}{arXiv:1403.3816v3}. I follow the maximization wording on p.~6. The displayed inequality there points the other way.}
+\entry{4}{F.~D. Fei. \href{https://hexagonmath.org/pdf/2612.02191v1}{A Proof of the Two-Body Conjectures of Carlen, Lieb and Reuvers}. Hexagon preprint 2612.02191v1 (2026), Thm.~1.1.}
+\entry{5}{D. Goel. \href{https://hexagonmath.org/pdf/2612.01753v1}{The Carlen-Lieb-Reuvers (2016) Purity and Entropy Conjectures Are True for Fermionic Reduced Density Matrices}. Hexagon preprint 2612.01753v1 (2026), \S4.7.}
+\endgroup
+\fnote{\textbf{AI assistance.} Maatis Cloud suggested the purity question and contributed proof ideas and checks. OpenAI Codex assisted with derivations, computations, literature review, writing and the Lean formalization.}
+
+\newpage
+\sect{A1}{What a large exterior square would require}{PROOF OF THEOREM 2}
+Work in a natural orbital basis, with occupations $t_1\ge\cdots\ge t_{10}$. Fix $p_1=7/54$ throughout the appendix. Then
+\[
+  \sum_i t_i=4,\qquad \sum_i t_i^2=56/27,\qquad
+  D=52/27,\qquad W=36p_2-58/27 .
+\]
+We will rule out $W\ge112/81$. First we restrict the occupations, then we control how much of the exterior square can involve the four most occupied orbitals. All terminating decimals in the proof stand for exact rational numbers.
+
+\sub{Erase one orbital, then increase its weight}
+For any $i$ write $X=e_i\wedge\alpha+\beta$ as on page 3 and put $t=t_i$. Replacing $e_i$ by $\sqrt{s}\,e_i$ gives $X_s'$ with
+\[
+ W_s=\norm{X_s'\wedge X_s'}^2=w_0+sw,\quad
+ w_0=\norm{\beta\wedge\beta}^2\le(1-t)^2,\quad
+ w=4\norm{\alpha\wedge\beta}^2\le6t(1-t).
+\]
+The bound on $w_0$ follows by pairing with a unit one-form on the remaining nine orbitals. Exterior multiplication by a unit one-form has operator norm one. The bound on $w$ is (8). Thus $W\le1+4t-5t^2$.
+
+For any four-form $Y$, let $D_{\rm diag}(Y)=4\norm{Y}^4-\sum_j T_{jj}(Y)^2$ in the fixed basis. It dominates $4\norm{Y}^4-\tr(T(Y)^2)$, with equality at $X$. Write $D_{\rm diag}(X_s')=d_0+d_1s+d_2s^2$. We need two estimates.
+\[
+ 2w_0\le d_0,\qquad d_2\le 2t^2.
+\]
+For the first, repeat the contraction sum (7) for $\beta$ on nine orbitals. The product after contraction lives on eight orbitals and has degree seven. Its dual test form has degree one, so the factor $3/2$ in (8) becomes $1$. Hence $8w_0\le4d_0$. For the second, the diagonal entries of $T(X_s')$ are affine in $s$. Their slopes sum to $4t$, with slope $t$ at $i$. The squares of the other nine slopes sum to at least $(3t)^2/9=t^2$. Thus $d_2\le4t^2-2t^2$.
+
+By homogeneity, $4W_2\le3D_{\rm diag}(X_2')=3(2D-d_0+2d_2)$. Using $W_2=2W-w_0$ gives $8W+2w_0\le6D+12t^2$. Now $w_0\ge W-6t(1-t)$, so $10W\le104/9+12t$. Together with the quadratic bound above, $W\ge112/81$ implies
+\[
+  j:=46/243\le t_i\le u:=0.689\quad\text{for every }i. \tag{12}
+\]
+
+\sub{Four leading occupations}
+Let $L=\sum_{i\le4}t_i$, $P=\sum_{i\le4}(1-t_i)^2$ and $r=t_4$. On any interval $[a,b]$ the inequality $(t-a)(b-t)\ge0$ gives $t^2\le(a+b)t-ab$. Applying this first on $[r,u]$ and then on $[j,r]$ gives
+\[
+ \sum_{i\le4}t_i^2\le(u+r)L-4ur,\qquad
+ \sum_{i>4}t_i^2\le(r+j)(4-L)-6jr.
+\]
+Adding yields $56/27\le(u-j)L+4j+(4-4u-6j)r$. The coefficient of $r$ is positive. Replacing $r$ by $L/4$ gives $L\ge2.5$. Solving instead for $r$ gives
+\[
+ r\ge\frac{56/27-(u-j)L-4j}{4-4u-6j}\ge0.625-4.64(L-2.5).
+\]
+Since $L\le4u$, this lower bound for $r$ gives an upper bound in $P\le4+(u-2)L+(L-4u)r$. Dropping a nonpositive quadratic term in $L-2.5$ yields
+\[
+  2.5\le L\le2.756,\qquad P\le P_*(L):=0.5625+0.51(L-2.5). \tag{13}
+\]
+
+\newpage
+\sect{A2}{Two products share the same coefficients}{THE FOUR PLUS SIX SPLIT}
+Split the orbitals into the leading four (inner) and the remaining six (outer). Write $X=A+B+C+F+E$ in order of decreasing inner degree $4,3,2,1,0$. Denote their squared norms by $a,b,c,d,e$. Then $a+b+c+d+e=1$ and $L=4a+3b+2c+d$. Omit wedge signs below. The only possible inner degrees in $Y=X^2$ are
+\[
+   Y_4=2AE+2BF+C^2,\qquad Y_3=2BE+2CF,\qquad Y_2=2CE+F^2 .
+\]
+Write $m=\norm{Y_4}$ and $v=\norm{Y_3}$. Summing the erased weights $w_0$ of page 8 over the four inner orbitals counts $Y_3$ once and $Y_2$ twice. As $W=m^2+v^2+\norm{Y_2}^2$,
+\[
+ v^2+2\norm{Y_2}^2\le P,\qquad
+ W\le m^2+\min\{P,(v^2+P)/2\}. \tag{14}
+\]
+
+\sub{Two estimates for the middle sectors}
+First, $\norm{C^2}\le2c/\sqrt3$. Indeed, two outer two-forms on six orbitals multiply with norm at most $2/\sqrt3$ times the product of their norms. Put one factor in unitary pair form. On full pairs use the calculation on page 4 with three weights, giving squared factor $4/3$. Two singles leave at most one available pair. In $C^2$ only complementary inner pairs contribute. Summing the products of their outer norms costs at most $c$ by Cauchy--Schwarz.
+
+Second, $\norm{2CF}^2\le6cd$. To test $CF$ against a complementary unit two-form $\omega$, only the component with one inner and one outer index is needed. A singular value decomposition in the two spaces gives up to four disjoint mixed pairs with weights $\lambda_i\ge0$, $\sum\lambda_i^2=1$. Each monomial of $F$ contains at most one whole pair. Group the monomials by their single indices as on page 4. With no whole pair, multiplication by $\omega$ is contractive. With one whole pair, let $q$ collect its coefficients on the available pairs $I$. The squared output norm is
+\[
+ \norm{\lambda_I}^2\norm{q}^2+|\langle\lambda_I,q\rangle|^2
+       -2\sum_{i\in I}\lambda_i^2|q_i|^2\le\tfrac32\norm{q}^2 .
+\]
+Indeed, Cauchy--Schwarz bounds $|\langle\lambda_I,q\rangle|^2$ by both $4\sum_{i\in I}\lambda_i^2|q_i|^2$ and $\norm{q}^2$. The groups are orthogonal. Pairing $\omega F$ with $C$ now gives $\norm{CF}\le\sqrt{3/2}\,\norm{F}\norm{C}$.
+
+\panel{\textbf{The factor 6 is sharp for this product.} Take inner orbitals $e_i$, outer orbitals $g_j$ and set $F=\sum_{i=1}^4 e_i g_i g_5 g_6$ and $C=\sum_{1\le i<j\le4}e_i e_j g_i g_j$. Each of the four triples contributes three equal signs. Thus $c=6$, $d=4$ and $\norm{CF}^2=36$.}
+
+\sub{A first estimate of the leading component}
+In $BF$ the inner indices must be complementary. Each term then multiplies an outer one-form by a three-form. Cauchy--Schwarz over the four possibilities gives $\norm{BF}\le\sqrt{bd}$. Consequently
+\[
+ m\le2\sqrt{ae}+2\sqrt{bd}+2c/\sqrt3\le(6-L)/\sqrt{12}. \tag{15}
+\]
+For the last step multiply by $\sqrt{12}$ and use $2a+6e\ge2\sqrt{12ae}$ and $3b+5d\ge2\sqrt{12bd}$.
+
+\newpage
+\sect{A3}{A joint estimate closes the bound}{THE FINAL INEQUALITY}
+Let $Y_4=m\,\mathrm{vol}_4 H$ for an outer unit four-form $H$ and a unit inner volume form. If $m=0$ choose any such $H$. Write $B=\sum_i(*e_i)u_i$ and $F=\sum_i e_i v_i$, where $*e_i$ denotes the complementary inner triple and $u_i,v_i$ have outer degree one and three. For $L_u(K)=u\wedge K$, let $L_u^\dagger$ be its Hermitian adjoint. Splitting $H$ along the direction of $u$ gives
+\[
+ \norm{L_u^\dagger H}^2+\norm{uH}^2=\norm{u}^2,\qquad
+ h:=\sum_i\norm{L_{u_i}^\dagger H}^2\in[0,b].
+\]
+Write $E=E_\parallel+E_\perp$ by orthogonal projection onto the span of $H$, with squared norms $U,R$. The projection of $2BF$ onto the direction $\mathrm{vol}_4 H$ has modulus at most $2\sqrt{dh}$ by Cauchy--Schwarz over the $v_i$. The inner triples in $BE$ are orthogonal. Hence $\norm{2BE_\parallel}^2=4U(b-h)$ and $\norm{2BE_\perp}^2\le4bR$. This is where the two products compete for the same mass $b$.
+
+\sub{Two linear bounds}
+Project $Y_4$ onto its direction and bound $Y_3$ by the triangle inequality. Combining $2\sqrt{dh}+2t\sqrt{U(b-h)}$ by Cauchy--Schwarz, for $t\ge0$ we obtain
+\[
+ m+tv\le2\sqrt{aU}+2\sqrt{b(d+t^2 U)}+2c/\sqrt3+2t\sqrt{bR}+t\sqrt{6cd}.
+\]
+For positive $\alpha,\beta,\delta,\xi$ the right side is at most
+\[
+ \alpha a+U/\alpha+\beta b+(d+t^2U)/\beta+
+  1.155c+\delta b+t^2R/\delta+\xi d+1.5t^2c/\xi .
+\]
+In each row below, the coefficient of each squared norm of inner degree $k$ is at most $D_0-k\ell$, with $U$ and $R$ both of degree zero. Thus $m+tv\le D_0-\ell L$.
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$t$&$D_0$&$\ell$&$\alpha$&$\beta$&$\delta$&$\xi$\\ \midrule
+0.18 & 2.007 & 0.3745 & 0.508 & 0.866 & 0.0162 & 0.476\\
+0.36 & 2.378 & 0.4821 & 0.4487 & 0.8762 & 0.0546 & 0.7535\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{Four intervals for the remaining norm}
+Enlarge (13) to $2.5\le L\le2.76$. For $v\le0.28$, (14)--(15) give $W\le(6-L)^2/12+(0.28^2+P_*(L))/2$. For $0.28\le v\le0.56$ take the first row above and for $0.56\le v\le0.75$ take the second. In these two rectangles,
+\[
+ W\le(D_0-\ell L-tv)^2+(v^2+P_*(L))/2.
+\]
+Finally, for $v\ge0.75$, use the second row at $0.75$ to obtain $W\le(2.378-0.4821L-0.36\cdot0.75)^2+P_*(L)$. All four expressions are convex on their respective intervals or rectangles. It suffices to check their endpoints or corners. The table rounds each result upward.
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Range of $v$ & $[0,0.28]$ & $[0.28,0.56]$ & $[0.56,0.75]$ & $[0.75,\infty)$\\
+\midrule
+Upper bound on $W$ & 1.341284 & 1.378854 & 1.381183 & 1.377458\\\bottomrule
+\end{tabular*}
+\end{center}
+Each is strictly less than $112/81$. This contradicts the assumption on page 8 and proves (11). \hfill$\square$
+
+\newpage
+\sect{B1}{A tighter bound for real states}{NEW IN VERSION 1.2}
+\panel{\textbf{Theorem 3.} For real four-forms at $p_1=7/54$ the unrestricted maximum satisfies
+\[
+ \frac{89}{972}\le M_{\mathbb R}<\frac{118373}{1215000}<\frac{143}{1458} .\tag{16}
+\]
+The rightmost bound in (11) still applies to complex amplitudes. The improvement in (16) uses a real four-form argument.}
+
+By (6) the new threshold corresponds to $W=1.3592$. The full proof is formalized in \gh{Fermion/SymCheck/Global.lean}{\texttt{bracket13592}}. Here is a guide to its geometric inputs and a direct check of its final scalar step. Use $L,P,m,v$ from pages 8--10. Here $L$ sums the four largest occupations. The $L$ on page 2 is a separate normalization factor.
+
+\sub{Retaining the spread of the lower occupations}
+Suppose $W\ge1.3592$. Put $q=\sum_{i=6}^{10}t_i$, $j=t_{10}$, $x=q+1.5j$ and $V=\sum_{i=6}^{9}t_i^2-(q-j)^2/4$. The \gh{Fermion/SymCheck/Lower.lean}{one-orbital estimates} and the \gh{Fermion/TailCheck/Variance.lean}{variance estimate} give $j\ge0.17476$, $x\ge1.24768$, $q\ge0.95975$ and
+\[
+ W+\frac{60}{59}V\le
+ \frac{-270x^2+1038xj+1032x-17j^2-1124j+196}{806}.
+\]
+The nonnegative $V$ penalizes uneven occupation of orbitals six through nine. With ordering, the two moments and the other \gh{Fermion/SymCheck/Hull.lean}{spectral constraints}, this yields $L\le2.78768$ and at least one of
+\[
+ \text{A}\quad L\ge2.5271,\ P\le0.5933,\qquad
+ \text{B}\quad L\ge2.5248,\ P\le0.5888 .
+\]
+
+\sub{Checking the last step}
+For $v\le0.33$ use (14)--(15). For the next three intervals, use the \gh{Fermion/FourthCheck/Lines.lean}{weighted inequalities} $m+\tau v\le a-bL$ with $(\tau,a,b)$ respectively
+\[
+ (.22,2.06782,.3926825),\quad(.30,2.23563,.4416449),\quad(.39,2.42164,.4941892).
+\]
+For these intervals $v>0$ and $m>0$ follows from $W\le m^2+P$. The bound $(a-bL-\tau v)^2+(v^2+P)/2$ is convex after replacing $P$ by its cap. For $v\ge.7703$ use the last line at $.7703$ and add $P$ to the squared bound on $m$. The endpoint and corner maxima, rounded upward, are
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$v$ & $[0,.33]$ & $[.33,.551]$ & $[.551,.5914]$ & $[.5914,.7703]$ & $[.7703,\infty)$\\\midrule
+A & 1.3561863 & 1.3590475 & 1.3591344 & 1.3591331 & 1.3543076\\
+B & 1.3552680 & 1.3585221 & 1.3587994 & 1.3590261 & 1.3517920\\\bottomrule
+\end{tabular*}
+\end{center}
+Every entry is below $1.3592$, a contradiction. The lower witness is unchanged. \hfill$\square$
+
+\newpage
+\sect{B2}{The example solves the five-pair problem}{AN EXACT RESTRICTED MAXIMUM}
+\panel{\textbf{Theorem 4.} Consider all unit states $X=\sum_{i<j}z_{ij} f_i\wedge f_j$ on the five pairs of page 1. At $p_1=7/54$, with real or complex amplitudes and no condition on $L$,
+\[
+ \max p_2=\frac{89}{972},\qquad L=\frac83\quad\text{at every maximizer}.\tag{17}
+\]
+All complex maximizers are equivalent under a permutation of the pairs and orbital phases.}
+
+\sub{From one parameter to ten amplitudes}
+Each amplitude labels an edge of the complete graph on five vertices. Put $y_e=|z_e|^2$, $N=\sum_e y_e$, $d_i=\sum_{j\ne i}y_{ij}$ and $D_p=\sum_i d_i^2$. The matrix $T$ is diagonal with each $d_i$ repeated twice because no two determinants differ by one orbital. For the complement $\{i,j,l,m\}$ of vertex $k$, write
+\[
+ h_k=z_{ij}z_{lm}+z_{il}z_{jm}+z_{im}z_{jl},\qquad W=4\sum_k |h_k|^2.
+\]
+Disjoint whole pairs commute and both orders contribute. The constraints give $N=1$, $27D_p=28$ and $36p_2=W+58/27$. The variable $D_p$ is distinct from $D$ in (6)--(7).
+
+\sub{The certificate and its first square}
+For real amplitudes $x$, let $\mathcal A$ average over the 120 vertex permutations. The \gh{Fermion/FreeL/squares.txt}{rational coefficient table} specifies 28 quartics $R_j$, positive weights $w_j$ and an invariant quartic $T_4$ with the identity
+\[
+ (31N^2-27W)N^2-(27D_p-28N^2)T_4
+ =\mathcal A\left(\sum_{j=0}^{27}w_jR_j^2\right).\tag{18}
+\]
+The \gh{Fermion/FreeL/check.py}{integer expansion} clears the denominator $2785069321403670731518465$. Of the 1,690 degree-eight monomials with even vertex incidences, 1,540 have nonzero coefficients on each side. All differences vanish. \companion{02_Pair_Maximum}{Paper II} prints the entire table. Lean separately proves the \gh{Fermion/FreeL/Sharp.lean}{constrained inequality}.
+
+Take $w_0=1$, $R_0=(18x_{12}^2-N)(2x_{12}^2-N)$. Each edge occupies the designated slot twelve times. On the constraint set the multiplier term vanishes. Keeping the first square and applying the result to $x_e=|z_e|$ gives
+\[
+ B:=\sum_e[(18y_e-1)(2y_e-1)]^2\le10(31-27W(x)).
+\]
+Since $|h_k(z)|\le h_k(x)$, this proves $W(z)\le31/27$. Equality requires $B=0$. Each mass is $1/18$ or $1/2$, and the ten masses sum to one. Exactly one is $1/2$. The degrees are $2/3,2/3,2/9,2/9,2/9$, giving (17). The state $X_{1/3}$ attains the bound. The remaining phase condition is resolved on the next page.
+
+\newpage
+\sect{B3}{How the phases determine equality}{COMPLEX AMPLITUDES AND SPECTRUM}
+Write $z_e=|z_e|u_e$ with unit phases, choosing one on any zero edge. On the complement of $k$ write the three matching products in $h_k$ as $r_{ks}U_{ks}$, $s=1,2,3$, using the products of edge phases. Expansion gives
+\[
+ \Phi_{\rm ph}=\sum_k\sum_{s<t}r_{ks}r_{kt}|U_{ks}-U_{kt}|^2,\qquad W(|z|)-W(z)=4\Phi_{\rm ph}.
+\]
+Substitution into the first-square estimate yields the \gh{Fermion/Proof28/Defect.lean}{quantitative inequality}
+\[
+ \boxed{B+1080\Phi_{\rm ph}\le9720\left(\frac{89}{972}-p_2(z)\right).}\tag{19}
+\]
+Every missing edge costs at least $1/9720$ in purity. Reversing the sign of the heavy edge gives $X_{-1/3}$ up to sign, with $B=0$, $\Phi_{\rm ph}=2/9$ and $p_2=65/972$. Both sides of (19) equal 240. This proves \gh{Fermion/Proof28/Optimal.lean}{sharpness of 1080}.
+
+\sub{One orbit within the complex paired family}
+At a maximizer all masses are positive and $\Phi_{\rm ph}=0$, so $u_{ij}u_{lm}=u_{il}u_{jm}=u_{im}u_{jl}$ on each four-set. Choose $v_1^2=u_{12}u_{13}/u_{23}$ and $v_i=u_{1i}/v_1$ for $i>1$. The ratios $u_{1i}u_{1j}/u_{ij}$ are unchanged when either endpoint is replaced by another vertex other than 1. Hence all equal $v_1^2$ and $u_{ij}=v_i v_j$. Conversely these phases align each matching sum. Multiplying one orbital of pair $i$ by $\overline{v_i}$ removes the phases. Permute the heavy pair edge to slot 12 to recover $X_{1/3}$. This proves Theorem 4. \hfill$\square$
+
+\sub{The two-particle spectrum}
+Let $M$ be the symmetric $5\times5$ matrix of amplitudes with zero diagonal. The five whole pairs in $Q$ give $M$. The four mixed rows for each edge have unique signed complementary partners. Their Gram matrix gives
+\[
+ 6\gamma_2=MM^\dagger\oplus\bigoplus_e y_e I_4,\qquad
+ \det(tI-108\gamma_2)=t(t-1)^{38}(t-9)^5(t-25)\quad\text{at equality}.\tag{20}
+\]
+Indeed, at the positive representative $\sqrt{18}M$ acts on the two constant groups by the rows $(3,3),(2,2)$, with eigenvalues 5 and 0. The two within-group zero-sum subspaces give $-3,-1,-1$. Add the mixed blocks to obtain (20). The purity check is $(625+405+38)/108^2=89/972$.
+
+\sub{Why a spectral test alone fails}
+Pairing requires $\sum_\lambda\lfloor m_\lambda/4\rfloor\ge10$ for the multiplicities of $\gamma_2$, including zero. Set $b=1/3+\sqrt3/27$, $a=1-2b$. The state $\sqrt a\,e_{1234}+\sqrt b\,e_{1567}+\sqrt b\,e_{2589}$ has $\tr T^2=1+3(a^2+2b^2)=56/27$. Its determinants meet pairwise in one orbital, so $6\gamma_2$ is diagonal with multiplicities $6,12,27$ for $a,b,0$. It passes the test, yet $T$ has odd rank nine. No paired state has this rank.
+
+\newpage
+\sect{B4}{A crossing under a third constraint}{TWO LOCAL MAXIMA}
+The test on page 6 fixes norm and one-particle purity. We now also fix $L$, the sum of the four largest eigenvalues of $T$, and allow the associated eigenspace to move. The result below compares two particular branches. A full account and the integer data are available in \companion{03_Local_Crossing}{paper III} and its \gh{Fermion/SymCheck/cert.json}{root certificate}.
+
+\panel{\textbf{Local comparison.} For $|L-2.562045564859|\le10^{-8}$ there are two spectrally inequivalent local maxima of $p_2$ modulo orbital rotations. Their values $P_-(L),P_+(L)$ coincide at one point in this interval, with
+\[
+ 2.56204556485920824162892578<L_*<2.56204556485920824162892580,
+\]
+\[
+ 0.08879461406121816<P_-(L_*)=P_+(L_*)<0.08879461406121817 .
+\]
+The minus branch is higher on the left and the plus branch on the right.}
+
+\sub{From the root to an interval}
+Both branches have real paired representatives. At the crossing their five degrees, rounded and sorted, are
+\[
+ \begin{aligned}
+ -&\quad(.721248,.559775,.383838,.167570,.167570),\\
+ +&\quad(.640511,.640511,.325506,.325506,.067966).
+ \end{aligned}
+\]
+For $F=W-4aN-b\tr(T^2)-2cL$, the \gh{Fermion/SymCheck/LocalData.lean}{Lean certificate} localizes solutions to the pair stationarity equations with equal $W$ and $0<c_-<c_+$. The gap between the fourth and fifth occupations is positive on both branches. A \gh{Fermion/Window/crossing_window.py}{rational contraction test} continues each solution in ten independent amplitudes and three multipliers. Stationarity gives $dW/dL=2c$, hence $P'=c/18$. The two certified slope intervals imply
+\[
+ 0.006820618<(P_+-P_-)'<0.006820642.
+\]
+Thus there is exactly one crossing between these branches in the given interval.
+
+\sub{The moving subspace and all 210 amplitudes}
+Write $\Pi$ for the upper spectral projector, $Z=DT[X]Y$. Differentiation across the spectral gap gives
+\[
+ D^2L[Y,Y]=2\tr(\Pi T(Y))+2\sum_{i\le4<j}\frac{|Z_{ij}|^2}{t_i-t_j}.
+\]
+Sign reversals of whole pairs split each of the real and imaginary variations into blocks of dimensions $10$, $12$ (ten blocks) and $16$ (five blocks). The \gh{Fermion/Window/window_inertia.py}{64 interval tests} for the two branches verify negative curvature transverse to orbital motions. On the $417$-dimensional tangent space the negative and null counts are $(336,81)$ and $(340,77)$, respectively. All null directions are orbital. Together with stationarity, the negative Hessian on a transverse slice gives strict local maximality. The continuation and curvature checks are outside Lean. Both slopes are positive, so allowing $L$ to increase improves either state. A higher third branch at fixed $L$ remains possible.
+
+\newpage
+\sect{B5}{The remaining global question}{DISCUSSION AND REPRODUCTION}
+\label{last}
+\panel{\textbf{The question from page 2 remains open in the full space.} At $p_1=7/54$, can a normalized four-form in ten orbitals exceed $89/972$ in two-particle purity? A counterexample may vary the entire one-particle matrix subject to this single purity constraint. It must lie outside every unitary image of the five-pair family.}
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Domain & Result for $p_2$ & Source\\\midrule
+All pure states, affine bound & $\le97/972$ & (1)\\
+All complex pure states at this purity & $<143/1458$ & (11)\\
+All real pure states at this purity & $<118373/1215000$ & (16)\\
+Five-pair family, real or complex & $\max=89/972$ & (17)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The state $X_{1/3}$ belongs to all four domains and attains $89/972$. The strict local maximum on page 6 uses two real constraints. The crossing on page 14 imposes a third. The counts in the two Hessian tests therefore answer different questions.
+
+\sub{Version history and related papers}
+This complete v1.2 retains the two theorems, Figure 1, equations (1)--(15), the exact local Hessian test and Appendices A1--A3 of v1.1 on their original pages. Pages 11--15 add the sharper real bound, the exact paired optimum, complex equality phases, the spectrum and the fixed-occupation comparison. The following companion papers give the certificate data and the details of the new interval argument.
+
+\textbf{II.} Christof Krieg, \companion{02_Pair_Maximum}{\emph{An Exact Two-Particle Purity Maximum in the Five-Pair Model}}, v1.0 (2026). The appendix lists all 28 quartics and their rational weights. Pair labels there start at zero, so edge $12$ here is edge $01$ there.
+
+\textbf{III.} Christof Krieg, \companion{03_Local_Crossing}{\emph{A Transverse Crossing of Two Local Purity Maxima for Four Fermions}}, v1.0 (2026). Pages 3--6 give the root localization, continuation boxes and transverse tests.
+
+\sub{Verification guide}
+The \scripts{paper-specific checks} reproduce the signed family, the figure, both Hessian calculations on page 6 and the rational endpoints on pages 10--11. The \gh{Fermion/FreeL/README.md}{pair proof} and \gh{Fermion/Proof28/README.md}{complex equality and spectrum proofs} use Lean 4.24.0. The \gh{Fermion/Window/README.md}{interval checks} use exact fractions and directed integer bounds. The \gh{Fermion/README.md}{project guide} explains how to rebuild the library. AI assistance is disclosed on page 7. For related exterior-product questions see Z. Luo, \href{https://arxiv.org/abs/1409.3931}{\emph{On Maximum Norm of Exterior Product and a Conjecture of C. N. Yang}}.
+
+\fnote{Christof Krieg, independent researcher, Germany. Discussion preprint v1.2, 20 December 2026. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Corrections, earlier equivalent results and reproducible counterexamples are welcome.}
 \end{document}

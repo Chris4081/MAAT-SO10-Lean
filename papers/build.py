@@ -8,7 +8,7 @@ import re
 
 here = Path(__file__).resolve().parent
 output = here.parent / "output" / "pdf"
-names = {"01_Affine_Purity": 5, "02_Pair_Maximum": 7, "03_Local_Crossing": 7}
+names = {"01_Affine_Purity": 15, "02_Pair_Maximum": 7, "03_Local_Crossing": 7}
 
 def build(compare):
     if not __debug__:

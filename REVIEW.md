@@ -4,6 +4,8 @@ Christof Krieg · Paper v1.1 · Research extension of MAAT-SO10-Lean 1.0.1
 
 ## Four-fermion supplement
 
+[Paper I v1.2](papers/affine/README.md) preserves the ten-page v1.1 argument. Read (11) for both fields and (16) for the real refinement. The exact local maximum in the full space on page 6 and the family maximum on pages 12–13 are distinct results.
+
 See the [three preprints and verification map](papers/README.md). Check the [uniform continuation](Fermion/Window/README.md) separately from the Lean localization.
 
 Start with the [claim and proof map](Fermion/README.md). The [global real bracket](Fermion/SymCheck/Global.lean) concerns 210 coordinates. The [sharp pair result](Fermion/FreeL/README.md) concerns ten real or complex amplitudes. In the [earlier endpoint theorem](Fermion/SymCheck/Attained.lean), `admissible` fixes the sum for two designated pairs. In [`all_free_L`](Fermion/FreeL/Endpoint.lean), the sum is existentially quantified. Check that `Feasible` imposes only the norm and one-particle purity constraints. The degrees at equality identify the two largest pairs after relabeling.
