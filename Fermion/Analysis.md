@@ -121,3 +121,7 @@ The four [NumPy archives](SymCheck/matrices/) store rounded 210-dimensional bloc
 | 0.0871941808533 | 5 | 2 |
 
 The first saddle has five distinct pair degrees. Symmetry of every stationary solution is therefore too strong an assumption. The search cannot establish that all branches have been found. The [six-term example](SymCheck/Cycle.lean) also shows why reducing arbitrary states to pair form is delicate. Its occupation spectrum has odd multiplicities. Proving that some unrestricted maximizer admits a pair representation would require an additional argument.
+
+## Uniform verification on a finite interval
+
+The [continuation and inertia checks](Window/README.md) extend the comparison to every $L$ within $10^{-8}$ of $2.562045564859$. The strict local maximum property modulo rotations persists there on both branches. These new interval checks are outside Lean.
