@@ -10,6 +10,19 @@ Können zwei Potentiale auf einer ganzen Symmetriebahn im Wert und in allen Able
 
 Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die Formalisierung des ursprünglichen Papers. Der [frühere GitHub-Stand](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) enthält das Zweifeldmodell bis zur achten Bedingung. Diese Forschungsversion ergänzt die [neunte Bedingung](docs/Nine.md), [zwei Skalierungsargumente](docs/Ten.md), den [Dreischnitt](docs/Eleven.md) und den [Vierschnitt](docs/Twelve.md).
 
+## Vier Fermionen · 20. Dezember 2026
+
+Wie groß kann die Zweiteilchenreinheit $p_2$ bei vorgegebener Einteilchenreinheit $p_1=7/54$ werden? Die [neuen Beweise und Rechnungen](Fermion/README.de.md) unterscheiden zwei Fälle.
+
+| Bereich | Ergebnis in Lean |
+|---|---|
+| Alle normierten reellen Vierformen in zehn Orbitalen | [Globale Schranken](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
+| Zehn reelle Amplituden auf fünf Orbitalpaaren bei $L=8/3$ | [Scharfes Maximum](Fermion/SymCheck/Attained.lean) $\max p_2=89/972$ |
+
+$L$ ist die Summe der vier größten natürlichen Besetzungen. **Das uneingeschränkte Maximum bleibt offen.** Bei $L\approx 2{,}562045564859208$ haben [zwei stationäre Paarzustände](Fermion/SymCheck/LocalData.lean) dieselbe Reinheit und verschiedene Besetzungsspektren. Die lokale Maximalität und der Zweigwechsel beruhen auf [separaten Intervallrechnungen und der zweiten Variation](Fermion/Analysis.md).
+
+Die Erweiterung wird mit `lake build FermionPurity` separat gebaut. Die [Anleitung](Fermion/README.de.md#reproduktion) erklärt die 116 zusätzlichen Axiomenprüfungen und die numerischen Tests. Die archivierte Version v1.0.1 bleibt unverändert.
+
 ## Theorem 1 im Preprint
 
 Beim ursprünglichen Potential $V_0$ hat eine Cayley-Form eine niedrigere Energie als die Referenzbahn. Der Zusatz $(K/v^2)C^2$ mit der kubischen Invariante $C$ macht die Bahn für hinreichend großes $K$ zur genauen Menge aller globalen Minima. Der Wert und alle Ableitungen bis zur dritten Ordnung auf der Bahn bleiben dabei erhalten.
@@ -63,7 +76,7 @@ Im Hauptsatz gibt es keine offenen Beweislücken. Das Projekt verwendet keine zu
 
 ## Reproduktion
 
-Der [Prüfbericht zu den beiden Builds](logs/primary.txt) umfasst **205 Lean-Module** und **806 Axiomenabfragen**. Die beiden stufenweisen lokalen Builds nutzten getrennte Ausgabeverzeichnisse und dieselbe Werkzeugkette. Die [Kontrolle](tools/check_audit.py) lässt ausschließlich `propext`, `Classical.choice` und `Quot.sound` zu. Welche Annahmen ein Satz voraussetzt, steht in seinem [Typ](logs/statements.txt).
+Der [Prüfbericht vom 19. Dezember](logs/primary.txt) zum bisherigen Build umfasst **205 Lean-Module** und **806 Axiomenabfragen**. Die beiden stufenweisen lokalen Builds nutzten getrennte Ausgabeverzeichnisse und dieselbe Werkzeugkette. Die [Kontrolle](tools/check_audit.py) lässt ausschließlich `propext`, `Classical.choice` und `Quot.sound` zu. Welche Annahmen ein Satz voraussetzt, steht in seinem [Typ](logs/statements.txt).
 
 Für eine schnelle Kontrolle der Dateien, des gespeicherten Axiomenprotokolls und der rationalen Nachrechnung genügen im Projektverzeichnis die folgenden Befehle mit Python 3. Die Prüfsummen vor dem Neubau kontrollieren, da dieser Protokolle neu schreibt. Unter Linux funktioniert auch `sha256sum -c SHA256SUMS`.
 

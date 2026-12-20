@@ -10,6 +10,19 @@ Can two potentials agree in value and in every derivative through third order al
 
 The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [previous GitHub snapshot](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) includes the two-field extension through the eighth condition. This research version adds the [ninth condition](docs/Nine.md), [two scaling arguments](docs/Ten.md), the [three-axis bound](docs/Eleven.md) and the [four-axis bound](docs/Twelve.md).
 
+## Four fermions · 20 December 2026
+
+At fixed one-particle purity $p_1=7/54$, how large can the two-particle purity $p_2$ be? The [new proofs and reproducible calculations](Fermion/README.md) give two results with different domains.
+
+| Domain | Result in Lean |
+|---|---|
+| All normalized real four-forms in ten orbitals | [Global bounds](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
+| Ten real amplitudes on five orbital pairs, with $L=8/3$ | [Sharp maximum](Fermion/SymCheck/Attained.lean) $\max p_2=89/972$ |
+
+Here $L$ is the sum of the four largest natural occupations. **The unrestricted maximum remains open.** At $L\approx 2.562045564859208$, [two stationary pair states](Fermion/SymCheck/LocalData.lean) have the same purity and different occupation spectra. The local maximality and branch crossing are supported by [separate interval and second-variation calculations](Fermion/Analysis.md).
+
+The optional Lean target is `lake build FermionPurity`. [Instructions](Fermion/README.md#reproduction) cover the 116 additional axiom checks and the numerical tests. This extension is separate from the archived v1.0.1 release.
+
 ## Theorem 1 in the preprint
 
 A Cayley form has lower energy than the reference orbit for the initial quartic potential $V_0$. Adding $(K/v^2)C^2$, where $C$ is a cubic invariant, makes that orbit exactly the set of global minima for all sufficiently large $K$. The value, Hessian and all other derivatives through third order on the orbit stay fixed.
@@ -65,7 +78,7 @@ Read the type of each theorem alongside its axiom report. Earlier conditional le
 
 ## Reproduce the checks
 
-The [build report](logs/primary.txt) covers **205 Lean modules** and **806 axiom queries** in two staged local builds with separate output directories and a shared toolchain. The [audit](tools/check_audit.py) allows only `propext`, `Classical.choice` and `Quot.sound`. A theorem's hypotheses are visible in its [type](logs/statements.txt).
+The [19 December build report](logs/primary.txt) for the original target covers **205 Lean modules** and **806 axiom queries** in two staged local builds with separate output directories and a shared toolchain. The [audit](tools/check_audit.py) allows only `propext`, `Classical.choice` and `Quot.sound`. A theorem's hypotheses are visible in its [type](logs/statements.txt).
 
 Run these checks in the repository root with Python 3. Check the original files before rebuilding, since a build refreshes the logs. On Linux, `sha256sum -c SHA256SUMS` also works.
 

@@ -2,3 +2,4 @@
 *.lean linguist-language=Lean
 *.pdf binary
 *.zip binary
+*.npz binary

@@ -9,3 +9,26 @@ rev = "v4.24.0"
 
 [[lean_lib]]
 name = "MAATSO10"
+
+# Optional research supplement. The original default target stays unchanged.
+[[lean_lib]]
+name = "FermionPurity"
+srcDir = "Fermion"
+globs = [
+  "BridgeCheck.+",
+  "Coupled.+",
+  "CoupledAB",
+  "Edge",
+  "EdgeCheck.+",
+  "FermionPurity",
+  "Fourth",
+  "FourthCheck.+",
+  "OrbitCheck.+",
+  "Paper89",
+  "Purity.+",
+  "Purity89",
+  "SymCheck.+",
+  "TailCheck.+",
+  "Upper96",
+  "Upper96.+",
+]
