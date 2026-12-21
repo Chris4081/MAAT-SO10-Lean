@@ -22,4 +22,4 @@ The software license in the citation and archival metadata describes the code. T
 
 ## Four-fermion discussion papers
 
-The three [discussion preprints](papers/README.md), their manuscript sources and original figures are by Christof Krieg, 20 December 2026, CC BY 4.0. Paper I is version 1.2. Papers II and III are version 1.0. See the [individual BibTeX records](papers/papers.bib). The original supporting software is covered by the MIT license. The archived SO(10) release has a separate citation.
+The three [discussion preprints](papers/README.md), their manuscript sources and original figures are by Christof Krieg, 20 December 2026, CC BY 4.0. Paper I is version 1.2. Papers II and III are version 1.0. The [addendum to Paper I](output/pdf/04_Nine_and_Ten.pdf), version 1.0 of 21 December 2026, its manuscript and its original figures are also by Christof Krieg under CC BY 4.0. See the [individual BibTeX records](papers/papers.bib). The original supporting software is covered by the MIT license. The archived SO(10) release has a separate citation.

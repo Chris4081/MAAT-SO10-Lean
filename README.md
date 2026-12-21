@@ -10,18 +10,24 @@ Can two potentials agree in value and in every derivative through third order al
 
 The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [previous GitHub snapshot](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) includes the two-field extension through the eighth condition. This research version adds the [ninth condition](docs/Nine.md), [two scaling arguments](docs/Ten.md), the [three-axis bound](docs/Eleven.md) and the [four-axis bound](docs/Twelve.md).
 
-## Four fermions · 20 December 2026
+## Four fermions · 21 December 2026
+
+**[Addendum to Paper I · Nine and ten orbitals](output/pdf/04_Nine_and_Ten.pdf)** · [Source and verification guide](papers/addendum/README.md)
+
+At one-particle purity $p_1=7/54$, what changes when another orbital becomes available? The ninth orbital leaves the maximum unchanged. The tenth increases it. Whether $89/972$ is optimal in the full ten-orbital space remains open.
+
+| State space | Two-particle purity | Evidence |
+|---|---|---|
+| Eight or nine orbitals | $\max p_2=84/972$ | Analytic proof and equality cases, [pp. 1–3](output/pdf/04_Nine_and_Ten.pdf) |
+| Ten orbitals, real or complex | $89/972 \le \max p_2 < 1157/12150$ | Analytic geometry and [conditional scalar proof in Lean](papers/addendum/verification/Bound9256.lean) |
+| Ten orbitals, real, 210 coordinates | $89/972 \le \max p_2 < 118373/1215000$ | Earlier [full real-space proof in Lean](Fermion/SymCheck/Global.lean) |
+| Five disjoint pairs, real or complex, with $L$ free | $\max p_2=89/972$ | [Sharp pair maximum in Lean](Fermion/FreeL/README.md) |
+
+The addendum has [21 separate axiom reports](papers/addendum/verification/logs/rebuild.txt). The full geometric derivation of the new upper bound still needs formalization.
 
 **[Paper I v1.2 · complete edition](output/pdf/01_Affine_Purity.pdf)** has 15 pages. The original proofs, Figure 1 and equations (1)–(15) remain on pages 1–10. Pages 11–15 add the stronger real bound, the exact paired optimum and two local maxima under an additional occupation constraint. [Page guide and checks](papers/affine/README.md)
 
-[Three discussion papers with proofs and sources](papers/README.md) · [I · Affine bound](output/pdf/01_Affine_Purity.pdf) · [II · Pair maximum](output/pdf/02_Pair_Maximum.pdf) · [III · Local crossing](output/pdf/03_Local_Crossing.pdf)
-
-At fixed one-particle purity $p_1=7/54$, how large can the two-particle purity $p_2$ be? The [new proofs and reproducible calculations](Fermion/README.md) give two results with different domains.
-
-| Domain | Result in Lean |
-|---|---|
-| All normalized real four-forms in ten orbitals | [Global bounds](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
-| Ten real or complex amplitudes on five disjoint orbital pairs, with $L$ free | [Sharp maximum](Fermion/FreeL/README.md) $\max p_2=89/972$ |
+[Papers and sources](papers/README.md) · [I · Affine bound](output/pdf/01_Affine_Purity.pdf) · [II · Pair maximum](output/pdf/02_Pair_Maximum.pdf) · [III · Local crossing](output/pdf/03_Local_Crossing.pdf)
 
 The [phase classification and spectrum](Fermion/Proof28/README.md) characterize complex pair maximizers up to orbital changes. The audit includes 59 additional theorem statements.
 

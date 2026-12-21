@@ -6,6 +6,8 @@ How much two-particle purity is compatible with a prescribed one-particle purity
 
 ## Results and limits
 
+**[Addendum of 21 December 2026](../output/pdf/04_Nine_and_Ten.pdf)** The analytic argument gives the tighter interval $89/972\le\max p_2<1157/12150$ for ten orbitals over both fields. The [separate Lean check](../papers/addendum/README.md) assumes six geometric inputs. The following table records the results in the existing `FermionPurity` library.
+
 | Question | Result | Where to check |
 |---|---|---|
 | All normalized real four-forms, with 210 coordinates | $89/972\le \max p_2<118373/1215000$ | [Global.lean](SymCheck/Global.lean), theorem `bracket13592` |

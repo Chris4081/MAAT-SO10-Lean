@@ -6,6 +6,8 @@ Wir fixieren die Einteilchenreinheit $p_1=7/54$ und untersuchen die größtmögl
 
 ## Stand der Beweise
 
+**[Ergänzung vom 21. Dezember 2026](../output/pdf/04_Nine_and_Ten.pdf)** Die engere Schranke $89/972\le\max p_2<1157/12150$ gilt nach der analytischen Herleitung für zehn Orbitale über beiden Zahlkörpern. Der [separate Lean-Nachweis](../papers/addendum/README.md) setzt sechs geometrische Bedingungen voraus. Die folgende Tabelle dokumentiert die Ergebnisse der bisherigen Bibliothek `FermionPurity`.
+
 | Bereich | Ergebnis | Beleg |
 |---|---|---|
 | Vollständiger reeller Raum mit 210 Komponenten | $89/972\le \max p_2<118373/1215000$ | [Global.lean](SymCheck/Global.lean) |

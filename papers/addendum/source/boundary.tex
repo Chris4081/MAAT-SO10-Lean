@@ -1,0 +1,24 @@
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \p/\lab in {1/4,1/8,1/9}{
+\draw[slate!26] ({90*(1/\lab-1/9)},0)--++(0,4.05);
+\node[below,ink] at ({90*(1/\lab-1/9)},-.06) {$1/\lab$};}
+\foreach \i in {6,8,12}{
+\draw[slate!26] (0,{30*(1/\i-.04)})--++(12.5,0);
+\node[left,ink] at (-.08,{30*(1/\i-.04)}) {$1/\i$};}
+\draw[slate,->] (0,0)--(12.95,0) node[right] {\(p_1\)};
+\draw[slate,->] (0,0)--(0,4.23) node[above] {\(p_2\)};
+\draw[rust,line width=1.6pt] plot[domain=0:0.44444444,samples=60,variable=\t]
+({90*((\t*\t+(4-\t)^2/8)/16-1/9)},{30*((-2+2*(\t*\t+(4-\t)^2/8)+(1-\t)^2)/36-.04)});
+\draw[sea,line width=1.6pt] (1.25,1.3)--(12.5,3.8);
+\fill[rust] (0,{30*(151/2916-.04)}) circle[radius=2.2pt];
+\foreach \x/\y in {1.25/1.3,12.5/3.8} \fill[sea] (\x,\y) circle[radius=2.3pt];
+\draw[slate!75] (1.25,1.42)--(1.25,2.4)--(1.65,2.78);
+\node[anchor=west,ink] at (1.67,2.83) {Corner at \((1/8,1/12)\)};
+\draw[rust] (.52,.96)--(.9,.53)--(1.95,.53);
+\node[anchor=west,rust] at (2,.53) {Nine orbitals only};
+\draw[sea] (8.45,2.85)--(8.7,2.42);
+\node[anchor=north,sea,align=center] at (9.1,2.4) {Eight or nine orbitals\\[1pt]\(p_2=2p_1/3\)};
+\end{tikzpicture}
+\end{center}
+\note{\textbf{Figure 1.} Exact upper boundary for four fermions. The curved branch starts at \((1/9,151/2916)\). At the corner the slope drops from \(16/9\) on the left to \(2/3\) on the right.}

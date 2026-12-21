@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage{series}
+\newcommand{\running}{Nine and ten orbitals}
+\newcommand{\lead}[1]{\textbf{\textcolor{sea}{#1}}\enspace}
+\newcommand{\End}{\hfill\(\square\)}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\startpaper{ADDENDUM TO PAPER I, v1.2}{Two-Particle Purity for Four Fermions in Nine and Ten Orbitals}
+{Two-Particle Purity for Four Fermions\\in Nine and Ten Orbitals}
+{Four fermions, reduced density matrices, exterior algebra, particle-hole duality}
+\lead{Abstract}For four fermions, a ninth orbital leaves the eight-orbital maximum of two-particle purity unchanged wherever both systems can realize the prescribed one-particle purity. Below \(1/8\) it opens a curved branch, attained by ten determinants. A tenth orbital increases the maximum at \(7/54\). Two successive projections give a strict upper bound there for arbitrary real or complex states. The ten-orbital maximum remains open.
+
+\sub{How much does one more orbital buy?}
+Let \(F_d(p)\) be the largest \(p_2\) for a pure four-fermion state in \(d\) orbitals with \(p_1=p\), where \(p_i=\tr(\gamma_i^2)\) and both marginals have trace one. All claims hold separately over \(\R\) and \(\C\). The level sets are compact. Explicit states below establish feasibility.
+
+\lead{Theorem 1}The full nine-orbital boundary is
+\begin{equation}
+ F_9(p)=
+ \begin{cases}
+ \displaystyle\frac{32p-2+(5+\sqrt{1152p-128})^2/81}{36},
+              &1/9\le p\le1/8,\\[4pt]
+ 2p/3,        &1/8\le p\le1/4 .
+ \end{cases}
+\end{equation}
+The second line is also the entire eight-orbital boundary.
+\input{boundary}
+\panel{\lead{Theorem 2}At \(p=7/54\), the tenth orbital gives a strict gain.
+\[
+ F_8(p)=F_9(p)=\frac{84}{972}
+ \quad<\quad \frac{89}{972}\le F_{10}(p)<\frac{1157}{12150}=\frac{92.56}{972}.
+\]
+Paper I [1, pp.~2, 12] supplies the lower witness. Sections 3--6 prove the upper bound without assuming pairing or stationarity.}
+
+\note{Theorem 2 improves both ten-orbital bounds in [1, p.~15], \(143/1458\) for complex states and \(118373/1215000\) for real states. The value \(89/972\) is known to be optimal in the five-pair family.}
+
+\sect{1}{A projection that loses no exterior square}
+For a form \(Z\) of degree \(r\), put \(N_Z=\norm Z^2\) with increasing determinants orthonormal. Define \(T_Z\) by \(\ip v{T_Zv}=\norm{\iota_v Z}^2\), so \(\tr T_Z=rN_Z\), \(0\le T_Z\le N_ZI\). Write \(\Delta_Z=rN_Z^2-\tr T_Z^2\). Products of forms denote wedge products. For a unit four-form \(X\) we use the identity in [1, p.~3, Eq.~(6)],
+\begin{equation}
+ T_X=4\gamma_1,\qquad S=\tr T_X^2=16p,\qquad
+ W=\norm{X^2}^2=2-2S+36p_2 .
+\end{equation}
+\lead{Deletion}Split \(Z=A+e B\) about a unit axis \(e\), with \(A,B\) on \(e^\perp\). Set \(a=N_A,\ b=N_B\) and \(O=\sup_{\norm v=1,\,v\perp e}|\ip{\iota_v A}B|^2\). The complementary block of \(T_Z\) is \(T_A+T_B\) and its mixed row has squared norm \(O\). Expanding gives
+\begin{equation}
+ \Delta_Z=\Delta_A+\Delta_B+
+  2\big((r-1)ab-\tr(T_AT_B)\big)+2(ab-O).
+\end{equation}
+Both parentheses are nonnegative by \(T_A\le aI\) and Cauchy--Schwarz.
+
+\sub{Eight orbitals, then nine}
+In eight dimensions split a four-form along each natural axis \(i\) of occupation \(t_i\). Pairing the two complementary factors on seven axes gives \(W\le4t_i(N_X-t_i)\). Summing yields \(2W\le\Delta_X\). In nine dimensions choose \(e\) parallel to \(\star_9 X^2\), with the Hodge star conjugate-linear over \(\C\). If \(X^2=0\) any axis works. Then \(X^2=A^2\) and \(AB=0\), so \(2W\le\Delta_A\le\Delta_X\) by (3). For unit states this gives \(p_2\le2p/3\). The state \(\sqrt u\,e_{1234}+\sqrt{1-u}\,e_{5678}\) attains it with \(\Delta_X=8u(1-u)\). In eight dimensions \(S\ge2\) ends the domain.
+
+\sub{What happens below one eighth}
+In nine dimensions take the same Hodge direction and put \(t=N_B\). Complementary pairing and the trace of the remaining block give
+\begin{equation}
+ W\le(1-t)^2,\quad S\ge t^2+(4-t)^2/8,\quad
+ t\ge t_0=(4-\sqrt{1152p-128})/9 .
+\end{equation}
+For \(1/9\le p\le1/8\), take \(t=t_0\). Label orbitals \(0,\ldots,8\) and let \(D_i\) be the increasing determinant on \(\{i,i+1,i+3,8\}\), reducing the first three indices modulo eight. Put
+\[
+ X_t=\sqrt{(1-t)/2}\,(e_{0246}+e_{1357})+\sqrt{t/8}\sum_{i=0}^7 D_i .
+\]
+\input{support}
+The six directed differences of \(0,1,3\) are distinct modulo eight. Each translated triple meets both parity classes. Thus no two determinants share three sites and only the two parity classes are disjoint. The occupations are \((4-t)/8\) eight times and \(t\) once, and \(W=(1-t)^2\). Both bounds in (4) are tight. Finally \(16/9\le S\le4\) by trace and Pauli, completing the domain.\End
+
+\linespread{1.14}\selectfont
+\sect{2}{Equality and the role of the ninth orbital}
+\lead{Straight branch}At \(p=1/4\) every occupation is zero or one and the state is a determinant. Elsewhere on this branch the maximum has \(W>0\). Equality in (3) for the Hodge direction forces \(\Delta_B=0\) and \(\tr T_AT_B=3ab\). If \(b>0\), the normalized \(B\) is a determinant. Its three axes must all have occupation \(a\) in \(A\). Every determinant of \(A\) then contains those three axes, contradicting \(A^2\ne0\). Thus every maximizer has an empty ninth orbital.
+
+For \(1/8<p<1/4\) all eight complementary pairings are tight. The occupations solve \(4t_i(1-t_i)=W<1\). Their sum is four, hence each root occurs four times. In a natural basis equality in each Cauchy--Schwarz step pairs every nonzero \(x_I\) with a nonzero \(x_{I^c}\) and gives
+\[
+ |x_I|^2/|x_{I^c}|^2=t_i/(1-t_i)\qquad (i\in I).
+\]
+Thus all four sites of \(I\) have the same occupation. Only two complementary determinants survive. At \(p=1/8\), equality is \(W=1\), or equivalently \(\star_8 X=e^{i\theta}X\) on the support.
+
+\lead{Curved branch}For \(1/9\le p<1/8\), equality holds precisely when a splitting as in Section 1 satisfies
+\[
+ N_B=t_0,\qquad \star_8 A=e^{i\theta}A,\qquad
+ T_B=(3t_0/8)I_8,\qquad AB=0 .
+\]
+Indeed (4) must be tight, forcing a scalar complementary block and a vanishing mixed row. The Hodge condition gives \(T_A=(1-t_0)I_8/2\) by complementary occupations. Subtracting gives \(T_B\). Conversely \(AB=0\) makes \(B\) orthogonal to each \(\iota_v A\) since \(\star_8\iota_v A\) is proportional to \(vA\). This restores equality in (4). These conditions leave the number of unitary orbits open.
+
+\sub{Consequence for all particle numbers up to nine orbitals}
+For \(2\le n\le d\le9\), put \(k=\min(n,d-n)\), \(c=\binom n2\), \(\Delta=n-n^2p_1\). Goel's particle--hole identity [2, Theorem 1.3(2)] preserves \(\Delta\) and
+\[
+ \mathcal R=c^2p_2-c+(n-2)\Delta
+\]
+when both sectors have two-body marginals. For \(k=4\) use (1) at \(p=(4-\Delta)/16\) with \(\mathcal R=W\) from (2). Thus \(\Delta\in[0,2]\) for \(d=8\) and \([0,20/9]\) for \(d=9\). At each feasible \(\Delta\) the maximum is
+\[
+  p_{2,\max}=\big[c-(n-2)\Delta+2-32p+36F_d(p)\big]/c^2 .
+\]
+ For \(k\le3\), \(\mathcal R=0\) for every state. Indeed \(k\le1\) gives a determinant, while two particles give a pure pair and three give equal one- and two-body purities.
+
+The feasible intervals for \(\Delta\) are \(\{0\}\) for \(k\le1\), \([0,2-2/\lfloor d/2\rfloor]\) for \(k=2\) by skew normal form, and \([0,3-9/d]\) for \(k=3\) by trace. The last endpoint uses two equal disjoint triples for \(d=6\), or equal translates of \(\{0,1,3\}\) modulo \(d\) for \(7\le d\le9\). Distinct translates share at most one axis. Continuous real paths from a determinant fill the intervals.
+
+\panel{\lead{Rank obstruction}At \(p=7/54\) a state exceeding \(84/972\) must have one-body rank ten. A null eigenvector \(e\) would give \(\iota_e X=0\) and reduce the problem to Theorem 1. This condition is independent of any proposed pairing of orbitals.}
+
+\linespread{1.045}\selectfont
+\sect{3}{Testing one orbital at a time}
+We now work in ten orbitals. Fix \(p=7/54\), so \(S=56/27\), \(D=\Delta_X=52/27\) and \(36p_2=W+58/27\). We argue by contradiction from \(W\ge32/25\). Write \(t_1\ge\cdots\ge t_{10}\) for the occupations of \(T_X\), \(j=t_{10}\) and \(L_k=\sum_{i\le k}t_i\). All finite decimals in the proof stand for exact rationals.
+
+\sub{A product estimate that retains the three-form defect}
+Split \(X=A+e B\) about a natural axis of occupation \(t\), and set \(R=\norm{A^2}^2\), \(T_0=T_A+T_B\). For any unit two-form \(\omega\) on the other nine axes, we claim
+\begin{equation}
+ \norm{\omega B}^2\le t+G,\qquad G=\min\{t/2,\sqrt{\Delta_B/6}\}.
+\end{equation}
+The alternating product identity [2, Eq.~(4.16)] gives \(\norm{\omega B}^2-t=
+ |\ip{\omega}J|^2-\tr(T_\omega T_B)\), where \(J=\iota_v B\). Choose a unit \(v\) maximizing the modulus, so its square is \(\sum_i|\ip{\omega}{\iota_{e_i} B}|^2\) by duality. Contractions anticommute, giving \(T_J\le T_B\), and (3) gives \(\Delta_J\le\Delta_B\).
+
+In skew normal form \(J\) has at most four pairs in \(v^\perp\). Pad with zeros, let \(a_i\) be their nonnegative amplitudes and \(x_i\) the moduli of the matching coefficients of \(\omega\). Then \(\tr(T_\omega T_J)\ge2\sum_i a_i^2x_i^2\). For a positive excess \(g=\norm{\omega B}^2-t\),
+\[
+ g\le(\textstyle\sum_i a_ix_i)^2-2\sum_i a_i^2x_i^2
+ \le\tfrac43\sum_{i<k}a_ix_i a_kx_k,\qquad
+ g^2\le\tfrac{16}9\,\tfrac{\Delta_J}{4}\,\tfrac38 .
+\]
+The middle estimate follows by summing squared differences of \(a_ix_i\). The last uses Cauchy, \(\sum x_i^2\le1\) and \(\Delta_J=4\sum_{i<k}a_i^2a_k^2\le3t^2/2\). This proves (5).
+
+\sub{Deletion and rescaling}
+Put \(c=t^2+\tr(T_0T_B)\), \(P=t^2+\tr T_B^2\), so \(\Delta_B=4t^2-P\). Test \(AB\) against a complementary unit two-form, use (5), and apply Section 1 to \(A\). This gives
+\begin{equation}
+ W-R=4\norm{AB}^2\le4(1-t)(t+G)\le6t(1-t),\qquad
+ 2R\le D-8t+2c+4t^2-P .
+\end{equation}
+Summing \(W-R\) counts each squared coefficient eight times, giving \(4W\le3D\). Scale \(e\) by \(\sqrt{1+h}\), \(h\ge-1\). The squared norm becomes \(1+ht\), the complementary block \(T_0+hT_B\), and the row stays zero. Homogeneity gives
+\begin{equation}
+ 4((1+h)W-hR)\le3[D+h(8t-2c)+h^2(4t^2-P)] .
+\end{equation}
+Finally \(\tr[(T_B-H T_0)^2]\ge(\tr(T_B-H T_0))^2/9\) gives, for any real \(H\),
+\begin{equation}
+ P\ge t^2+2H(c-t^2)-H^2(S-t^2)+(3t-H(4-t))^2/9 .
+\end{equation}
+
+\sub{Cutoffs for the extreme occupations}
+For \(t=t_1\) use \(h=-s=-3/5\) in (7), \(H=1\) in (8) and the product bound (6). Put \(b=1-t\). Using \(P\le4t^2-6G^2\) and completing the square in \(G-10b/9\) gives
+\[
+ 4W\le3D-s[3(8t-S+16b^2/9-4t^2)-16tb]+32sb^2/(9(1-s)).
+\]
+This decreases for \(t\ge0.7051\), already giving \(W<32/25\) at that endpoint. At \(t=j\), add \(3.38\) times the \(2R\) bound and \(0.56\) times \(W-R\le6t(1-t)\) to (7) at \(h=1.55\). Equation (8) at \(H=-508/4235\) eliminates \(c\), leaving
+\[
+ W\le \tfrac{24321029}{16404696}j^2+\tfrac{9784832}{10252935}j+\tfrac{11751374}{10252935}.
+\]
+This is below \(32/25\) for \(0\le j\le0.115\). We may use \(t_1\le0.7051\) and \(j\ge0.115\).
+
+\linespread{1.14}\selectfont
+\sect{4}{Two successive projections}
+The next step must work at variable purity because a rescaling moves the state off its original level set. For any four-form of squared norm \(N\), (6) and \(R\le(N-t)^2\) give
+\begin{equation}
+ W\le F^{(1)}(N,t):=N^2+4Nt-5t^2,\qquad W\le9N^2/5 .
+\end{equation}
+The uniform bound follows from \(4W\le3\Delta_X\) and \(\tr T_X^2\ge16N^2/10\).
+
+\sub{One direction controls both estimates}
+Delete the least occupied axis \(e\) of occupation \(t\). For \(r=1,3\) set \(u=t_{9-r}\), the third or fifth smallest occupation, respectively. Among the next \(r+1\) lowest axes choose an \(r\)-plane \(E\) perpendicular to \(\star_9 A^2\). Scale \(e\) by \(\sqrt s\), where \(s=1+h>1\). The rescaled data are
+\[
+ N'=N+ht,\qquad W'=sW-hR,\qquad T'_0=sT_0-hT_A .
+\]
+Choose a unit \(v\) maximizing the Rayleigh quotient of \(T'_0\) on \(E\), and put \(x=\ip v{T_Av}\). If \(y\) is the \(r\)-th smallest occupation of the entire scaled state, the min--max principle gives \(y\le\ip v{T'_0 v}\le su-hx\). Write \(q=(y+hx)/s\le u\). Also \(\norm{\iota_v A^2}^2=R\) by the choice of \(E\). Writing \(A=vC+F\) gives \(\iota_v A^2=2CF\). A complementary unit one-form on eight axes multiplies with norm at most one, so \(R\le4x(N-t-x)\).
+
+If \(F^{(r)}\) bounds \(W'\) in terms of \(N',y\), we have the following quadratic test.
+\begin{equation}
+ W\le g_s^{(r)}(N,t,q):=
+ \max_{x\in\R}\frac{F^{(r)}(N+ht,sq-hx)+4hx(N-t-x)}s .
+\end{equation}
+For \(r=1,s=8/5\) the vertex is \(x=8q/7-16t/35\). Substitution gives
+\[
+ 5N^2/8+3Nt/4+1083t^2/1400+4Nq-12tq/35-32q^2/7 .
+\]
+For \(u\le2N/5\) this increases upon first replacing \(q\) by \(u\), then \(t\) by \(u\), as both partial derivatives are nonnegative on the box. For \(2N/5\le u\le N/2\) the resulting concave bound dominates \(9N^2/5\) at both ends. Since \(8u\le4N\), this proves
+\begin{equation}
+ W\le F^{(3)}(N,t_8):=5N^2/8+19Nt_8/4-5797t_8^2/1400 .
+\end{equation}
+
+\note{The index matters. The state \((e_{1234}+e_{5678})/\sqrt2\) has \(t_9=0\) and \(W=1\), so replacing \(t_8\) by \(t_9\) in (11) would give the false inequality \(1\le5/8\).}
+\sub{Return to the proposed counterexample}
+For \(N=1,t=j\), suppose \(u+kj\le b\). In (10) the quadratic in \(q\) after maximization is concave, with positive derivative at \(q=b-kj\). There \(g_s^{(r)}\) increases in \(j\) up to \(J=b/(1+k)\). Both derivatives along the edge are affine, so testing \(0,J\) suffices.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}cccccl@{}}
+\toprule
+\(r\)&\(u\)&\(s\)&\(k\)&\(b\)&\(32/25-g_s^{(r)}(1,J,J)\)\\\midrule
+1 & \(t_8\)& 3.2 & 1.1 & 0.397 & \(32396543/8820000000\)\\
+3 & \(t_6\)& 2.4 & 0.65 & 0.3358 & \(2091297167/3500743640625\)\\\bottomrule
+\end{tabular*}\end{center}
+Both gaps are positive. Thus \(t_8+1.1j>0.397\) and \(t_6+0.65j>0.3358\).
+
+\sect{5}{What the leading occupations must carry}
+Write \(P_k=\sum_{i=1}^k(1-t_i)^2\). Each coefficient of \(X^2\) missing at least one of the first \(k\) axes contributes to at least one of the deletion norms \(R_i\le(1-t_i)^2\). Their total squared weight is at most \(P_k\).
+
+\sub{Three leading orbitals}
+Split \(X=A+B+C+E\) by degrees \(3,2,1,0\) on the first three orbitals. Use \(a,b,c,e\) for the corresponding squared norms. The degree-three component of \(X^2\) is \(2AE+2BC\). Complementary inner indices and Cauchy--Schwarz give
+\begin{equation}
+ W\le(2\sqrt{ae}+2\sqrt{4bc/3})^2+P_3 .
+\end{equation}
+Indeed, the exterior factor in \(A\) is a one-form. In \(BC\), multiplication of an outer three-form by a unit two-form on seven axes has squared norm factor at most \(4/3\). To see this, reduce the two-form to at most three pairs with amplitudes \(\lambda_i\ge0\). Group triples by their singly occupied sites. Adding a pair preserves the group. With no full pair the squared factor is at most one. With one full pair let \(z_i\) be its amplitudes on unblocked pairs. Then
+\[
+ \sum_{i<k}|\lambda_i z_k+\lambda_k z_i|^2
+ =\norm\lambda^2\norm z^2+|\ip\lambda z|^2-2\sum_i\lambda_i^2|z_i|^2
+ \le\tfrac43\norm z^2
+\]
+by \(|\ip\lambda z|^2\le3\sum_i\lambda_i^2|z_i|^2\). This proves (12).
+
+Set \(A_0=1.785,\ \ell=0.40824\). Since \(A_0(A_0-3\ell)>1\) and \((A_0-\ell)(A_0-2\ell)>4/3\), weighted AM--GM bounds the parenthesis in (12) by \(A_0-\ell L_3\). If \(L_3\ge2.001\), concentrating the deficits \(0.7051-t_i\) on one site gives
+\[
+ W\le(A_0-2.001\ell)^2+2(1-0.7051)^2+(1-2.001+2\cdot0.7051)^2<32/25 .
+\]
+Thus \(L_3<2.001\).
+
+\sub{A finite certificate for the fourth orbital}
+Suppose \(L_4\le2.586\). Let \(b_0,\ldots,b_8\) be \(t_i-t_{i+1}\) in order, and append
+\[
+ 0.7051-t_1,\ j-0.115,\ 2.586-L_4,\ 2.001-L_3,\ t_8+1.1j-0.397,\ t_6+0.65j-0.3358 .
+\]
+These fifteen numbers are nonnegative. The following identity contradicts \(S=56/27\).
+\begin{equation}
+ \sum_i t_i^2+\sum_{(r,s)\in\mathcal P}\lambda_{rs}b_rb_s
+ =\frac{90642113}{43750000}=\frac{56}{27}-\frac{2662949}{1181250000},\quad \lambda_{rs}>0 .
+\end{equation}
+Here is a compact specification of the rational weights. For each row \(r\), take the listed columns \(s\) as \(\mathcal P\). Substitute \(j=4-\sum_{i=1}^9t_i\) and solve for zero coefficients of the 9 linear and 45 quadratic monomials on the left. Exact elimination gives 53 positive weights and the displayed constant.
+\begin{center}\small
+\begin{tabular}{@{}rl@{\hspace{20pt}}rl@{\hspace{20pt}}rl@{}}
+\toprule
+\(r\)&\(s\)&\(r\)&\(s\)&\(r\)&\(s\)\\\midrule
+0&1,2,3,4,6,8,9,10,11,13&4&6,7,8,9,11,13,14&8&10,14\\
+1&6,8,9,11,12,13&5&6,7,8,9,13,14&10&14\\
+2&6,8,9,11,12,13,14&6&8,10,11,13&11&12\\
+3&6,8,9,11,13,14&7&8,10,11&&\\\bottomrule
+\end{tabular}\end{center}
+
+\linespread{1.04}\selectfont
+\sect{6}{Closing the ten-orbital bound}
+We have forced \(L_4>2.586\) while \(L_3<2.001\) and \(t_1\le0.7051\). Compare the leading occupations with \(r=(0.7051,0.7051,0.5908,0.585)\). Each suffix of the first four occupations has sum at least the corresponding suffix of \(r\), by subtracting the appropriate prefix bound from \(2.586\). The weights \(2-r_i-t_i\) are nonnegative and increasing. Summation by parts gives \(\sum_{i\le4}(t_i-r_i)(2-r_i-t_i)\ge0\), hence
+\[
+ P_4\le\sum_{i=1}^4(1-r_i)^2<0.514 .
+\]
+
+\sub{Three supporting lines}
+Let \(u,v\) be the norms of the parts of \(X^2\) of inner degree four and three on the leading four orbitals. We use Paper I [1, p.~9, Eqs.~(14)--(15)] in the form
+\[
+ v^2\le P_4,\qquad W\le u^2+(v^2+P_4)/2,\qquad 12u^2\le(6-L_4)^2 .
+\]
+The shared projection estimate [1, p.~10] gives \(u+\tau v\le D_0-\ell L_4\) for each row below. To check the updated coefficients in that estimate, use
+\[
+ \alpha=D_0-4\ell,\quad \delta=\tau^2/D_0,\quad
+ \beta=D_0-3\ell-\delta,\quad \xi=D_0-\ell-1/\beta .
+\]
+All four are positive. Substitution gives \(1/\alpha+\tau^2/\beta\le D_0\) and
+\(1.154701+3\tau^2/(2\xi)\le D_0-2\ell\). Here \(1.154701\) bounds the exact factor \(2/\sqrt3\) in [1, p.~9] from above. This precision matters for the new lines.
+
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+Range of \(v\)&\(\tau\)&\(D_0\)&\(\ell\)&Gap below \(32/25\)\\\midrule
+\([0.28,0.49]\)&0.18&2.0051825&0.3742464&\(>0.0020\)\\
+\([0.49,0.55]\)&0.27&2.1915126&0.4292664&\(>0.0013\)\\
+\([0.55,0.718]\)&0.38&2.4176569&0.493454&\(>0.0020\)\\\bottomrule
+\end{tabular*}\end{center}
+For \(v\le0.28\) use \(W\le(6-2.586)^2/12+(0.514+0.28^2)/2<32/25\). On each remaining interval evaluate the convex quadratic
+\[
+ (D_0-2.586\ell-\tau v)^2+(0.514+v^2)/2
+\]
+at both endpoints. The linear bound on \(u\) stays positive and \(v^2<0.514<0.718^2\). Every case contradicts \(W\ge32/25\). Equation (2) now proves Theorem 2.\End
+
+\sub{Scope and reproducibility}
+The companion files regenerate (13) and verify it independently at the ten vertices \(4e_i\) and 45 edge midpoints \(2(e_i+e_j)\), which determine a quadratic on the trace hyperplane. Lean 4.24.0 checks the scalar implication \texttt{DoubleStep.scalar\_cap} given the spectral data and six geometric hypotheses. The projection arguments and the equality analysis are analytic. The constants were chosen by numerical search and checked as rationals. No priority claim is made.
+
+\note{I used OpenAI ChatGPT and Codex for derivations, computation, formal checks and drafting. This discussion preprint invites independent review.}
+\refitem{1}{C. Krieg. \emph{A sharp affine purity bound for four fermions in ten orbitals}. Paper I, discussion preprint v1.2, 20 December 2026, pp.~2--4, 9--10, 12, 15.}
+\refitem{2}{D. Goel. \href{https://hexagonmath.org/pdf/2612.01753v1}{The Carlen-Lieb-Reuvers (2016) Purity and Entropy Conjectures Are True for Fermionic Reduced Density Matrices}. Hexagon 2612.01753v1 (2026), Theorem 1.3(2) and Eq.~(4.16).}
+\label{lastpage}\end{document}

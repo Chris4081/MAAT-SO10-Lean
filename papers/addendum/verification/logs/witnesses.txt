@@ -1,0 +1,3 @@
+Straight and curved witnesses passed direct quartic interpolation.
+Paper I witness, direct one- and two-body purities: 7/54 89/972
+Comparison at 7/54 passed.

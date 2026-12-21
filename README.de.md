@@ -10,18 +10,24 @@ Können zwei Potentiale auf einer ganzen Symmetriebahn im Wert und in allen Able
 
 Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die Formalisierung des ursprünglichen Papers. Der [frühere GitHub-Stand](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) enthält das Zweifeldmodell bis zur achten Bedingung. Diese Forschungsversion ergänzt die [neunte Bedingung](docs/Nine.md), [zwei Skalierungsargumente](docs/Ten.md), den [Dreischnitt](docs/Eleven.md) und den [Vierschnitt](docs/Twelve.md).
 
-## Vier Fermionen · 20. Dezember 2026
+## Vier Fermionen · 21. Dezember 2026
+
+**[Ergänzung zu Paper I · Neun und zehn Orbitale](output/pdf/04_Nine_and_Ten.pdf)** · [Quellen und Prüfanleitung](papers/addendum/README.md)
+
+Wie verändert ein zusätzliches Orbital bei Einteilchenreinheit $p_1=7/54$ das Maximum der Zweiteilchenreinheit? Das neunte Orbital lässt es unverändert. Das zehnte erhöht es. Ob $89/972$ im gesamten Zehn-Orbital-Raum optimal ist, bleibt offen.
+
+| Zustandsraum | Zweiteilchenreinheit | Nachweis |
+|---|---|---|
+| Acht oder neun Orbitale | $\max p_2=84/972$ | Analytischer Beweis und Gleichheitsfälle, [S. 1–3](output/pdf/04_Nine_and_Ten.pdf) |
+| Zehn Orbitale, reell oder komplex | $89/972 \le \max p_2 < 1157/12150$ | Analytische Geometrie und [bedingter skalarer Beweis in Lean](papers/addendum/verification/Bound9256.lean) |
+| Zehn Orbitale, reell, 210 Komponenten | $89/972 \le \max p_2 < 118373/1215000$ | Früherer [Lean-Beweis für den gesamten reellen Raum](Fermion/SymCheck/Global.lean) |
+| Fünf disjunkte Paare, reell oder komplex, bei freiem $L$ | $\max p_2=89/972$ | [Scharfes Paarmaximum in Lean](Fermion/FreeL/README.de.md) |
+
+Zur Ergänzung gehören [21 separate Axiomenabfragen](papers/addendum/verification/logs/rebuild.txt). Die vollständige Formalisierung der geometrischen Herleitung der neuen Obergrenze steht noch aus.
 
 **[Paper I v1.2 · vollständige Fassung](output/pdf/01_Affine_Purity.pdf)** umfasst 15 Seiten. Die bisherigen Beweise, Abbildung 1 und Gleichungen (1)–(15) bleiben auf den Seiten 1–10. Auf den Seiten 11–15 folgen die verbesserte reelle Schranke, die Lösung im Paarmodell und zwei lokale Maxima bei zusätzlicher Besetzungsbedingung. [Seitenvergleich und Prüfungen](papers/affine/README.md)
 
-[Drei englische Diskussionspaper mit Beweisen und Quellen](papers/README.md) · [I · Affine Schranke](output/pdf/01_Affine_Purity.pdf) · [II · Paarmaximum](output/pdf/02_Pair_Maximum.pdf) · [III · Lokaler Zweigwechsel](output/pdf/03_Local_Crossing.pdf)
-
-Wie groß kann die Zweiteilchenreinheit $p_2$ bei vorgegebener Einteilchenreinheit $p_1=7/54$ werden? Die [neuen Beweise und Rechnungen](Fermion/README.de.md) unterscheiden zwei Fälle.
-
-| Bereich | Ergebnis in Lean |
-|---|---|
-| Alle normierten reellen Vierformen in zehn Orbitalen | [Globale Schranken](Fermion/SymCheck/Global.lean) $89/972 \le \max p_2 < 118373/1215000$ |
-| Zehn reelle oder komplexe Amplituden auf fünf disjunkten Orbitalpaaren bei freiem $L$ | [Scharfes Maximum](Fermion/FreeL/README.de.md) $\max p_2=89/972$ |
+[Paper und Quellen](papers/README.md) · [I · Affine Schranke](output/pdf/01_Affine_Purity.pdf) · [II · Paarmaximum](output/pdf/02_Pair_Maximum.pdf) · [III · Lokaler Zweigwechsel](output/pdf/03_Local_Crossing.pdf)
 
 Die [Phasenklassifikation und das Spektrum](Fermion/Proof28/README.md) bestimmen die komplexen Paarmaximierer bis auf Orbitalwechsel. Die 59 zusätzlichen Satztypen sind im Prüfprotokoll enthalten.
 

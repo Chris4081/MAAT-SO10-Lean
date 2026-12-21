@@ -1,8 +1,10 @@
 # Paper I · Complete edition v1.2
 
-Christof Krieg · 20 December 2026 · [Read the paper](../../output/pdf/01_Affine_Purity.pdf) · [LaTeX](../01_Affine_Purity.tex) · [All three papers](../README.md)
+Christof Krieg · 20 December 2026 · [Read the paper](../../output/pdf/01_Affine_Purity.pdf) · [LaTeX](../01_Affine_Purity.tex) · [Papers and addendum](../README.md)
 
 The ten-page v1.1 manuscript is the basis of this fifteen-page revision. The first ten pages keep the original mathematical argument, equation numbers (1)–(15), Figure 1 and page locations for the discussion. The abstract, links, explanatory text and verification notes have been updated. The five-page working version previously in this repository has been superseded. Use the complete edition for references to the original discussion.
+
+**Follow-up, 21 December 2026.** The [seven-page addendum](../../output/pdf/04_Nine_and_Ten.pdf) determines the nine-orbital boundary and tightens the ten-orbital upper bound at $p_1=7/54$ to $1157/12150$ over both fields. See its [proof map](../addendum/README.md) for the distinction between analytic geometry and scalar Lean proofs. The page numbers below refer to Paper I v1.2.
 
 ## Where to find each argument
 

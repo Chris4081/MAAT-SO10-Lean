@@ -1,0 +1,32 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+generator.py regeneration identical
+'Project.gain_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Project.uniform_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Project.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Project.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Gain.lean
+'Variation.Station.three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Project.multiplier63' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Station.lean
+'DoubleStep.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Products.lean
+'DoubleStep.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.tail3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.tail5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cascade.lean
+'DoubleStep.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sectors.lean
+'DoubleStep.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Bound9256.lean
+'DoubleStep.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Multiplier.lean
+'DoubleStep.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.coupled9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStep.natural9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Coupling.lean
+Axiom reports: prerequisites and extensions [6, 15] total 21

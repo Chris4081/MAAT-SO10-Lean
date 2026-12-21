@@ -1,0 +1,56 @@
+import Cascade
+import Sectors
+import Products
+noncomputable section
+namespace DoubleStep
+set_option maxHeartbeats 6200000
+
+def High (W t : ℝ) : Prop :=
+  ∃ R P c G : ℝ, W-R ≤ 4*(1-t)*(t+G) ∧ 6*G^2 ≤ 4*t^2-P ∧
+    2*c ≤ P + 56/27 - 16*(1-t)^2/9 ∧
+    4*(0.4*W+0.6*R) ≤ 3*(52/27-0.6*(8*t-2*c)+0.36*(4*t^2-P))
+
+def Low (W t : ℝ) : Prop :=
+  ∃ R c P : ℝ, 0 ≤ t ∧ W-R ≤ 6*t*(1-t) ∧
+    2*R ≤ 52/27-8*t+2*c+4*t^2-P ∧
+    4*(2.55*W-1.55*R) ≤ 3*(52/27+1.55*(8*t-2*c)+1.55^2*(4*t^2-P)) ∧
+    P ≥ t^2+2*(-508/4235)*(c-t^2)-(-508/4235)^2*(56/27-t^2)+(3*t-(-508/4235)*(4-t))^2/9
+
+theorem extremes (W a j : ℝ) (hw : 32/25 ≤ W) (h : High W a) (l : Low W j) :
+    a ≤ 0.7051 ∧ 0.115 ≤ j := by
+  obtain ⟨R,P,c,G,prod,gain,cs,scaled⟩ := h
+  obtain ⟨r,k,p,nn,hi,h9,h10,hs⟩ := l
+  constructor
+  · by_contra! big
+    linarith only [big,hw,prod,gain,cs,scaled,sq_nonneg (G-10*(1-a)/9),sq_nonneg (a-0.7051)]
+  · by_contra! bad
+    linarith only [hw,nn,bad,hi,h9,h10,hs,mul_nonneg nn (sub_nonneg.mpr bad.le),sq_nonneg j]
+
+theorem scalar_cap (W a b c d e f g h i j : ℝ)
+    (ord : b ≤ a ∧ c ≤ b ∧ d ≤ c ∧ e ≤ d ∧ f ≤ e ∧ g ≤ f ∧ h ≤ g ∧ i ≤ h ∧ j ≤ i)
+    (tr : a+b+c+d+e+f+g+h+i+j=4)
+    (sqtr : a^2+b^2+c^2+d^2+e^2+f^2+g^2+h^2+i^2+j^2=56/27)
+    (hh : High W a) (ll : Low W j) (t3 : Tail3 W j h) (t5 : Tail5 W j f)
+    (h3 : Top3 W (a+b+c) ((1-a)^2+(1-b)^2+(1-c)^2))
+    (h4 : Top4 W (a+b+c+d) ((1-a)^2+(1-b)^2+(1-c)^2+(1-d)^2)) :
+    W < 32/25 ∧ (W+58/27)/36 < 1157/12150 ∧ (W+58/27)/36 < 93/972 := by
+  suffices q : W < 32/25 by exact ⟨q,by linarith only [q],by linarith only [q]⟩
+  by_contra! hW
+  obtain ⟨o1,o2,o3,o4,o5,o6,o7,o8,o9⟩ := ord
+  obtain ⟨am,jm⟩ := extremes W a j hW hh ll
+  have th := tail3 W j h hW (by linarith) (by linarith) t3
+  have tf := tail5 W j f hW (by linarith) (by linarith) t5
+  have tm := three W a b c hW am o1 o2 h3
+  have L : 2.586 ≤ a+b+c+d := by
+    by_contra! bad
+    have z := spectrum a b c d e f g h i j tr (sub_nonneg.mpr o1) (sub_nonneg.mpr o2)
+      (sub_nonneg.mpr o3) (sub_nonneg.mpr o4) (sub_nonneg.mpr o5) (sub_nonneg.mpr o6)
+      (sub_nonneg.mpr o7) (sub_nonneg.mpr o8) (sub_nonneg.mpr o9)
+      (by linarith only [am]) (by linarith only [jm]) (by linarith only [bad])
+      (by linarith only [tm]) (by linarith only [th]) (by linarith only [tf])
+    linarith only [z,sqtr]
+  exact (not_lt.mpr hW) (finish _ _ _ L (by linarith only [am,o1,o2,o3])
+    (four a b c d am o1 o2 o3 tm.le L) h4)
+#print axioms extremes
+#print axioms scalar_cap
+end DoubleStep

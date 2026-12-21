@@ -6,13 +6,15 @@ Christof Krieg · Paper v1.1 · Research extension of MAAT-SO10-Lean 1.0.1
 
 [Paper I v1.2](papers/affine/README.md) preserves the ten-page v1.1 argument. Read (11) for both fields and (16) for the real refinement. The exact local maximum in the full space on page 6 and the family maximum on pages 12–13 are distinct results.
 
-See the [three preprints and verification map](papers/README.md). Check the [uniform continuation](Fermion/Window/README.md) separately from the Lean localization.
+For the [addendum](output/pdf/04_Nine_and_Ten.pdf), check the equality cases on page 3 and the use of one common direction in the two inequalities on page 5. The scaled state may have a different natural basis. Check the 53 products on page 6 against the [rational certificate](papers/addendum/verification/weights.json). The [reproduction guide](papers/addendum/README.md) separates these steps from the conditional Lean theorem `DoubleStep.scalar_cap`.
+
+See the [preprints, addendum and verification map](papers/README.md). Check the [uniform continuation](Fermion/Window/README.md) separately from the Lean localization.
 
 Start with the [claim and proof map](Fermion/README.md). The [global real bracket](Fermion/SymCheck/Global.lean) concerns 210 coordinates. The [sharp pair result](Fermion/FreeL/README.md) concerns ten real or complex amplitudes. In the [earlier endpoint theorem](Fermion/SymCheck/Attained.lean), `admissible` fixes the sum for two designated pairs. In [`all_free_L`](Fermion/FreeL/Endpoint.lean), the sum is existentially quantified. Check that `Feasible` imposes only the norm and one-particle purity constraints. The degrees at equality identify the two largest pairs after relabeling.
 
 Check [the constrained sum of squares](Fermion/FreeL/Sharp.lean), the [purity gap](Fermion/FreeL/Quantitative.lean) and [complex domination](Fermion/FreeL/Complex.lean). Run `python3 Fermion/FreeL/reproduce.py` to test the homogeneous identity, regenerate the sources and compare the pair formulas with the exterior algebra calculation. See the [signed contractions and phase criterion](Fermion/Proof28/README.md) in Lean. The exterior-power interpretation and the tangent Hessian require separate review.
 
-For the crossing, [inspect the amplitude equations](Fermion/SymCheck/PairModel.lean) and [the exact localization](Fermion/SymCheck/LocalData.lean). The [second variation](Fermion/Analysis.md) must include the derivative of the moving spectral projector. Verify the orbit directions and the transverse inertia separately. The [148 additional dependency lists](logs/purity-axioms.txt) cover Lean declarations. The field matrices and local branch argument are separate calculations.
+For the crossing, [inspect the amplitude equations](Fermion/SymCheck/PairModel.lean) and [the exact localization](Fermion/SymCheck/LocalData.lean). The [second variation](Fermion/Analysis.md) must include the derivative of the moving spectral projector. Verify the orbit directions and the transverse inertia separately. The [207 additional dependency lists](logs/purity-axioms.txt) cover Lean declarations. The field matrices and local branch argument are separate calculations.
 
 ## Two-field extension
 
