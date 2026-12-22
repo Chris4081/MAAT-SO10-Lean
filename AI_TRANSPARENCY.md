@@ -4,6 +4,8 @@ Christof Krieg initiated the project and is the named author of the accompanying
 
 This audit was requested after an external AI critique. Codex inspected a fixed public revision, compared the paper with Lean types, ran local builds and tests, developed additional checks and prepared these documents. This is an **internal, AI-assisted audit**. Agreement between systems or multiple runs on one installation does not establish independent replication, novelty or peer review. This work does not record an external endorsement.
 
+The [22 December calculations](research/purity/README.md) use the name Cloud for ChatGPT. The notes record analytical arguments and counterexamples to simplified tests. Codex prepared the proof inventory, reran the checks and organized the material. The [local reports](research/purity/logs/) distinguish the Lean run from external calculations. Only the hypotheses in the actual theorem types determine what the proofs establish.
+
 ## What supplies evidence
 
 * The kernel checks terms in the actual declarations. The Lean environment, toolchain, package revisions, local machine and integrity of the downloaded dependencies are part of the trust boundary. The collected axiom union is reported in [the run record](verification/RUN.md). Ordinary hypotheses remain in theorem types.

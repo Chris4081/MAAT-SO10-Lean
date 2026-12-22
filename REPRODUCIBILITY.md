@@ -43,6 +43,7 @@ python3 verification/ci_build.py MAATSO10
 python3 verification/ci_build.py Purity.Rest Purity.Yang Purity.Minus Purity.Trial Upper96.Candidate
 python3 verification/ci_build.py Upper96.Stationary FermionPurity
 python3 -B verification/review.py "$work/reports"
+python3 -B research/purity/verify.py --jobs 2
 python3 -B verification/ci_build.py --direct
 python3 -B verification/controls.py
 python3 -B tools/check_audit.py
@@ -55,6 +56,8 @@ Use a temporary source copy even if a working tree already exists. Never copy a 
 The driver checks the two library inventories, compares selected regenerated texts to the archived reports, runs supplementary entry points and builds the eight standalone addendum modules in a temporary directory. It asks for every selected type and traverses **all** imported project constants in [the generated driver](verification/Inventory.lean.in) via Lean's own axiom collector, sharing a visited set. The union includes auxiliary declarations. These counts are not counts of independent mathematical theorems. The [independent direct check](verification/DirectFiltered.lean) recomputes all six integer totals using only the coordinate definitions. The original paper proof uses checked sparse tables.
 
 The inventory is intentionally fixed to this snapshot. A mismatch in source count, printed output or lockfile requires investigation. Read the actual statement before interpreting a successful check. If local formatting differs, keep both files and inspect the diff. Do not repair a failure by overwriting the old log.
+
+The [22 December purity calculations](research/purity/README.md) use a separate temporary build. They add 91 modules and 276 named axiom queries outside the library and addendum inventories. The driver admits only the pinned external packages, the compiler and fresh local objects on its search path. It checks every imported declaration of these 91 modules for additional axioms. On a smaller machine omit `--jobs 2` to run serially.
 
 ## External finite checks and numerical comparisons
 
@@ -80,6 +83,7 @@ python -B papers/affine/verify.py
 python -B papers/addendum/verification/audit.py
 python -B papers/addendum/verification/witnesses.py
 python -B papers/addendum/verification/verify.py --repo .
+python -B research/purity/reproduce.py --fields
 ```
 
 To repeat the v1.1 computational supplement separately, install its own requirements. The following commands assume the project root and the same temporary workspace.
@@ -102,7 +106,7 @@ The supplement compares its Weyl and integer report exactly, and toleranced scal
 The workflow creates two independent jobs with read-only repository permissions. Each starts from a fresh checkout and verifies its inputs. Only the pinned external dependencies may use a binary cache. No project build products are transferred between runners. Both jobs must pass. Each has a 240-minute timeout. There is no concurrency cancellation rule, and matrix fail-fast is disabled so that one failure leaves the other job running.
 
 * **MAATSO10** compiles all 206 modules, checks the review contract and compares the 806 live axiom reports with the archive. It also proves the six raw totals using the lower-memory calculation below.
-* **FermionPurity** compiles all 188 fermion modules and their 190 SO(10) dependencies. It then builds the remaining 16 SO(10) modules for the unchanged [combined audit](verification/review.py). That audit checks the complete set of 394 project objects, both libraries together, the additional eight modules, types, axiom dependencies and saved reports. This job also runs the selected external certificates.
+* **FermionPurity** compiles all 188 fermion modules and their 190 SO(10) dependencies. It then builds the remaining 16 SO(10) modules for the unchanged [combined audit](verification/review.py). That audit checks the complete set of 394 project objects, both libraries together, the additional eight modules, types, axiom dependencies and saved reports. The same job runs the 91-module check independently, then reproduces the selected external certificates and field tests.
 
 Rebuilding shared inputs costs extra CPU time and gives each job independent source provenance. The local commands above use a single clean directory to avoid that duplication. Both paths run the same proof checks. The original PyTorch calculations and full window run are separate optional commands. There is no publishing step.
 

@@ -12,6 +12,14 @@ Können zwei Potentiale auf einer ganzen Symmetriebahn im Wert und in allen Able
 
 Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die Formalisierung des ursprünglichen Papers. Der [frühere GitHub-Stand](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) enthält das Zweifeldmodell bis zur achten Bedingung. Diese Forschungsversion ergänzt die [neunte Bedingung](docs/Nine.md), [zwei Skalierungsargumente](docs/Ten.md), den [Dreischnitt](docs/Eleven.md) und den [Vierschnitt](docs/Twelve.md).
 
+## Vier Fermionen · 22. Dezember 2026
+
+Bei $p_1=7/54$ ergibt die neue analytische Herleitung für reelle und komplexe Zustände in zehn Orbitalen **$89 \le 972\max p_2 < 91{,}5475$**. Der [Lean-Satz](research/purity/lean/FreshGlobal.lean) beweist die Obergrenze unter expliziten skalaren Voraussetzungen. In Lean fehlt noch die vollständige Herleitung dieser Voraussetzungen aus derselben beliebigen Vierform. Im [Fünf-Paare-Modell](Fermion/FreeL/README.de.md) ist das Maximum exakt bekannt. Im gesamten Raum bleibt es offen.
+
+Die [deutsche Lesehilfe mit Rechenbeispiel](research/purity/README.de.md) führt von der [gemeinsamen Testform](research/purity/notes/shared.md) über die [Bessel-Abschätzung](research/purity/notes/bessel.md) und die [Spaltenverluste](research/purity/notes/columns.md) zur [Polarform und zu Kandidat 7](research/purity/notes/polar.md). Dessen Wert $91{,}00736635$ gilt im vereinfachten skalaren Modell. Eine zugehörige Vierform ist unbekannt.
+
+**Prüfung.** Der [Workflow](.github/workflows/verify.yml) prüft SO(10) und Fermionen in getrennten Jobs, führt die speicherintensivsten Rechnungen nacheinander aus und behält die gemeinsame Prüfung bei. Der Fermionen-Job baut zusätzlich [91 separate Module mit 276 benannten Axiomenabfragen](research/purity/logs/lean.txt) und wiederholt die [Zertifikatsprüfungen und Feldtests](research/purity/logs/calculations.txt). Die [Anleitung](REPRODUCIBILITY.md) enthält alle Befehle. Der folgende Abschnitt dokumentiert die frühere Fassung der Ergänzung.
+
 ## Vier Fermionen · 21. Dezember 2026
 
 **[Ergänzung zu Paper I · Neun und zehn Orbitale](output/pdf/04_Nine_and_Ten.pdf)** · [Quellen und Prüfanleitung](papers/addendum/README.md)

@@ -12,6 +12,14 @@ Can two potentials agree in value and in every derivative through third order al
 
 The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [previous GitHub snapshot](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) includes the two-field extension through the eighth condition. This research version adds the [ninth condition](docs/Nine.md), [two scaling arguments](docs/Ten.md), the [three-axis bound](docs/Eleven.md) and the [four-axis bound](docs/Twelve.md).
 
+## Four fermions · 22 December 2026
+
+At $p_1=7/54$, the new analytical argument for real and complex states in ten orbitals narrows the interval to **$89 \le 972\max p_2 < 91.5475$**. The [Lean theorem](research/purity/lean/FreshGlobal.lean) proves the upper bound from explicit scalar hypotheses. Deriving all of them from the same arbitrary four-form remains open in Lean. The [five-pair maximum](Fermion/FreeL/README.md) is exact. The unrestricted maximum remains unknown.
+
+The [calculation guide](research/purity/README.md) follows the common test form, Bessel estimate, column constraints and polar test through [candidate 7](research/purity/notes/polar.md). Its score of $91.00736635$ belongs to a scalar relaxation. No four-form attaining that score has been constructed.
+
+**Verification.** The [workflow](.github/workflows/verify.yml) runs separate SO(10) and fermion jobs, serializes the largest reductions and retains the combined audit. The fermion job also rebuilds [91 standalone modules with 276 named axiom reports](research/purity/logs/lean.txt) and repeats the [certificate and field checks](research/purity/logs/calculations.txt). See the [clean build commands](REPRODUCIBILITY.md). The following section records the earlier addendum as published.
+
 ## Four fermions · 21 December 2026
 
 **[Addendum to Paper I · Nine and ten orbitals](output/pdf/04_Nine_and_Ten.pdf)** · [Source and verification guide](papers/addendum/README.md)

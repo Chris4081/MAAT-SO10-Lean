@@ -1,0 +1,226 @@
+--- zero/generator.py
+spectral sum of squares plus 54 positive products = 481470645344088328105142450241261049/232196313266171373661123870720000000 margin 3286118615212066184090603805951677/6269300458186627088850344509440000000
+Verified zero Products.lean
+Verified zero weights.json
+--- zero/make_cuts.py
+First margin 3.0969086349095085e-05
+Second margin 2.240772691843198e-05
+edge margin 0.0005165761143268303
+end margin 2.9483438470861198e-05
+Verified zero Shared.lean
+--- zero/new_cuts.py
+First margin 0.00029433108484573786
+Second margin 5.1990979151998544e-05
+edge margin 0.0007314539857351207
+end margin 4.092722214105895e-05
+Verified zero NewCuts.lean
+--- zero/new_products.py
+spectral sum of squares plus 54 positive products = 736099532167497296433526912016791728079/354923647616203490757058074055000000000 margin 1036897984968478690025522626623341867/9582938485637494250440567999485000000000
+Verified zero NewProducts.lean
+Verified zero new_weights.json
+--- zero/new_supports.py
+support 1 F(0),F(1/3),F(vertex) 2.104048722962775e-05 0.002702009398543054 0.002797537953053384
+support 2 F(0),F(1/3),F(vertex) 3.376334998224484e-05 0.0008720248660728435 0.0009555709646642033
+support 3 F(0),F(1/3),F(vertex) 0.00019612954131727412 0.00011365251826952433 4.984562237601796e-05
+support 4 F(0),F(1/3),F(vertex) 0.0014294187519873244 0.0005820493875288704 6.19502336226132e-05
+Verified zero NewSupports.lean
+--- zero/occ_products.py
+spectral sum of squares plus 54 positive products = 15821575147509/7643605714000 margin 859391001257/206377354278000
+Verified zero Occupations.lean
+Verified zero occ_weights.json
+--- zero/eighth.py
+Eighth margin 0.001461135946002751
+Verified zero Eighth.lean
+--- zero/cells.py
+Verified zero Cells.lean
+--- positive/cuts91.py
+First margin 6.40594723318265e-05
+Second margin 4.357410565227903e-05
+edge margin 0.0022720623602241947
+end margin 3.710411356548669e-05
+Verified positive Cuts91.lean
+--- positive/products91.py
+spectral sum of squares plus 54 positive products = 118695316432511/57245000000000 margin 946456322203/1545615000000000
+Verified positive Products91.lean
+Verified positive weights91.json
+--- shared/cuts.py
+First margin 2.1277338143823017e-05
+Second margin 8.571958446518414e-06
+edge margin 0.0025666665957651833
+end margin 5.3726652362320234e-06
+Verified shared Cuts.lean
+--- shared/factors.py
+Verified shared Factors.lean
+--- shared/generator.py
+spectral sum of squares plus 54 positive products = 118722420460359/57245000000000 margin 214647570307/1545615000000000
+Verified shared CloudProducts.lean
+Verified shared weights.json
+--- bessel/adjust.py
+First margin 9.49220824888074e-06
+Second margin 1.599716276561647e-05
+edge margin 0.002701261993346363
+end margin 1.5979161305795768e-05
+Verified bessel FreshCuts.lean
+--- bessel/spectral.py
+spectral sum of squares plus 54 positive products = 118729766990309/57245000000000 margin 16291261657/1545615000000000
+Verified bessel FreshProducts.lean
+Verified bessel weights.json
+--- columns/generate.py
+Verified columns Certificates.lean
+--- zero/check.py
+single 333/100 gap 529608988231519/17101214490526750000
+single 557/100 gap 179168147673219743/7995819849350312500000
+nested gap 349045280121434381/675689933082346291200
+nested gap 33429368557436069/1133835478194806854400
+54 weights, 55 unisolvent points, spectral gap 3286118615212066184090603805951677/6269300458186627088850344509440000000
+support 41/200 polynomial lower bound 143770743078720823351/1447090936000000000000000 final gap 445013519187031/4000000000000000000
+support 17/50 polynomial lower bound 426922422147897597494092657332397670548715707128107/2489055635197296242852694063023002500000000000000000000 final gap 17379511866503839/100000000000000000000
+Exact audit passed
+Axis margins 19889277/520000000000 3715202657/789986736000
+--- zero/certificate.py
+covered {'Z': 11, 'D': 12, 'L': 18, 'Y': 42, 'cells': 258, 'even': 516, 'odd': 16512}
+odd minimum slack > 613105 / 10^10
+even minimum slack > 642894 / 10^10
+Rational certificate verified
+--- zero/challenge.py
+Partial scalar example only: W = 584197/500000 delta = 1/5 a,b,c,d,e = 4223/12000 27/250 33/100 3/40 1621/12000
+Coupled rows force t < 0.31, but t > 0.40. Rejected.
+--- zero/cancellation.py
+S(t) 92*t**2/3 - 32*t/3 + 8/3 t= 4/23 - 2*sqrt(13)/69 0.06940431085611626
+diag(T) [2/3 - 4*t/3, 2/3 - 4*t/3, 2/3 - t/3, 1 - 4*t, 2*t, t/3 + 1/3, t/3 + 1/3, 4*t/3 + 1/3, 2*t, t]
+1235 6789 1 amplitude sign 1
+1267 3480 1 amplitude sign 1
+1267 3589 1 amplitude sign -1
+W S delta v^2 order-gap offdiag odd-mass [0.01926783 2.07407407 0.15249684 0.         0.14825517 0.
+ 0.79178707]
+--- positive/certificate.py
+covered {'Z': 20, 'D': 22, 'L': 28, 'Y': 71, 'cells': 491, 'even': 982, 'odd': 31424}
+odd minimum slack > 20188486 / 10^10
+even minimum slack > 20235509 / 10^10
+Rational certificate verified
+--- positive/crosscheck.py
+71 491 982 31424 lower margins (units 1e-10) 20235509 20188489
+--- shared/check.py
+single 169/50 gap 6994997842215131/328753427469771875000
+single 557/100 gap 274159341977912027/31983279397401250000000
+nested gap 27097980942769847611853/10557655204411660800000000
+nested gap 2379577522384277948573/442904483669846427500000000
+54 weights, 55 unisolvent points, spectral gap 214647570307/1545615000000000
+support 11/50 final gap 6014025616879/62500000000000000
+support 2/5 final gap 78295767972141/15625000000000000
+Exact audit passed
+Axis margins 195317/8125000000 241827053/49374171000
+--- shared/rational.py
+Third free g, Z: all-p margin 647505621203965192318068719/20778764909288859200000000000
+Third tangent endpoint 0 strict upper 0.5668663979260555
+Third tangent endpoint 1 strict upper 0.567155901978041
+Fourth B, all-p margin including optimal line 3754008298199/565683908000000
+Fourth B, W, 972p2, inner variance 305949/250000 22760623/250000 100991/2700000
+--- bessel/check.py
+50 96 0.5759895515472546 90.9173190142734
+500 959 0.5758798684386186 90.91390781756778
+5000 9590 0.5758469510386186 90.91288419755278
+Bessel + sector bound, fixed b,c,d,e,U,h,y,m: certified below 90.918
+--- bessel/rational.py
+Cloud grid, cells, index, v, 972p2 50 96 0.575989551026 90.9173189981
+Cloud grid, cells, index, v, 972p2 500 959 0.575879868115 90.9139078075
+Cloud grid, cells, index, v, 972p2 5000 9590 0.575846950590 90.9128841836
+Affine envelope, exact v limit 6540906648470713274871931/11365714615676400000000000 0.575494535069
+At fixed m,y 90.9019289171
+Fifth: Bessel slack, all-p minimum 15991/3160000 6618422585879/487620945000000
+Fifth: uniform slack for slope intercept and coefficient 3/2920 15/1022
+Fifth: 972p2 = 91.042492 in the scalar relaxation
+Global, endpoints 307/1000 9/25 1.2423111822
+Global, endpoints 9/25 49/100 1.2413672361
+Global, endpoints 49/100 73/100 1.2407124361
+--- columns/exact.py
+Bernstein leaves 6
+Bernstein leaves 6
+Bernstein leaves 1
+Bernstein leaves 1
+diagonal budget 8999689/9000000
+middle sector, 1000 intervals OK
+upper bounds j/d, Z, BE, v: 1.27515 0.42545560815 0.154536710178 0.579992318328
+--- columns/audit.py
+Bernstein leaves 6
+Bernstein leaves 6
+Bernstein leaves 1
+Bernstein leaves 1
+diagonal budget 8999689/9000000
+middle sector, 1000 intervals OK
+upper bounds j/d, Z, BE, v: 1.27515 0.42545560815 0.154536710178 0.579992318328
+54 products, unisolvent 55 points OK
+support .18 + endpoints OK
+linear bound and free cut OK 0.5754945350685676
+--- columns/rational.py
+Cloud [6, 6, 1, 1] budget 8999689/9000000 0.9999654444444445 min Bernstein 83792401571671941119/609899701593600000000000000
+low [2, 2, 1, 1] budget 999933/1000000 0.999933 min Bernstein 636695476984319096929959/78288040000000000000000000000
+high [4, 5, 1, 1] budget 1249891/1250000 0.9999128 min Bernstein 1123332964179145741107669/313152160000000000000000000000
+1000 intervals, min det lower bound 0.0008325678971486495 grid-free slack 206063/576000000 0.0003577482638888889
+M 1.50015 j/d, Z, BE, v, margin 1.27515000000000 0.42545560814899 0.15453671017449 0.57999231832348 0.00000768167652
+M 1.4995 j/d, Z, BE, v, margin 1.27450000000000 0.42536264376578 0.15453671017449 0.57989935394027 0.00010064605973
+f 0.0686 tangent bound y^2 0.10213158153649578
+f 0.095 tangent bound y^2 0.10216071681063117
+6A passes BE and old weighted Z; passes directional family at 1/2: False
+6B passes BE and old weighted Z; passes directional family at 1/2: True
+6B s lower, r lower, r upper at s=.911 0.757262218434 0.483804178367 0.483804009012
+--- polar/exact.py
+s+t cap 244037/184800 1.3205465367965368
+r cap 27665493186083/57312500000000 0.4827130763111538
+r needed 183025993916861637/378305938850154952 0.48380417836727985
+v cap 579973/1000000 0.579973
+--- polar/rational.py
+Cloud independent s lower, r upper, Z upper, v upper 0.913332966965 0.482697273909 0.410589954591 0.579969758569
+free q lower, top mass lower, v upper, score upper 1.039639659910 0.746247775308 0.575522711392 90.902804565866
+all slopes vertex, minimum 0.520700618948 0.001082172790
+all slopes vertex, minimum 0.522876316562 0.002074874701
+7 signed u, necessary r lower, scalar score 0.105850001564 0.314937439858 91.007366350000
+partial J,F endpoint upper, endpoint lower, maximum projected mass there 1.279083348269 1.280242720674 0.200998751387
+excluded lambda, omega, upper r 0.238300000000 0.608492922565 0.314909944741
+excluded lambda, omega, upper r 0.200000000000 0.626000000000 0.314690308947
+Numerical tests for falsification only
+--- shared/Test.py
+s, g², g² needed by Z, cap1, cap joint 0.5092938285714286 1.4884 1.4464285714285714 1.4376198341836735 1.4174598563733685
+exact Z² margin 138121/112000000
+401 full C-operator tests passed for p=0,1/4,1/2,1
+--- shared/stress.py
+Sharp constants verified: complement 1, three sectors 1, 4/3, 3/2
+real 100 states at fixed p1, largest sampled 972p2 63.7388396
+complex 100 states at fixed p1, largest sampled 972p2 62.7543932
+JBE 600 0.4307149
+JE 600 0.05206488
+complement 603 0
+family CF 600 1.64313e-14
+family JCF 600 1.820766e-14
+product 600 1.931788e-14
+same J 600 1.976197e-14
+sector 0 603 0
+sector 1 603 -6.661338e-16
+sector 2 603 0
+shared total 200 0.3975759
+sharper 600 1.931788e-14
+square1 603 0
+--- bessel/field.py
+real 500 passed
+complex 500 passed
+--- bessel/stress.py
+Exact F1 incidences: 48 inputs, 24 singles, 24 two-term outputs, 6 complementary pairs
+Wrong-conjugation controls detected 32 of 32
+200 full states at fixed p1, 200 free pairs J,F, 200 targeted, 1 equality
+[('0', 601), ('2', 601), ('A', 601), ('A+B', 601), ('B', 601), ('BH', 200), ('bessel', 200), ('complement', 601), ('line', 601), ('strict_P', 201), ('support', 4808), ('weighted', 1000)]
+--- columns/stress5.py
+real 500 tests, largest objective or eigenvalue 1.497360561965031
+complex 500 tests, largest objective or eigenvalue 1.497360561965031
+--- columns/stress.py
+real 1000 checks, f/d >= .49: 251 wrong-conjugation discrepancies: 0 sample max at .8: 1.496401309
+complex 1000 checks, f/d >= .49: 250 wrong-conjugation discrepancies: 1000 sample max at .8: 1.496401309
+--- polar/check.py
+real 1000 OK
+complex 1000 OK
+--- polar/stress.py
+explicit real example 1.5297297297
+real 1000 tests of Pieces, rank two 100 equal 100 wrong-conjugation discrepancies 0
+real 500 spectral tests, q >= 1.0396: 269
+complex 1000 tests of Pieces, rank two 100 equal 100 wrong-conjugation discrepancies 1000
+complex 500 spectral tests, q >= 1.0396: 269
+PASS: generators and certificate checks plus numerical tests

@@ -76,6 +76,9 @@ jobs:
           python3 verification/ci_build.py MAATSO10
           python3 verification/review.py "$RUNNER_TEMP/reports"
           python3 tools/check_purity.py
+      - name: Rebuild all 91 standalone purity modules and check their axioms
+        if: matrix.library == 'FermionPurity'
+        run: python3 -B research/purity/verify.py --jobs 2
       - name: Reproduce selected external certificates
         if: matrix.library == 'FermionPurity'
         run: |
@@ -86,6 +89,7 @@ jobs:
           python papers/addendum/verification/audit.py
           python papers/addendum/verification/witnesses.py
           python papers/addendum/verification/verify.py --repo .
+          python -B research/purity/reproduce.py --fields
           python tools/check_twelfth.py
       - name: Check tracked inputs after verification
         run: |

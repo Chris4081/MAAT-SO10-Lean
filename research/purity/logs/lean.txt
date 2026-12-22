@@ -1,0 +1,370 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'SharedR.pair_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.support1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.support2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Blocks.lean
+'SharedR.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Finish.lean
+'SharedR.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Products.lean
+'SharedR.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cascade.lean
+'SharedR.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.balanced3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.balanced4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.singular_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Balance.lean
+'SharedR.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Shared.lean
+'SharedR.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Top.lean
+'SharedR.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Bound.lean
+'Sharper.support1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.support2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.support3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.support4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NewSupports.lean
+'Sharper.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NewFinish.lean
+'Sharper.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NewProducts.lean
+'Sharper.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NewCuts.lean
+'Sharper.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NewTop.lean
+'Sharper.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharper.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NewBound.lean
+'VZero.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Occupations.lean
+'VZero.eighth_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Eighth.lean
+'VZero.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Level.lean
+'VZero.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cost.lean
+'VZero.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cells.lean
+'VZero.rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Near.lean
+'SharedR.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedR.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Defect.lean
+'VZero.arbitrary_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.toData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.toEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.scope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Transfer.lean
+'VZero.projected_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Hodge.lean
+'VZero.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Witness.lean
+'VZero.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Overall.lean
+'VZero.inner_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.outer_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.ellipsoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.close_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Dual.lean
+'VZero.transfer_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.zero_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Closure.lean
+'VZero.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Projection.lean
+'VZero.near_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VZero.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Equality.lean
+'VPositive.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.two_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.joint_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Rows.lean
+'VPositive.complete_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Frame.lean
+'VPositive.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.near_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.close_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Nearby.lean
+'VPositive.slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.angular_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Reserve.lean
+'VPositive.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.cloud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Positive.lean
+'PositiveCap.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.support1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.support2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Support91.lean
+'PositiveCap.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Top91.lean
+'PositiveCap.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Products91.lean
+'PositiveCap.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cuts91.lean
+'PositiveCap.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Bound91.lean
+'VPositive.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.toJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Spectral.lean
+'VPositive.rows_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.gap_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.fromCoupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Bridge.lean
+'VPositive.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.fixed_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.cut_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.gap_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Complement.lean
+'VPositive.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.ce_cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.cut_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.all_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPositive.final_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Diagonal.lean
+'Cloud91561.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cloud91561.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Mixed.lean
+'CloudProducts.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CloudProducts.lean
+'SharedJ.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Singular.lean
+'SharedJ.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.factor2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.factor3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.factor4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Factors.lean
+'SharedJ.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Pairing.lean
+'SharedJ.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.on_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sectors.lean
+'SharedJ.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Family.lean
+'SharedJ.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SameTest.lean
+'SharedCap.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Supports.lean
+'SharedCap.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Upper.lean
+'SharedCap.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCap.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCap.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCap.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCap.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCap.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cuts.lean
+'SharedCap.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Global.lean
+'SharedJ.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SpectrumWitness.lean
+'SharedJ.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.freed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.family4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.chan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Fourth.lean
+'SharedJ.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TransferJ.lean
+'SharedJ.Refined.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.Refined.family4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.Refined.chan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.Refined.fourthB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedJ.Refined.cutA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Refined.lean
+'VB.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.cloudM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Envelope.lean
+'VB.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.triBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Groups.lean
+'VB.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Assembly.lean
+'VB.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Exclude.lean
+'VB.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Bessel.lean
+'FreshCap.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshCap.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshCap.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshCap.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshCap.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshCap.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FreshCuts.lean
+'FreshCap.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FreshUpper.lean
+'FreshProducts.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FreshProducts.lean
+'FreshCap.support0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshCap.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FreshSupports.lean
+'FreshCap.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshCap.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FreshGlobal.lean
+'VB.allSlopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.weighted5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Fifth.lean
+'VB.fromFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Free.lean
+'VB.combinedCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.fifthParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.fifthInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VB.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Link.lean
+'Columns.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.diagCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ColumnCost.lean
+'Columns.cert00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cert22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Certificates.lean
+'Columns.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Budget.lean
+'Columns.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Inverse.lean
+'Columns.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked DiagonalCost.lean
+'Columns.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Middle.lean
+'Columns.joint02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cloud' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Joint.lean
+'Columns.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Direction.lean
+'Columns.pairIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Formula.lean
+'Columns.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.be' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Region.lean
+'Columns.slope6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.extra6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.weighted6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sixth.lean
+'Columns.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Window.lean
+'Polar6.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar6.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Polar6.lean
+'Polar.comass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PolarBridge.lean
+'Polar.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.onCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Orientation.lean
+'Polar.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TopSpace.lean
+'Polar.floorQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Release.lean
+'Polar.axes7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.slope7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.extra7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.weighted7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Seventh.lean
+'Polar.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.window7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Window7.lean
+checked 91 modules, 1138 constants, 808 theorem entries, union #[propext, Classical.choice, Quot.sound]
+PASS: 91 modules, 276 distinct named axiom reports.

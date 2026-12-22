@@ -1,0 +1,91 @@
+Blocks SharedR.pair_root SharedR.young SharedR.blend SharedR.support1 SharedR.support2
+Finish SharedR.finish
+Products SharedR.spectrum
+Cascade SharedR.base
+Balance SharedR.rotation SharedR.balanced3 SharedR.balanced4 SharedR.remainder SharedR.singular_plane
+Shared SharedR.first_cut SharedR.second_cut SharedR.again SharedR.grow SharedR.major SharedR.nested_cut
+Top SharedR.three
+Bound SharedR.extremes SharedR.scalar_cap
+NewSupports Sharper.support1 Sharper.support2 Sharper.support3 Sharper.support4
+NewFinish Sharper.finish
+NewProducts Sharper.spectrum
+NewCuts Sharper.first_cut Sharper.second_cut Sharper.again Sharper.grow Sharper.major Sharper.nested_cut
+NewTop Sharper.three
+NewBound Sharper.extremes Sharper.scalar_cap
+Occupations VZero.spectrum
+Eighth VZero.eighth_cut
+Level VZero.level
+Cost VZero.pay VZero.drop VZero.interval
+Cells VZero.center VZero.even
+Near VZero.rough VZero.mass VZero.near
+Defect SharedR.variance SharedR.defect SharedR.target_iff SharedR.boundary
+Transfer VZero.arbitrary_axis VZero.link VZero.toData VZero.toEven VZero.scope_bound VZero.defect_zero
+Hodge VZero.projected_square
+Witness VZero.witness
+Overall VZero.combined
+Dual VZero.inner_odd VZero.outer_odd VZero.tangent VZero.ellipsoid VZero.slope VZero.angular VZero.close_supports
+Closure VZero.transfer_cover VZero.zero_all
+Projection VZero.projected
+Equality VZero.near_equal VZero.equality
+Rows VPositive.one VPositive.four VPositive.two_pairs VPositive.joint_rows
+Frame VPositive.complete_pair VPositive.frame
+Nearby VPositive.mass_pos VPositive.near_pos VPositive.close_near
+Reserve VPositive.slope_pos VPositive.angular_pos VPositive.radial VPositive.from_cover VPositive.far
+Positive VPositive.product_bound VPositive.combine VPositive.cloud VPositive.stronger
+Support91 PositiveCap.young PositiveCap.support PositiveCap.support1 PositiveCap.support2 PositiveCap.finish
+Top91 PositiveCap.three
+Products91 PositiveCap.spectrum
+Cuts91 PositiveCap.first_cut PositiveCap.second_cut PositiveCap.again PositiveCap.grow PositiveCap.major PositiveCap.nested_cut
+Bound91 PositiveCap.extremes PositiveCap.scalar_cap
+Spectral VPositive.enter VPositive.spectral VPositive.toJoint
+Bridge VPositive.rows_frame VPositive.gap_91 VPositive.fromCoupled
+Complement VPositive.complement VPositive.fixed_complement VPositive.cut_first VPositive.survives VPositive.gap_more
+Diagonal VPositive.diagonal VPositive.ce_cf VPositive.cut_second VPositive.all_slopes VPositive.final_gap
+Mixed Cloud91561.defect Cloud91561.cut
+CloudProducts CloudProducts.spectrum
+Singular SharedJ.rectangular
+Factors SharedJ.single SharedJ.factor2 SharedJ.factor3 SharedJ.factor4
+Pairing SharedJ.gram SharedJ.col SharedJ.complementary
+Sectors SharedJ.group SharedJ.three SharedJ.on_sectors
+Family SharedJ.interpolate SharedJ.slope SharedJ.improved
+SameTest SharedJ.omitted SharedJ.shared SharedJ.eliminate
+Supports SharedCap.finish
+Upper SharedCap.three
+Cuts SharedCap.first_cut SharedCap.second_cut SharedCap.again SharedCap.grow SharedCap.major SharedCap.nested_cut
+Global SharedCap.extremes SharedCap.scalar_cap
+SpectrumWitness SharedJ.deletion SharedJ.axes
+Fourth SharedJ.mono SharedJ.freed SharedJ.family4 SharedJ.chan SharedJ.fourth
+TransferJ SharedJ.transfer SharedJ.channel SharedJ.cap
+Refined SharedJ.Refined.axes SharedJ.Refined.family4 SharedJ.Refined.chan SharedJ.Refined.fourthB SharedJ.Refined.cutA
+Envelope VB.quad VB.cloudM VB.support VB.line
+Groups VB.triangle VB.triBlock VB.rates VB.complementary VB.direct VB.phase
+Assembly VB.grouped VB.singles VB.assembly
+Exclude VB.weighted VB.exclude
+Bessel VB.bessel VB.projected
+FreshCuts FreshCap.first_cut FreshCap.second_cut FreshCap.again FreshCap.grow FreshCap.major FreshCap.nested_cut
+FreshUpper FreshCap.three
+FreshProducts FreshProducts.spectrum
+FreshSupports FreshCap.support0 FreshCap.finish
+FreshGlobal FreshCap.extremes FreshCap.scalar_cap
+Fifth VB.allSlopes VB.weighted5 VB.fifth
+Free VB.fromFamily VB.free VB.region VB.forbidden
+Link VB.combinedCap VB.fifthParts VB.fifthInput VB.separation
+ColumnCost Columns.charge Columns.mono Columns.diagCS
+Certificates Columns.cert00 Columns.cert01 Columns.cert02 Columns.cert10 Columns.cert11 Columns.cert12 Columns.cert20 Columns.cert21 Columns.cert22
+Budget Columns.price_pos Columns.one Columns.budget
+Inverse Columns.splitCost Columns.contraction
+DiagonalCost Columns.diagonal Columns.account Columns.column
+Middle Columns.root Columns.triple Columns.det Columns.mid
+Joint Columns.joint02 Columns.support Columns.cloud
+Direction Columns.direction Columns.rows Columns.weighted
+Formula Columns.pairIdentity Columns.off Columns.expansion
+Region Columns.tangent Columns.be Columns.fixed Columns.region
+Sixth Columns.slope6 Columns.extra6 Columns.weighted6 Columns.sixth
+Window Columns.scaled Columns.window
+Polar6 Polar6.projection Polar6.finish
+PolarBridge Polar.comass Polar.complementary Polar.gain Polar.pieces
+Orientation Polar.distinct Polar.onCols Polar.phase Polar.fixed
+TopSpace Polar.eigen Polar.outer Polar.mass Polar.trade
+Release Polar.floorQ Polar.ellipse Polar.cut Polar.free Polar.score
+Seventh Polar.axes7 Polar.slope7 Polar.extra7 Polar.weighted7 Polar.seventh
+Window7 Polar.necessary Polar.window7
