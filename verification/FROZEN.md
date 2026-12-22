@@ -9,3 +9,5 @@ Inspected the clean public main tree 22cbc3ac8c60a33e54cf5ab44c8e46e919054bba. T
 - No mathematical counterexample to the stated Theorem 1 found at this stage. No claim that every paragraph of the paper was formalized.
 
 Second reading before adding checks. LocalOrbit only states eventual nonnegativity. The manuscript also says strict off the orbit. This is a missing explicit conclusion in that interface, not a refutation. Check it as a new independent corollary by splitting off a positive base term. The original source remains fixed.
+
+Page 6 numerical wording, recorded before adding regression tests. The manuscript prints the strict fixed-point cutoff as K > 0.0217352 without explicitly marking the decimal as rounded. The exact cutoff is slightly higher. The choice K = 0.02173521 passes the printed test but fails even at the normalized witness. At K = 0.022 the normalized witness is lifted but the point −0.258 Φ has negative energy. This is a precision and scope issue concerning an illustration. The general theorem and the K = 1400 example are unaffected. Retain the original PDF and test the discrepancy independently.
