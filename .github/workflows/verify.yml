@@ -7,10 +7,15 @@ permissions:
   contents: read
 jobs:
   verify:
+    name: Verify ${{ matrix.library }}
+    strategy:
+      fail-fast: false
+      matrix:
+        library: [MAATSO10, FermionPurity]
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
-      LEAN_NUM_THREADS: '4'
+      LEAN_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -39,15 +44,40 @@ jobs:
           lake exe cache get
           git diff --exit-code -- lake-manifest.json lean-toolchain
           test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
-      - name: Compile both libraries from source
-        run: lake build MAATSO10 FermionPurity
-      - name: Inspect types and dependencies
+      # These reductions can each use several GiB. Never overlap them on one runner.
+      - name: Build shared SO(10) reductions one at a time
+        run: >-
+          python3 verification/ci_build.py MAATSO10.Exact
+          MAATSO10.TableA MAATSO10.TableB MAATSO10.TableC MAATSO10.TableD MAATSO10.TableRef
+      - name: Compile the full SO(10) library and check the main theorem
+        if: matrix.library == 'MAATSO10'
         run: |
-          python3 verification/review.py "$RUNNER_TEMP/reports"
-          lake env lean tools/Direct.lean
+          python3 verification/ci_build.py MAATSO10
+          lake env lean verification/Check.lean
+          lake env lean tools/Audit.lean > "$RUNNER_TEMP/so10-axioms.txt"
+          diff -u logs/axioms.txt "$RUNNER_TEMP/so10-axioms.txt"
           python3 tools/check_audit.py
+      - name: Check the six raw totals by direct reduction
+        if: matrix.library == 'MAATSO10'
+        run: python3 verification/ci_build.py --direct
+      - name: Build fermion reductions one at a time
+        if: matrix.library == 'FermionPurity'
+        run: >-
+          python3 verification/ci_build.py
+          Purity.Rest Purity.Yang Purity.Minus Purity.Trial Upper96.Candidate
+      - name: Compile the full fermion library with its SO(10) dependencies
+        if: matrix.library == 'FermionPurity'
+        run: python3 verification/ci_build.py Upper96.Stationary FermionPurity
+      # FermionPurity already imports 190 of 206 SO(10) modules. Complete the other
+      # 16 here so the original review can still inspect both libraries together.
+      - name: Complete the joint inventory and inspect types and dependencies
+        if: matrix.library == 'FermionPurity'
+        run: |
+          python3 verification/ci_build.py MAATSO10
+          python3 verification/review.py "$RUNNER_TEMP/reports"
           python3 tools/check_purity.py
       - name: Reproduce selected external certificates
+        if: matrix.library == 'FermionPurity'
         run: |
           python3 -m venv "$RUNNER_TEMP/env"
           source "$RUNNER_TEMP/env/bin/activate"
@@ -57,6 +87,8 @@ jobs:
           python papers/addendum/verification/witnesses.py
           python papers/addendum/verification/verify.py --repo .
           python tools/check_twelfth.py
+      - name: Check tracked inputs after verification
+        run: |
           sha256sum --quiet -c SHA256SUMS
           git diff --exit-code
       - name: Show diagnostic tails on failure
