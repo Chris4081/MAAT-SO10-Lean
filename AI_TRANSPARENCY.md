@@ -1,0 +1,16 @@
+# AI assistance and responsibility
+
+Christof Krieg initiated the project and is the named author of the accompanying preprints. The [existing attribution](ATTRIBUTION.md) and [repository overview](README.md) identify the project and its release history. OpenAI ChatGPT and Codex assisted with mathematical exploration, alternative derivations, literature work, writing, software and internal verification. The repository credits Maatis Cloud with suggested scalar arguments and counterchecks. Generated code includes both proof scripts and certificate generators.
+
+This audit was requested after an external AI critique. Codex inspected a fixed public revision, compared the paper with Lean types, ran local builds and tests, developed additional checks and prepared these documents. This is an **internal, AI-assisted audit**. Agreement between systems or multiple runs on one installation does not establish independent replication, novelty or peer review. This work does not record an external endorsement.
+
+## What supplies evidence
+
+* The kernel checks terms in the actual declarations. The Lean environment, toolchain, package revisions, local machine and integrity of the downloaded dependencies are part of the trust boundary. The collected axiom union is reported in [the run record](verification/RUN.md). Ordinary hypotheses remain in theorem types.
+* The [review contract](verification/Check.lean) changes the presentation of the group action and orbit and checks a stronger local conclusion. It shares the library's tensor definitions. [Integer controls](verification/controls.py) separately reconstruct those conventions. Neither automatically establishes that every sentence of the paper says exactly what the code formalizes.
+* A rational generator may discover coefficients with an optimizer. A Lean proof of the resulting identity can remove dependence on the optimizer for that identity. A script comparing files, evaluating an interval or testing samples still requires review on its own terms. Arithmetic agreement cannot supply missing geometric hypotheses.
+* The original [paper](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) explicitly retains the unsuccessful two-loop benchmark, 0.10663485477 against 0.11840. The scalar theorem gives no physical unification result. No new assessment of literature priority or experimental evidence was made here.
+
+## How to challenge the result
+
+Please identify the exact revision, theorem, printed premise and page. For a failed build include the toolchain, lockfile revision, first error and a minimal reproducer. For a counterexample include the basis, normalization, all parameters and either exact coefficients or error bounds. Distinguish an unrestricted field from a tuple satisfying relaxed constraints. The [open problems](OPEN_PROBLEMS.md) identify where a new proof or counterexample would change the status.

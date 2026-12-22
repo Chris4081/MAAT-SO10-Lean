@@ -1,0 +1,69 @@
+def MAAT.Conditions : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun v a b l => 0 < v ∧ 0 < a ∧ 0 < l ∧ √14 / 4 < |b| / a ∧ |b| / a < 8 / 3
+def MAAT.Moves : Rotation → Four → Four → Prop :=
+fun g X Y => gᵀ * g = 1 ∧ Special g ∧ op Y = liftPair g * op X * (liftPair g)ᵀ
+def MAAT.Invariant : (Four → ℝ) → Prop :=
+fun F => ∀ (g : Rotation) (X Y : Four), Moves g X Y → F Y = F X
+def MAAT.DegreeLE : ℕ → (Four → ℝ) → Prop :=
+fun n f => ∃ p, MvPolynomial.totalDegree p ≤ n ∧ ∀ (x : Blade → ℝ), (MvPolynomial.eval x) p = f x
+def MAAT.V : ℝ → ℝ → ℝ → ℝ → Four → ℝ :=
+fun v a b l X => l * (N X - v ^ 2) ^ 2 + a * P X + b * v * C X
+def MAAT.LocalOrbit : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun v a b l => ∀ (x : Four), Orbit v x → ∀ᶠ (y : Four) in 𝓝 x, 0 ≤ V v a b l y
+MAAT.paper_v11 (v a b l : ℝ) (hv : 0 < v) (ha : 0 < a) (hl : 0 < l) (lo : √14 / 4 < |b| / a) (hi : |b| / a < 8 / 3) :
+  IsLeast
+      {n |
+        ∃ F,
+          (Invariant F ∧
+              (∀ (y : Four), F (X₀ v) ≤ F y) ∧ iteratedFDeriv ℝ 2 F (X₀ v) = iteratedFDeriv ℝ 2 (V v a b l) (X₀ v)) ∧
+            DegreeLE n F}
+      6 ∧
+    IsLeast
+        {n |
+          ∃ F,
+            (Invariant F ∧
+                (∀ (y : Four), F (X₀ v) ≤ F y) ∧
+                  ∀ (x : Four), Orbit v x → ∀ j ≤ 3, iteratedFDeriv ℝ j F x = iteratedFDeriv ℝ j (V v a b l) x) ∧
+              DegreeLE n F}
+        6 ∧
+      ∃ K₀,
+        0 ≤ K₀ ∧
+          ∀ K > K₀,
+            have F := fun x => V v a b l x + K / v ^ 2 * C x ^ 2;
+            (Invariant F ∧
+                (∀ (y : Four), F (X₀ v) ≤ F y) ∧
+                  ∀ (x : Four), Orbit v x → ∀ j ≤ 3, iteratedFDeriv ℝ j F x = iteratedFDeriv ℝ j (V v a b l) x) ∧
+              (∀ (x : Four), (∀ (y : Four), F x ≤ F y) ↔ Orbit v x) ∧ DegreeLE 6 F ∧ ¬DegreeLE 5 F
+Review.contract (v a b l : ℝ) (hv : 0 < v) (ha : 0 < a) (hl : 0 < l) (lo : √14 / 4 < |b| / a) (hi : |b| / a < 8 / 3) :
+  V v a b l (XC v b) < V v a b l (X₀ v) ∧
+    IsLeast
+        {n |
+          ∃ F,
+            (SOInv F ∧
+                (∀ (y : Four), F (X₀ v) ≤ F y) ∧ iteratedFDeriv ℝ 2 F (X₀ v) = iteratedFDeriv ℝ 2 (V v a b l) (X₀ v)) ∧
+              cap n F}
+        6 ∧
+      IsLeast {n | ∃ F, (SOInv F ∧ (∀ (y : Four), F (X₀ v) ≤ F y) ∧ jet v F (V v a b l)) ∧ cap n F} 6 ∧
+        ∃ k₀,
+          0 ≤ k₀ ∧
+            ∀ k > k₀,
+              have F := fun x => V v a b l x + k / v ^ 2 * C x ^ 2;
+              (SOInv F ∧ (∀ (y : Four), F (X₀ v) ≤ F y) ∧ jet v F (V v a b l)) ∧
+                (∀ (x : Four), (∀ (y : Four), F x ≤ F y) ↔ N x = v ^ 2 ∧ D x = 0) ∧ cap 6 F ∧ ¬cap 5 F
+Review.strict_local {v a b l : ℝ} (h : Conditions v a b l) {x : Four} (hx : Orbit v x) :
+  ∀ᶠ (y : Four) in 𝓝 x, ¬Orbit v y → V v a b l x < V v a b l y
+'MAAT.admissible_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.cayley_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.quartic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.exterior_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.minimal_hessian_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.minimal_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.paper_v11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.inv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.strict_local' depends on axioms: [propext, Classical.choice, Quot.sound]

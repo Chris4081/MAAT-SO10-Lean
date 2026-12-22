@@ -6,6 +6,8 @@ Christof Krieg · Independent researcher, Germany · Preprint v1.1 · Lean 4.24.
 
 [Paper (PDF)](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) · [Theorem 1 in Lean](MAATSO10/Paper.lean) · [Review guide](REVIEW.md) · [Deutsch](README.de.md)
 
+**Review • 22 December 2026** · [Theorem and Lean types](PAPER_LEAN_CROSSWALK.md) · [Adversarial audit and p. 6 precision note](MATHEMATICAL_AUDIT.md) · [Evidence by result](VERIFICATION_STATUS.md) · [Clean build and review kit](REPRODUCIBILITY.md) · [Open problems](OPEN_PROBLEMS.md) · [AI assistance](AI_TRANSPARENCY.md)
+
 Can two potentials agree in value and in every derivative through third order along an entire orbit, yet disagree on whether that orbit contains the ground states? **Yes.** This repository gives an explicit example for a real four-form in ten dimensions, with 210 independent components.
 
 The [Zenodo archive, v1.0.1](https://doi.org/10.5281/zenodo.25340168) contains the original formalization. The [previous GitHub snapshot](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) includes the two-field extension through the eighth condition. This research version adds the [ninth condition](docs/Nine.md), [two scaling arguments](docs/Ten.md), the [three-axis bound](docs/Eleven.md) and the [four-axis bound](docs/Twelve.md).
@@ -130,7 +132,7 @@ python3 tools/check_six.py
 
 ## Research status and AI use
 
-This is a discussion preprint. Independent review is welcome, especially of the correspondence between the mathematical text and the Lean definitions. For the original paper, verification covers the mathematical statement of Theorem 1. It does not establish novelty, the numerical example K = 1400, or the later physical interpretation.
+This is a discussion preprint. Independent review is welcome, especially of the correspondence between the mathematical text and the Lean definitions. For the original paper, verification covers the mathematical statement of Theorem 1. The later [benchmark check](verification/BenchmarkReview.lean) implies K = 1400 at the stated parameters. The general explicit estimate on page 6, novelty and the physical interpretation have separate scopes.
 
 Christof Krieg initiated the study within the MAAT project. OpenAI Codex contributed to the derivations, literature search, code, internal checks and writing. It generated the Lean formalization, including alternative proof arguments, and ran the local builds. Maatis Cloud proposed the mixed radial test for the separate comparison potential V+ and contributed scalar proofs and geometric arguments for the [sixth](docs/Six.md), [seventh](docs/Seven.md), [ninth](docs/Nine.md), [tenth](docs/Ten.md), [eleventh](docs/Eleven.md) and [twelfth](docs/Twelve.md) conditions. These checks were internal.
 

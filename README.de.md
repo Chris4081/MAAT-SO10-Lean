@@ -6,6 +6,8 @@ Christof Krieg · Unabhängiger Forscher, Deutschland · Preprint v1.1 · Lean 4
 
 [Paper (PDF)](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) · [Deutsche Lesehilfe](sources/Krieg_Vierform_Lesehilfe_DE_v1.1_2026.pdf) · [Theorem 1 in Lean](MAATSO10/Paper.lean) · [English](README.md)
 
+**Prüfung vom 22. Dezember 2026** · [Paper und Satztypen](PAPER_LEAN_CROSSWALK.md) · [Gegenproben und Rundung auf S. 6](MATHEMATICAL_AUDIT.md) · [Beweisstand](VERIFICATION_STATUS.md) · [Neubau und Prüfpaket](REPRODUCIBILITY.md) · [Offene Fragen](OPEN_PROBLEMS.md) · [KI-Einsatz](AI_TRANSPARENCY.md)
+
 Können zwei Potentiale auf einer ganzen Symmetriebahn im Wert und in allen Ableitungen bis zur dritten Ordnung übereinstimmen, obwohl diese Bahn nur bei einem der beiden das globale Minimum bildet? **Ja.** Das Beispiel verwendet eine reelle Vierform in zehn Dimensionen mit 210 unabhängigen Komponenten.
 
 Das [Zenodo-Archiv v1.0.1](https://doi.org/10.5281/zenodo.25340168) enthält die Formalisierung des ursprünglichen Papers. Der [frühere GitHub-Stand](https://github.com/Chris4081/MAAT-SO10-Lean/tree/0bc5c4419b66a1f99aa572967abf75cc9950d59e) enthält das Zweifeldmodell bis zur achten Bedingung. Diese Forschungsversion ergänzt die [neunte Bedingung](docs/Nine.md), [zwei Skalierungsargumente](docs/Ten.md), den [Dreischnitt](docs/Eleven.md) und den [Vierschnitt](docs/Twelve.md).

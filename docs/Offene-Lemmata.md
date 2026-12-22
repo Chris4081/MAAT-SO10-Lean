@@ -1,5 +1,7 @@
 # Reichweite und offene Nebenfragen
 
+**Nachtrag vom 22. Dezember 2026.** Für die Parameter auf Seite 9 folgt K = 1400 aus dem späteren Satz [Twelve.constant](../MAATSO10/TwelveResult.lean). [BenchmarkReview](../verification/BenchmarkReview.lean) prüft diesen Spezialfall und den gerundeten Cayley-Wert auf Seite 6. Die allgemeine explizite Formel für m bleibt separat zu prüfen.
+
 **Für Theorem 1 besteht keine offene Beweisverpflichtung.** Die bedingten Zwischensätze können in den Protokollen neben dem Endergebnis auftauchen. Maßgeblich sind [`MAAT.theorem_one`](../MAATSO10/Main.lean) und [`MAAT.paper_v11`](../MAATSO10/Paper.lean).
 
 ## Was aus den früheren Lücken geworden ist
@@ -21,6 +23,6 @@ Der Endbeweis verwendet stattdessen die [direkte Operatorrechnung](Normabschaetz
 ## Was außerhalb des Abschlusses liegt
 
 - Die unabhängige Weyl-Charakterrechnung für die komplexifizierte SO(10)-Darstellung ist eine reproduzierte Skriptkontrolle. Lean zählt die reellen O(10)-Invarianten der Spiegelungsreduktion und beweist die Gradgrenze für die ursprüngliche **SO(10)**-Klasse.
-- Die vollständige Zerlegung in irreduzible Sektoren, alle Einträge der Massentabellen und die explizite hinreichende Schranke \(K=1400\) für den numerischen Parametersatz sind nicht als Lean-Sätze überprüft.
+- Die vollständige Zerlegung in irreduzible Sektoren, alle Einträge der Massentabellen und die allgemeine explizite Schranke auf Seite 6 sind nicht als Lean-Sätze überprüft.
 - Beiträge zu Streuamplituden, Schleifenkorrekturen und der physikalischen Interpretation sind kein Teil von Theorem 1. Die negative Vorhersage des separaten Kopplungstests bleibt unverändert.
 - Die Prüfung des Lean-Kernels bezieht sich auf formale Definitionen. Eine fachliche Kontrolle, ob diese die beabsichtigte Bedeutung des Texts treffen, ist eine andere Aufgabe. Dazu dienen die [Zuordnung zum Paper](PDF-Lean.md) und die ausgeschriebene Fassung des Satzes.

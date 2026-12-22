@@ -1,0 +1,153 @@
+Input digests OK
+✔ [3136/3216] Built MAATSO10.Four (3.3s)
+✔ [3137/3216] Built MAATSO10.Rank (3.5s)
+✔ [3138/3216] Built MAATSO10.Coordinates (3.4s)
+✔ [3139/3216] Built MAATSO10.Contraction (3.7s)
+✔ [3140/3216] Built MAATSO10.Jets (3.9s)
+✔ [3141/3216] Built MAATSO10.CAR (4.1s)
+✔ [3142/3216] Built MAATSO10.Sparse (3.6s)
+✔ [3143/3216] Built MAATSO10.Witness (4.2s)
+✔ [3144/3216] Built MAATSO10.Defect (3.4s)
+✔ [3145/3216] Built MAATSO10.Traces (3.7s)
+✔ [3146/3216] Built MAATSO10.Values (3.5s)
+✔ [3147/3216] Built MAATSO10.Frame (3.6s)
+✔ [3148/3216] Built MAATSO10.Shuffle (3.4s)
+✔ [3149/3216] Built MAATSO10.Tables (4.0s)
+✔ [3150/3216] Built MAATSO10.Action (3.5s)
+✔ [3151/3216] Built MAATSO10.TableB (72s)
+✔ [3152/3216] Built MAATSO10.TableC (83s)
+✔ [3153/3216] Built MAATSO10.TableD (84s)
+✔ [3154/3216] Built MAATSO10.PairOps (3.3s)
+✔ [3155/3216] Built MAATSO10.Contractions8 (4.3s)
+✔ [3156/3216] Built MAATSO10.Alternating (5.0s)
+✔ [3157/3216] Built MAATSO10.TableRef (20s)
+✔ [3158/3216] Built MAATSO10.Support (10s)
+✔ [3159/3216] Built MAATSO10.PairBound (3.4s)
+✔ [3160/3216] Built MAATSO10.Array3 (3.0s)
+✔ [3161/3216] Built MAATSO10.Array4 (3.0s)
+✔ [3162/3216] Built MAATSO10.Array8 (3.6s)
+✔ [3163/3216] Built MAATSO10.Exterior (2.0s)
+✔ [3164/3216] Built MAATSO10.WeightsF (3.5s)
+✔ [3165/3216] Built MAATSO10.Normal (3.0s)
+✔ [3166/3216] Built MAATSO10.Portion (3.4s)
+✔ [3167/3216] Built MAATSO10.TableA (63s)
+✔ [3168/3216] Built MAATSO10.Exact (157s)
+✔ [3169/3216] Built MAATSO10.Cayley (3.2s)
+✔ [3170/3216] Built MAATSO10.Orbit (3.4s)
+✔ [3171/3216] Built MAATSO10.Compact (3.4s)
+✔ [3172/3216] Built MAATSO10.Degree (3.3s)
+✔ [3173/3216] Built MAATSO10.Measure (3.4s)
+✔ [3174/3216] Built MAATSO10.Stability (3.4s)
+✔ [3175/3216] Built MAATSO10.Odd (3.1s)
+✔ [3176/3216] Built MAATSO10.Realization (3.5s)
+✔ [3177/3216] Built MAATSO10.Lines (3.6s)
+✔ [3178/3216] Built MAATSO10.Change (3.2s)
+✔ [3179/3216] Built MAATSO10.Binary (3.9s)
+✔ [3180/3216] Built MAATSO10.Spectral (5.5s)
+✔ [3181/3216] Built MAATSO10.Probes (3.4s)
+✔ [3182/3216] Built MAATSO10.SupportFour (3.2s)
+✔ [3183/3216] Built MAATSO10.Estimate (3.6s)
+✔ [3184/3216] Built MAATSO10.Total (5.1s)
+✔ [3185/3216] Built MAATSO10.Projection (3.6s)
+✔ [3186/3216] Built MAATSO10.Interpolation (3.6s)
+✔ [3187/3216] Built MAATSO10.Simple (3.4s)
+✔ [3188/3216] Built MAATSO10.Rows (4.3s)
+✔ [3189/3216] Built MAATSO10.Invariant (3.3s)
+✔ [3190/3216] Built MAATSO10.Lower (3.4s)
+✔ [3191/3216] Built MAATSO10.MatrixProof (3.8s)
+✔ [3192/3216] Built MAATSO10.Reflection (5.4s)
+✔ [3193/3216] Built MAATSO10.Count (3.0s)
+✔ [3194/3216] Built MAATSO10.Nearest (3.0s)
+✔ [3195/3216] Built MAATSO10.Stationary (4.0s)
+✔ [3196/3216] Built MAATSO10.Taylor (4.4s)
+✔ [3197/3216] Built MAATSO10.Local (4.4s)
+✔ [3198/3216] Built MAATSO10.Projector (9.5s)
+✔ [3199/3216] Built MAATSO10.TraceBound (4.1s)
+✔ [3200/3216] Built MAATSO10.Weights (5.1s)
+✔ [3201/3216] Built MAATSO10.Curvature (3.6s)
+✔ [3202/3216] Built MAATSO10.Plane (5.5s)
+✔ [3203/3216] Built MAATSO10.Tangent (3.0s)
+✔ [3204/3216] Built MAATSO10.Polar (4.5s)
+✔ [3205/3216] Built MAATSO10.Positive (3.5s)
+✔ [3206/3216] Built MAATSO10.BladeAction (5.7s)
+✔ [3207/3216] Built MAATSO10.TheoremOne (3.1s)
+✔ [3208/3216] Built MAATSO10.Mix (4.2s)
+✔ [3209/3216] Built MAATSO10.Profiles (3.5s)
+✔ [3210/3216] Built MAATSO10.Shapes (3.7s)
+✔ [3211/3216] Built MAATSO10.Upper (3.2s)
+✔ [3212/3216] Built MAATSO10.Minimum (2.6s)
+✔ [3213/3216] Built MAATSO10.Main (2.6s)
+✔ [3214/3216] Built MAATSO10.Paper (2.8s)
+✔ [3215/3216] Built MAATSO10 (2.6s)
+Build completed successfully (3216 jobs).
+def MAAT.Conditions : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun v a b l => 0 < v ∧ 0 < a ∧ 0 < l ∧ √14 / 4 < |b| / a ∧ |b| / a < 8 / 3
+def MAAT.Moves : Rotation → Four → Four → Prop :=
+fun g X Y => gᵀ * g = 1 ∧ Special g ∧ op Y = liftPair g * op X * (liftPair g)ᵀ
+def MAAT.Invariant : (Four → ℝ) → Prop :=
+fun F => ∀ (g : Rotation) (X Y : Four), Moves g X Y → F Y = F X
+def MAAT.DegreeLE : ℕ → (Four → ℝ) → Prop :=
+fun n f => ∃ p, MvPolynomial.totalDegree p ≤ n ∧ ∀ (x : Blade → ℝ), (MvPolynomial.eval x) p = f x
+def MAAT.V : ℝ → ℝ → ℝ → ℝ → Four → ℝ :=
+fun v a b l X => l * (N X - v ^ 2) ^ 2 + a * P X + b * v * C X
+def MAAT.LocalOrbit : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun v a b l => ∀ (x : Four), Orbit v x → ∀ᶠ (y : Four) in 𝓝 x, 0 ≤ V v a b l y
+MAAT.paper_v11 (v a b l : ℝ) (hv : 0 < v) (ha : 0 < a) (hl : 0 < l) (lo : √14 / 4 < |b| / a) (hi : |b| / a < 8 / 3) :
+  IsLeast
+      {n |
+        ∃ F,
+          (Invariant F ∧
+              (∀ (y : Four), F (X₀ v) ≤ F y) ∧ iteratedFDeriv ℝ 2 F (X₀ v) = iteratedFDeriv ℝ 2 (V v a b l) (X₀ v)) ∧
+            DegreeLE n F}
+      6 ∧
+    IsLeast
+        {n |
+          ∃ F,
+            (Invariant F ∧
+                (∀ (y : Four), F (X₀ v) ≤ F y) ∧
+                  ∀ (x : Four), Orbit v x → ∀ j ≤ 3, iteratedFDeriv ℝ j F x = iteratedFDeriv ℝ j (V v a b l) x) ∧
+              DegreeLE n F}
+        6 ∧
+      ∃ K₀,
+        0 ≤ K₀ ∧
+          ∀ K > K₀,
+            have F := fun x => V v a b l x + K / v ^ 2 * C x ^ 2;
+            (Invariant F ∧
+                (∀ (y : Four), F (X₀ v) ≤ F y) ∧
+                  ∀ (x : Four), Orbit v x → ∀ j ≤ 3, iteratedFDeriv ℝ j F x = iteratedFDeriv ℝ j (V v a b l) x) ∧
+              (∀ (x : Four), (∀ (y : Four), F x ≤ F y) ↔ Orbit v x) ∧ DegreeLE 6 F ∧ ¬DegreeLE 5 F
+Review.contract (v a b l : ℝ) (hv : 0 < v) (ha : 0 < a) (hl : 0 < l) (lo : √14 / 4 < |b| / a) (hi : |b| / a < 8 / 3) :
+  V v a b l (XC v b) < V v a b l (X₀ v) ∧
+    IsLeast
+        {n |
+          ∃ F,
+            (SOInv F ∧
+                (∀ (y : Four), F (X₀ v) ≤ F y) ∧ iteratedFDeriv ℝ 2 F (X₀ v) = iteratedFDeriv ℝ 2 (V v a b l) (X₀ v)) ∧
+              cap n F}
+        6 ∧
+      IsLeast {n | ∃ F, (SOInv F ∧ (∀ (y : Four), F (X₀ v) ≤ F y) ∧ jet v F (V v a b l)) ∧ cap n F} 6 ∧
+        ∃ k₀,
+          0 ≤ k₀ ∧
+            ∀ k > k₀,
+              have F := fun x => V v a b l x + k / v ^ 2 * C x ^ 2;
+              (SOInv F ∧ (∀ (y : Four), F (X₀ v) ≤ F y) ∧ jet v F (V v a b l)) ∧
+                (∀ (x : Four), (∀ (y : Four), F x ≤ F y) ↔ N x = v ^ 2 ∧ D x = 0) ∧ cap 6 F ∧ ¬cap 5 F
+Review.strict_local {v a b l : ℝ} (h : Conditions v a b l) {x : Four} (hx : Orbit v x) :
+  ∀ᶠ (y : Four) in 𝓝 x, ¬Orbit v y → V v a b l x < V v a b l y
+'MAAT.admissible_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.cayley_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.quartic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.exterior_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.minimal_hessian_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.minimal_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.paper_v11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.inv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.strict_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: 15 reports including the separate statement and strictness tests.

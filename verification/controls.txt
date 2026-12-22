@@ -1,0 +1,4 @@
+PASS traces, contraction, wedge, sign reversal, Cayley and 5-pair saturation
+PASS all 44,100 entries per Hessian. Multiplicities 15,80,45,45,24,1
+PASS det = -2304. Changing b to -b interchanges k=2 sectors.
+PASS sufficient coefficient 1385.8860830705567 and negative ray at K=.022, t=.258: -0.01188658541809638

@@ -1,0 +1,27 @@
+-- Appended after the import list and the explicit module inventory by review.py.
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let mut acc : Lean.CollectAxioms.State := {}
+  let mut count := 0
+  let mut thms := 0
+  let mut found := 0
+  for mod in env.header.moduleNames, md in env.header.moduleData do
+    if reviewModules.contains mod.toString then
+      found := found + 1
+      IO.println s!"module {mod} {md.constants.size}"
+      for ci in md.constants do
+        if let .axiomInfo _ := ci then
+          throwError "project assumption {ci.name}"
+        if let .thmInfo _ := ci then
+          thms := thms + 1
+        let (_, s) := ((Lean.CollectAxioms.collect ci.name).run env).run acc
+        acc := s
+        count := count + 1
+  unless found == reviewModules.size do
+    throwError "loaded {found} of {reviewModules.size} modules"
+  for ax in acc.axioms do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "unexpected dependency {ax}"
+  IO.println s!"checked {found} modules, {count} constants, {thms} theorem entries, union {acc.axioms}"

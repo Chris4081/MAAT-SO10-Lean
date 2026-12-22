@@ -1,5 +1,7 @@
 # Fortschrittsbericht zur formalen Verifikation
 
+**Nachtrag vom 22. Dezember 2026.** Für die Parameter auf Seite 9 folgt K = 1400 aus dem späteren Satz [Twelve.constant](../MAATSO10/TwelveResult.lean). [BenchmarkReview](../verification/BenchmarkReview.lean) prüft diesen Spezialfall und den gerundeten Cayley-Wert auf Seite 6. Die allgemeine explizite Formel für m bleibt separat zu prüfen.
+
 **Same Hessian, Different Ground States · Paper v1.1 · Lean-Projekt 1.0.1 · 17.12.2026**
 
 Die folgenden zehn Schritte betreffen das erste Paper. Die [Erweiterung vom 19.12.2026](Symmetrie.md) hat einen eigenen Bericht. Der [Nachtrag zum festen Zweifeldmodell](Kappa4.md) schließt die globale Prüfung bei κ = 4. Die verlinkten gemeinsamen Prüfprotokolle umfassen auch diese Erweiterungen.

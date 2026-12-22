@@ -1,0 +1,67 @@
+name: Rebuild and audit proofs
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check inputs before downloading dependencies
+        run: |
+          sha256sum --quiet -c SHA256SUMS
+          sha256sum -c docs/paper.sha256
+          test ! -e .lake
+          python3 verification/controls.py
+      - name: Install pinned Elan on Linux x86_64
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo 'f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b  elan.tar.gz' | sha256sum -c -
+          tar xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch locked dependencies and check clean project output
+        run: |
+          lean --version
+          lake --version
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+          test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
+      - name: Compile both libraries from source
+        run: lake build MAATSO10 FermionPurity
+      - name: Inspect types and dependencies
+        run: |
+          python3 verification/review.py "$RUNNER_TEMP/reports"
+          lake env lean tools/Direct.lean
+          python3 tools/check_audit.py
+          python3 tools/check_purity.py
+      - name: Reproduce selected external certificates
+        run: |
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          python -m pip install -r Fermion/requirements.txt
+          python Fermion/FreeL/reproduce.py
+          python papers/addendum/verification/audit.py
+          python papers/addendum/verification/witnesses.py
+          python papers/addendum/verification/verify.py --repo .
+          python tools/check_twelfth.py
+          sha256sum --quiet -c SHA256SUMS
+          git diff --exit-code
+      - name: Show diagnostic tails on failure
+        if: failure()
+        run: |
+          if [ -d "$RUNNER_TEMP/reports" ]; then
+            tail -n 8 "$RUNNER_TEMP/reports/"*.txt
+          fi

@@ -1,5 +1,7 @@
 # Entsprechung von PDF und Lean
 
+**Nachtrag vom 22. Dezember 2026.** Für die Parameter auf Seite 9 folgt K = 1400 aus dem späteren Satz [Twelve.constant](../MAATSO10/TwelveResult.lean). [BenchmarkReview](../verification/BenchmarkReview.lean) prüft diesen Spezialfall und den gerundeten Cayley-Wert auf Seite 6. Die allgemeine explizite Formel für m bleibt separat zu prüfen.
+
 Grundlage ist die zwölfseitige englische Diskussionsfassung von Christof Krieg, *Same Hessian, Different Ground States. A sharp degree bound with fixed cubic couplings in SO(10)*, Version 1.1 vom 17. Dezember 2026. Die Seitenzahlen beziehen sich auf die PDF. Für die Gleichungen wurde außerdem `main.tex` aus `Krieg_SO10_Supplement_v1.1_2026.zip` herangezogen. Die Originaldateien sind durch [SHA-256](paper.sha256) identifiziert.
 
 ## Feldraum und Konventionen
@@ -42,7 +44,7 @@ Der natürliche Normraum für Mathlibs Differentialrechnung auf `Four` ist der e
 | S. 5, Identität | Direkter Tensorbeweis mit \(2(1+16+18)=70\) Shuffle-Beiträgen, benachbarten Vertauschungen und drei Kontraktionen. Die Invariantenzählung wird umgangen. | [Shuffle](../MAATSO10/Shuffle.lean), [Alternating](../MAATSO10/Alternating.lean), [Contractions8](../MAATSO10/Contractions8.lean), [Exterior](../MAATSO10/Exterior.lean) |
 | S. 5, Ungleichung | Die [direkte Normabschätzung](Normabschaetzung.md) beweist die Ungleichung mit derselben Konstante über Einfügen und Entfernen von Achsen. | [CAR](../MAATSO10/CAR.lean), [PairBound](../MAATSO10/PairBound.lean), [Portion](../MAATSO10/Portion.lean), [Total](../MAATSO10/Total.lean) |
 | S. 5, Abschluss | Globaler Stabilitätssatz über den positiven Abstand des Basisterms von null auf dem negativen Bereich und quadratische Ergänzung | [Taylor](../MAATSO10/Taylor.lean), [Local](../MAATSO10/Local.lean), [Compact](../MAATSO10/Compact.lean), [Stability](../MAATSO10/Stability.lean), [Main](../MAATSO10/Main.lean) |
-| S. 6–7 | Der konkrete hinreichende Wert \(K=1400\) und der andere Stabilisator \(V_6\) sind nicht Teil des verifizierten Ergebnisses. | `TheoremOne` verlangt die Existenz einer Schwelle, keinen Zahlenwert. |
+| S. 6–7 | Die allgemeine explizite Schwelle und der andere Stabilisator \(V_6\) sind nicht Teil des verifizierten Ergebnisses. | `TheoremOne` verlangt die Existenz einer Schwelle, keinen Zahlenwert. |
 | S. 8 | Die ganze Ebene \(re_{1234}+ze_{5678}\) und die vierte Ableitung \(216K\) in Richtung \(w\) sind bewiesen. Streuamplituden und Feldumdefinitionen sind nicht formalisiert. | [Fourth](../MAATSO10/Fourth.lean) |
 | S. 9–11 | Weitere Vergleichspotentiale, Schleifen, physikalische Deutung und der separat dokumentierte negative Kopplungstest liegen außerhalb von Theorem 1. | Keine Folgerung zu Quanteneffekten oder zur Vereinheitlichung. |
 | S. 12 | Numerische und ganzzahlige Gegenkontrollen. Die Weyl-Charakterrechnung bleibt eine externe Kontrolle. | [Ausgabe des Skripts](../logs/audit_math.txt), [Axiomenabfragen](../logs/axioms.txt) |

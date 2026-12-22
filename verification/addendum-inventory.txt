@@ -1,0 +1,9 @@
+module Gain 4
+module Station 4
+module Products 1
+module Cascade 13
+module Sectors 11
+module Bound9256 16
+module Multiplier 2
+module Coupling 3
+checked 8 modules, 54 constants, 46 theorem entries, union #[propext, Classical.choice, Quot.sound]

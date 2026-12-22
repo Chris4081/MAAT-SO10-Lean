@@ -2,6 +2,8 @@
 
 Christof Krieg · Paper v1.1 · Research extension of MAAT-SO10-Lean 1.0.1
 
+Start with the [audit of Theorem 1](MATHEMATICAL_AUDIT.md), [page and type map](PAPER_LEAN_CROSSWALK.md) and [clean reproduction instructions](REPRODUCIBILITY.md). The [status table](VERIFICATION_STATUS.md) distinguishes closed proofs from geometric inputs still to supply.
+
 ## Four-fermion supplement
 
 [Paper I v1.2](papers/affine/README.md) preserves the ten-page v1.1 argument. Read (11) for both fields and (16) for the real refinement. The exact local maximum in the full space on page 6 and the family maximum on pages 12–13 are distinct results.
@@ -82,4 +84,4 @@ python3 tools/cayley_coordinates.py
 
 The two local builds used the same compiler and Mathlib packages. Independent reproduction and mathematical review of the translation are welcome. Novelty, the exact threshold for K and the later physical interpretation remain outside these proofs.
 
-The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. The existing MAATSO10 library contains 205 source modules. The optional FermionPurity library imports 174 additional source modules through its own entry point.
+The sources directory contains the original paper, German reading guide and computational supplement. All three are byte-identical to the source files. This copy uses relative paths in the paper checksums and their verification log. The project checksum list has been regenerated. The existing MAATSO10 library contains 205 source modules. The optional FermionPurity library imports 187 additional source modules through its own entry point.

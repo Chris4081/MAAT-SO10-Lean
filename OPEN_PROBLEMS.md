@@ -1,0 +1,31 @@
+# Open problems and next verification targets
+
+These priorities rank the risk of drawing a stronger conclusion than the checked type allows. Each item gives a proposed completion test. A conditional implication may already be a valid theorem.
+
+## Highest priority • statements about entire spaces
+
+1. **Ten-orbital addendum.** Starting from an arbitrary normalized four-form at p₁ = 7/54, derive ordering, trace, squared trace and all six premises of [DoubleStep.scalar_cap](papers/addendum/verification/Bound9256.lean) for *the same* W and occupations. First implement the high and low deletion bounds, then the repeated tail projections, then the two leading-sector estimates. Allow the natural basis to change after scaling. A closed Lean result should expose only the field, normalization and p₁. Prove real and complex versions separately. The scalar implication already checks the 53-product calculation.
+2. **Complex exterior algebra.** Connect the Hermitian contraction kernels, antisymmetric pair normalization, particle–hole duality and unitary changes of basis. Show the real coordinate specialization agrees with [Fermion](MAATSO10/Fermion.lean). A real transpose in place of an adjoint can pass all real tests. Include explicit non-real phases and zero amplitudes. Reprove the complex affine inequality and equality characterization on that model.
+3. **K = 3/100 for the original benchmark.** [Shape03](MAATSO10/FixedShape.lean) asks for 31329 N³C² ≤ (100NP + 30C²)² on every real field. A universal proof would suffice. A violation refutes this route only. A negative energy at K = 0.03 or an off-orbit zero would refute the exact-ground claim itself. Test actual coordinates, not arbitrary scalar tuples.
+4. **Cayley optimality for the two-field benchmark.** [Moment.conditional_threshold](MAATSO10/CubicMoment.lean) requires both the spinor data and a quartic estimate. Construct the 16-dimensional representation and traces, the weighted rank-seven constraint and the largest-eigenvalue ordering from N = 14. Separately prove 7|C| − C²/48 ≤ P on the full sphere or exhibit a violation. The spectral data alone would not give this inequality. The direct refutation test is a field with negative reduced energy at κ_C. See [CayleyLine](MAATSO10/CayleyLine.lean) and [CayleySphere](MAATSO10/CayleySphere.lean).
+5. **Unrestricted optimum at p₁ = 7/54.** The five-pair witness supplies a lower bound. Seek an explicit field above 89/972 or a global upper bound of that value. A reduction only needs one maximizing state in some unitary image of the family. Claiming every maximizer is paired requires a stronger theorem. Neither pairing occupations by averaging, a local Hessian, spectral quartets nor phase rigidity within the family proves either reduction.
+
+## Next • transfer and sharpness questions
+
+* Lift [to_canonical](Fermion/Proof28/Orbit.lean) and [ten_quartets](Fermion/Proof28/FullSpectrum.lean) through the exterior-power action of U(10). The latter already holds for the stated matrix similarities. Establish the compatibility of the matrix representation with orbital rotations. Keep the extra defect inequality in [real_clusters](Fermion/Proof28/Clusters.lean) visible.
+* For the separate eight- and nine-orbital curves, prove the particle–hole conversion and equality cases rather than only testing the witnesses. The lower-dimensional optimum 84/972 at this p₁ cannot be used as an upper bound in dimension ten.
+* For the crossing, transfer the amplitude constraints to the moving spectral projector, control degeneracies and prove the orbit kernel. The [uniform interval check](Fermion/Window/README.md) relies on a particular Hessian formula. Independent sign tests sharing that formula do not validate the formula itself.
+* Formalize the explicit page 6 m estimate at general parameters if a constructive K is needed. The numerical instance already has a stronger formal proof. The degree theorem does not settle the optimal threshold, the parameter endpoints, or minimal degree given only an unordered mass spectrum.
+* Lower priority for Theorem 1 are representation-theoretic multiplicities, complete scattering and loop calculations and the separate degree-eight and degree-twelve comparisons. Physical applications require additional assumptions about dynamics and matching.
+
+## Certificate work plan
+
+| Priority | Candidate | What remains to be checked |
+|---|---|---|
+| 1 | [28 squares](Fermion/FreeL/Sharp.lean), phase loss and [53 products](papers/addendum/verification/Products.lean) | The actual constrained inequalities are in Lean. Keep independent generator comparisons. If a standalone formal audit of the printed coefficients is wanted, parse the rational data into a reflected polynomial identity and compare normal forms. No optimizer is needed. |
+| 2 | [Coordinate table](verification/controls.py) and [Cayley expansion](tools/cayley_coordinates.py) | Finite sums, signs and integer matrix products can use exact tables plus checked evaluation. Prove their relation to the actual derivative maps first. The four probes already have that link. |
+| 3 | [Projection ranks](tools/check_channel_ranks.py) and Cayley tangent data | Use trace identities for the projectors or exact factorizations with certified ranks. The labels of the three channels do not supply dimension proofs. |
+| 4 | [Crossing interval matrices](Fermion/Window/window_inertia.py) | Export rational boxes and integer congruences, prove containment and strict pivot or diagonal bounds, then verify the block decomposition and tangent quotient. A rounded eigenvalue file is insufficient. |
+| 5 | Full-field certificate | No all-state sum of squares establishing 89/972 is present. A valid certificate must use the true normalization, purity constraints and complex conjugation. Purely numerical feasibility has no proof status. |
+
+See the [certificate inventory](VERIFICATION_STATUS.md#certificate-inventory) before adding work. Independent review can proceed on the original degree theorem without resolving these questions.

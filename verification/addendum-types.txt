@@ -1,0 +1,81 @@
+DoubleStep.base (N W t : ℝ) (h : DoubleStep.Base N W t) : W ≤ N ^ 2 + 4 * N * t - 5 * t ^ 2
+DoubleStep.coupled (x y z d2 eps eta da db : ℝ) (hx0 : 0 ≤ x) (hx : x ≤ 1) (hy : 0 ≤ y) (hz : 0 ≤ z)
+  (hxy : z ≤ x * (1 - y)) (hd : (x - y) ^ 2 ≤ d2) (hb : eps = 1 - z) (ha : 2 * eta = da + db - 1 + d2) :
+  da + db + eps ^ 2 / 2 ≤ 2 * (eta + eps)
+DoubleStep.coupled9 (x y z d2 eps eta da db : ℝ) (hx0 : 0 ≤ x) (hx : x ≤ 1) (hy : 0 ≤ y) (hz : 0 ≤ z)
+  (hxy : z ≤ x * (1 - y)) (hd : (x - y) ^ 2 + (1 - x + y) ^ 2 / 8 ≤ d2) (hb : eps = 1 - z)
+  (ha : 2 * eta = da + db - 1 + d2) : da + db + 5 / 8 * eps ^ 2 ≤ 2 * (eta + eps)
+DoubleStep.extremes (W a j : ℝ) (hw : 32 / 25 ≤ W) (h : DoubleStep.High W a) (l : DoubleStep.Low W j) :
+  a ≤ 0.7051 ∧ 0.115 ≤ j
+DoubleStep.finish (W L P : ℝ) (hl : 2.586 ≤ L) (hl' : L ≤ 4) (hp : P ≤ 0.514) (h : DoubleStep.Top4 W L P) : W < 32 / 25
+DoubleStep.four (a b c d : ℝ) (ha : a ≤ 0.7051) (ab : b ≤ a) (bc : c ≤ b) (cd : d ≤ c) (three : a + b + c ≤ 2.001)
+  (lo : 2.586 ≤ a + b + c + d) : (1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2 + (1 - d) ^ 2 ≤ 0.514
+DoubleStep.natural9 (d2 eps eta da db : ℝ) (hd : 1 / 9 ≤ d2) (hb : eps = 1) (ha : 2 * eta = da + db - 1 + d2) :
+  da + db + 10 / 9 ≤ 2 * (eta + eps)
+DoubleStep.packed (a b c d e f g h i j : ℝ)
+  (ord : b ≤ a ∧ c ≤ b ∧ d ≤ c ∧ e ≤ d ∧ f ≤ e ∧ g ≤ f ∧ h ≤ g ∧ i ≤ h ∧ j ≤ i)
+  (tr : a + b + c + d + e + f + g + h + i + j = 4)
+  (sqtr : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 = 56 / 27) (cut : 0.2224 < j) :
+  0.675 < a
+DoubleStep.scalar_cap (W a b c d e f g h i j : ℝ)
+  (ord : b ≤ a ∧ c ≤ b ∧ d ≤ c ∧ e ≤ d ∧ f ≤ e ∧ g ≤ f ∧ h ≤ g ∧ i ≤ h ∧ j ≤ i)
+  (tr : a + b + c + d + e + f + g + h + i + j = 4)
+  (sqtr : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 = 56 / 27)
+  (hh : DoubleStep.High W a) (ll : DoubleStep.Low W j) (t3 : DoubleStep.Tail3 W j h) (t5 : DoubleStep.Tail5 W j f)
+  (h3 : DoubleStep.Top3 W (a + b + c) ((1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2))
+  (h4 : DoubleStep.Top4 W (a + b + c + d) ((1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2 + (1 - d) ^ 2)) :
+  W < 32 / 25 ∧ (W + 58 / 27) / 36 < 1157 / 12150 ∧ (W + 58 / 27) / 36 < 93 / 972
+DoubleStep.spectrum (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 7051 / 10000 - a) (h10 : 0 ≤ j - 23 / 200) (h11 : 0 ≤ -a - b - c - d + 1293 / 500)
+  (h12 : 0 ≤ -a - b - c + 2001 / 1000) (h13 : 0 ≤ h + 11 * j / 10 - 397 / 1000)
+  (h14 : 0 ≤ f + 13 * j / 20 - 1679 / 5000) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+DoubleStep.stationary (W a b c d e f g h i j m C K R G P U : ℝ)
+  (ord : b ≤ a ∧ c ≤ b ∧ d ≤ c ∧ e ≤ d ∧ f ≤ e ∧ g ≤ f ∧ h ≤ g ∧ i ≤ h ∧ j ≤ i)
+  (tr : a + b + c + d + e + f + g + h + i + j = 4)
+  (sqtr : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 = 56 / 27) (hw : 31 / 27 ≤ W)
+  (hm0 : 0 ≤ m) (hj : 0 ≤ j) (hsp : 56 / 27 ≤ 4 * (a + j) - 10 * a * j) (upper : a + b + c + d ≤ 8 / 3)
+  (ct : K ≤ a * (a + b + c + d - 56 / 27)) (cb : C ≤ 16 / 27 * j)
+  (del : 2 * ((1 - 2 * j) * W + 2 * m * C) ≤ 52 / 27 - 8 * j + 2 * (C + 56 / 27 * j) + 4 * j ^ 2 - P)
+  (p0 : 2 * j ^ 2 ≤ P)
+  (pre : 2 * j ^ 2 - 0.4 * (C + j * (20 / 27 - 2 * j / 3)) - 4e-2 * (56 / 27 - j ^ 2 - (4 - j) ^ 2 / 9) ≤ P)
+  (p1 : 2 * j ^ 2 - 0.554 * (C + j * (20 / 27 - 2 * j / 3)) - 76729e-6 * (56 / 27 - j ^ 2 - (4 - j) ^ 2 / 9) ≤ P)
+  (station : R = (1 - 2 * a) * W + 2 * m * K) (r0 : 0 ≤ R) (prod : W - R ≤ 4 * (1 - a) * (a + G))
+  (gain : 6 * G ^ 2 ≤ 4 * a ^ 2 - U)
+  (cs : 2 * a ^ 2 + 2 * 1.277 * (K + a * (20 / 27 - 2 * a / 3)) - 1.277 ^ 2 * (56 / 27 - a ^ 2 - (4 - a) ^ 2 / 9) ≤ U) :
+  0.6385 < m
+DoubleStep.tail3 (W j u : ℝ) (hi : 32 / 25 ≤ W) (hj : 0 ≤ j) (ord : j ≤ u) (h : DoubleStep.Tail3 W j u) :
+  0.397 < u + 1.1 * j
+DoubleStep.tail5 (W j u : ℝ) (hi : 32 / 25 ≤ W) (hj : 0 ≤ j) (ord : j ≤ u) (h : DoubleStep.Tail5 W j u) :
+  0.3358 < u + 0.65 * j
+DoubleStep.third (N W u : ℝ) (h : DoubleStep.Triple N W u) : W ≤ 5 / 8 * N ^ 2 + 19 / 4 * N * u - 5797 / 1400 * u ^ 2
+DoubleStep.three (W a b c : ℝ) (hw : 32 / 25 ≤ W) (hu : a ≤ 0.7051) (ab : b ≤ a) (bc : c ≤ b)
+  (h : DoubleStep.Top3 W (a + b + c) ((1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2)) : a + b + c < 2.001
+Project.gain_four (a b c d x y z w G : ℝ) (test : x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ≤ 1) (hg : 0 ≤ G)
+  (bound : G ≤ (a * x + b * y + c * z + d * w) ^ 2 - 2 * ((a * x) ^ 2 + (b * y) ^ 2 + (c * z) ^ 2 + (d * w) ^ 2)) :
+  6 * G ^ 2 ≤ 2 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) ^ 2 - 2 * (a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4)
+Project.highest (W t R P c G : ℝ) (hw : 4 / 3 ≤ W) (prod : W - R ≤ 4 * (1 - t) * (t + G))
+  (gain : 6 * G ^ 2 ≤ 4 * t ^ 2 - P) (cs : 2 * c ≤ P + 56 / 27 - 16 * (1 - t) ^ 2 / 9)
+  (scaled : 4 * (1 / 2 * W + 1 / 2 * R) ≤ 3 * (52 / 27 - 1 / 2 * (8 * t - 2 * c) + 1 / 4 * (4 * t ^ 2 - P))) : t ≤ 0.681
+Project.multiplier63 (W a j m C K R G P U : ℝ) (hw : 31 / 27 ≤ W) (hm : 3 / 5 < m) (hj : 0 ≤ j)
+  (hsp : 56 / 27 ≤ 4 * (a + j) - 10 * a * j) (ha : 2 / 5 ≤ a)
+  (del : 2 * ((1 - 2 * j) * W + 2 * m * C) ≤ 52 / 27 - 8 * j + 2 * (C + 56 / 27 * j) + 4 * j ^ 2 - P)
+  (p0 : 2 * j ^ 2 ≤ P)
+  (p1 : 2 * j ^ 2 - 0.52 * (C + j * (20 / 27 - 2 * j / 3)) - 676e-4 * (56 / 27 - j ^ 2 - (4 - j) ^ 2 / 9) ≤ P)
+  (station : R = (1 - 2 * a) * W + 2 * m * K) (r0 : 0 ≤ R) (prod : W - R ≤ 4 * (1 - a) * (a + G))
+  (gain : 6 * G ^ 2 ≤ 4 * a ^ 2 - U)
+  (cs : 2 * a ^ 2 + 2 * 1.31 * (K + a * (20 / 27 - 2 * a / 3)) - 1.31 ^ 2 * (56 / 27 - a ^ 2 - (4 - a) ^ 2 / 9) ≤ U) :
+  0.63 < m
+Project.smallest (W t R P C G : ℝ) (hw : 31 / 27 ≤ W) (ht : 0 ≤ t)
+  (del : 2 * R ≤ 52 / 27 - 8 * t + 6 * t ^ 2 + 2 * (C + t * (4 - t) / 3) - P) (prod : W - R ≤ 4 * (1 - t) * (t + G))
+  (gain : 6 * G ^ 2 ≤ 4 * t ^ 2 - P) (p0 : 2 * t ^ 2 ≤ P)
+  (cs : 2 * C ≤ 45 / 2 * (P - 2 * t ^ 2) + 2 / 45 * (56 / 27 - t ^ 2 - (4 - t) ^ 2 / 9)) : 52e-3 < t
+Project.uniform_product (a b c d t G : ℝ) (ht : 0 ≤ t) (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 ≤ t)
+  (g : 6 * G ^ 2 ≤ 2 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) ^ 2 - 2 * (a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4)) : t + G ≤ 3 / 2 * t
+Variation.Station.three_fifths (W m a j l C P : ℝ) (hw : 31 / 27 ≤ W) (hm : 0 ≤ m) (aj : j ≤ a) (hj : 0 ≤ j)
+  (ja : j ≤ 2 / 5) (hsp : 56 / 27 ≤ 4 * (a + j) - 10 * a * j) (hk : (2 * a - 1) * W ≤ 2 * m * a * l) (hl : l ≤ 16 / 27)
+  (hl' : l ≤ 52 / 27 - 6 * j) (cb : C ≤ 16 / 27 * j)
+  (del : 2 * ((1 - 2 * j) * W + 2 * m * C) ≤ 52 / 27 - 8 * j + 2 * (C + 56 / 27 * j) + 4 * j ^ 2 - P)
+  (p0 : 2 * j ^ 2 ≤ P)
+  (p1 : 2 * j ^ 2 - 0.4 * (C + j * (20 / 27 - 2 * j / 3)) - 4e-2 * (56 / 27 - j ^ 2 - (4 - j) ^ 2 / 9) ≤ P) : 3 / 5 < m
