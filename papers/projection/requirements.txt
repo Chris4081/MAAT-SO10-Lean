@@ -1,0 +1,5 @@
+# Tested with CPython 3.11.8. No packages needed to run the formal audit.
+numpy==2.4.6
+sympy==1.14.0
+mpmath==1.3.0
+matplotlib==3.10.6

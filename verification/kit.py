@@ -6,7 +6,15 @@ BASE = '22cbc3ac8c60a33e54cf5ab44c8e46e919054bba'
 PDF = 'sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf'
 def take(name):
     data = (ROOT/name).read_bytes()
-    if data != subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT):
+    expected = subprocess.check_output(['git', 'show', BASE+':'+name], cwd=ROOT)
+    if name == 'lakefile.toml':
+        # The old kit must export the same historical input. Permit only
+        # this exact, independent library append in the current repository.
+        suffix = (b'\n# Standalone matrix geometry. No imports from the two physics libraries.\n'
+                  b'[[lean_lib]]\nname = "ProjectionCompatibility"\n')
+        if data == expected + suffix:
+            return expected
+    if data != expected:
         raise SystemExit('Changed baseline input: '+name)
     return data
 def gather(files, name):

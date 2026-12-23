@@ -1,5 +1,11 @@
 # AI assistance and responsibility
 
+## Matrix paper and formalization · 23 December 2026
+
+Christof Krieg initiated and coordinated the research, chose the questions and is responsible for the claims and release decisions. OpenAI ChatGPT (Maatis Cloud) helped formulate ideas, explore derivations and countercheck calculations. OpenAI Codex assisted with the mathematical proofs, the rectangular examples and observation results, literature review, code, Lean development and integration, figures, tests and drafting. Lean 4 and Mathlib provided the formal verification environment. The [statement map](papers/projection/CROSSWALK.md) distinguishes checked results from the analytic additions, including Appendix C. Local reruns used one installation. No independent peer review, priority determination or hosted run is claimed.
+
+## Earlier projects
+
 Christof Krieg initiated the project and is the named author of the accompanying preprints. The [existing attribution](ATTRIBUTION.md) and [repository overview](README.md) identify the project and its release history. OpenAI ChatGPT and Codex assisted with mathematical exploration, alternative derivations, literature work, writing, software and internal verification. The repository credits Maatis Cloud with suggested scalar arguments and counterchecks. Generated code includes both proof scripts and certificate generators.
 
 This audit was requested after an external AI critique. Codex inspected a fixed public revision, compared the paper with Lean types, ran local builds and tests, developed additional checks and prepared these documents. This is an **internal, AI-assisted audit**. Agreement between systems or multiple runs on one installation does not establish independent replication, novelty or peer review. This work does not record an external endorsement.

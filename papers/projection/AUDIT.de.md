@@ -1,0 +1,58 @@
+# Prüfbericht zur Projektionsgeometrie · 23. Dezember 2026
+
+## Eingangsprotokoll vor der Übernahme
+
+Grundlage ist das unveränderte Profilpaket 1.3 einschließlich Basis bis 1.2.1. Die SHA-256-Prüfung des Eingangsarchivs und der mitgelieferten Dateien war erfolgreich. Der Forschungszweig setzt direkt auf dem überprüften GitHub-Stand f3c681c auf.
+
+1. In der Basis ist Transfer noch als unkompilierter Entwurf beschriftet, obwohl die vier Abfragen in der Basisprüfung stehen. Der Kommentar ist überholt. Die Annahmen im Satz bleiben bestehen.
+2. Vier Dateien namens Audit und generische Module wie Exact können im gemeinsamen Suchpfad kollidieren. Modulpfade werden qualifiziert und die Abfragen in einem eigenen Prüfprogramm zusammengeführt.
+3. Der alte gemeinsame Prüfer fordert exakt die Objektmenge der beiden bisherigen Bibliotheken. Nach einem dritten Build würde er auch korrekte zusätzliche Objekte verwerfen. Die Inventare müssen je Bibliothek vollständig bleiben und fremde Objekte weiterhin auffallen.
+4. Die Zusatzanalyse zu Gleichheit ist umfangreicher als der formale Satz über virtuelle Massen. Die Form einer Hilfsliste als Aussage über sämtliche wirklichen Zeilennormen zu lesen, wäre falsch. Ein exakter Gegenfall folgt im Artikel.
+5. Die Längenangabe als Abstand betrifft das Minimum zwischen zwei ganzen Niveaumengen. Einzelne Matrixpaare können weiter auseinanderliegen. Außerdem fehlen bei null Spalten Matrizen der Frobeniusnorm eins. Die Aussage über das Bild im rangdefizienten Fall braucht diese Unterscheidung.
+
+Der Eingangstest ergab keinen Widerspruch zu den Typen von FullPf.full_profile, low_rank, zero_differentiable und zero_maximum. Die Feststellungen betreffen die Integration und die Reichweite der Prosa. Die Quellen des Ausgangspakets bleiben unverändert.
+
+**Nachtrag vor dem Kommentarabgleich.** Ein erster Quelltextfilter meldete in Estimates das englische Wort für Axiom in einem erklärenden Kommentar. Es gab dort keine Deklaration. Die übernommene Überschrift in Mass bezeichnet die Normalform noch als rein analytisch. Die Normalform selbst steht jetzt in Youla. Ein zusammengesetzter Satz zur Übertragung des kanonischen Massenkriteriums fehlt weiterhin. Beide Kommentare werden präzisiert, der Filter bleibt streng.
+
+**Nachtrag vor Korrektur des Berichtslesers.** Lean meldete 448 Abfragen ohne Compilerfehler und die vollständige Umgebungsprüfung bestand. Der bisherige Leser zählte nur 446. Er beendete Namen beim ersten Apostroph und verlor dadurch `FullPf.sq_nonneg'` und `FullPf.tr_orth'`. Die beiden Originalzeilen sind vorhanden. Der Leser muss den abschließenden Begrenzer vor der Abhängigkeitsmeldung erkennen. Die Sollzahl bleibt 448.
+
+**Satzprüfung vor der zweiten PDF-Fassung.** Im ersten Layout gab es drei Warnungen zu Bildmarken und eine Zeile mit 0,32 pt Überstand. Im Kreisbogen lag eine Winkelbeschriftung auf dem Strahl. Die Referenzen verteilten sich unnötig über zwei Seiten. Die Korrekturen betreffen Darstellung und Satz, nicht die berechneten Kurven.
+
+**Nachtrag zur Literatur vor dem Schlussabgleich.** Carlini, Proposition 1, behandelt das allgemeine Kriterium für die Anzahl wesentlicher Variablen. Der explizite Rang im Rechteckbeispiel ist eine Anwendung. Für Needham und Shonkwiler war im ersten Literaturverzeichnis das Einreichungsjahr angegeben. Der ausgelesene Volltext ist Version 2 vom 11. Januar 2022. Die Quellenangabe wird auf genau diese Version festgelegt. Für A. Horn lagen die bibliografischen Angaben und der Beginn des Originalartikels vor. Das Argument zum Wert wird daher auch direkt über äußere Potenzen angegeben.
+
+**Nachtrag vor Reparatur des früheren Prüfarchivs.** Der Wiederholungstest für das ursprüngliche SO(10)-Paket brach mit `Changed baseline input: lakefile.toml` ab. Dessen Erzeuger verglich bislang die ganze Paketdatei mit dem historischen Stand, obwohl er nur deren unveränderten Anfang ausgibt. Die neue Bibliothek steht am Ende. Die Korrektur soll den vollständigen alten Inhalt als unveränderten Präfix und ausschließlich den expliziten Anhang zulassen. Der Inhalt des alten Archivs muss bytegleich bleiben.
+
+## Ergebnis der Gegenprüfung
+
+**Urteil.** Der Hauptsatz über das Profil trägt unter den angegebenen Voraussetzungen. Im quadratischen Fall ist der wesentliche skalare Extremalschritt bekannt. Der interessanteste eigenständige Teil ist der Nachweis, dass im echten Rechteckfall trotz zusätzlicher Bewegungsmöglichkeiten dasselbe skalierte Extremalprofil gilt. In der [Literaturtabelle](LITERATURE.md) ist die Abgrenzung nach Quellen aufgeschlüsselt. Sie enthält keinen Prioritätsanspruch.
+
+### 1. Was genau über die Matrizen bewiesen ist
+
+Für $n=2r>0$ Zeilen und eine feste schiefsymmetrische Paarung $D$ mit Rang mindestens $n$ setzt die Arbeit $g(F)=\operatorname{Pf}(FDF^{\mathsf T})$ und $p=2^r|g|$. Das Quadrieren der Frobeniusnorm ergibt die in Lean verwendete Masse. Es gibt keine Normschranke für $D$ als Zusatzannahme. $M$ ist das Produkt der $r$ größten positiven Paarstärken. Doppelte singuläre Werte müssen dabei paarweise gezählt werden. Bindungen am Grenzwert sind erlaubt. Die Nullität darf ungerade sein.
+
+* [FullPf.full_profile](../../ProjectionCompatibility/Exact.lean) quantifiziert über tatsächliche Matrizen. Die Aussagen über Bild und Mindestabstand gelten auf dem abgeschlossenen Niveauintervall $[0,M/r^r]$. Beim maximalen **quadrierten** Gradienten und seiner Skalierung ist das untere Ende ausgeschlossen. Seine Höhe skaliert mit $M^2$, sein Argument mit $M$.
+* Das Polynom ist über dem Grundkörper differenzierbar. Der Betrag wird reell differenziert. Die komplexe Phase wird vor dem Vergleich der Matrizen ausgerichtet. Die Paarung verwendet die bilineare Transposition, die Längen und Winkel das hermitesche Skalarprodukt. Ein Phasenwechsel einer einzigen Zeile liefert ein direktes Gegenbeispiel zur Vertauschung. Die Spurformel verwendet eine Inverse nur bei invertierbarer Kompression.
+* Bei null behandelt [Zero](../../ProjectionCompatibility/Zero.lean) die obere lokale Steigung separat. Wenn das Differential von $g$ dort nicht verschwindet, besitzt der Betrag kein reelles Differential. Am höchsten Niveau verschwindet der sphärische Gradient. Bei Rang unter $n$ sind Pfaffianbetrag und Ableitung überall null. Bei leerer Einheitssphäre ist auch das Bild leer. Weder $r=0$ noch eine beliebige Normierung sind mitgemeint.
+* Der explizite Kreisbogen liefert wirkliche Zeugen für alle vorgeschriebenen Niveaus und für jedes Paar von Niveaus. Der Satz über den Abstand minimiert über **beide** Endpunkte. Er ist keine Abstandsformel von einer vorgegebenen Matrix aus. Die [Zuordnung nach Seiten](CROSSWALK.md) erklärt auch, welche Korollare einen eigenen analytischen Beweis haben.
+
+### 2. Die schärfsten Einwände gegen die Eigenständigkeit
+
+**Ist das nur eine Determinante?** Bei Rang genau $n$ wird das Polynom nach einer festen Spaltenprojektion tatsächlich eine Determinante mit konstantem Faktor. Inaktive Spalten zählen weiter zur Norm. Bei Rang über $n$ genügt eine solche Reduktion nicht. [Proposition 2](../../ProjectionCompatibility/Obstruction.lean) beweist in Lean, dass eine feste lineare Abbildung über dem Grundkörper auf dem gesamten Eingaberaum mindestens $n\operatorname{rang}D$ Ausgabekoordinaten benötigt, selbst wenn nur die Nullstellen erkannt werden sollen. Die Projektion auf die aktiven Spalten erreicht die Grenze. Vier Zeilen und Rang sechs verlangen 24 statt 16 Koordinaten. Das schließt weder adaptive Verfahren noch nichtlineare Merkmale aus.
+
+**Ist die Norm als Zusatzinformation entscheidend?** Diese Lücke im Geltungsbereich der Proposition 2 führte zu einem eigenen analytischen Argument. Auf der Einheitssphäre bleibt die Grenze über den komplexen Zahlen und ab vier Zeilen auch über den reellen Zahlen bestehen. Für zwei reelle Zeilen kann die größte Eigenraumdimension der zugehörigen quadratischen Form eingespart werden. Beim reellen $2\times2$-Beispiel mit Standardpaarung genügen $a+d$ und $b-c$, weil $(a+d)^2+(b-c)^2=1+2\det F$. [Anhang C](sphere.tex) und [exakte Kontrollen](../../verification/projection/sphere.py) sind getrennt von der formalen Aussage. Für Anhang C liegt noch kein Lean-Beweis vor.
+
+**Legen die Spektraldaten wenigstens die Geschwindigkeit fest?** Zwei reelle $4\times6$-Matrizen auf Seite 9 haben dasselbe $FF^*$ und $p^2=216/15625$. Die beiden quadrierten Gradienten betragen $3284/15625$ und $6804/15625$. Damit scheitert selbst eine Rekonstruktion aus linkem Gram und Wert. Auch die Spektren der Maximierer sind nicht eindeutig. Die Massen $(5,5,9,9)/28$ und $(1,9,9,9)/28$ erreichen dasselbe Maximum auf demselben Niveau.
+
+**Warum zählt die gemeinsame Projektion?** Ein Wechsel der Zeilenbasis erhält die ungewichtete Summe, während die gewichtete Summe im Beispiel von $337/12500$ auf $513/12500$ wechselt. Bei den Vorzeichen müssen der Wert und die transversalen Ableitungen im selben Rahmen gemittelt werden. Ein getrennt gemittelter Wertterm kann im Beispiel vier statt der benötigten zwei liefern. Eine allgemeine Vierform der Komasse eins erreicht sogar das Richtungsquadrat $3/4>16/27$. Damit ist eine allgemeine Komassenversion widerlegt.
+
+### 3. Technische Abnahme und Grenzen
+
+* Der Vergleich der 53 übernommenen Beweisdateien mit dem Eingangspaket stimmte nach Bereinigung von Kommentaren, Leerraum und Modulpräfixen überein. Fünf weitere Namensabfragen betreffen den neuen Dimensionsbeweis. Die Bibliothek enthält jetzt 54 Beweismodule und ein gemeinsames Importmodul. Das [Prüfprotokoll](../../verification/projection/RUN.md) nennt die beiden Builds und die genauen Zählweisen. Keine der 774 Deklarationen verlangt ein zusätzliches Projektaxiom.
+* Die ältere SO(10)-Prüfdatei konnte nach der eng begrenzten Anpassung bytegleich erzeugt werden. Ihre 90 Einträge ergeben 387 525 Bytes und SHA-256 `0b5134f8ff3d034c0c2add31d803c29ea9b68e0de99dbaa41d9e767deb50a2a9`. Das dreifache Bibliotheksprojekt und das unabhängige Matrixprojekt verwenden dieselben festgelegten externen Versionen. Die frischen Projektobjekte entstanden auf demselben Rechner. Eine unabhängige Begutachtung durch Dritte und ein Lauf des neuen Workflows auf GitHub stehen aus.
+* Die externen Rechnungen enthalten exakte Beispiele sowie 144 und 1 200 zufällig erzeugte Matrizen mit zwei verschiedenen Methoden. Keines der numerischen Ergebnisse dient als Beweisprämisse. Die Ergebnisse von 24 zusätzlichen Vergleichen bei gleicher Norm und 16 Rekonstruktionen quadratischer Formen betreffen nur Anhang C.
+* Die verbleibenden Fragen sind die allgemeine Gleichheitsklassifikation, quantitative Stabilität, eine vollständige formale Übertragung der Zusatzresultate und mögliche Vorarbeiten unter anderer Notation. Eine neue allgemeine Determinantenungleichung oder eine historische Erstentdeckung lässt sich aus dieser Prüfung nicht ableiten.
+* Das Matrizenproblem entstand bei der gemeinsamen Realisierbarkeit von Projektionen. Für vier Fermionen bei $p_1=7/54$ bleiben $972p_2<91$, das globale Maximum $89/972$ und die allgemeine Reduktion auf fünf Paare offen. Keine MAAT-Hypothese geht in den Beweis ein.
+
+**Empfehlung für die Begutachtung.** Zuerst Lemma 3 bei ungleichen Paarstärken und singulärer Kompression nachrechnen. Dann die Gleichheit im Zwei-Massen-Schritt und den Übergang von der Gradientenabschätzung zum Abstand überprüfen. Anhang C verdient eine getrennte Gegenprüfung mit dem realen Zweizeilenfall als Kontrollbeispiel.
+
+**Satz- und Linkkontrolle vor Abschluss.** Eine Betragsnotation in der Literaturtabelle erzeugte zwei zusätzliche Markdown-Spalten. Außerdem meldete Git ein Leerzeichen am Zeilenende in der Definition der lokalen Steigung. Die typografische Korrektur lässt beide Formeln unverändert.

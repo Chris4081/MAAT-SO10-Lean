@@ -1,4 +1,6 @@
-# Theorem 1 from paper to Lean
+# From the papers to Lean
+
+The [separate matrix concordance](papers/projection/CROSSWALK.md) covers the Pfaffian profile paper, including its own Theorem 1, the linear observation result and analytic additions. The [matrix type transcript](verification/projection/types.txt) uses the matching third library. The remainder of this file covers the SO(10) paper.
 
 **Reference.** Christof Krieg, [Same Hessian, Different Ground States, v1.1](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf), pp. 1–12. The reference SHA-256 is `6532d9726ebf174f2b35ae664a85d9d786eba38dde4834bc63378d1b807a8271`. Page numbers below refer to that PDF. The fermion preprint has a separate version history.
 

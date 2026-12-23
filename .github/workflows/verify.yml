@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        library: [MAATSO10, FermionPurity]
+        library: [MAATSO10, FermionPurity, ProjectionCompatibility]
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
@@ -28,7 +28,7 @@ jobs:
           sha256sum --quiet -c SHA256SUMS
           sha256sum -c docs/paper.sha256
           test ! -e .lake
-          python3 verification/controls.py
+          python3 -B verification/tracked.py
       - name: Install pinned Elan on Linux x86_64
         working-directory: ${{ runner.temp }}
         run: |
@@ -44,8 +44,15 @@ jobs:
           lake exe cache get
           git diff --exit-code -- lake-manifest.json lean-toolchain
           test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
+      - name: Build and audit the independent matrix library
+        if: matrix.library == 'ProjectionCompatibility'
+        run: |
+          python3 -B verification/ci_build.py ProjectionCompatibility
+          /usr/bin/time -v python3 -B verification/projection/check.py "$RUNNER_TEMP/projection"
+          diff -u verification/projection/types.txt "$RUNNER_TEMP/projection/types.txt"
       # These reductions can each use several GiB. Never overlap them on one runner.
       - name: Build shared SO(10) reductions one at a time
+        if: matrix.library != 'ProjectionCompatibility'
         run: >-
           python3 verification/ci_build.py MAATSO10.Exact
           MAATSO10.TableA MAATSO10.TableB MAATSO10.TableC MAATSO10.TableD MAATSO10.TableRef
@@ -79,18 +86,13 @@ jobs:
       - name: Rebuild all 91 standalone purity modules and check their axioms
         if: matrix.library == 'FermionPurity'
         run: python3 -B research/purity/verify.py --jobs 2
-      - name: Reproduce selected external certificates
+      - name: Check generated addendum modules
         if: matrix.library == 'FermionPurity'
         run: |
           python3 -m venv "$RUNNER_TEMP/env"
           source "$RUNNER_TEMP/env/bin/activate"
           python -m pip install -r Fermion/requirements.txt
-          python Fermion/FreeL/reproduce.py
-          python papers/addendum/verification/audit.py
-          python papers/addendum/verification/witnesses.py
-          python papers/addendum/verification/verify.py --repo .
-          python -B research/purity/reproduce.py --fields
-          python tools/check_twelfth.py
+          python -B papers/addendum/verification/verify.py --repo .
       - name: Check tracked inputs after verification
         run: |
           sha256sum --quiet -c SHA256SUMS
@@ -101,3 +103,37 @@ jobs:
           if [ -d "$RUNNER_TEMP/reports" ]; then
             tail -n 8 "$RUNNER_TEMP/reports/"*.txt
           fi
+
+  calculations:
+    name: Independent certificates and numerical controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check and install numerical inputs
+        run: |
+          python3 -B verification/tracked.py
+          sha256sum --quiet -c SHA256SUMS
+          sha256sum -c docs/paper.sha256
+          python3 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/python" -m pip install -r Fermion/requirements.txt
+      - name: Run exact examples and seeded searches separately from Lean
+        run: |
+          source "$RUNNER_TEMP/env/bin/activate"
+          python verification/controls.py
+          python Fermion/FreeL/reproduce.py
+          python papers/addendum/verification/audit.py
+          python papers/addendum/verification/witnesses.py
+          python research/purity/reproduce.py --fields
+          python tools/check_twelfth.py
+          /usr/bin/time -v python verification/projection/controls.py
+          /usr/bin/time -v python verification/projection/rectangular.py
+          /usr/bin/time -v python verification/projection/sphere.py
+          sha256sum --quiet -c SHA256SUMS
+          git diff --exit-code

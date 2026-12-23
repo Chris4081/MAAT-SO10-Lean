@@ -1,0 +1,61 @@
+\clearpage
+\section{Can knowing the norm save linear measurements?}\label{app:norm}
+This appendix gives a separate analytic refinement of Proposition~\ref{prop:essential}.
+It is outside the Lean claim. Suppose $h\ge r$ and require a fixed $\K$-linear
+observation to detect vanishing only on $\mathbb S$. By common rescaling this
+is equivalent to allowing the norm as extra data on arbitrary inputs.
+
+\begin{prop}\label{prop:sphere}
+Over $\C$, and over $\R$ for $n\ge4$, the minimum output dimension remains
+$n\rank D$. For $n=2$ over $\R$, let $k$ be the greatest multiplicity of any
+positive strength among $d_1,\ldots,d_h$. The minimum is
+\[
+  2m-\max\{2(m-2h),\,2k\}.
+\]
+\end{prop}
+\begin{proof}
+Restrict to the active columns as on page~\pageref{prop:essential}, an isometric
+embedding. Suppose a nonzero matrix $H$ is invisible there. We may work in any
+orthonormal row basis, transforming the observation along with the inputs.
+Choose the first row so that $0<\norm{H_1}^2<\norm H_F^2$ and, for $n\ge4$,
+$\norm{H_1}^2\ne\norm H_F^2/2$. Indeed the mean squared row length is
+$\norm H_F^2/n$. A shortest row works for $n\ge4$ if nonzero, and a zero
+row can be mixed slightly with a nonzero one. For two rows simply make both nonzero.
+
+Write $H'$ for the remaining rows. Choose rows $Z$ such that
+$Y=(H_1,Z)$ has nonzero Pfaffian pairing and
+$c=\operatorname{Re}\tr(Z^*H')\ne0$. Such $Y$ exist by the coordinate completion
+in Proposition~\ref{prop:essential}, and the nonvanishing persists on an open set,
+which cannot lie in the hyperplane $c=0$.
+Replace $Z$ by $sZ$ with $s\ne0$. The pairing remains nonzero, whereas $Y-H$
+has first row zero. Their squared norms agree precisely when
+\[
+ 2s c=\norm H_F^2-2\norm{H_1}^2
+\]
+for real $s$. If the right side is nonzero this gives a contradiction after
+normalizing both matrices by the same factor. In the remaining complex case,
+take a unit scalar $s$ with $\operatorname{Re}(\bar s\tr(Z^*H'))=0$ instead.
+Thus the observation must be injective on the active inputs. Projection to
+these columns suffices as before.
+
+For two real rows $x^{\T},y^{\T}$ the quadratic $2g=2x^{\T}Dy$ has symmetric
+matrix $A=\left(\begin{smallmatrix}0&D\\D^{\T}&0\end{smallmatrix}\right)$.
+The eigenvalues are $\pm d_j$ twice per pair and zero $2(m-2h)$ times.
+For every nonzero vector in the observation kernel the reflection across
+its perpendicular hyperplane preserves the norm and observations. It therefore
+preserves the zero cone of $A$ by homogeneity.
+
+Any quadratic vanishing on this cone is a multiple of the original.
+Indeed in rescaled coordinates the form is $\norm u^2-\norm v^2$, with free
+null coordinates $w$. Test all unit $u,v$ and arbitrary $w$.
+Varying $w$ and flipping signs kills its terms and all mixed terms.
+The remaining two quadratics must be opposite constants on their unit spheres.
+For a reflection the multiple is one, since its fixed hyperplane meets the
+positive eigenspace in a nonzero vector. Thus each reflection commutes with
+$A$ and its reversed line is an eigenline. The whole kernel lies in a single
+eigenspace, by considering sums. Conversely discard a largest eigenspace.
+The missing squared length is determined by the norm and suffices to recover
+the quadratic. This proves both bounds.
+\end{proof}
+For instance $D=J$ on two real columns needs only two linear measurements on
+the sphere, compared with four on the ambient space.

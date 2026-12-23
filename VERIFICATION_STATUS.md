@@ -1,5 +1,19 @@
 # What has actually been checked
 
+## Projection geometry · 23 December 2026
+
+| Claim | What was verified |
+|---|---|
+| Exact profile, scaling and projective distance | **Formal**, for real and complex matrices, positive row pair count, skew pairing and sufficient rank. The closed distance interval includes zero. [Exact](ProjectionCompatibility/Exact.lean) |
+| Singular and boundary cases | **Formal** local slope maximum, positive-side limit, top gradient and deficient rank, in [Zero](ProjectionCompatibility/Zero.lean) and [Edges](ProjectionCompatibility/Edges.lean). |
+| How many linear coordinates suffice to detect vanishing? | **Formal** on the ambient space, [Proposition 2](ProjectionCompatibility/Obstruction.lean). **Analytic** with the norm given, [Appendix C](papers/projection/sphere.tex). |
+| Gram completion, masses and weights | **Formal** paired Gram criterion and minimum count. The closed mass criterion is canonical. See [specific premises](ProjectionCompatibility/README.md) for conditional inequalities. |
+| Comparison corollaries and examples | **Analytic** convex chord and overlap arguments. [External exact and numerical checks](verification/projection/controls.txt) are separate. Complete classification and priority remain open. |
+
+The [matrix audit](verification/projection/RUN.md) covers 55 modules. The [concordance](papers/projection/CROSSWALK.md) names the checked results. No general fermion bound follows from this component.
+
+## Earlier SO(10) and fermion audit
+
 **22 December 2026 • public baseline 22cbc3a.** Read the [paper crosswalk](PAPER_LEAN_CROSSWALK.md) and [adversarial tests](MATHEMATICAL_AUDIT.md) before quoting a theorem. The archived release, this research snapshot and the new review files have different inventories.
 
 **Evidence labels.** **Formal** means the stated result follows in Lean on the indicated domain with the stated assumptions. **Conditional** means a Lean implication has material geometric or spectral inputs still to supply for the proposed application. **Analytic** means a written mathematical argument separate from the formal chain. **External exact** covers finite arithmetic or interval checks executed outside Lean. **Numerical** covers rounded calculations and searches. **Open** means there is no resolution here.

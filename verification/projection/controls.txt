@@ -1,0 +1,10 @@
+Weighted regression: [9/25, 9/25, 1, 1] [1, 1, 9/25, 9/25] 68/25 337/12500 513/12500
+Nonstandard maximizer: [5/28, 5/28, 9/28, 9/28] p^2 = 729/38416 grad^2 = 972/2401
+Four-form outside the class: directional square 3/4 > 16/27
+144 random matrices, 24 points on sharp curves, 138 random and 18 sharp distance pairs
+Max scaled errors: value/gradient, angle, upper excess, lower excess 1.4211e-14 2.9421e-15 0.0000e+00 0.0000e+00
+Equal left Gram and level, different squared gradients [(216/15625, 3284/15625), (216/15625, 6804/15625)]
+Signed cancellation and essential dimension 24 verified exactly.
+1200 matrices. Scaled maxima for differential error, profile, distance, angle excess [1.20107813e-10 0.00000000e+00 0.00000000e+00 1.11022302e-16]
+24 equal-norm collisions, including the balanced complex case.
+16 exact real quadratic decoders and the two-coordinate example passed.

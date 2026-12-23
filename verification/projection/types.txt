@@ -1,0 +1,1625 @@
+PCT.rank_sum_le.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (A B : Matrix I I K) :
+  (A + B).rank ≤ A.rank + B.rank
+'PCT.rank_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.scale_diag.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] {C : Matrix I I K} (hC : C.PosSemidef)
+  (i : I) (hn : C i i ≠ 0) : ∃ r, star r = r ∧ r * r * C i i = 1
+'PCT.scale_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.pivot.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] {C : Matrix I I K} (hC : C.PosSemidef) (i : I)
+  (r : K) (hr : star r = r) (hp : r * r * C i i = 1) :
+  have v := fun j => C j i * r;
+  (C - PCT.outer v).PosSemidef ∧ (C - PCT.outer v).rank + 1 = C.rank
+'PCT.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.blk_add.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] (A W A' W' : Matrix I I K) :
+  PCT.blk (A + A') (W + W') = PCT.blk A W + PCT.blk A' W'
+'PCT.blk_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.blk_sub.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] (A W A' W' : Matrix I I K) :
+  PCT.blk (A - A') (W - W') = PCT.blk A W - PCT.blk A' W'
+'PCT.blk_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.blk_pair.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] (u v : I → K) :
+  PCT.blk (PCT.gram1 u v) (PCT.alt1 u v) = PCT.outer (PCT.leftCol u v) + PCT.outer (PCT.rightCol u v)
+'PCT.blk_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.paired_step.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (A W : Matrix I I K)
+  (h : (PCT.blk A W).PosSemidef) (hn : PCT.blk A W ≠ 0) :
+  ∃ u v,
+    (PCT.blk (A - PCT.gram1 u v) (W - PCT.alt1 u v)).PosSemidef ∧
+      (PCT.blk (A - PCT.gram1 u v) (W - PCT.alt1 u v)).rank + 2 = (PCT.blk A W).rank
+'PCT.paired_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.gram_entries.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] {n : ℕ} (u v : Fin n → I → K) (i j : I) :
+  PCT.gram u v i j = ∑ a, (u a i * star (u a j) + v a i * star (v a j))
+'PCT.gram_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.alt_entries.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] {n : ℕ} (u v : Fin n → I → K) (i j : I) :
+  PCT.alt u v i j = ∑ a, (u a i * v a j - v a i * u a j)
+'PCT.alt_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.necessary.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (n : ℕ) (u v : Fin n → I → K) :
+  (PCT.blk (PCT.gram u v) (PCT.alt u v)).PosSemidef ∧ (PCT.blk (PCT.gram u v) (PCT.alt u v)).rank ≤ 2 * n
+'PCT.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.sufficient.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (n : ℕ) (A W : Matrix I I K)
+  (h : (PCT.blk A W).PosSemidef) (hr : (PCT.blk A W).rank ≤ 2 * n) :
+  Even (PCT.blk A W).rank ∧ ∃ u v, PCT.gram u v = A ∧ PCT.alt u v = W
+'PCT.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.gram_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (n : ℕ) (A W : Matrix I I K) :
+  (∃ u v, PCT.gram u v = A ∧ PCT.alt u v = W) ↔ (PCT.blk A W).PosSemidef ∧ (PCT.blk A W).rank ≤ 2 * n
+'PCT.gram_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.fixed_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] {k : ℕ} (n : ℕ) (a b : Fin k → I → K)
+  (G Z : Matrix I I K) :
+  (∃ u v, PCT.gram a b + PCT.gram u v = G ∧ PCT.alt a b + PCT.alt u v = Z) ↔
+    have C := PCT.blk (G - PCT.gram a b) (Z - PCT.alt a b);
+    C.PosSemidef ∧ C.rank ≤ 2 * n
+'PCT.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.rank_even.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (A W : Matrix I I K)
+  (h : (PCT.blk A W).PosSemidef) : Even (PCT.blk A W).rank
+'PCT.rank_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.minimum.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (A W : Matrix I I K)
+  (h : (PCT.blk A W).PosSemidef) (n : ℕ) : (∃ u v, PCT.gram u v = A ∧ PCT.alt u v = W) ↔ (PCT.blk A W).rank / 2 ≤ n
+'PCT.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.prefix_aux (a w : ℕ → ℝ) (hw : Antitone w) (h : ∀ (k : ℕ), 0 ≤ ∑ i ∈ Finset.range k, a i) (n : ℕ) :
+  w (n - 1) * ∑ i ∈ Finset.range n, a i ≤ ∑ i ∈ Finset.range n, w i * a i
+'PCT.prefix_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.prefix_sq (a b : ℕ → ℝ) (ha : Antitone a) (hb : Antitone b) (hna : ∀ (i : ℕ), 0 ≤ a i) (hnb : ∀ (i : ℕ), 0 ≤ b i)
+  (h : ∀ (k : ℕ), ∑ i ∈ Finset.range k, a i ≤ ∑ i ∈ Finset.range k, b i) (n : ℕ) :
+  ∑ i ∈ Finset.range n, a i ^ 2 ≤ ∑ i ∈ Finset.range n, b i ^ 2
+'PCT.prefix_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.pair_slack (a b c d : ℝ) : (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2) - (a * c + b * d) ^ 2 = (a * d - b * c) ^ 2
+'PCT.pair_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.pair_mass (s m : ℝ) (hs : 0 ≤ s) : (∃ x y, 2 * x * y = s ∧ x ^ 2 + y ^ 2 = m) ↔ s ≤ m
+'PCT.pair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.mass_list.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (s : ι → ℝ) (hs : ∀ (i : ι), 0 ≤ s i) (m : ℝ) :
+  (∃ x y, (∀ (i : ι), 2 * x i * y i = s i) ∧ ∑ i, (x i ^ 2 + y i ^ 2) = m) ↔ ∑ i, s i ≤ m
+'PCT.mass_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.weighted (s c w : ℕ → ℝ) (hw : Monotone w) (h0 : 0 ≤ w 0) (n : ℕ)
+  (h : ∀ k ≤ n, ∑ i ∈ Finset.Ico k n, s i ≤ ∑ i ∈ Finset.Ico k n, c i) :
+  ∑ i ∈ Finset.range n, w i * s i ≤ ∑ i ∈ Finset.range n, w i * c i
+'PCT.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.capped (U R k X t : ℝ) (hu : 0 < U) (hr : 0 < R) (ht : t ≤ X) (hx : X * (U + R) ≤ k * U) :
+  R * X ^ 2 + U * (k - X) ^ 2 ≤ R * t ^ 2 + U * (k - t) ^ 2
+'PCT.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.uncapped (U R k x t : ℝ) (hu : 0 < U) (hr : 0 < R) (hx : x * (U + R) = k * U) :
+  R * x ^ 2 + U * (k - x) ^ 2 ≤ R * t ^ 2 + U * (k - t) ^ 2
+'PCT.uncapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.pf_speed (a b w : ℝ) (hb : 0 ≤ b) (hba : b ≤ a) (ha : a ≤ w) :
+  b ^ 2 * w + a ^ 2 * (1 - w) - 2 * (a * b) ^ 2 ≤ 4 / 27
+'PCT.pf_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.pf_transfer (m B G z gap : ℝ) (hG : 0 ≤ G) (hz : 27 * gap ^ 2 ≤ 16 * (1 - z ^ 2)) (hm : m ≤ B + 2 * G * z) :
+  m ≤ B + G * (2 - 27 / 16 * gap ^ 2)
+'PCT.pf_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.small_coordinate (r u : ℝ) (hr : 1 ≤ r) (hu : 0 ≤ u) (hs : r * u ≤ 1) : (1 - r * u) ^ 2 + r * u * (1 - u) ≤ 1 - u
+'PCT.small_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.mass_lift.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (W : Matrix I I K) (m : ℝ) (n : ℕ) :
+  (∃ u v, PCT.alt u v = W ∧ RCLike.re (PCT.gram u v).trace = m) ↔
+    ∃ A, (PCT.blk A W).PosSemidef ∧ (PCT.blk A W).rank ≤ 2 * n ∧ RCLike.re A.trace = m
+'PCT.mass_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.subrank.{u_1, u_2, u_4} {K : Type u_1} {I : Type u_2} [RCLike K] {J : Type u_4} [Fintype I] [Fintype J]
+  (M : Matrix I I K) (f g : J → I) : (M.submatrix f g).rank ≤ M.rank
+'PCT.subrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.cost_entry.{u_1} {K : Type u_1} [RCLike K] (x y : K) :
+  2 * RCLike.re (x * y) ≤ RCLike.re (x * star x) + RCLike.re (y * star y)
+'PCT.cost_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.cost_rows.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] {n : ℕ} (u v : Fin n → I → K) (i j : I) :
+  2 * RCLike.re (PCT.alt u v i j) ≤ RCLike.re (PCT.gram u v i i) + RCLike.re (PCT.gram u v j j)
+'PCT.cost_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.capacity.{u_1, u_3} {K : Type u_1} {T : Type u_3} [RCLike K] {n h : ℕ} [Fintype T] (s : Fin h → ℝ)
+  (hs : ∀ (i : Fin h), 0 < s i) (u v : Fin n → PCT.Rows h T → K) (he : PCT.alt u v = PCT.canonical K T s) : h ≤ n
+'PCT.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.cost_canonical.{u_1, u_3} {K : Type u_1} {T : Type u_3} [RCLike K] {n h : ℕ} [Fintype T] (s : Fin h → ℝ)
+  (u v : Fin n → PCT.Rows h T → K) (he : PCT.alt u v = PCT.canonical K T s) : ∑ i, s i ≤ RCLike.re (PCT.gram u v).trace
+'PCT.cost_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.build_alt.{u_4, u_5} {h : ℕ} (K : Type u_4) (T : Type u_5) [RCLike K] (s x y : Fin h → ℝ)
+  (he : ∀ (i : Fin h), 2 * x i * y i = s i) : PCT.alt (PCT.lhs K T x) (PCT.rhs K T y) = PCT.canonical K T s
+'PCT.build_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.build_mass.{u_4, u_5} {h : ℕ} (K : Type u_4) (T : Type u_5) [RCLike K] [Fintype T] (x y : Fin h → ℝ) :
+  RCLike.re (PCT.gram (PCT.lhs K T x) (PCT.rhs K T y)).trace = ∑ i, (x i ^ 2 + y i ^ 2)
+'PCT.build_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.canonical_iff.{u_4, u_5} {h : ℕ} (K : Type u_4) (T : Type u_5) [RCLike K] [Fintype T] [NeZero h] (s : Fin h → ℝ)
+  (hs : ∀ (i : Fin h), 0 < s i) (m : ℝ) (n : ℕ) :
+  (∃ u v, PCT.alt u v = PCT.canonical K T s ∧ RCLike.re (PCT.gram u v).trace = m) ↔ h ≤ n ∧ ∑ i, s i ≤ m
+'PCT.canonical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.empty_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] (W : Matrix I I K) (m : ℝ) :
+  (∃ u v, PCT.alt u v = W ∧ RCLike.re (PCT.gram u v).trace = m) ↔ W = 0 ∧ m = 0
+'PCT.empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.zero_target.{u_4, u_5} (K : Type u_4) (I : Type u_5) [RCLike K] [Fintype I] [Nonempty I] (m : ℝ) (n : ℕ)
+  [NeZero n] : (∃ u v, PCT.alt u v = 0 ∧ RCLike.re (PCT.gram u v).trace = m) ↔ 0 ≤ m
+'PCT.zero_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.schur.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2} {T : Type u_3} [RCLike K] [Fintype T] [Fintype I]
+  [DecidableEq T] (A : Matrix I I K) (B : Matrix I T K) :
+  (Matrix.fromBlocks A B B.conjTranspose 1).PosSemidef ↔ (A - B * B.conjTranspose).PosSemidef
+'PCT.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.enough_pairs.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] {n : ℕ} [Fintype I] (A W : Matrix I I K)
+  (hn : Fintype.card I ≤ n) : (∃ u v, PCT.gram u v = A ∧ PCT.alt u v = W) ↔ (PCT.blk A W).PosSemidef
+'PCT.enough_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.sin_increment (x y : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ Real.pi / 2) :
+  Real.sin y - Real.sin x ≤ Real.sin (y - x)
+'PCT.sin_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.projective (x y θ : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ Real.pi / 2) (ht : θ ≤ Real.pi / 2)
+  (ha : y - x ≤ 2 * θ) : Real.sin y - Real.sin x ≤ 2 * Real.sin θ
+'PCT.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.pf_gap (x y θ C : ℝ) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ Real.pi / 2) (ht : θ ≤ Real.pi / 2) (ha : y - x ≤ 2 * θ)
+  (hc : 0 ≤ C) (hC : 27 * C ^ 2 = 4) : 27 * (C * Real.sin y - C * Real.sin x) ^ 2 ≤ 16 * (1 - Real.cos θ ^ 2)
+'PCT.pf_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectionCompatibility.pair (x y u v : ℝ) : (x * u + y * v) ^ 2 ≤ (x ^ 2 + y ^ 2) * (u ^ 2 + v ^ 2)
+'ProjectionCompatibility.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectionCompatibility.charge (E A b t : ℝ) (h : E ≤ A * (b - t) + (1 - A) * t) : E + (2 * A - 1) * t ≤ A * b
+'ProjectionCompatibility.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectionCompatibility.monotone (L A b t : ℝ) (h : L ≤ A) (ht : 2 * t ≤ b) :
+  L * b - (2 * L - 1) * t ≤ A * b - (2 * A - 1) * t
+'ProjectionCompatibility.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectionCompatibility.transfer (m P G alpha beta p e t : ℝ) (ha : 0 < alpha) (hg : 0 ≤ G) (he : 0 ≤ e) (ht : 0 ≤ t)
+  (htp : 2 * alpha * t ≤ alpha * beta - p) (hp : alpha * (beta - 2 * e) ≤ p) (hm : m ≤ P + G * (2 - e ^ 2)) :
+  m ≤ P + G * (2 - t ^ 2)
+'ProjectionCompatibility.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.omit_insert.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset I) (x : I → ℝ) (i : I) (hi : i ∉ s) :
+  PCT.Winkel.omitSum (insert i s) x = ∏ j ∈ s, x j + x i * PCT.Winkel.omitSum s x
+'PCT.Winkel.omit_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.score_pair.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset I) (x : I → ℝ) (c : ℝ) (i j : I) (hi : i ∉ s)
+  (hj : j ∉ s) (hij : i ≠ j) :
+  PCT.Winkel.score (insert i (insert j s)) c x = (x i + x j) * ∏ t ∈ s, x t + x i * x j * PCT.Winkel.score s c x
+'PCT.Winkel.score_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.amgm.{u_1} {I : Type u_1} (s : Finset I) (x : I → ℝ) (hs : 0 < s.card) (hx : ∀ i ∈ s, 0 ≤ x i)
+  (h : ∑ i ∈ s, x i = 1) : ∏ i ∈ s, x i ≤ (1 / ↑s.card) ^ s.card
+'PCT.Winkel.amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.pair_maximum.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset I) (x : I → ℝ) {i j : I} (hi : i ∉ s)
+  (hj : j ∉ s) (hij : i ≠ j) (hx : ∀ (k : I), 0 ≤ x k) (hm : x i + x j + ∑ k ∈ s, x k = 1) :
+  ∏ k ∈ insert i s, x k + ∏ k ∈ insert j s, x k ≤ (1 / ↑(s.card + 1)) ^ (s.card + 1)
+'PCT.Winkel.pair_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.compact_simplex (n : ℕ) : IsCompact (PCT.Winkel.simplex n)
+'PCT.Winkel.compact_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.boundary {n : ℕ} (x : Fin n → ℝ) (hx : x ∈ PCT.Winkel.simplex n) (hn : 2 ≤ n) (i : Fin n) (hi : x i = 0)
+  (c : ℝ) : PCT.Winkel.score Finset.univ c x ≤ (1 / ↑(n - 1)) ^ (n - 1)
+'PCT.Winkel.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.exists_split {n : ℕ} (x : Fin n → ℝ) (hx : x ∈ PCT.Winkel.simplex n) (s : Finset (Fin n)) (i j : Fin n)
+  (hi : i ∉ s) (hj : j ∉ s) (hij : i ≠ j) (he : insert i (insert j s) = Finset.univ) (c a b : ℝ) (ha : 0 ≤ a)
+  (hb : 0 ≤ b) (hs : a + b = x i + x j) :
+  ∃ y ∈ PCT.Winkel.simplex n,
+    y i = a ∧ PCT.Winkel.score Finset.univ c y = (x i + x j) * ∏ k ∈ s, x k + a * b * PCT.Winkel.score s c x
+'PCT.Winkel.exists_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.unequal_max {n : ℕ} (x : Fin n → ℝ) (hx : x ∈ PCT.Winkel.simplex n) (hn : 2 ≤ n) (c : ℝ)
+  (hmax : IsMaxOn (PCT.Winkel.score Finset.univ c) (PCT.Winkel.simplex n) x) (i j : Fin n) (hd : x i ≠ x j) :
+  PCT.Winkel.score Finset.univ c x ≤ (1 / ↑(n - 1)) ^ (n - 1)
+'PCT.Winkel.unequal_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.simplex_max {n : ℕ} (x : Fin n → ℝ) (hx : x ∈ PCT.Winkel.simplex n) (hn : 2 ≤ n) (c : ℝ) :
+  PCT.Winkel.score Finset.univ c x ≤ max ((1 / ↑(n - 1)) ^ (n - 1)) ((↑n ^ 2 - c) * (1 / ↑n) ^ n)
+'PCT.Winkel.simplex_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.second_maximum {n : ℕ} (x : Fin n → ℝ) (hx : x ∈ PCT.Winkel.simplex n) (hn : 2 ≤ n) (k B : ℝ)
+  (hb : B = (1 / ↑(n - 1)) ^ (n - 1)) (hk : k ^ 2 = ↑n ^ n * B) : PCT.Winkel.score Finset.univ (↑n ^ 2 - k ^ 2) x ≤ B
+'PCT.Winkel.second_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.cube.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset I) (y : I → ℝ) (hy : ∀ (i : I), y i ∈ Set.Icc 0 1) :
+  PCT.Winkel.omitSum s y ≤ 1 + (↑s.card - 1) * ∏ i ∈ s, y i
+'PCT.Winkel.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.two_weights {n : ℕ} (a b : Fin n → ℝ) (z : ℝ) (i : Fin n) (v : ℝ) (hv : 0 ≤ v) (hi : v ≤ b i)
+  (hrest : ∀ (j : Fin n), j ≠ i → b j ≤ v) (hlo : ∀ (j : Fin n), z ≤ a j) (hhi : a i ≤ 1)
+  (hbudget : ∑ j, a j ≤ 2 + (↑n - 2) * z) : ∑ j, a j * b j ≤ z * ∑ j, b j + (1 - z) * (b i + v)
+'PCT.Winkel.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.combine (S U V B z c T : ℝ) (hz : z ∈ Set.Icc 0 1) (hw : S ≤ z * U + (1 - z) * V) (hpair : V ≤ B)
+  (hall : U - c * T ≤ B) : S - c * z * T ≤ B
+'PCT.Winkel.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.row_bound {n : ℕ} (x a : Fin n → ℝ) (hx : x ∈ PCT.Winkel.simplex n) (hn : 2 ≤ n) (k B z : ℝ)
+  (hb : B = (1 / ↑(n - 1)) ^ (n - 1)) (hk : k ^ 2 = ↑n ^ n * B) (hz : z ∈ Set.Icc 0 1) (hlo : ∀ (i : Fin n), z ≤ a i)
+  (hhi : ∀ (i : Fin n), a i ≤ 1) (hs : ∑ i, a i ≤ 2 + (↑n - 2) * z) :
+  ∑ i, a i * ∏ j ∈ Finset.univ.erase i, x j - (↑n ^ 2 - k ^ 2) * z * ∏ j, x j ≤ B
+'PCT.Winkel.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.cut (f : ℝ → ℝ) (hf : Continuous f) {a b : ℝ} (hab : a ≤ b) (h : f a < f b) :
+  ∃ l r, a ≤ l ∧ l < r ∧ r ≤ b ∧ f l ≤ f a ∧ f b ≤ f r ∧ ∀ t ∈ Set.Ioo l r, f a < f t ∧ f t < f b
+'PCT.Winkel.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.local_arc (f d : ℝ → ℝ) {a b k : ℝ} (hf : Continuous f) (hab : a ≤ b) (hk : 0 ≤ k) (h0 : 0 ≤ f a)
+  (h1 : f b ≤ 1)
+  (hd : ∀ t ∈ Set.Ioo a b, f a < f t → f t < f b → HasDerivAt f (d t) t ∧ d t ^ 2 ≤ k ^ 2 * (1 - f t ^ 2)) :
+  Real.arcsin (f b) - Real.arcsin (f a) ≤ k * (b - a)
+'PCT.Winkel.local_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.angular (f d : ℝ → ℝ) {a b k : ℝ} (hf : Continuous f) (hab : a ≤ b) (hk : 0 ≤ k) (h0 : 0 ≤ f a)
+  (h1 : f b ≤ 1) (hd : ∀ t ∈ Set.Ioo a b, 0 < f t → f t < 1 → HasDerivAt f (d t) t ∧ d t ^ 2 ≤ k ^ 2 * (1 - f t ^ 2)) :
+  Real.arcsin (f b) - Real.arcsin (f a) ≤ k * (b - a)
+'PCT.Winkel.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.direct_cap {a b θ k : ℝ} (hk : 0 < k) (ht : 0 ≤ θ) (ht' : θ ≤ Real.pi / 2) (h : a - b ≤ k * θ) :
+  Real.cos θ ≤ Real.cos (max 0 (a - b) / k)
+'PCT.Winkel.direct_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.algebraic_angle {Δ θ k : ℝ} (hk : 1 ≤ k) (ht : θ ≤ Real.pi / 2) (hd : 0 ≤ Δ) (hd' : Δ ≤ Real.pi / 2)
+  (h : Δ ≤ k * θ) : Real.sin Δ ≤ k * Real.sin θ
+'PCT.Winkel.algebraic_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.angular_abs (f d : ℝ → ℝ) {a b k : ℝ} (hf : Continuous f) (hab : a ≤ b) (hk : 0 ≤ k) (ha : f a ∈ Set.Icc 0 1)
+  (hb : f b ∈ Set.Icc 0 1)
+  (hd : ∀ t ∈ Set.Ioo a b, 0 < f t → f t < 1 → HasDerivAt f (d t) t ∧ d t ^ 2 ≤ k ^ 2 * (1 - f t ^ 2)) :
+  |Real.arcsin (f b) - Real.arcsin (f a)| ≤ k * (b - a)
+'PCT.Winkel.angular_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.algebraic_gap (x y θ k : ℝ) (hk : 1 ≤ k) (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (hxy : y ≤ x)
+  (ht : θ ≤ Real.pi / 2) (h : Real.arcsin x - Real.arcsin y ≤ k * θ) :
+  x * √(1 - y ^ 2) - y * √(1 - x ^ 2) ≤ k * Real.sin θ
+'PCT.Winkel.algebraic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.auxiliary (a : ℝ) (ha : 2 / 5 ≤ a) : (1 - 38 / 25 * a) / 100 ≤ a * (4 / 27 - a ^ 2 * (1 - a))
+'PCT.Winkel.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.band (a b w : ℝ) (hb : 0 ≤ b) (hba : b ≤ a) (ha : a ≤ w) (hp : a * b ≤ 1 / 10) :
+  b ^ 2 * w + a ^ 2 * (1 - w) - 4 * (a * b) ^ 2 + 62 / 25 * (a * b) ^ 2 ≤ 4 / 27
+'PCT.Winkel.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.four_row (a b w : ℝ) (hb : 0 ≤ b) (hba : b ≤ a) (ha : a ≤ w) (hm : a + b ≤ 1) :
+  b ^ 2 * w + a ^ 2 * (1 - w) - 4 * (a * b) ^ 2 + 64 / 27 * (a * b) ^ 2 ≤ 4 / 27
+'PCT.Winkel.four_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.speed_from_rows {n r : ℕ} (hn : 2 ≤ n) (hr : n = 2 * r) {k u v : ℝ}
+  (hk : k ^ 2 = ↑n ^ n * (1 / ↑(n - 1)) ^ (n - 1)) (h : PCT.Winkel.RowData n r u v) : v ^ 2 ≤ k ^ 2 * (1 - u ^ 2)
+'PCT.Winkel.speed_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.angle_from_rows {n r : ℕ} (hn : 2 ≤ n) (hr : n = 2 * r) (f d : ℝ → ℝ) {a b k : ℝ} (hf : Continuous f)
+  (hab : a ≤ b) (hk : 0 ≤ k) (hk2 : k ^ 2 = ↑n ^ n * (1 / ↑(n - 1)) ^ (n - 1)) (ha : f a ∈ Set.Icc 0 1)
+  (hb : f b ∈ Set.Icc 0 1)
+  (hd : ∀ t ∈ Set.Ioo a b, 0 < f t → f t < 1 → HasDerivAt f (d t) t ∧ PCT.Winkel.RowData n r (f t) (d t)) :
+  |Real.arcsin (f b) - Real.arcsin (f a)| ≤ k * (b - a)
+'PCT.Winkel.angle_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Winkel.band_arc (f d : ℝ → ℝ) {l s q k : ℝ} (hf : Continuous f) (hls : l ≤ s) (hk : 0 ≤ k) (hk2 : k ^ 2 = 248 / 25)
+  (hq : 0 < q) (hq2 : q ^ 2 = 248 / 25 * (27 / 16)) (h0 : 0 ≤ f l) (h1 : f s ≤ 1 / 10)
+  (hd :
+    ∀ t ∈ Set.Ioo l s,
+      f l < f t →
+        f t < f s →
+          HasDerivAt f (d t) t ∧
+            ∃ a b w,
+              0 ≤ b ∧ b ≤ a ∧ a ≤ w ∧ f t = a * b ∧ d t ^ 2 ≤ 4 * (b ^ 2 * w + a ^ 2 * (1 - w) - 4 * (a * b) ^ 2)) :
+  Real.arcsin (q * f s) - Real.arcsin (q * f l) ≤ k * (s - l)
+'PCT.Winkel.band_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.root_between (h : ℝ → ℝ) (hc : Continuous h) {a b : ℝ} (hab : a < b) (ha : h a < 0) (hb : 0 < h b) :
+  ∃ x ∈ Set.Ioo a b, h x = 0
+'PCT.Profil.root_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.vieta (a b c e x y z : ℝ) (hxy : x < y) (hyz : y < z) (hx : (x - a) * (x - b) * (x - c) + e * x = 0)
+  (hy : (y - a) * (y - b) * (y - c) + e * y = 0) (hz : (z - a) * (z - b) * (z - c) + e * z = 0) :
+  x + y + z = a + b + c ∧ x * y * z = a * b * c ∧ x * y + x * z + y * z = a * b + a * c + b * c + e
+'PCT.Profil.vieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.triple {a b c : ℝ} (ha : 0 < a) (hab : a ≤ b) (hbc : b < c) :
+  ∃ x y z,
+    0 < x ∧
+      0 < y ∧ 0 < z ∧ x + y + z = a + b + c ∧ x * y * z = a * b * c ∧ 1 / a + 1 / b + 1 / c < 1 / x + 1 / y + 1 / z
+'PCT.Profil.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.fiber_positive {n : ℕ} {p : ℝ} (hp : 0 < p) {x : Fin n → ℝ} (hx : x ∈ PCT.Profil.fiber n p) (i : Fin n) :
+  0 < x i
+'PCT.Profil.fiber_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.improve {n : ℕ} {p : ℝ} (hp : 0 < p) {x : Fin n → ℝ} (hx : x ∈ PCT.Profil.fiber n p) {i j k : Fin n}
+  (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (hab : x i ≤ x j) (hbc : x j < x k) :
+  ∃ y ∈ PCT.Profil.fiber n p, PCT.Profil.recip x < PCT.Profil.recip y
+'PCT.Profil.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.shape {n : ℕ} {p : ℝ} (hn : 2 ≤ n) (hp : 0 < p) {x : Fin n → ℝ} (hx : x ∈ PCT.Profil.fiber n p)
+  (hm : IsMaxOn PCT.Profil.recip (PCT.Profil.fiber n p) x) : ∃ i j, x i ≤ x j ∧ ∀ (k : Fin n), k ≠ i → x k = x j
+'PCT.Profil.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.extreme {n : ℕ} {p : ℝ} (hn : 2 ≤ n) (hp : 0 < p) {x : Fin n → ℝ} (hx : x ∈ PCT.Profil.fiber n p) :
+  ∃ u v, 0 < u ∧ u ≤ v ∧ u + ↑(n - 1) * v = 1 ∧ u * v ^ (n - 1) = p ∧ PCT.Profil.recip x ≤ 1 / u + ↑(n - 1) / v
+'PCT.Profil.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.tip_bounds (k : ℕ) : 0 < PCT.Profil.tip k ∧ PCT.Profil.tip k < 1
+'PCT.Profil.tip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.psi_deriv (k : ℕ) (u : ℝ) : HasDerivAt (PCT.Profil.psi k) (PCT.Profil.slope k u) u
+'PCT.Profil.psi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.slope_pos {k : ℕ} {u : ℝ} (hu : u < PCT.Profil.tip k) : 0 < PCT.Profil.slope k u
+'PCT.Profil.slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.psi_mono (k : ℕ) : StrictMonoOn (PCT.Profil.psi k) (Set.Icc 0 (PCT.Profil.tip k))
+'PCT.Profil.psi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.root_unique (k : ℕ) {y : ℝ} (hy : y ∈ Set.Icc 0 (PCT.Profil.psi k (PCT.Profil.tip k))) :
+  ∃! u, u ∈ Set.Icc 0 (PCT.Profil.tip k) ∧ PCT.Profil.psi k u = y
+'PCT.Profil.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.scalar_identity (k : ℕ) {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (hs : u + (↑k + 1) * v = 1) :
+  PCT.Profil.psi k u * (1 / u + (↑k + 1) / v - (↑k + 2) ^ 2) = PCT.Profil.rate k u
+'PCT.Profil.scalar_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.profile {k : ℕ} {s d u : ℝ} (hs : 0 < s) (h : PCT.Profil.Data k s d) (hu : u ∈ Set.Icc 0 (PCT.Profil.tip k))
+  (he : PCT.Profil.psi k u = s ^ 2) : d ^ 2 ≤ PCT.Profil.rate k u
+'PCT.Profil.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.branch_valid {k : ℕ} {y : ℝ} (hy : y ∈ Set.Icc 0 (PCT.Profil.psi k (PCT.Profil.tip k))) :
+  PCT.Profil.branch k y ∈ Set.Icc 0 (PCT.Profil.tip k) ∧ PCT.Profil.psi k (PCT.Profil.branch k y) = y
+'PCT.Profil.branch_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.branch_mem (k : ℕ) (y : ℝ) : PCT.Profil.branch k y ∈ Set.Icc 0 (PCT.Profil.tip k)
+'PCT.Profil.branch_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.branch_cont (k : ℕ) : ContinuousOn (PCT.Profil.branch k) (Set.Icc 0 (PCT.Profil.psi k (PCT.Profil.tip k)))
+'PCT.Profil.branch_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.branch_deriv {k : ℕ} {y : ℝ} (hy : y ∈ Set.Ioo 0 (PCT.Profil.psi k (PCT.Profil.tip k))) :
+  HasDerivAt (PCT.Profil.branch k) (PCT.Profil.slope k (PCT.Profil.branch k y))⁻¹ y
+'PCT.Profil.branch_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.rate_identity (k : ℕ) (u : ℝ) :
+  PCT.Profil.psi k u * PCT.Profil.rate k u = u * (1 - u) * PCT.Profil.slope k u ^ 2
+'PCT.Profil.rate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.transformed {k : ℕ} {f : ℝ → ℝ} {d t : ℝ} (h0 : 0 < f t) (h1 : f t ^ 2 < PCT.Profil.psi k (PCT.Profil.tip k))
+  (hf : HasDerivAt f d t) (hd : PCT.Profil.Data k (f t) d) :
+  ∃ v, HasDerivAt (PCT.Profil.coord k ∘ f) v t ∧ v ^ 2 ≤ 1 - PCT.Profil.coord k (f t) ^ 2
+'PCT.Profil.transformed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.distance {k : ℕ} (f : ℝ → ℝ) {a b : ℝ} (hab : a ≤ b) (hf : Continuous f)
+  (hr : ∀ (t : ℝ), 0 ≤ f t ∧ f t ^ 2 ≤ PCT.Profil.psi k (PCT.Profil.tip k))
+  (hd :
+    ∀ t ∈ Set.Ioo a b,
+      0 < f t → f t ^ 2 < PCT.Profil.psi k (PCT.Profil.tip k) → ∃ d, HasDerivAt f d t ∧ PCT.Profil.Data k (f t) d) :
+  |Real.arcsin (PCT.Profil.coord k (f b)) - Real.arcsin (PCT.Profil.coord k (f a))| ≤ b - a
+'PCT.Profil.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.split_two {a b z : ℝ} (ha : 0 < a) (hb : 0 < b) (hz : 0 < z) (hz' : z ≤ 1) :
+  ∃ c d, 0 < c ∧ 0 < d ∧ c + d = a + b ∧ c * d = z * a * b ∧ z * (1 / c + 1 / d) = 1 / a + 1 / b
+'PCT.Profil.split_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.virtual_masses {n : ℕ} (x : Fin n → ℝ) (hx : x ∈ PCT.Winkel.simplex n) (hp : ∀ (i : Fin n), 0 < x i)
+  (i j : Fin n) (hij : i ≠ j) {z : ℝ} (hz : 0 < z) (hz' : z ≤ 1) :
+  ∃ y ∈ PCT.Profil.fiber n (z * ∏ t, x t),
+    z * PCT.Profil.recip y = z * PCT.Profil.recip x + (1 - z) * (1 / x i + 1 / x j)
+'PCT.Profil.virtual_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.from_rows {k : ℕ} (x a : Fin (k + 2) → ℝ) (hx : x ∈ PCT.Winkel.simplex (k + 2))
+  (hpos : ∀ (i : Fin (k + 2)), 0 < x i) {s d z : ℝ} (hz : 0 < z) (hz' : z ≤ 1) (hlo : ∀ (i : Fin (k + 2)), z ≤ a i)
+  (hhi : ∀ (i : Fin (k + 2)), a i ≤ 1) (hs : ∑ i, a i ≤ 2 + (↑(k + 2) - 2) * z)
+  (hprod : s ^ 2 / (↑k + 1) ^ (k + 1) = z * ∏ i, x i)
+  (hd : z * (d ^ 2 + s ^ 2 * (↑k + 2) ^ 2) ≤ s ^ 2 * ∑ i, a i * (1 / x i)) : PCT.Profil.Data k s d
+'PCT.Profil.from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.average_ball.{u_1, u_2} {I : Type u_1} {E : Type u_2} [Fintype I] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (w : I → ℝ) (v : I → E) (hw : ∀ (i : I), 0 ≤ w i) (hs : ∑ i, w i = 1) (hv : ∀ (i : I), ‖v i‖ ≤ 1) :
+  ‖∑ i, w i • v i‖ ≤ 1
+'PCT.Profil.average_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.wt_nonneg.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (u : I → ℝ) (A : Finset I)
+  (hu : ∀ (i : I), 0 ≤ u i) (ha : ∀ i ∈ A, 1 ≤ u i) (hb : ∀ i ∉ A, u i ≤ 1) (e : I → Bool) : 0 ≤ PCT.Profil.wt u A e
+'PCT.Profil.wt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.wt_sum.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (u : I → ℝ) (A : Finset I) :
+  ∑ e, PCT.Profil.wt u A e = 1
+'PCT.Profil.wt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.signs.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (u : I → ℝ) (A S : Finset I) (ha : ∀ i ∈ A, 1 ≤ u i) :
+  (∑ e, (PCT.Profil.wt u A e * ∏ i ∈ A, PCT.Profil.sign (e i)) * ∏ i ∈ S, PCT.Profil.sign (e i)) * ∏ i ∈ A, u i =
+    ∏ i ∈ S, u i
+'PCT.Profil.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.normalized_signs.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (v : I → ℝ) (A S : Finset I) {t : ℝ}
+  (ht : 0 < t) (ha : ∀ i ∈ A, t ≤ v i) (hs : S.card = A.card) :
+  (∑ e, (PCT.Profil.wt (fun i => v i / t) A e * ∏ i ∈ A, PCT.Profil.sign (e i)) * ∏ i ∈ S, PCT.Profil.sign (e i)) *
+      ∏ i ∈ A, v i =
+    ∏ i ∈ S, v i
+'PCT.Profil.normalized_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.curve (k : ℕ) (t : ℝ) :
+  HasDerivAt (fun x => Real.sin x * Real.cos x ^ (k + 1)) (Real.cos t ^ k * (1 - (↑k + 2) * Real.sin t ^ 2)) t
+'PCT.Profil.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.curve_rate (k : ℕ) (t : ℝ) :
+  (Real.cos t ^ k * (1 - (↑k + 2) * Real.sin t ^ 2)) ^ 2 = PCT.Profil.rate k (Real.sin t ^ 2)
+'PCT.Profil.curve_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.curve_param (k : ℕ) {t : ℝ} (ht : t ∈ Set.Icc 0 (Real.pi / 2)) (hu : Real.sin t ^ 2 ≤ PCT.Profil.tip k) :
+  Real.arcsin (PCT.Profil.coord k (Real.sin t * Real.cos t ^ (k + 1))) = t
+'PCT.Profil.curve_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.overlap_formula {u v : ℝ} (hu : u ∈ Set.Icc 0 1) (hv : v ∈ Set.Icc 0 1) :
+  Real.cos (Real.arcsin √u - Real.arcsin √v) = √(u * v) + √((1 - u) * (1 - v))
+'PCT.Profil.overlap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.quartic (w : ℝ) :
+  27 * (4 * w / (3 + w ^ 2) ^ 2) ^ 2 = 16 * (w ^ 2 / (3 + w ^ 2)) * (1 - w ^ 2 / (3 + w ^ 2)) ^ 3
+'PCT.Profil.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.band_identity {u : ℝ} (hu : u ≤ 1 / 4) :
+  (1 - u) ^ 2 * (1 - 4 * u) ^ 2 + (10 - 33 * u + 40 * u ^ 2 - 16 * u ^ 3) / (1 - u) ^ 3 * (u * (1 - u) ^ 3) = 1
+'PCT.Profil.band_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.band_decreasing {u v : ℝ} (hu : 0 ≤ u) (hv : v ≤ 1 / 4) (hlt : u < v) :
+  (10 - 33 * v + 40 * v ^ 2 - 16 * v ^ 3) / (1 - v) ^ 3 < (10 - 33 * u + 40 * u ^ 2 - 16 * u ^ 3) / (1 - u) ^ 3
+'PCT.Profil.band_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.H_mono {t : ℝ} (ht : t ≤ 1 / 100) : MonotoneOn (fun a => PCT.Profil.H a t) (Set.Icc (2 / 5) (16 / 25))
+'PCT.Profil.H_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.Profil.initial_speed {a b w A t T R : ℝ} (hb : 0 ≤ b) (hba : b ≤ a) (hw : a ≤ w) (hA : a ≤ A) (hl : 2 / 5 ≤ A)
+  (hh : A ≤ 16 / 25) (het : t = (a * b) ^ 2) (ht : t ≤ T) (hp : 0 < T) (hu : T ≤ 1 / 100) (hr : 0 ≤ R)
+  (hsmall : 48 / 125 ≤ R * (16 / 27 - 10 * T)) (h0 : PCT.Profil.H A 0 ≤ R * (16 / 27))
+  (hT : PCT.Profil.H A T ≤ R * (16 / 27 - 10 * T)) : 4 * (b ^ 2 * w + a ^ 2 * (1 - w) - 4 * t) ≤ R * (16 / 27 - 10 * t)
+'PCT.Profil.initial_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.FixedD.square_average.{u_1, u_2} {E : Type u_1} {J : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype J]
+  (w : J → ℝ) (hw : ∀ (j : J), 0 ≤ w j) (hs : ∑ j, w j = 1) (v : J → E) : ‖∑ j, w j • v j‖ ^ 2 ≤ ∑ j, w j * ‖v j‖ ^ 2
+'PCT.FixedD.square_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.FixedD.transverse_budget.{u_1, u_2, u_3} {E : Type u_1} {J : Type u_2} {I : Type u_3} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [Fintype I] [Fintype J] (w : J → ℝ) (hw : ∀ (j : J), 0 ≤ w j) (hs : ∑ j, w j = 1) (v : J → E)
+  (L : J → I → E) (hb : ∀ (j : J), 2 * ‖v j‖ ^ 2 + ∑ i, ‖L j i‖ ^ 2 ≤ 2) :
+  2 * ‖∑ j, w j • v j‖ ^ 2 + ∑ i, ‖∑ j, w j • L j i‖ ^ 2 ≤ 2
+'PCT.FixedD.transverse_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.FixedD.signed_sum.{u_1, u_3} {E : Type u_1} {I : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype I]
+  [DecidableEq I] (v : I → ℝ) (A : Finset I) {t : ℝ} (ht : 0 < t) (ha : ∀ i ∈ A, t ≤ v i) (B : Finset (Finset I))
+  (hs : ∀ S ∈ B, S.card = A.card) (M : Finset I → E) :
+  (∏ i ∈ A, v i) •
+      ∑ e,
+        PCT.Profil.wt (fun i => v i / t) A e •
+          (∏ i ∈ A, PCT.Profil.sign (e i)) • ∑ S ∈ B, (∏ i ∈ S, PCT.Profil.sign (e i)) • M S =
+    ∑ S ∈ B, (∏ i ∈ S, v i) • M S
+'PCT.FixedD.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.denom_ne.{u_2} (K : Type u_2) [Field K] [CharZero K] (r : ℕ) : FullPf.denom K r ≠ 0
+'FullPf.denom_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_smul.{u_1} {K : Type u_1} [Field K] {r : ℕ} (t : K) (B : Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  FullPf.pf (t • B) = t ^ r * FullPf.pf B
+'FullPf.pf_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_two.{u_1} {K : Type u_1} [Field K] {r : ℕ} (B : Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  FullPf.pf (2 • B) = 2 ^ r * FullPf.pf B
+'FullPf.pf_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_edge.{u_1, u_2} {K : Type u_1} [Field K] {r : ℕ} {E : Type u_2} [Fintype E] (d : E → K)
+  (X : Matrix (FullPf.Rows r) (E × Bool) K) :
+  FullPf.pf (FullPf.edge d X) = (FullPf.denom K r)⁻¹ * ∑ f, (∏ i, d (f i)) * (FullPf.pick X f).det
+'FullPf.pf_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.gram_edge.{u_1, u_3} {K : Type u_1} [Field K] {r : ℕ} {M : Type u_3} [Fintype M] (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : F * D * F.transpose = FullPf.edge (fun e => D e.1 e.2) (FullPf.doubleCols F)
+'FullPf.gram_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_gram.{u_1, u_3} {K : Type u_1} [Field K] {r : ℕ} {M : Type u_3} [Fintype M] (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) :
+  FullPf.pf (F * D * F.transpose) =
+    (FullPf.denom K r)⁻¹ * ∑ f, (∏ i, D (f i).1 (f i).2) * (F.submatrix id (FullPf.sel f)).det
+'FullPf.pf_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_left.{u_1, u_3} {K : Type u_1} [Field K] {r : ℕ} {M : Type u_3} [Fintype M] (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) (A : Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  FullPf.pf (A * F * D * (A * F).transpose) = A.det * FullPf.pf (F * D * F.transpose)
+'FullPf.pf_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_congr.{u_1} {K : Type u_1} [Field K] {r : ℕ} (D A : Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  FullPf.pf (A * D * A.transpose) = A.det * FullPf.pf D
+'FullPf.pf_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.both_edges.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [Field K] [Fintype E] (d : E → K)
+  (X : Matrix M (E × Bool) K) : FullPf.skew d X = FullPf.edge (FullPf.weight d) (FullPf.both X)
+'FullPf.both_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.orient.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] {r : ℕ} (d : E → K)
+  (X : Matrix (FullPf.Rows r) (E × Bool) K) (f : Fin r → E) (b : Fin r → Bool) :
+  (∏ i, FullPf.weight d (f i, b i)) * (FullPf.pick (FullPf.both X) fun i => (f i, b i)).det =
+    (∏ i, d (f i)) * (FullPf.pick X f).det
+'FullPf.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.permute_pairs.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] {r : ℕ}
+  (X : Matrix (FullPf.Rows r) (E × Bool) K) (f : Fin r → E) (σ : Equiv.Perm (Fin r)) :
+  (FullPf.pick X (f ∘ ⇑σ)).det = (FullPf.pick X f).det
+'FullPf.permute_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_skew.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] {r : ℕ} [Fintype E] [CharZero K] (d : E → K)
+  (X : Matrix (FullPf.Rows r) (E × Bool) K) :
+  FullPf.pf (FullPf.skew d X) = (↑r.factorial)⁻¹ * ∑ f, (∏ i, d (f i)) * (FullPf.pick X f).det
+'FullPf.pf_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pullback.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {M : Type u_3} [Field K] [Fintype E] [Fintype M]
+  {N : Type u_4} (d : E → K) (V : Matrix M (E × Bool) K) (F : Matrix N M K) :
+  F * FullPf.skew d V * F.transpose = FullPf.skew d (F * V)
+'FullPf.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.repeated.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] {r : ℕ} (X : Matrix (FullPf.Rows r) (E × Bool) K)
+  (f : Fin r → E) (hf : ¬Function.Injective f) : (FullPf.pick X f).det = 0
+'FullPf.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.fiber_order.{u_2} {E : Type u_2} {r : ℕ} [LinearOrder E] {S : Finset E} (hs : S.card = r) (f : Fin r → E)
+  (h : Finset.image f Finset.univ = S) : ∃ σ, ⇑(S.orderEmbOfFin hs) ∘ ⇑σ = f
+'FullPf.fiber_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.per_subset.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] {r : ℕ} [LinearOrder E] [Fintype E] (d : E → K)
+  (X : Matrix (FullPf.Rows r) (E × Bool) K) (S : Finset E) (hs : S.card = r) :
+  ∑ f with Finset.image f Finset.univ = S, (∏ i, d (f i)) * (FullPf.pick X f).det =
+    ↑r.factorial * ((∏ e ∈ S, d e) * FullPf.minor X S)
+'FullPf.per_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_minors.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] {r : ℕ} [LinearOrder E] [Fintype E] [CharZero K]
+  (d : E → K) (X : Matrix (FullPf.Rows r) (E × Bool) K) :
+  FullPf.pf (FullPf.skew d X) = ∑ S ∈ Finset.powersetCard r Finset.univ, (∏ i ∈ S, d i) * FullPf.minor X S
+'FullPf.pf_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.gram_minors.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [Field K] {r : ℕ} [LinearOrder E]
+  [Fintype E] [CharZero K] [Fintype M] (d : E → K) (V : Matrix M (E × Bool) K) (F : Matrix (FullPf.Rows r) M K) :
+  FullPf.pf (F * FullPf.skew d V * F.transpose) =
+    ∑ S ∈ Finset.powersetCard r Finset.univ, (∏ i ∈ S, d i) * FullPf.minor (F * V) S
+'FullPf.gram_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_square.{u_1} {K : Type u_1} [Field K] {r : ℕ} [CharZero K] (d : Fin r → K)
+  (X : Matrix (FullPf.Rows r) (FullPf.Rows r) K) : FullPf.pf (FullPf.skew d X) = (∏ i, d i) * X.det
+'FullPf.pf_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.eval_sum.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} [Field K] {r : ℕ} {J : Type u_3} (s : Finset J)
+  (A : J → (M → K) [⋀^FullPf.Rows r]→ₗ[K] K) (F : FullPf.Rows r → M → K) : (∑ j ∈ s, A j) F = ∑ j ∈ s, (A j) F
+'FullPf.eval_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.alt_apply.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : (FullPf.alt r D) F = FullPf.g D F
+'FullPf.alt_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.g_left.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) (A : Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  FullPf.g D (A * F) = A.det * FullPf.g D F
+'FullPf.g_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.g_dependent.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) (h : ¬LinearIndependent K fun i => F i) : FullPf.g D F = 0
+'FullPf.g_dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.g_row_action.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) (i : FullPf.Rows r) (a : FullPf.Rows r → K) :
+  FullPf.g D (F.updateRow i (Matrix.vecMul a F)) = a i * FullPf.g D F
+'FullPf.g_row_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.cml_apply.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : FullPf.Rows r → M → K) : (FullPf.cml r D) F = FullPf.g D (Matrix.of F)
+'FullPf.cml_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.frechet.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : HasFDerivAt (fun x => FullPf.g D (Matrix.of x)) (FullPf.rowDer D F) F
+'FullPf.frechet' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.row_formula.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F H : Matrix (FullPf.Rows r) M K) : (FullPf.rowDer D F) H = ∑ i, FullPf.g D (F.updateRow i (H i))
+'FullPf.row_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.radial.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : (FullPf.rowDer D F) F = ↑(2 * r) * FullPf.g D F
+'FullPf.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.flip.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {N : Type u_3} [Field K] [Fintype M] (D : Matrix M M K)
+  (hD : D.transpose = -D) (F H : Matrix N M K) : (F * D * H.transpose).transpose = -(H * D * F.transpose)
+'FullPf.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.skew_diag.{u_1, u_3} {K : Type u_1} {N : Type u_3} [Field K] [CharZero K] (B : Matrix N N K)
+  (h : B.transpose = -B) (i : N) : B i i = 0
+'FullPf.skew_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.replace_outside.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {N : Type u_3} [Field K] [Fintype M]
+  [DecidableEq N] (D : Matrix M M K) (F : Matrix N M K) (i : N) (v : M → K) (a b : N) (hb : b ≠ i) :
+  (F.updateRow i v * D * (F.updateRow i v).transpose) a b =
+    if a = i then Matrix.vecMul (Matrix.vecMul v D) F.transpose b else (F * D * F.transpose) a b
+'FullPf.replace_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.replace_eq.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} [CharZero K] {D : Matrix M M K}
+  (hD : D.transpose = -D) (F : Matrix (FullPf.Rows r) M K) (i : FullPf.Rows r) (v w : M → K)
+  (h : Matrix.vecMul (Matrix.vecMul v D) F.transpose = Matrix.vecMul (Matrix.vecMul w D) F.transpose) :
+  FullPf.g D (F.updateRow i v) = FullPf.g D (F.updateRow i w)
+'FullPf.replace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.compression_unit.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} [CharZero K]
+  {D : Matrix M M K} (hD : D.transpose = -D) {F : Matrix (FullPf.Rows r) M K} (h : FullPf.g D F ≠ 0) :
+  IsUnit (F * D * F.transpose).det
+'FullPf.compression_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.rank_zero.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} [CharZero K] {D : Matrix M M K}
+  (hD : D.transpose = -D) (F : Matrix (FullPf.Rows r) M K) (hr : D.rank < 2 * r) : FullPf.g D F = 0
+'FullPf.rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.replacement_coeff.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} [CharZero K]
+  {D : Matrix M M K} (hD : D.transpose = -D) (F H : Matrix (FullPf.Rows r) M K) (hu : IsUnit (F * D * F.transpose).det)
+  (i : FullPf.Rows r) :
+  FullPf.g D (F.updateRow i (H i)) = ((F * D * F.transpose)⁻¹ * F * D * H.transpose) i i * FullPf.g D F
+'FullPf.replacement_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.trace_formula.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hD : D.transpose = -D) (F H : Matrix (FullPf.Rows r) M K) (hu : IsUnit (F * D * F.transpose).det) :
+  (FullPf.rowDer D F) H = FullPf.g D F * ((F * D * F.transpose)⁻¹ * F * D * H.transpose).trace
+'FullPf.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.skew_vec.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K}
+  (hD : D.transpose = -D) (x : M → K) : Matrix.vecMul x D = -D.mulVec x
+'FullPf.skew_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.skew_dot.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K}
+  (hD : D.transpose = -D) (x y : M → K) : x ⬝ᵥ D.mulVec y = -(y ⬝ᵥ D.mulVec x)
+'FullPf.skew_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.skew_self.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K}
+  (hD : D.transpose = -D) (x : M → K) : x ⬝ᵥ D.mulVec x = 0
+'FullPf.skew_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.positive_axis.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K} (h : D ≠ 0) :
+  ∃ d x, 0 < d ∧ star x ⬝ᵥ x = 1 ∧ D.mulVec (D.conjTranspose.mulVec x) = ↑d ^ 2 • x
+'FullPf.positive_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.axis.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K} (hD : D.transpose = -D)
+  (h : D ≠ 0) : ∃ d x y, FullPf.Axis D d x y
+'FullPf.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.skew_rest.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {D : Matrix M M K} (hD : D.transpose = -D) (d : ℝ)
+  (x y : M → K) : (FullPf.rest D d x y).transpose = -FullPf.rest D d x y
+'FullPf.skew_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.outer_apply.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (x y v : M → K) :
+  (Matrix.vecMulVec x y).mulVec v = (v ⬝ᵥ y) • x
+'FullPf.outer_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.rest_apply.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (d : ℝ)
+  (x y v : M → K) : (FullPf.rest D d x y).mulVec v = D.mulVec v - ↑d • ((v ⬝ᵥ y) • x - (v ⬝ᵥ x) • y)
+'FullPf.rest_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Axis.orthogonal.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K} {d : ℝ}
+  {x y : M → K} (h : FullPf.Axis D d x y) (hD : D.transpose = -D) {v : M → K} (hv : D.mulVec v = 0) :
+  v ⬝ᵥ x = 0 ∧ v ⬝ᵥ y = 0
+'FullPf.Axis.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Axis.kernel.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K} {d : ℝ}
+  {x y : M → K} (h : FullPf.Axis D d x y) (hD : D.transpose = -D) {v : M → K} (hv : D.mulVec v = 0) :
+  (FullPf.rest D d x y).mulVec v = 0
+'FullPf.Axis.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Axis.left_rest.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K} {d : ℝ}
+  {x y : M → K} (h : FullPf.Axis D d x y) : (FullPf.rest D d x y).mulVec (star x) = 0
+'FullPf.Axis.left_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Axis.right_rest.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K} {d : ℝ}
+  {x y : M → K} (h : FullPf.Axis D d x y) : (FullPf.rest D d x y).mulVec (star y) = 0
+'FullPf.Axis.right_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Axis.decrease.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {D : Matrix M M K} {d : ℝ}
+  {x y : M → K} (h : FullPf.Axis D d x y) (hD : D.transpose = -D) : (FullPf.rest D d x y).rank < D.rank
+'FullPf.Axis.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.model_skew.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [RCLike K] [Fintype E] (d : E → ℝ)
+  (V : Matrix M (E × Bool) K) : (FullPf.model d V).transpose = -FullPf.model d V
+'FullPf.model_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.model_value.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [RCLike K] [Fintype M] [Fintype E]
+  {r : ℕ} [LinearOrder E] (d : E → ℝ) (V : Matrix M (E × Bool) K) (F : Matrix (FullPf.Rows r) M K) :
+  FullPf.g (FullPf.model d V) F = ∑ S ∈ Finset.powersetCard r Finset.univ, (∏ i ∈ S, d i) • FullPf.minor (F * V) S
+'FullPf.model_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mixture.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [RCLike K] [Fintype M] [Fintype E] {r : ℕ}
+  [LinearOrder E] (d : E → ℝ) (V : Matrix M (E × Bool) K) (F : Matrix (FullPf.Rows r) M K) (A : Finset E)
+  (hc : A.card = r) {t : ℝ} (ht : 0 < t) (ha : ∀ i ∈ A, t ≤ d i) :
+  FullPf.g (FullPf.model d V) F =
+    (∏ i ∈ A, d i) •
+      ∑ e,
+        PCT.Profil.wt (fun i => d i / t) A e •
+          (∏ i ∈ A, PCT.Profil.sign (e i)) • FullPf.g (FullPf.model (fun i => PCT.Profil.sign (e i)) V) F
+'FullPf.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mixture_derivative.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [RCLike K] [Fintype M]
+  [Fintype E] {r : ℕ} [LinearOrder E] (d : E → ℝ) (V : Matrix M (E × Bool) K) (F H : Matrix (FullPf.Rows r) M K)
+  (A : Finset E) (hc : A.card = r) {t : ℝ} (ht : 0 < t) (ha : ∀ i ∈ A, t ≤ d i) :
+  (FullPf.rowDer (FullPf.model d V) F) H =
+    (∏ i ∈ A, d i) •
+      ∑ e,
+        PCT.Profil.wt (fun i => d i / t) A e •
+          (∏ i ∈ A, PCT.Profil.sign (e i)) • (FullPf.rowDer (FullPf.model (fun i => PCT.Profil.sign (e i)) V) F) H
+'FullPf.mixture_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.model_cons.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {h : ℕ} (x y : M → K) (a : ℝ) (d : Fin h → ℝ)
+  (V : Matrix M (FullPf.Rows h) K) :
+  FullPf.model (Fin.cons a d) (FullPf.prepend x y V) = FullPf.blade a x y + FullPf.model d V
+'FullPf.model_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.join.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} {D : Matrix M M K} {x y : M → K}
+  {a : ℝ} {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (hD : D.transpose = -D) (ha : FullPf.Axis D a x y)
+  (hn : FullPf.Normal (FullPf.rest D a x y) d V) : FullPf.Normal D (Fin.cons a d) (FullPf.prepend x y V)
+'FullPf.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.youla.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K)
+  (hD : D.transpose = -D) : ∃ h d V, FullPf.Normal D d V
+'FullPf.youla' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Normal.orth.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} {D : Matrix M M K}
+  {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (hN : FullPf.Normal D d V) : V.conjTranspose * V = 1
+'FullPf.Normal.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.factor.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {h : ℕ} (d : Fin h → ℝ)
+  (V : Matrix M (FullPf.Rows h) K) : FullPf.model d V = V * FullPf.blocks d * V.transpose
+'FullPf.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Normal.size.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} {D : Matrix M M K}
+  {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (hN : FullPf.Normal D d V) : D.rank ≤ 2 * h
+'FullPf.Normal.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Normal.embed.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} {D : Matrix M M K}
+  {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (hN : FullPf.Normal D d V) :
+  V.conjTranspose * D * V.conjTranspose.transpose = FullPf.blocks d
+'FullPf.Normal.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.standard.{u_1} {K : Type u_1} [RCLike K] {h : ℕ} (d : Fin h → ℝ) (F : Matrix (FullPf.Rows h) (FullPf.Rows h) K) :
+  FullPf.g (FullPf.blocks d) F = (∏ i, ↑(d i)) * F.det
+'FullPf.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.standard_unit.{u_1} {K : Type u_1} [RCLike K] {h : ℕ} {d : Fin h → ℝ} (hd : ∀ (i : Fin h), 0 < d i) :
+  IsUnit (FullPf.blocks d)
+'FullPf.standard_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.block_entry.{u_1} {K : Type u_1} [RCLike K] {h : ℕ} (d : Fin h → ℝ) (i j : Fin h) (b c : Bool) :
+  FullPf.blocks d (i, b) (j, c) = if i = j ∧ b ≠ c then if b = true then -↑(d i) else ↑(d i) else 0
+'FullPf.block_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.block_action.{u_1, u_3} {K : Type u_1} [RCLike K] {h : ℕ} {N : Type u_3} (d : Fin h → ℝ)
+  (B : Matrix (FullPf.Rows h) N K) (i : Fin h) (b : Bool) (j : N) :
+  (FullPf.blocks d * B) (i, b) j = (if b = true then -↑(d i) else ↑(d i)) * B (i, !b) j
+'FullPf.block_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.block_sq.{u_1} {K : Type u_1} [RCLike K] {h : ℕ} (d : Fin h → ℝ) :
+  FullPf.blocks d * (FullPf.blocks d).conjTranspose = Matrix.diagonal fun i => ↑(d i.1) ^ 2
+'FullPf.block_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Normal.rank.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {h : ℕ} [Fintype M] {D : Matrix M M K}
+  {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (hn : FullPf.Normal D d V) : D.rank = 2 * h
+'FullPf.Normal.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Normal.spectrum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {h : ℕ} [Fintype M] {D : Matrix M M K}
+  {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (hn : FullPf.Normal D d V) :
+  D * D.conjTranspose = (V * Matrix.diagonal fun i => ↑(d i.1) ^ 2) * V.conjTranspose
+'FullPf.Normal.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Normal.singular_pair.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {h : ℕ} [Fintype M] {D : Matrix M M K}
+  {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (hn : FullPf.Normal D d V) (i : FullPf.Rows h) :
+  (D * D.conjTranspose).mulVec (V.col i) = ↑(d i.1) ^ 2 • V.col i
+'FullPf.Normal.singular_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.complete_cols.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [DecidableEq M]
+  [DecidableEq I] (V : Matrix M I K) (hv : V.conjTranspose * V = 1) (e : I ↪ M) :
+  ∃ W, W.conjTranspose * W = 1 ∧ ∀ (i : M) (j : I), W i (e j) = V i j
+'FullPf.complete_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.norm_det.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] [DecidableEq M] {V : Matrix M M K}
+  (hv : V.conjTranspose * V = 1) : ‖V.det‖ = 1
+'FullPf.norm_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.add_zero_pairs.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r h : ℕ} (e : Fin h ↪ Fin r)
+  (V : Matrix M (FullPf.Rows h) K) (W : Matrix M (FullPf.Rows r) K)
+  (he : ∀ (i : M) (j : Fin h) (b : Bool), W i (e j, b) = V i (j, b)) (d : Fin h → ℝ) :
+  FullPf.model (fun j => ∑ i, if e i = j then d i else 0) W = FullPf.model d V
+'FullPf.add_zero_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.full_normal.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (D : Matrix (FullPf.Rows r) (FullPf.Rows r) K)
+  (hs : D.transpose = -D) :
+  ∃ d W,
+    (∀ (i : Fin r), 0 ≤ d i) ∧
+      W.conjTranspose * W = 1 ∧ D = FullPf.model d W ∧ W.conjTranspose * D * W.conjTranspose.transpose = FullPf.blocks d
+'FullPf.full_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.isolated.{u_1} {K : Type u_1} [Field K] {r : ℕ} (A B : Matrix (FullPf.Rows r) (FullPf.Rows r) K)
+  (x y : FullPf.Rows r) (h : ∀ (i j : FullPf.Rows r), i ≠ x → j ≠ x → A i j = B i j) (h1 : A x y = B x y)
+  (h2 : A y x = B y x) (hl : ∀ (j : FullPf.Rows r), j ≠ x → A y j = 0) (hr : ∀ (j : FullPf.Rows r), j ≠ x → A j y = 0)
+  (hne : y ≠ x) : FullPf.pf A = FullPf.pf B
+'FullPf.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.J_pf.{u_1} {K : Type u_1} [Field K] {r : ℕ} [CharZero K] (a : Fin r → K) : FullPf.pf (FullPf.J a) = ∏ j, a j
+'FullPf.J_pf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.J_entry.{u_1} {K : Type u_1} [Field K] {r : ℕ} (d : Fin r → K) (i j : Fin r) (b c : Bool) :
+  FullPf.J d (i, b) (j, c) = if i = j ∧ b ≠ c then if b = true then -d i else d i else 0
+'FullPf.J_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mate_ne {r : ℕ} (x : FullPf.Rows r) : FullPf.mate x ≠ x
+'FullPf.mate_ne' depends on axioms: [propext]
+FullPf.mate_invol {r : ℕ} (x : FullPf.Rows r) : FullPf.mate (FullPf.mate x) = x
+'FullPf.mate_invol' depends on axioms: [propext]
+FullPf.J_off.{u_1} {K : Type u_1} [Field K] {r : ℕ} (a : Fin r → K) (i j : FullPf.Rows r) (hj : j ≠ FullPf.mate i) :
+  FullPf.J a i j = 0
+'FullPf.J_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.J_flip.{u_1} {K : Type u_1} [Field K] {r : ℕ} (a : Fin r → K) (i j : FullPf.Rows r) :
+  FullPf.J a i j = -FullPf.J a j i
+'FullPf.J_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_isolated.{u_1} {K : Type u_1} [Field K] {r : ℕ} [CharZero K] (a : Fin r → K)
+  (A : Matrix (FullPf.Rows r) (FullPf.Rows r) K) (hA : A.transpose = -A) (x : FullPf.Rows r)
+  (h : ∀ (i j : FullPf.Rows r), i ≠ x → j ≠ x → A i j = FullPf.J a i j) :
+  FullPf.pf A = (if x.2 = true then -A x (FullPf.mate x) else A x (FullPf.mate x)) * ∏ j ∈ Finset.univ.erase x.1, a j
+'FullPf.pf_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_nonneg'.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (x : M → K) : 0 ≤ FullPf.sq x
+'FullPf.sq_nonneg'' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_cast.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (x : M → K) :
+  ↑(FullPf.sq x) = star x ⬝ᵥ x
+'FullPf.sq_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_star.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (x : M → K) :
+  FullPf.sq (star x) = FullPf.sq x
+'FullPf.sq_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_smul.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (t : K) (x : M → K) :
+  FullPf.sq (t • x) = ‖t‖ ^ 2 * FullPf.sq x
+'FullPf.sq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_smul_real.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (t : ℝ) (x : M → K) :
+  FullPf.sq (t • x) = t ^ 2 * FullPf.sq x
+'FullPf.sq_smul_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass_smul.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I] (t : K)
+  (F : Matrix I M K) : FullPf.mass (t • F) = ‖t‖ ^ 2 * FullPf.mass F
+'FullPf.mass_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass_transpose.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  (F : Matrix I M K) : FullPf.mass F.transpose = FullPf.mass F
+'FullPf.mass_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass_star.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  (F : Matrix I M K) : FullPf.mass F.conjTranspose = FullPf.mass F
+'FullPf.mass_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_add_orth.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (v w : M → K) (h : star w ⬝ᵥ v = 0) :
+  FullPf.sq (v + w) = FullPf.sq v + FullPf.sq w
+'FullPf.sq_add_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.ortho_cols.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq M] {A : Matrix I M K} (ha : A.conjTranspose * A = 1) (x : M → K) : FullPf.sq (A.mulVec x) = FullPf.sq x
+'FullPf.ortho_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.ortho_rows.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq I] {A : Matrix I M K} (ha : A * A.conjTranspose = 1) (x : I → K) :
+  FullPf.sq (Matrix.vecMul x A) = FullPf.sq x
+'FullPf.ortho_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass_left.{u_1, u_2, u_3, u_4} {K : Type u_1} {M : Type u_2} {I : Type u_3} {N : Type u_4} [RCLike K] [Fintype M]
+  [Fintype I] [Fintype N] [DecidableEq I] {A : Matrix N I K} (ha : A.conjTranspose * A = 1) (B : Matrix I M K) :
+  FullPf.mass (A * B) = FullPf.mass B
+'FullPf.mass_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass_right.{u_1, u_2, u_3, u_4} {K : Type u_1} {M : Type u_2} {I : Type u_3} {N : Type u_4} [RCLike K]
+  [Fintype M] [Fintype I] [Fintype N] [DecidableEq I] {A : Matrix I N K} (ha : A * A.conjTranspose = 1)
+  (B : Matrix M I K) : FullPf.mass (B * A) = FullPf.mass B
+'FullPf.mass_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.column_pythagoras.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq I] {A : Matrix M I K} (ha : A.conjTranspose * A = 1) (v : M → K) :
+  FullPf.sq v = FullPf.sq (Matrix.vecMul v A) + FullPf.sq (v - Matrix.vecMul (Matrix.vecMul v A) A.conjTranspose)
+'FullPf.column_pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.bessel.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq I] {A : Matrix M I K} (ha : A.conjTranspose * A = 1) (v : M → K) :
+  FullPf.sq (Matrix.vecMul v A) ≤ FullPf.sq v
+'FullPf.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.tr_orth.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [DecidableEq I]
+  {A : Matrix I M K} (ha : A * A.conjTranspose = 1) : A.transpose.conjTranspose * A.transpose = 1
+'FullPf.tr_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.tr_orth'.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [DecidableEq I]
+  {A : Matrix M I K} (ha : A.conjTranspose * A = 1) : A.transpose * A.transpose.conjTranspose = 1
+'FullPf.tr_orth'' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_frame.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [DecidableEq I]
+  {A : Matrix I M K} (ha : A * A.conjTranspose = 1) (i : I) : FullPf.sq (A i) = 1
+'FullPf.sq_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.line_deriv.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F H : Matrix (FullPf.Rows r) M K) : HasDerivAt (fun t => FullPf.g D (F + t • H)) ((FullPf.rowDer D F) H) 0
+'FullPf.line_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.row_left.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F H : Matrix (FullPf.Rows r) M K) (A : Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  (FullPf.rowDer D (A * F)) (A * H) = A.det * (FullPf.rowDer D F) H
+'FullPf.row_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.replace_dot.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (F : Matrix (FullPf.Rows r) M K) (i : FullPf.Rows r) (v : M → K) :
+  FullPf.g D (F.updateRow i v) = v ⬝ᵥ FullPf.cof D F i
+'FullPf.replace_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.derivative_dot.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (F H : Matrix (FullPf.Rows r) M K) : (FullPf.rowDer D F) H = ∑ i, H i ⬝ᵥ FullPf.cof D F i
+'FullPf.derivative_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.cof_pair.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (F : Matrix (FullPf.Rows r) M K) (i j : FullPf.Rows r) :
+  F j ⬝ᵥ FullPf.cof D F i = if j = i then FullPf.g D F else 0
+'FullPf.cof_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.cof_rowspace.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (U : Matrix (FullPf.Rows r) M K) (i : FullPf.Rows r) :
+  Matrix.vecMul (FullPf.cof D U i) U.transpose = Pi.single i (FullPf.g D U)
+'FullPf.cof_rowspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.split_cof.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (U : Matrix (FullPf.Rows r) M K) (hu : U * U.conjTranspose = 1) (i : FullPf.Rows r) :
+  FullPf.sq (FullPf.cof D U i) = ‖FullPf.g D U‖ ^ 2 + FullPf.sq (FullPf.cof D U i - FullPf.g D U • star (U i))
+'FullPf.split_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.cof_change.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (F : Matrix (FullPf.Rows r) M K) (A : Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  A.transpose * FullPf.cof D (A * F) = A.det • FullPf.cof D F
+'FullPf.cof_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass_cof_change.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (F : Matrix (FullPf.Rows r) M K) {A : Matrix (FullPf.Rows r) (FullPf.Rows r) K}
+  (ha : A.conjTranspose * A = 1) : FullPf.mass (FullPf.cof D (A * F)) = FullPf.mass (FullPf.cof D F)
+'FullPf.mass_cof_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Short.mul.{u_1, u_2, u_3, u_4} {K : Type u_1} {M : Type u_2} {I : Type u_3} {N : Type u_4} [RCLike K] [Fintype M]
+  [Fintype I] [Fintype N] {D : Matrix I M K} {A : Matrix M N K} (h : FullPf.Short D) (k : FullPf.Short A) :
+  FullPf.Short (D * A)
+'FullPf.Short.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Short.mass_le.{u_1, u_2, u_3, u_4} {K : Type u_1} {M : Type u_2} {I : Type u_3} {N : Type u_4} [RCLike K]
+  [Fintype M] [Fintype I] [Fintype N] {D : Matrix I M K} (h : FullPf.Short D) (A : Matrix N I K) :
+  FullPf.mass (A * D) ≤ FullPf.mass A
+'FullPf.Short.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Short.entry.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  {D : Matrix I M K} [DecidableEq I] (h : FullPf.Short D) (i : I) (j : M) : ‖D i j‖ ^ 2 ≤ 1
+'FullPf.Short.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.short_rows.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq I] {U : Matrix I M K} (hu : U * U.conjTranspose = 1) : FullPf.Short U
+'FullPf.short_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.short_cols.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq I] {U : Matrix M I K} (hu : U.conjTranspose * U = 1) : FullPf.Short U
+'FullPf.short_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.short_signed.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ}
+  {V : Matrix M (FullPf.Rows h) K} (hv : V.conjTranspose * V = 1) (e : Fin h → Bool) :
+  FullPf.Short (FullPf.model (fun i => PCT.Profil.sign (e i)) V)
+'FullPf.short_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mon_sq.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (t : FullPf.Rows r → K) (i : FullPf.Rows r) :
+  FullPf.sq (FullPf.mon t i) = ‖t i‖ ^ 2
+'FullPf.mon_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.short_mon.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (t : FullPf.Rows r → K)
+  (ht : ∀ (i : FullPf.Rows r), ‖t i‖ ^ 2 ≤ 1) : FullPf.Short (FullPf.mon t)
+'FullPf.short_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mon_action.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r : ℕ} (t : FullPf.Rows r → K)
+  (B : Matrix (FullPf.Rows r) M K) (i : FullPf.Rows r) (j : M) : (FullPf.mon t * B) i j = t i * B (FullPf.mate i) j
+'FullPf.mon_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.coWeight_sq.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (d : Fin r → ℝ) (i : FullPf.Rows r) :
+  ‖FullPf.coWeight K d i‖ ^ 2 = ∏ j ∈ Finset.univ.erase i.1, d j ^ 2
+'FullPf.coWeight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.block_cof.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  {D : Matrix M M K} (hD : D.transpose = -D) (U : Matrix (FullPf.Rows r) M K) (d : Fin r → ℝ)
+  (hb : U * D * U.transpose = FullPf.blocks d) : FullPf.cof D U = FullPf.mon (FullPf.coWeight K d) * (U * D)
+'FullPf.block_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Short.row.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq I] {D : Matrix I M K} (h : FullPf.Short D) (i : I) : FullPf.sq (D i) ≤ 1
+'FullPf.Short.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass_mon.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (d : Fin r → ℝ) :
+  FullPf.mass (FullPf.mon (FullPf.coWeight K d)) = 2 * PCT.Winkel.omitSum Finset.univ fun j => d j ^ 2
+'FullPf.mass_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.block_value.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (d : Fin r → ℝ) :
+  ‖FullPf.pf (FullPf.blocks d)‖ ^ 2 = ∏ j, d j ^ 2
+'FullPf.block_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.block_short.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} {d : Fin r → ℝ} (h : FullPf.Short (FullPf.blocks d))
+  (i : Fin r) : d i ^ 2 ∈ Set.Icc 0 1
+'FullPf.block_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.frame_split.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  {U : Matrix (FullPf.Rows r) M K} (D : Matrix M M K) (hu : U * U.conjTranspose = 1) (i : FullPf.Rows r) :
+  FullPf.sq (FullPf.cof D U i) = ‖FullPf.g D U‖ ^ 2 + FullPf.sq (FullPf.outside D U i)
+'FullPf.frame_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.frame_sum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  {U : Matrix (FullPf.Rows r) M K} (D : Matrix M M K) (hu : U * U.conjTranspose = 1) :
+  FullPf.mass (FullPf.cof D U) = ↑(2 * r) * ‖FullPf.g D U‖ ^ 2 + FullPf.mass (FullPf.outside D U)
+'FullPf.frame_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.short_frame.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  {D : Matrix M M K} {U : Matrix (FullPf.Rows r) M K} (hD : D.transpose = -D) (h : FullPf.Short D)
+  (hu : U * U.conjTranspose = 1) :
+  (∀ (i : FullPf.Rows r), FullPf.sq (FullPf.cof D U i) ≤ 1) ∧
+    2 * ‖FullPf.g D U‖ ^ 2 + FullPf.mass (FullPf.outside D U) ≤ 2
+'FullPf.short_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.choose_top {r h : ℕ} (d : Fin h → ℝ) (hd : ∀ (i : Fin h), 0 < d i) (hr : 0 < r) (hle : r ≤ h) :
+  ∃ A t, A.card = r ∧ FullPf.Leading d A t
+'FullPf.choose_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.selected_exists.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hD : D.transpose = -D) (hr : 0 < r) (hrank : 2 * r ≤ D.rank) : ∃ m, FullPf.Selected D r m
+'FullPf.selected_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Selected.pos.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {m : ℝ}
+  (h : FullPf.Selected D r m) : 0 < m
+'FullPf.Selected.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.scale_spec.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hD : D.transpose = -D) (hr : 0 < r) (hrank : 2 * r ≤ D.rank) : FullPf.Selected D r (FullPf.scale D r)
+'FullPf.scale_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.scale_zero.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hl : D.rank < 2 * r) : FullPf.scale D r = 0
+'FullPf.scale_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.real_sq.{u_1} {K : Type u_1} [RCLike K] (s : ℝ) (x : K) : ‖s • x‖ ^ 2 = s ^ 2 * ‖x‖ ^ 2
+'FullPf.real_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.join_frames.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] [DecidableEq M] {r : ℕ}
+  {J : Type u_3} [Fintype J] (D : Matrix M M K) (U : Matrix (FullPf.Rows r) M K) (w a : J → ℝ) (B : J → Matrix M M K)
+  (b : ℝ) (hw : ∀ (e : J), 0 ≤ w e) (hs : ∑ e, w e = 1) (ea : ∀ (e : J), a e ^ 2 = 1)
+  (hv : ∀ (F : Matrix (FullPf.Rows r) M K), FullPf.g D F = b • ∑ e, w e • a e • FullPf.g (B e) F)
+  (hf :
+    ∀ (e : J),
+      (∀ (i : FullPf.Rows r), FullPf.sq (FullPf.cof (B e) U i) ≤ 1) ∧
+        2 * ‖FullPf.g (B e) U‖ ^ 2 + FullPf.mass (FullPf.outside (B e) U) ≤ 2) :
+  (∀ (i : FullPf.Rows r), FullPf.sq (FullPf.cof D U i) ≤ b ^ 2) ∧
+    2 * ‖FullPf.g D U‖ ^ 2 + FullPf.mass (FullPf.outside D U) ≤ 2 * b ^ 2
+'FullPf.join_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.selected_frame.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] [DecidableEq M] {r : ℕ}
+  {D : Matrix M M K} {U : Matrix (FullPf.Rows r) M K} {m : ℝ} (hs : FullPf.Selected D r m)
+  (hu : U * U.conjTranspose = 1) :
+  (∀ (i : FullPf.Rows r), FullPf.sq (FullPf.cof D U i) ≤ m ^ 2) ∧
+    2 * ‖FullPf.g D U‖ ^ 2 + FullPf.mass (FullPf.outside D U) ≤ 2 * m ^ 2
+'FullPf.selected_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.diagonalize.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ}
+  (F : Matrix (FullPf.Rows r) M K) :
+  ∃ A x, A.conjTranspose * A = 1 ∧ A * F * (A * F).conjTranspose = Matrix.diagonal fun i => ↑(x i)
+'FullPf.diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.row_masses.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ}
+  {F : Matrix (FullPf.Rows r) M K} {x : FullPf.Rows r → ℝ} (hx : F * F.conjTranspose = Matrix.diagonal fun i => ↑(x i))
+  (i : FullPf.Rows r) : FullPf.sq (F i) = x i
+'FullPf.row_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.row_positive.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ}
+  {F : Matrix (FullPf.Rows r) M K} {D : Matrix M M K} (hg : FullPf.g D F ≠ 0) (i : FullPf.Rows r) : 0 < FullPf.sq (F i)
+'FullPf.row_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.split_rows.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ}
+  {F : Matrix (FullPf.Rows r) M K} {x : FullPf.Rows r → ℝ} (hx : F * F.conjTranspose = Matrix.diagonal fun i => ↑(x i))
+  (hp : ∀ (i : FullPf.Rows r), 0 < x i) : ∃ U, U * U.conjTranspose = 1 ∧ FullPf.dil K x * U = F
+'FullPf.split_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.dil_norm.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (x : FullPf.Rows r → ℝ) (hp : ∀ (i : FullPf.Rows r), 0 < x i) :
+  ‖(FullPf.dil K x).det‖ ^ 2 = ∏ i, x i
+'FullPf.dil_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.dil_cof.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (U : Matrix (FullPf.Rows r) M K) (x : FullPf.Rows r → ℝ) (hp : ∀ (i : FullPf.Rows r), 0 < x i) :
+  FullPf.mass (FullPf.cof D (FullPf.dil K x * U)) = (∏ i, x i) * ∑ i, FullPf.sq (FullPf.cof D U i) * (1 / x i)
+'FullPf.dil_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.reduce_frame.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] [DecidableEq M] {r : ℕ}
+  {F : Matrix (FullPf.Rows r) M K} {D : Matrix M M K} (hF : FullPf.mass F = 1) (hg : FullPf.g D F ≠ 0) :
+  ∃ x U,
+    U * U.conjTranspose = 1 ∧
+      (∀ (i : FullPf.Rows r), 0 < x i) ∧
+        ∑ i, x i = 1 ∧
+          ‖FullPf.g D F‖ ^ 2 = (∏ i, x i) * ‖FullPf.g D U‖ ^ 2 ∧
+            FullPf.mass (FullPf.cof D F) = (∏ i, x i) * ∑ i, FullPf.sq (FullPf.cof D U i) * (1 / x i)
+'FullPf.reduce_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.base_pos (k : ℕ) : 0 < FullPf.base k
+'FullPf.base_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.base_sq (k : ℕ) : FullPf.base k ^ 2 = (↑k + 1) ^ (k + 1)
+'FullPf.base_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.peak (k : ℕ) : PCT.Profil.psi k (PCT.Profil.tip k) = FullPf.base k ^ 2 * (1 / (↑k + 2)) ^ (k + 2)
+'FullPf.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.row_count (r : ℕ) : Fintype.card (FullPf.Rows r) = 2 * r
+'FullPf.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.value_bound.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ}
+  {F : Matrix (FullPf.Rows r) M K} {D : Matrix M M K} {m : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m)
+  (hF : FullPf.mass F = 1) : (FullPf.base k / m * ‖FullPf.g D F‖) ^ 2 ≤ PCT.Profil.psi k (PCT.Profil.tip k)
+'FullPf.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.scalar_link.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] [DecidableEq M] {r k : ℕ}
+  {F : Matrix (FullPf.Rows r) M K} {D : Matrix M M K} {m : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m)
+  (hF : FullPf.mass F = 1) {s d : ℝ} (he : s = FullPf.base k / m * ‖FullPf.g D F‖) (hpos : 0 < s)
+  (hd : d ^ 2 + s ^ 2 * (↑k + 2) ^ 2 ≤ (FullPf.base k / m) ^ 2 * FullPf.mass (FullPf.cof D F)) : PCT.Profil.Data k s d
+'FullPf.scalar_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mat_pack.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r : ℕ} (F : Matrix (FullPf.Rows r) M K) :
+  FullPf.mat (FullPf.pack F) = F
+'FullPf.mat_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pack_mat.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r : ℕ} (X : FullPf.Space K r M) :
+  FullPf.pack (FullPf.mat X) = X
+'FullPf.pack_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.frob.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (X : FullPf.Space K r M) :
+  ‖X‖ ^ 2 = FullPf.mass (FullPf.mat X)
+'FullPf.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.ip_real.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (X Y : FullPf.Space K r M) :
+  inner ℝ X Y = RCLike.re (inner K X Y)
+'FullPf.ip_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.dval.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (X : FullPf.Space K r M) : HasFDerivAt (FullPf.val D) (FullPf.diff D X) X
+'FullPf.dval' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.amp_cont.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K) (c : ℝ) :
+  Continuous (FullPf.amp D c)
+'FullPf.amp_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.amp_diff.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {X : FullPf.Space K r M} (c : ℝ) (h : FullPf.val D X ≠ 0) : DifferentiableAt ℝ (FullPf.amp D c) X
+'FullPf.amp_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.amp_apply.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {X : FullPf.Space K r M} (c : ℝ) (h : FullPf.val D X ≠ 0) (Y : FullPf.Space K r M) :
+  (fderiv ℝ (FullPf.amp D c) X) Y = c / ‖FullPf.val D X‖ * inner ℝ (FullPf.val D X) ((FullPf.diff D X) Y)
+'FullPf.amp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.grad_apply.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (f : FullPf.Space K r M → ℝ)
+  (X Y : FullPf.Space K r M) : inner ℝ (gradient f X) Y = (fderiv ℝ f X) Y
+'FullPf.grad_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.grad_radial.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {X : FullPf.Space K r M} (c : ℝ) (h : FullPf.val D X ≠ 0) :
+  inner ℝ (gradient (FullPf.amp D c) X) X = ↑(2 * r) * FullPf.amp D c X
+'FullPf.grad_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.rep_norm.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (X : FullPf.Space K r M) : ‖FullPf.rep D X‖ ^ 2 = FullPf.mass (FullPf.cof D (FullPf.mat X))
+'FullPf.rep_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.rep_ip.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M] (D : Matrix M M K)
+  (X Y : FullPf.Space K r M) : inner K (FullPf.rep D X) Y = (FullPf.diff D X) Y
+'FullPf.rep_ip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.amp_grad.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {X : FullPf.Space K r M} [DecidableEq M] (c : ℝ) (h : FullPf.val D X ≠ 0) :
+  gradient (FullPf.amp D c) X = (c / ‖FullPf.val D X‖) • FullPf.val D X • FullPf.rep D X
+'FullPf.amp_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.grad_norm.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {X : FullPf.Space K r M} [DecidableEq M] (c : ℝ) (h : FullPf.val D X ≠ 0) :
+  ‖gradient (FullPf.amp D c) X‖ ^ 2 = c ^ 2 * FullPf.mass (FullPf.cof D (FullPf.mat X))
+'FullPf.grad_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sgrad_sq.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  (f : FullPf.Space K r M → ℝ) (hx : ‖X‖ = 1) :
+  ‖FullPf.sgrad f X‖ ^ 2 + inner ℝ (gradient f X) X ^ 2 = ‖gradient f X‖ ^ 2
+'FullPf.sgrad_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sgrad_bound.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  (f : FullPf.Space K r M → ℝ) (hy : ‖Y‖ = 1) (ht : inner ℝ X Y = 0) : |(fderiv ℝ f X) Y| ≤ ‖FullPf.sgrad f X‖
+'FullPf.sgrad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.f_nonneg.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {m : ℝ} (k : ℕ)
+  (D : Matrix M M K) (hm : 0 < m) (X : FullPf.Space K r M) : 0 ≤ FullPf.f k D m X
+'FullPf.f_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.f_cont.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (k : ℕ) (D : Matrix M M K)
+  (m : ℝ) : Continuous (FullPf.f k D m)
+'FullPf.f_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.f_ne.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hp : 0 < FullPf.f k D m X) : FullPf.val D X ≠ 0
+'FullPf.f_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.f_diff.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hp : 0 < FullPf.f k D m X) : DifferentiableAt ℝ (FullPf.f k D m) X
+'FullPf.f_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.unit_mass.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  (hx : ‖X‖ = 1) : FullPf.mass (FullPf.mat X) = 1
+'FullPf.unit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.f_bound.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m) (hx : ‖X‖ = 1) :
+  FullPf.f k D m X ^ 2 ≤ PCT.Profil.psi k (PCT.Profil.tip k)
+'FullPf.f_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sphere_data.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m) (hx : ‖X‖ = 1)
+  (hp : 0 < FullPf.f k D m X) {d : ℝ} (hd : |d| ≤ ‖FullPf.sgrad (FullPf.f k D m) X‖) :
+  PCT.Profil.Data k (FullPf.f k D m X) d
+'FullPf.sphere_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sphere_upper.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m) (hx : ‖X‖ = 1)
+  (hp : 0 < FullPf.f k D m X) :
+  ‖FullPf.sgrad (FullPf.f k D m) X‖ ^ 2 ≤ PCT.Profil.rate k (PCT.Profil.branch k (FullPf.f k D m X ^ 2))
+'FullPf.sphere_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.path_bound.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {Y : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} {γ : ℝ → FullPf.Space K r M} {t d : ℝ} (hγ : HasDerivAt γ Y t) (hy : ‖Y‖ = 1)
+  (ht : inner ℝ (γ t) Y = 0) (hp : 0 < FullPf.f k D m (γ t)) (hd : HasDerivAt (FullPf.f k D m ∘ γ) d t) :
+  |d| ≤ ‖FullPf.sgrad (FullPf.f k D m) (γ t)‖
+'FullPf.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.unit_sq.{u_3} {E : Type u_3} [NormedAddCommGroup E] {x : E} (h : ‖x‖ ^ 2 = 1) : ‖x‖ = 1
+'FullPf.unit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Pair.ip.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  (h : FullPf.Pair X Y) (a b c d : ℝ) : inner K (a • X + b • Y) (c • X + d • Y) = ↑(a * c + b * d)
+'FullPf.Pair.ip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Pair.real_ip.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  (h : FullPf.Pair X Y) (a b c d : ℝ) : inner ℝ (a • X + b • Y) (c • X + d • Y) = a * c + b * d
+'FullPf.Pair.real_ip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Pair.unit.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  (h : FullPf.Pair X Y) (t : ℝ) : ‖FullPf.arc X Y t‖ = 1
+'FullPf.Pair.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Pair.tangent.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  (h : FullPf.Pair X Y) (t : ℝ) : ‖FullPf.speed X Y t‖ = 1 ∧ inner ℝ (FullPf.arc X Y t) (FullPf.speed X Y t) = 0
+'FullPf.Pair.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.arc_diff.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (X Y : FullPf.Space K r M)
+  (t : ℝ) : HasDerivAt (FullPf.arc X Y) (FullPf.speed X Y t) t
+'FullPf.arc_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Pair.exact.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  (h : FullPf.Pair X Y) {a b : ℝ} (ha : a ∈ Set.Icc 0 (Real.pi / 2)) (hb : b ∈ Set.Icc 0 (Real.pi / 2)) :
+  FullPf.angle (FullPf.arc X Y a) (FullPf.arc X Y b) = |a - b|
+'FullPf.Pair.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.arc_bound.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X Y : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m) (h : FullPf.Pair X Y) {t : ℝ}
+  (ht : 0 ≤ t) : |FullPf.timeAt k (FullPf.f k D m (FullPf.arc X Y t)) - FullPf.timeAt k (FullPf.f k D m X)| ≤ t
+'FullPf.arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.phase_exists.{u_1} {K : Type u_1} [RCLike K] (a : K) : ∃ c, ‖c‖ = 1 ∧ c * a = ↑‖a‖
+'FullPf.phase_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.phase_f.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (k : ℕ) (D : Matrix M M K)
+  (m : ℝ) (Y : FullPf.Space K r M) {c : K} (hc : ‖c‖ = 1) : FullPf.f k D m (c • Y) = FullPf.f k D m Y
+'FullPf.phase_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.join_arc.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  (hx : ‖X‖ = 1) (hy : ‖Y‖ = 1) {t : ℝ} (ht : t ∈ Set.Icc 0 (Real.pi / 2)) (hi : inner K X Y = ↑(Real.cos t)) :
+  t = 0 ∧ Y = X ∨ ∃ Z, FullPf.Pair X Z ∧ FullPf.arc X Z t = Y
+'FullPf.join_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.distance_lower.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ}
+  {X Y : FullPf.Space K r M} {D : Matrix M M K} {m : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m) (hx : ‖X‖ = 1)
+  (hy : ‖Y‖ = 1) : |FullPf.timeAt k (FullPf.f k D m X) - FullPf.timeAt k (FullPf.f k D m Y)| ≤ FullPf.angle X Y
+'FullPf.distance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.top_frame.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {m : ℝ}
+  (hs : FullPf.Selected D r m) : ∃ U, U * U.conjTranspose = 1 ∧ FullPf.g D U = ↑m
+'FullPf.top_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.weight_entry.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r : ℕ} (U : Matrix (FullPf.Rows r) M K)
+  (v : FullPf.Rows r → ℝ) (i : FullPf.Rows r) (j : M) : FullPf.weighted U v (i, j) = v i • U i j
+'FullPf.weight_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.weight_norm.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ}
+  {U : Matrix (FullPf.Rows r) M K} (hu : U * U.conjTranspose = 1) (v : FullPf.Rows r → ℝ) :
+  ‖FullPf.weighted U v‖ ^ 2 = ∑ i, v i ^ 2
+'FullPf.weight_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.all_but_one {r k : ℕ} (hk : k + 2 = 2 * r) (i : FullPf.Rows r) (a b : ℝ) :
+  ∑ j, FullPf.w i a b j ^ 2 = a ^ 2 + (↑k + 1) * b ^ 2
+'FullPf.all_but_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.weight_pair.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ}
+  {U : Matrix (FullPf.Rows r) M K} (hk : k + 2 = 2 * r) (hu : U * U.conjTranspose = 1) (i : FullPf.Rows r) :
+  FullPf.Pair (FullPf.weighted U (FullPf.w i 0 (√(↑k + 1))⁻¹)) (FullPf.weighted U (FullPf.w i 1 0))
+'FullPf.weight_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.weight_prod {r k : ℕ} (hk : k + 2 = 2 * r) (i : FullPf.Rows r) (a b : ℝ) :
+  ∏ j, FullPf.w i a b j = a * b ^ (k + 1)
+'FullPf.weight_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.base_alt (k : ℕ) : FullPf.base k = √(↑k + 1) ^ (k + 1)
+'FullPf.base_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.arc_weight.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ}
+  (U : Matrix (FullPf.Rows r) M K) (i : FullPf.Rows r) (a t : ℝ) :
+  FullPf.arc (FullPf.weighted U (FullPf.w i 0 a)) (FullPf.weighted U (FullPf.w i 1 0)) t =
+    FullPf.weighted U (FullPf.w i (Real.sin t) (Real.cos t * a))
+'FullPf.arc_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.family.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {D : Matrix M M K} {m : ℝ}
+  (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m) :
+  ∃ X Y, FullPf.Pair X Y ∧ ∀ (t : ℝ), FullPf.f k D m (FullPf.arc X Y t) = |FullPf.wave k t|
+'FullPf.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.wave_at {k : ℕ} {s : ℝ} (h : FullPf.Valid k s) :
+  FullPf.timeAt k s ∈ Set.Icc 0 (Real.pi / 2) ∧
+    Real.sin (FullPf.timeAt k s) ^ 2 = PCT.Profil.branch k (s ^ 2) ∧ FullPf.wave k (FullPf.timeAt k s) = s
+'FullPf.wave_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.realize.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X Y : FullPf.Space K r M}
+  {D : Matrix M M K} {m s : ℝ} (hh : FullPf.Pair X Y)
+  (hf : ∀ (t : ℝ), FullPf.f k D m (FullPf.arc X Y t) = |FullPf.wave k t|) (h : FullPf.Valid k s) :
+  ‖FullPf.arc X Y (FullPf.timeAt k s)‖ = 1 ∧ FullPf.f k D m (FullPf.arc X Y (FullPf.timeAt k s)) = s
+'FullPf.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.realize_grad.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {X Y : FullPf.Space K r M}
+  {D : Matrix M M K} {m s : ℝ} (hk : k + 2 = 2 * r) (hs : FullPf.Selected D r m) (hh : FullPf.Pair X Y)
+  (hf : ∀ (t : ℝ), FullPf.f k D m (FullPf.arc X Y t) = |FullPf.wave k t|) (h : FullPf.Valid k s) (hp : 0 < s) :
+  ‖FullPf.sgrad (FullPf.f k D m) (FullPf.arc X Y (FullPf.timeAt k s))‖ ^ 2 =
+    PCT.Profil.rate k (PCT.Profil.branch k (s ^ 2))
+'FullPf.realize_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.index_add {r : ℕ} (hr : 0 < r) : FullPf.idx r + 2 = 2 * r
+'FullPf.index_add' depends on axioms: [propext, Quot.sound]
+FullPf.P_pos {r : ℕ} (hr : 0 < r) : 0 < FullPf.P r
+'FullPf.P_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.L_pos (r : ℕ) : 0 < FullPf.L r
+'FullPf.L_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.L_sq {r : ℕ} (hr : 0 < r) : FullPf.L r ^ 2 = 2 ^ (2 * r) / ↑(2 * r - 1) ^ (2 * r - 1)
+'FullPf.L_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.cap_ratio {r : ℕ} {m : ℝ} (hr : 0 < r) (hm : 0 < m) :
+  (m * FullPf.P r / (m * FullPf.L r)) ^ 2 = PCT.Profil.psi (FullPf.idx r) (PCT.Profil.tip (FullPf.idx r))
+'FullPf.cap_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.valid_iff {r : ℕ} {m q : ℝ} (hr : 0 < r) (hm : 0 < m) :
+  FullPf.Valid (FullPf.idx r) (q / (m * FullPf.L r)) ↔ q ∈ Set.Icc 0 (m * FullPf.P r)
+'FullPf.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.p_factor.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : FullPf.p D F = 2 ^ r * ‖FullPf.g D F‖
+'FullPf.p_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.normalized.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {m : ℝ} (hm : 0 < m)
+  (D : Matrix M M K) (X : FullPf.Space K r M) : FullPf.f (FullPf.idx r) D m X = FullPf.pFun D X / (m * FullPf.L r)
+'FullPf.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.p_scale.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {m : ℝ} (hm : 0 < m)
+  (D : Matrix M M K) : FullPf.pFun D = fun X => m * FullPf.L r * FullPf.f (FullPf.idx r) D m X
+'FullPf.p_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.p_diff.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} (hq : 0 < FullPf.pFun D X) : DifferentiableAt ℝ (FullPf.pFun D) X
+'FullPf.p_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.grad_rescale.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hm : 0 < m) (hq : 0 < FullPf.pFun D X) :
+  FullPf.gradSq D (FullPf.mat X) = (m * FullPf.L r) ^ 2 * ‖FullPf.sgrad (FullPf.f (FullPf.idx r) D m) X‖ ^ 2
+'FullPf.grad_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.root_physical {r : ℕ} {m q : ℝ} (hr : 0 < r) (hm : 0 < m) (hq : q ∈ Set.Icc 0 (m * FullPf.P r)) :
+  FullPf.u r m q ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)) ∧
+    ∀ x ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)),
+      q ^ 2 = m ^ 2 * FullPf.L r ^ 2 * PCT.Profil.psi (FullPf.idx r) x ↔ x = FullPf.u r m q
+'FullPf.root_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.level_norm.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {q : ℝ}
+  {F : Matrix (FullPf.Rows r) M K} (h : F ∈ FullPf.level D r q) : ‖FullPf.pack F‖ = 1
+'FullPf.level_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.level_f.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {m q : ℝ}
+  {F : Matrix (FullPf.Rows r) M K} (hm : 0 < m) (h : F ∈ FullPf.level D r q) :
+  FullPf.f (FullPf.idx r) D m (FullPf.pack F) = q / (m * FullPf.L r)
+'FullPf.level_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.to_level.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m q : ℝ} (hm : 0 < m) (hx : ‖X‖ = 1) (he : FullPf.f (FullPf.idx r) D m X = q / (m * FullPf.L r)) :
+  FullPf.mat X ∈ FullPf.level D r q
+'FullPf.to_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.range_selected.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {m q : ℝ} (hr : 0 < r) (hs : FullPf.Selected D r m) : (FullPf.level D r q).Nonempty ↔ q ∈ Set.Icc 0 (m * FullPf.P r)
+'FullPf.range_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.unique_product.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {m : ℝ}
+  (hr : 0 < r) (hs : FullPf.Selected D r m) {b : ℝ} (hb : FullPf.Selected D r b) : m = b
+'FullPf.unique_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.maximum_selected.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {m q : ℝ} (hr : 0 < r) (hs : FullPf.Selected D r m) (hq : q ∈ Set.Ioc 0 (m * FullPf.P r)) :
+  IsGreatest (FullPf.gradSq D '' FullPf.level D r q) (FullPf.G r m q)
+'FullPf.maximum_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.distance_selected.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {m q q' : ℝ} (hr : 0 < r) (hs : FullPf.Selected D r m) (hq : q ∈ Set.Icc 0 (m * FullPf.P r))
+  (hq' : q' ∈ Set.Icc 0 (m * FullPf.P r)) : IsLeast (FullPf.distances D r q q') |FullPf.T r m q - FullPf.T r m q'|
+'FullPf.distance_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.std_selected.{u_3} (K : Type u_3) [RCLike K] (r : ℕ) : FullPf.Selected (FullPf.std K r) r 1
+'FullPf.std_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.exact_range.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {q : ℝ}
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :
+  (FullPf.level D r q).Nonempty ↔ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r)
+'FullPf.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.exact_profile.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {q : ℝ}
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) (hq : q ∈ Set.Ioc 0 (FullPf.scale D r * FullPf.P r)) :
+  IsGreatest (FullPf.gradSq D '' FullPf.level D r q) (FullPf.G r (FullPf.scale D r) q)
+'FullPf.exact_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.exact_scaling.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {q : ℝ}
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) (hq : q ∈ Set.Ioc 0 (FullPf.scale D r * FullPf.P r)) :
+  FullPf.maximum D r q = FullPf.scale D r ^ 2 * FullPf.maximum (FullPf.std K r) r (q / FullPf.scale D r)
+'FullPf.exact_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.exact_distance.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {q q' : ℝ} (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank)
+  (hq : q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r)) (hq' : q' ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r)) :
+  IsLeast (FullPf.distances D r q q') |FullPf.T r (FullPf.scale D r) q - FullPf.T r (FullPf.scale D r) q'|
+'FullPf.exact_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.full_profile.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ)
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :
+  0 < FullPf.scale D r ∧
+    (∀ (q : ℝ), (∃ F, FullPf.mass F = 1 ∧ FullPf.p D F = q) ↔ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r)) ∧
+      (∀ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),
+          FullPf.u r (FullPf.scale D r) q ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)) ∧
+            ∀ x ∈ Set.Icc 0 (PCT.Profil.tip (FullPf.idx r)),
+              q ^ 2 = FullPf.scale D r ^ 2 * FullPf.L r ^ 2 * PCT.Profil.psi (FullPf.idx r) x ↔
+                x = FullPf.u r (FullPf.scale D r) q) ∧
+        (∀ (F : Matrix (FullPf.Rows r) M K), 0 < FullPf.p D F → DifferentiableAt ℝ (FullPf.pFun D) (FullPf.pack F)) ∧
+          (∀ q ∈ Set.Ioc 0 (FullPf.scale D r * FullPf.P r),
+              IsGreatest (FullPf.gradSq D '' FullPf.level D r q) (FullPf.G r (FullPf.scale D r) q) ∧
+                FullPf.maximum D r q =
+                  FullPf.scale D r ^ 2 * FullPf.maximum (FullPf.std K r) r (q / FullPf.scale D r)) ∧
+            ∀ q ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),
+              ∀ q' ∈ Set.Icc 0 (FullPf.scale D r * FullPf.P r),
+                IsLeast (FullPf.distances D r q q') |FullPf.T r (FullPf.scale D r) q - FullPf.T r (FullPf.scale D r) q'|
+'FullPf.full_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.low_rank.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hD : D.transpose = -D) (hd : D.rank < 2 * r) :
+  FullPf.scale D r = 0 ∧
+    (∀ (F : Matrix (FullPf.Rows r) M K), FullPf.p D F = 0) ∧ ∀ (x : FullPf.Space K r M), HasFDerivAt (FullPf.pFun D) 0 x
+'FullPf.low_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.zero_matrix.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (hr : 0 < r)
+  (F : Matrix (FullPf.Rows r) M K) : FullPf.p 0 F = 0
+'FullPf.zero_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.tip_eq {r : ℕ} {m : ℝ} (hr : 0 < r) (hm : 0 < m) : FullPf.u r m (m * FullPf.P r) = PCT.Profil.tip (FullPf.idx r)
+'FullPf.tip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.top_gradient.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {m : ℝ}
+  (hr : 0 < r) (hs : FullPf.Selected D r m) {F : Matrix (FullPf.Rows r) M K}
+  (hF : F ∈ FullPf.level D r (m * FullPf.P r)) : FullPf.gradSq D F = 0
+'FullPf.top_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.two_rows {m q : ℝ} (hm : 0 < m) (hq : q ∈ Set.Icc 0 (m * FullPf.P 1)) : FullPf.G 1 m q = 4 * (m ^ 2 - q ^ 2)
+'FullPf.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.branch_zero (k : ℕ) : PCT.Profil.branch k 0 = 0
+'FullPf.branch_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.time_zero (k : ℕ) : FullPf.timeAt k 0 = 0
+'FullPf.time_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.limit_profile.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :
+  Filter.Tendsto (FullPf.maximum D r) (nhdsWithin 0 (Set.Ioi 0)) (nhds ((FullPf.scale D r * FullPf.L r) ^ 2))
+'FullPf.limit_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.raw_zero.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} (h : FullPf.pFun D X = 0) : FullPf.val D X = 0
+'FullPf.raw_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.p_minimum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} (h : FullPf.pFun D X = 0) : IsLocalMin (FullPf.pFun D) X
+'FullPf.p_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.zero_differentiable.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ}
+  {X : FullPf.Space K r M} {D : Matrix M M K} (h : FullPf.pFun D X = 0) :
+  DifferentiableAt ℝ (FullPf.pFun D) X ↔ FullPf.diff D X = 0
+'FullPf.zero_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.wave_le {k : ℕ} {s : ℝ} (h : FullPf.Valid k s) : s ≤ FullPf.timeAt k s
+'FullPf.wave_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.zero_bound.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X Y : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hr : 0 < r) (hs : FullPf.Selected D r m) (hx : ‖X‖ = 1) (hz : FullPf.pFun D X = 0)
+  (hy : ‖Y‖ = 1) : FullPf.pFun D Y ≤ m * FullPf.L r * FullPf.angle X Y
+'FullPf.zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.slope_upper.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {X : FullPf.Space K r M}
+  {D : Matrix M M K} {m : ℝ} (hr : 0 < r) (hs : FullPf.Selected D r m) (hx : ‖X‖ = 1) (hz : FullPf.pFun D X = 0) :
+  m * FullPf.L r ∈ FullPf.boundsAt D X
+'FullPf.slope_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.wave_limit (k : ℕ) : Filter.Tendsto (fun t => |FullPf.wave k t| / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+'FullPf.wave_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.zero_sharp.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K} {m : ℝ}
+  (hr : 0 < r) (hs : FullPf.Selected D r m) :
+  ∃ F ∈ FullPf.level D r 0, ¬DifferentiableAt ℝ (FullPf.pFun D) (FullPf.pack F) ∧ FullPf.localSlope D F = m * FullPf.L r
+'FullPf.zero_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.zero_maximum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hr : 0 < r) (hD : D.transpose = -D) (hd : 2 * r ≤ D.rank) :
+  IsGreatest (FullPf.localSlope D '' FullPf.level D r 0) (FullPf.scale D r * FullPf.L r)
+'FullPf.zero_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sq_dot.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (v c : M → K) :
+  ‖v ⬝ᵥ c‖ ^ 2 ≤ FullPf.sq v * FullPf.sq c
+'FullPf.sq_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.op_dot.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {S : Set (M → K)} (c : M → K)
+  (L : (M → K) → K) (hs : ∀ (a : K), a • star c ∈ S) (hl : ∀ v ∈ S, L v = v ⬝ᵥ c) : FullPf.opSq L S = FullPf.sq c
+'FullPf.op_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.unrestricted.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (c : M → K) (L : (M → K) → K)
+  (hl : ∀ (v : M → K), L v = v ⬝ᵥ c) : FullPf.opSq L Set.univ = FullPf.sq c
+'FullPf.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.restricted.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [DecidableEq I]
+  {U : Matrix I M K} (hu : U * U.conjTranspose = 1) (c : M → K) (z : K) (i : I)
+  (hc : ∀ (j : I), U j ⬝ᵥ c = if j = i then z else 0) (L : (M → K) → K) (hl : ∀ (v : M → K), L v = v ⬝ᵥ c) :
+  FullPf.opSq L (FullPf.perp U) = FullPf.sq (c - z • star (U i))
+'FullPf.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.alternating_split.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  [DecidableEq I] [DecidableEq M] (A : (M → K) [⋀^I]→ₗ[K] K) {U : Matrix I M K} (hu : U * U.conjTranspose = 1) (i : I) :
+  have L := fun v => A (U.updateRow i v);
+  FullPf.opSq L Set.univ = ‖A U‖ ^ 2 + FullPf.opSq L (FullPf.perp U)
+'FullPf.alternating_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.op_budget.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  {U : Matrix (FullPf.Rows r) M K} {m : ℝ} (hs : FullPf.Selected D r m) (hu : U * U.conjTranspose = 1) :
+  2 * ‖FullPf.g D U‖ ^ 2 + ∑ i, FullPf.opSq (fun v => FullPf.g D (U.updateRow i v)) (FullPf.perp U) ≤ 2 * m ^ 2
+'FullPf.op_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.differential_norm.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  {D : Matrix M M K} {X : FullPf.Space K r M} (h : FullPf.val D X ≠ 0) (c : ℝ) :
+  ‖fderiv ℝ (FullPf.amp D c) X‖ ^ 2 = c ^ 2 * FullPf.mass (FullPf.cof D (FullPf.mat X))
+'FullPf.differential_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.normal_model.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} {d : Fin h → ℝ}
+  (hd : ∀ (i : Fin h), 0 < d i) {V : Matrix M (FullPf.Rows h) K} (hv : V.conjTranspose * V = 1) :
+  FullPf.Normal (FullPf.model d V) d V
+'FullPf.normal_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.zero_pair.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {h : ℕ} (d : Fin h → ℝ)
+  (V : Matrix M (FullPf.Rows h) K) (x y : M → K) : FullPf.model (Fin.cons 0 d) (FullPf.prepend x y V) = FullPf.model d V
+'FullPf.zero_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.oddNormal.{u_3} (K : Type u_3) [RCLike K] : FullPf.Normal (FullPf.oddD K) FullPf.strength (FullPf.oddV K)
+'FullPf.oddNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.tie.{u_3} (K : Type u_3) [RCLike K] (i : Fin 3) (hi : i ≠ 0) : FullPf.Selected (FullPf.oddD K) 2 3
+'FullPf.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.odd_case.{u_3} (K : Type u_3) [RCLike K] :
+  Fintype.card (Option (FullPf.Rows 3)) = 7 ∧
+    (FullPf.oddD K).transpose = -FullPf.oddD K ∧
+      (FullPf.oddD K).rank = 6 ∧
+        FullPf.scale (FullPf.oddD K) 2 = 3 ∧
+          IsGreatest (FullPf.gradSq (FullPf.oddD K) '' FullPf.level (FullPf.oddD K) 2 (1 / 2)) (FullPf.G 2 3 (1 / 2)) ∧
+            IsLeast (FullPf.distances (FullPf.oddD K) 2 0 (3 / 4)) |FullPf.T 2 3 0 - FullPf.T 2 3 (3 / 4)|
+'FullPf.odd_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.real_example :
+  ∃ F, FullPf.mass F = 1 ∧ FullPf.p (FullPf.oddD ℝ) F = 1 / 2 ∧ FullPf.gradSq (FullPf.oddD ℝ) F = FullPf.G 2 3 (1 / 2)
+'FullPf.real_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.complex_example :
+  ∃ F, FullPf.mass F = 1 ∧ FullPf.p (FullPf.oddD ℂ) F = 1 / 2 ∧ FullPf.gradSq (FullPf.oddD ℂ) F = FullPf.G 2 3 (1 / 2)
+'FullPf.complex_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.det_blocks.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (d : Fin r → ℝ) : (FullPf.blocks d).det = (∏ i, ↑(d i)) ^ 2
+'FullPf.det_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf_sq_det.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (D : Matrix (FullPf.Rows r) (FullPf.Rows r) K)
+  (hD : D.transpose = -D) : FullPf.pf D ^ 2 = D.det
+'FullPf.pf_sq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.scalar_ceiling {k : ℕ} {s : ℝ} (hs : 0 < s) (hv : FullPf.Valid k s) {x : Fin (k + 2) → ℝ}
+  (hx : x ∈ PCT.Profil.fiber (k + 2) (s ^ 2 / (↑k + 1) ^ (k + 1))) :
+  s ^ 2 * (PCT.Profil.recip x - (↑k + 2) ^ 2) ≤ PCT.Profil.rate k (PCT.Profil.branch k (s ^ 2))
+'FullPf.scalar_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.extremal_virtual {k : ℕ} {s d : ℝ} (hs : 0 < s) (hv : FullPf.Valid k s)
+  (he : d ^ 2 = PCT.Profil.rate k (PCT.Profil.branch k (s ^ 2))) {x : Fin (k + 2) → ℝ}
+  (hx : x ∈ PCT.Profil.fiber (k + 2) (s ^ 2 / (↑k + 1) ^ (k + 1)))
+  (hd : d ^ 2 ≤ s ^ 2 * (PCT.Profil.recip x - (↑k + 2) ^ 2)) : ∃ i j, x i ≤ x j ∧ ∀ (l : Fin (k + 2)), l ≠ i → x l = x j
+'FullPf.extremal_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.virtual_shape_at_maximum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ}
+  {D : Matrix M M K} {X : FullPf.Space K r M} {m : ℝ} (hk : k + 2 = 2 * r) (hm : FullPf.Selected D r m) (hx : ‖X‖ = 1)
+  (hp : 0 < FullPf.f k D m X)
+  (he : ‖FullPf.sgrad (FullPf.f k D m) X‖ ^ 2 = PCT.Profil.rate k (PCT.Profil.branch k (FullPf.f k D m X ^ 2))) :
+  ∃ x ∈ PCT.Profil.fiber (k + 2) (FullPf.f k D m X ^ 2 / (↑k + 1) ^ (k + 1)),
+    ‖FullPf.sgrad (FullPf.f k D m) X‖ ^ 2 = FullPf.f k D m X ^ 2 * (PCT.Profil.recip x - (↑k + 2) ^ 2) ∧
+      ∃ i j, x i ≤ x j ∧ ∀ (l : Fin (k + 2)), l ≠ i → x l = x j
+'FullPf.virtual_shape_at_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.budget_gap {n : ℕ} (a b : Fin n → ℝ) (z : ℝ) (i j : Fin n) (hij : i ≠ j) (v : ℝ) :
+  z * ∑ l, b l + (1 - z) * (b i + b j) - ∑ l, a l * b l =
+    v * (2 + (↑n - 2) * z - ∑ l, a l) + (1 - a i) * (b i - v) + (1 - a j) * (b j - v) +
+      ∑ l ∈ (Finset.univ.erase i).erase j, (a l - z) * (v - b l)
+'FullPf.budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.near_geodesic.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r k : ℕ} {D : Matrix M M K}
+  {X Y Z : FullPf.Space K r M} {m ε : ℝ} (hk : k + 2 = 2 * r) (hm : FullPf.Selected D r m) (hx : ‖X‖ = 1) (hy : ‖Y‖ = 1)
+  (hz : ‖Z‖ = 1)
+  (he :
+    FullPf.angle X Z + FullPf.angle Z Y ≤ FullPf.timeAt k (FullPf.f k D m Y) - FullPf.timeAt k (FullPf.f k D m X) + ε) :
+  0 ≤ FullPf.angle X Z - (FullPf.timeAt k (FullPf.f k D m Z) - FullPf.timeAt k (FullPf.f k D m X)) ∧
+    FullPf.angle X Z - (FullPf.timeAt k (FullPf.f k D m Z) - FullPf.timeAt k (FullPf.f k D m X)) ≤ ε
+'FullPf.near_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Rows (r : ℕ) : Type
+'FullPf.Rows' does not depend on any axioms
+FullPf.denom.{u_2} (K : Type u_2) [Field K] (r : ℕ) : K
+'FullPf.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pf.{u_1} {K : Type u_1} [Field K] {r : ℕ} (B : Matrix (FullPf.Rows r) (FullPf.Rows r) K) : K
+'FullPf.pf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.edge.{u_1, u_2, u_3} {K : Type u_1} [Field K] {E : Type u_2} {M : Type u_3} [Fintype E] (d : E → K)
+  (X : Matrix M (E × Bool) K) : Matrix M M K
+'FullPf.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pick.{u_1, u_2, u_3} {K : Type u_1} {r : ℕ} {E : Type u_2} {M : Type u_3} (X : Matrix M (E × Bool) K)
+  (f : Fin r → E) : Matrix M (FullPf.Rows r) K
+'FullPf.pick' depends on axioms: [Quot.sound]
+FullPf.doubleCols.{u_1, u_3} {K : Type u_1} {r : ℕ} {M : Type u_3} (F : Matrix (FullPf.Rows r) M K) :
+  Matrix (FullPf.Rows r) ((M × M) × Bool) K
+'FullPf.doubleCols' depends on axioms: [Quot.sound]
+FullPf.sel.{u_3} {r : ℕ} {M : Type u_3} (f : Fin r → M × M) (i : FullPf.Rows r) : M
+'FullPf.sel' does not depend on any axioms
+FullPf.turn (b : Bool) : Equiv.Perm Bool
+'FullPf.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.both.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} (X : Matrix M (E × Bool) K) :
+  Matrix M ((E × Bool) × Bool) K
+'FullPf.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.weight.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] (d : E → K) (e : E × Bool) : K
+'FullPf.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.skew.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [Field K] [Fintype E] (d : E → K)
+  (X : Matrix M (E × Bool) K) : Matrix M M K
+'FullPf.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.minor.{u_1, u_2} {K : Type u_1} {E : Type u_2} [Field K] {r : ℕ} [LinearOrder E]
+  (X : Matrix (FullPf.Rows r) (E × Bool) K) (S : Finset E) : K
+'FullPf.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.g.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : K
+'FullPf.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.alt.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K] [Fintype M] (r : ℕ) (D : Matrix M M K) :
+  (M → K) [⋀^FullPf.Rows r]→ₗ[K] K
+'FullPf.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.cml.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (r : ℕ) (D : Matrix M M K) :
+  ContinuousMultilinearMap K (fun x => M → K) K
+'FullPf.cml' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.rowDer.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : (FullPf.Rows r → M → K) →L[K] K
+'FullPf.rowDer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Axis.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (d : ℝ) (x y : M → K) :
+  Prop
+'FullPf.Axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.blade.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] (d : ℝ) (x y : M → K) : Matrix M M K
+'FullPf.blade' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.rest.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] (D : Matrix M M K) (d : ℝ) (x y : M → K) : Matrix M M K
+'FullPf.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.model.{u_1, u_2, u_3} {K : Type u_1} {E : Type u_2} {M : Type u_3} [RCLike K] [Fintype E] (d : E → ℝ)
+  (V : Matrix M (E × Bool) K) : Matrix M M K
+'FullPf.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Normal.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} (D : Matrix M M K) (d : Fin h → ℝ)
+  (V : Matrix M (FullPf.Rows h) K) : Prop
+'FullPf.Normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.prepend.{u_1, u_2} {K : Type u_1} {M : Type u_2} {h : ℕ} (x y : M → K) (V : Matrix M (FullPf.Rows h) K) :
+  Matrix M (FullPf.Rows (h + 1)) K
+'FullPf.prepend' depends on axioms: [propext, Quot.sound]
+FullPf.blocks.{u_1} {K : Type u_1} [RCLike K] {h : ℕ} (d : Fin h → ℝ) : Matrix (FullPf.Rows h) (FullPf.Rows h) K
+'FullPf.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.J.{u_1} {K : Type u_1} [Field K] {r : ℕ} (a : Fin r → K) : Matrix (FullPf.Rows r) (FullPf.Rows r) K
+'FullPf.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mate {r : ℕ} (x : FullPf.Rows r) : FullPf.Rows r
+'FullPf.mate' does not depend on any axioms
+FullPf.sq.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (x : M → K) : ℝ
+'FullPf.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mass.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  (F : Matrix I M K) : ℝ
+'FullPf.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.cof.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M] (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : Matrix (FullPf.Rows r) M K
+'FullPf.cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Short.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] [Fintype I]
+  (D : Matrix I M K) : Prop
+'FullPf.Short' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mon.{u_1} {K : Type u_1} [RCLike K] {r : ℕ} (t : FullPf.Rows r → K) : Matrix (FullPf.Rows r) (FullPf.Rows r) K
+'FullPf.mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.coWeight.{u_6} {r : ℕ} (K : Type u_6) [RCLike K] (d : Fin r → ℝ) (i : FullPf.Rows r) : K
+'FullPf.coWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.outside.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M]
+  (D : Matrix M M K) (U : Matrix (FullPf.Rows r) M K) : Matrix (FullPf.Rows r) M K
+'FullPf.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Leading {h : ℕ} (d : Fin h → ℝ) (A : Finset (Fin h)) (t : ℝ) : Prop
+'FullPf.Leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Selected.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ) (m : ℝ) :
+  Prop
+'FullPf.Selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.scale.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ) : ℝ
+'FullPf.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.dil.{u_3} {r : ℕ} (K : Type u_3) [RCLike K] (x : FullPf.Rows r → ℝ) : Matrix (FullPf.Rows r) (FullPf.Rows r) K
+'FullPf.dil' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.base (k : ℕ) : ℝ
+'FullPf.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Space.{u_1, u_2} (K : Type u_1) [RCLike K] (r : ℕ) (M : Type u_2) : Type (max u_1 u_2)
+'FullPf.Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pack.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r : ℕ} (F : Matrix (FullPf.Rows r) M K) :
+  FullPf.Space K r M
+'FullPf.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.mat.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r : ℕ} (X : FullPf.Space K r M) :
+  Matrix (FullPf.Rows r) M K
+'FullPf.mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.unpack.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} :
+  FullPf.Space K r M →L[K] FullPf.Rows r → M → K
+'FullPf.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.val.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (X : FullPf.Space K r M) : K
+'FullPf.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.amp.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K) (c : ℝ)
+  (X : FullPf.Space K r M) : ℝ
+'FullPf.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.diff.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (X : FullPf.Space K r M) : FullPf.Space K r M →L[K] K
+'FullPf.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.rep.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} [DecidableEq M] (D : Matrix M M K)
+  (X : FullPf.Space K r M) : FullPf.Space K r M
+'FullPf.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.sgrad.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (f : FullPf.Space K r M → ℝ)
+  (X : FullPf.Space K r M) : FullPf.Space K r M
+'FullPf.sgrad' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.f.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (k : ℕ) (D : Matrix M M K) (m : ℝ)
+  (X : FullPf.Space K r M) : ℝ
+'FullPf.f' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Pair.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (X Y : FullPf.Space K r M) : Prop
+'FullPf.Pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.arc.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (X Y : FullPf.Space K r M) (t : ℝ) :
+  FullPf.Space K r M
+'FullPf.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.speed.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (X Y : FullPf.Space K r M)
+  (t : ℝ) : FullPf.Space K r M
+'FullPf.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.angle.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (X Y : FullPf.Space K r M) : ℝ
+'FullPf.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.timeAt (k : ℕ) (s : ℝ) : ℝ
+'FullPf.timeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.weighted.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] {r : ℕ} (U : Matrix (FullPf.Rows r) M K)
+  (v : FullPf.Rows r → ℝ) : FullPf.Space K r M
+'FullPf.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.w {r : ℕ} (i : FullPf.Rows r) (a b : ℝ) (j : FullPf.Rows r) : ℝ
+'FullPf.w' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.wave (k : ℕ) (t : ℝ) : ℝ
+'FullPf.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.Valid (k : ℕ) (s : ℝ) : Prop
+'FullPf.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.idx (r : ℕ) : ℕ
+'FullPf.idx' does not depend on any axioms
+FullPf.P (r : ℕ) : ℝ
+'FullPf.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.L (r : ℕ) : ℝ
+'FullPf.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.p.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : ℝ
+'FullPf.p' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.pFun.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (X : FullPf.Space K r M) : ℝ
+'FullPf.pFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.gradSq.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : ℝ
+'FullPf.gradSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.u (r : ℕ) (m q : ℝ) : ℝ
+'FullPf.u' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.T (r : ℕ) (m q : ℝ) : ℝ
+'FullPf.T' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.G (r : ℕ) (m q : ℝ) : ℝ
+'FullPf.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.level.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ) (q : ℝ) :
+  Set (Matrix (FullPf.Rows r) M K)
+'FullPf.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.distances.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ) (q q' : ℝ) :
+  Set ℝ
+'FullPf.distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.std.{u_3} (K : Type u_3) [RCLike K] (r : ℕ) : Matrix (FullPf.Rows r) (FullPf.Rows r) K
+'FullPf.std' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.maximum.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K) (r : ℕ) (q : ℝ) : ℝ
+'FullPf.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.boundsAt.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (X : FullPf.Space K r M) : Set ℝ
+'FullPf.boundsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.localSlope.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} (D : Matrix M M K)
+  (F : Matrix (FullPf.Rows r) M K) : ℝ
+'FullPf.localSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.opSq.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (L : (M → K) → K) (S : Set (M → K)) : ℝ
+'FullPf.opSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.perp.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {I : Type u_3} [RCLike K] [Fintype M] (U : Matrix I M K) :
+  Set (M → K)
+'FullPf.perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.oddV.{u_3} (K : Type u_3) [RCLike K] : Matrix (Option (FullPf.Rows 3)) (FullPf.Rows 3) K
+'FullPf.oddV' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.strength (i : Fin 3) : ℝ
+'FullPf.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.oddD.{u_3} (K : Type u_3) [RCLike K] : Matrix (Option (FullPf.Rows 3)) (Option (FullPf.Rows 3)) K
+'FullPf.oddD' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.detect_entry.{u_1} {K : Type u_1} [RCLike K] {r h : ℕ} (d : Fin h → ℝ) (hd : ∀ (j : Fin h), 0 < d j)
+  (hle : r ≤ h) (i : FullPf.Rows r) (j : FullPf.Rows h) (v : FullPf.Rows h → K)
+  (hz : ∀ (U : Matrix (FullPf.Rows r) (FullPf.Rows h) K), FullPf.g (FullPf.blocks d) (U.updateRow i v) = 0) : v j = 0
+'FullPf.detect_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.block_detector.{u_1, u_3} {K : Type u_1} {E : Type u_3} [RCLike K] {r h : ℕ} [AddCommGroup E] [Module K E]
+  (d : Fin h → ℝ) (hd : ∀ (j : Fin h), 0 < d j) (hle : r ≤ h) (L : Matrix (FullPf.Rows r) (FullPf.Rows h) K →ₗ[K] E)
+  (hz :
+    ∀ (X Y : Matrix (FullPf.Rows r) (FullPf.Rows h) K),
+      L X = L Y → FullPf.g (FullPf.blocks d) X = 0 → FullPf.g (FullPf.blocks d) Y = 0) :
+  Function.Injective ⇑L
+'FullPf.block_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.detector_dimension.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {E : Type u_3} [RCLike K] [Fintype M] {r : ℕ}
+  [AddCommGroup E] [Module K E] [Module.Finite K E] {D : Matrix M M K} (hD : D.transpose = -D) (hle : 2 * r ≤ D.rank)
+  (L : Matrix (FullPf.Rows r) M K →ₗ[K] E)
+  (hz : ∀ (X Y : Matrix (FullPf.Rows r) M K), L X = L Y → FullPf.p D X = 0 → FullPf.p D Y = 0) :
+  2 * r * D.rank ≤ Module.finrank K E
+'FullPf.detector_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.no_square_detector.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {r : ℕ} {D : Matrix M M K}
+  (hD : D.transpose = -D) (hr : 0 < r) (hh : 2 * r < D.rank)
+  (L : Matrix (FullPf.Rows r) M K →ₗ[K] Matrix (FullPf.Rows r) (FullPf.Rows r) K) :
+  ¬∀ (X Y : Matrix (FullPf.Rows r) M K), L X = L Y → FullPf.p D X = 0 → FullPf.p D Y = 0
+'FullPf.no_square_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullPf.detector_sharp.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] (D : Matrix M M K)
+  (hD : D.transpose = -D) (r : ℕ) :
+  ∃ s d L,
+    Module.finrank K (Matrix (FullPf.Rows r) (FullPf.Rows s) K) = 2 * r * D.rank ∧
+      ∀ (X : Matrix (FullPf.Rows r) M K),
+        FullPf.g D X = FullPf.g (FullPf.blocks d) (L X) ∧ FullPf.p D X = FullPf.p (FullPf.blocks d) (L X)
+'FullPf.detector_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FullPf.scale.{u_1, u_2} : {K : Type u_1} → {M : Type u_2} → [RCLike K] → [Fintype M] → Matrix M M K → ℕ → ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] D r => if h : ∃ m, FullPf.Selected D r m then h.choose else 0
+def FullPf.Selected.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [RCLike K] → [Fintype M] → Matrix M M K → ℕ → ℝ → Prop :=
+fun {K} {M} [RCLike K] [Fintype M] D r m =>
+  ∃ h d V A t, FullPf.Normal D d V ∧ A.card = r ∧ FullPf.Leading d A t ∧ m = ∏ i ∈ A, d i
+def FullPf.Leading : {h : ℕ} → (Fin h → ℝ) → Finset (Fin h) → ℝ → Prop :=
+fun {h} d A t => 0 < t ∧ (∀ i ∈ A, t ≤ d i) ∧ ∀ j ∉ A, d j ≤ t
+structure FullPf.Normal.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} (D : Matrix M M K)
+  (d : Fin h → ℝ) (V : Matrix M (FullPf.Rows h) K) : Prop
+number of parameters: 8
+fields:
+  FullPf.Normal.pos : ∀ (i : Fin h), 0 < d i
+  FullPf.Normal.onCols : ∀ (i j : FullPf.Rows h), star (V.col i) ⬝ᵥ V.col j = if i = j then 1 else 0
+  FullPf.Normal.ker : ∀ (z : M → K), D.mulVec z = 0 → ∀ (i : FullPf.Rows h), z ⬝ᵥ V.col i = 0
+  FullPf.Normal.eq : D = FullPf.model d V
+constructor:
+  FullPf.Normal.mk.{u_1, u_2} {K : Type u_1} {M : Type u_2} [RCLike K] [Fintype M] {h : ℕ} {D : Matrix M M K}
+    {d : Fin h → ℝ} {V : Matrix M (FullPf.Rows h) K} (pos : ∀ (i : Fin h), 0 < d i)
+    (onCols : ∀ (i j : FullPf.Rows h), star (V.col i) ⬝ᵥ V.col j = if i = j then 1 else 0)
+    (ker : ∀ (z : M → K), D.mulVec z = 0 → ∀ (i : FullPf.Rows h), z ⬝ᵥ V.col i = 0) (eq : D = FullPf.model d V) :
+    FullPf.Normal D d V
+def FullPf.pf.{u_1} : {K : Type u_1} → [Field K] → {r : ℕ} → Matrix (FullPf.Rows r) (FullPf.Rows r) K → K :=
+fun {K} [Field K] {r} B => (FullPf.denom K r)⁻¹ * ∑ σ, ↑↑(Equiv.Perm.sign σ) * ∏ i, B (σ (i, false)) (σ (i, true))
+def FullPf.p.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [RCLike K] → [Fintype M] → {r : ℕ} → Matrix M M K → Matrix (FullPf.Rows r) M K → ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] {r} D F => ‖FullPf.pf (2 • (F * D * F.transpose))‖
+def FullPf.gradSq.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [RCLike K] → [Fintype M] → {r : ℕ} → Matrix M M K → Matrix (FullPf.Rows r) M K → ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] {r} D F => ‖FullPf.sgrad (FullPf.pFun D) (FullPf.pack F)‖ ^ 2
+def FullPf.sgrad.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} →
+    [inst : RCLike K] → [Fintype M] → {r : ℕ} → (FullPf.Space K r M → ℝ) → FullPf.Space K r M → FullPf.Space K r M :=
+fun {K} {M} [RCLike K] [Fintype M] {r} f X => gradient f X - inner ℝ (gradient f X) X • X
+def FullPf.level.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [RCLike K] → [Fintype M] → Matrix M M K → (r : ℕ) → ℝ → Set (Matrix (FullPf.Rows r) M K) :=
+fun {K} {M} [RCLike K] [Fintype M] D r q => {F | FullPf.mass F = 1 ∧ FullPf.p D F = q}
+def FullPf.distances.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [RCLike K] → [Fintype M] → Matrix M M K → ℕ → ℝ → ℝ → Set ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] D r q q' =>
+  {d | ∃ F ∈ FullPf.level D r q, ∃ H ∈ FullPf.level D r q', FullPf.angle (FullPf.pack F) (FullPf.pack H) = d}
+def FullPf.maximum.{u_1, u_2} : {K : Type u_1} → {M : Type u_2} → [RCLike K] → [Fintype M] → Matrix M M K → ℕ → ℝ → ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] D r q => sSup (FullPf.gradSq D '' FullPf.level D r q)
+def FullPf.G : ℕ → ℝ → ℝ → ℝ :=
+fun r m q => (m * FullPf.L r) ^ 2 * PCT.Profil.rate (FullPf.idx r) (FullPf.u r m q)
+def FullPf.T : ℕ → ℝ → ℝ → ℝ :=
+fun r m q => FullPf.timeAt (FullPf.idx r) (q / (m * FullPf.L r))
+def FullPf.u : ℕ → ℝ → ℝ → ℝ :=
+fun r m q => PCT.Profil.branch (FullPf.idx r) ((q / (m * FullPf.L r)) ^ 2)
+def FullPf.L : ℕ → ℝ :=
+fun r => 2 ^ r / FullPf.base (FullPf.idx r)
+def FullPf.P : ℕ → ℝ :=
+fun r => (1 / ↑r) ^ r
+def FullPf.mass.{u_1, u_2, u_3} : {K : Type u_1} →
+  {M : Type u_2} → {I : Type u_3} → [RCLike K] → [Fintype M] → [Fintype I] → Matrix I M K → ℝ :=
+fun {K} {M} {I} [RCLike K] [Fintype M] [Fintype I] F => ∑ i, FullPf.sq (F i)
+def FullPf.angle.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [inst : RCLike K] → [Fintype M] → {r : ℕ} → FullPf.Space K r M → FullPf.Space K r M → ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] {r} X Y => Real.arccos ‖inner K X Y‖
+def FullPf.localSlope.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [RCLike K] → [Fintype M] → {r : ℕ} → Matrix M M K → Matrix (FullPf.Rows r) M K → ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] {r} D F => sInf (FullPf.boundsAt D (FullPf.pack F))
+def FullPf.boundsAt.{u_1, u_2} : {K : Type u_1} →
+  {M : Type u_2} → [inst : RCLike K] → [Fintype M] → {r : ℕ} → Matrix M M K → FullPf.Space K r M → Set ℝ :=
+fun {K} {M} [RCLike K] [Fintype M] {r} D X =>
+  {b |
+    0 ≤ b ∧
+      ∃ δ > 0,
+        ∀ (Y : FullPf.Space K r M),
+          ‖Y‖ = 1 → FullPf.angle X Y < δ → |FullPf.pFun D Y - FullPf.pFun D X| ≤ b * FullPf.angle X Y}

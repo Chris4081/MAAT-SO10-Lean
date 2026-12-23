@@ -1,0 +1,165 @@
+\clearpage
+\section{Canonical pairs and the rectangular obstruction}\label{sec:normal}
+Write $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+The classical unitary congruence form \cite{youla,hornserg} gives
+\begin{equation}\label{eq:normal}
+ D=V\,\operatorname{diag}(d_1J,\ldots,d_hJ)V^{\T},\qquad V^*V=I_{2h}.
+\end{equation}
+For completeness, take a unit eigenvector $x$ of $DD^*$ of eigenvalue $d^2>0$.
+Put $y=-D\bar x/d$. Since $D^*=-\bar D$, conjugating the eigenvector equation gives
+$D^*D\bar x=d^2\bar x$. Thus $\norm y=1$, $x^*y=0$ by skew-symmetry,
+and $D\bar y=dx$. Completing $x,y$ to a unitary basis splits off $dJ$
+in $V^*D\bar V$ by skew-symmetry. Iterate on the complement, stopping at zero.
+This also proves the pairing of the singular values, with no restriction on the nullity.
+
+\subsection{Which minors enter?}
+We order the row labels in adjacent pairs. For skew $B$ of order $n$ our convention is
+\[
+ \Pf(B)=\frac{1}{2^r r!}\sum_{\pi\in S_n}\operatorname{sgn}(\pi)
+ \prod_{j=1}^r B_{\pi(2j-1),\pi(2j)} .
+\]
+For $I\subset\{1,\ldots,h\}$ let $[I]$ list the two columns of each chosen pair, in order.
+The special case of the minor summation formula \cite[Theorem 3.2]{ishikawa} needed here is
+\begin{equation}\label{eq:minors}
+ g(F)=\sum_{|I|=r}\bigg(\prod_{j\in I}d_j\bigg)\det (FV)_{:,[I]} .
+\end{equation}
+Indeed, writing $a_j,b_j$ for columns of $FV$, the alternating two-tensor of
+$FDF^{\T}$ is $\sum_j d_j a_j\wedge b_j$. In its $r$th exterior power divided by $r!$,
+repetition vanishes and whole pairs commute. The coefficient of the ordered volume
+element is the permutation formula above. This proves \eqref{eq:minors}, including
+vanishing when $h<r$. It also gives $g(RF)=\det(R)g(F)$ for square $R$ of order $n$.
+For $h=r$ it is a single determinant of a fixed column compression, even if $m>n$.
+
+\subsection{How many linear coordinates determine even the zero set?}
+For polynomials the usual essential-variable test uses first partial derivatives
+\cite[Proposition 1]{carlini}. Here one can require much less of a representation.
+
+\begin{prop}[Linear observations on the full ambient space]\label{prop:essential}
+Suppose $h\ge r$. Let $B:\K^{n\times m}\to E$ be linear over $\K$ with
+$E$ finite dimensional. If $B(F)=B(H)$ always implies
+$(p(F)=0\iff p(H)=0)$, then $\dim_\K E\ge 2hn=n\rank D$.
+This dimension suffices to recover $g$ itself. Thus for $h>r$ no fixed
+linear map to $\K^{n\times n}$ can even decide vanishing on all inputs.
+\end{prop}
+\begin{proof}
+The map $F\mapsto FV$ attains the upper bound by \eqref{eq:minors}.
+For the lower bound restrict $B$ to inputs $XV^*$ with $X\in\K^{n\times 2h}$.
+Let $H$ lie in the kernel of $X\mapsto B(XV^*)$. Fix an entry $H_{ij}$.
+Construct $Y$ with row $i$ equal to $H_i$. Fill the other rows with the
+coordinate row for the partner of column $j$ and both coordinate rows of
+$r-1$ further pairs. The matrix $(Y-H)V^*$ has a zero row, so $g(YV^*)=0$
+by the observation hypothesis. In \eqref{eq:minors} only the selected complete
+pairs can contribute, and the result is $H_{ij}$ times a signed nonzero
+product of strengths. Hence $H=0$ and the restriction is injective.
+\end{proof}
+This conclusion allows an arbitrary decoder of the linear observations.
+For observations on the unit sphere alone see Appendix~\ref{app:norm}.
+
+\clearpage
+\section{First derivatives on a common frame}\label{sec:diff}
+The polynomial $g$ is alternating and multilinear in the rows. Define
+$C(F)_{ij}=g(F[i\leftarrow e_j])$ with $e_j$ the $j$th coordinate row. Then
+\begin{equation}\label{eq:jac}
+ \dd g_F(H)=\sum_{i,j} C(F)_{ij}H_{ij}.
+\end{equation}
+This $\K$-linear identity also holds at singular compressions. If $B=FDF^{\T}$
+is invertible, it equals $g(F)\tr(B^{-1}FDH^{\T})$. Indeed, setting
+$R=HDF^{\T}B^{-1}$ gives $(H-RF)DF^{\T}=0$.
+A replacement by any corresponding residual row pairs to zero with every other
+row, so contributes zero. Replacing with $RF$ yields $\tr(R)g(F)$, and
+transposition gives the claimed trace. Compare the Pfaffian Jacobi formula
+\cite[Lemma 1]{bar}. Equation \eqref{eq:jac} suffices in all that follows.
+
+For $g\ne0$, $\dd p_F(H)=2^r\operatorname{Re}(\overline{g}\,\dd g_F(H)/|g|)$.
+In the real metric the gradient is $2^r(g/|g|)\overline{C(F)}$.
+Its radial component on $\mathbb S$ is $np$ by homogeneity. Consequently
+\begin{equation}\label{eq:grad}
+ \norm{\nabla_{\mathbb S}p(F)}_F^2
+   = 2^{2r}\norm{C(F)}_F^2 - n^2p(F)^2 .
+\end{equation}
+The phase direction in the complex case is already orthogonal to the gradient,
+by invariance under $F\mapsto e^{it}F$. Left unitary multiplication preserves
+the modulus and the norm of the differential, since it is an isometry and
+multiplies $g$ by a scalar of modulus one.
+
+\subsection{A bound with a fixed orthogonal complement}
+For an orthonormal row frame $U$ let $S$ be its row span. Given an alternating
+$n$-form $\varphi$, let $\ell_i(w)=\varphi(U[i\leftarrow w])$, and put
+\[
+ z=|\varphi(U)|^2,\qquad a_i=\norm{\ell_i}^2
+    =z+\norm{\ell_i|_{S^\perp}}^2 .
+\]
+These are operator norms for the Euclidean or Hermitian metric. The last equality
+follows by completing $U$ to an orthonormal basis, since
+$\ell_i(U_j)=\delta_{ij}\varphi(U)$.
+\begin{lemma}[Joint transverse estimate]\label{lem:joint}
+For $h\ge r$ and $\varphi=g/M$, every such frame satisfies
+\begin{equation}\label{eq:joint}
+ z\le a_i\le1,\qquad 2z+\sum_{i=1}^n(a_i-z)\le2 .
+\end{equation}
+\end{lemma}
+\noindent\emph{Proof, first step.}
+Take first $\varphi(F)=\Pf(FBF^{\T})$ for any skew contraction $B$.
+The compression $UBU^{\T}$ is a contraction. By the pair form, with zeros
+appended as necessary, its Pfaffian has modulus $\prod_j\sigma_j\le1$.
+For one replacement by a unit row, project off the other rows.
+Multilinearity and the bound on orthonormal frames give $a_i\le1$ even if
+the projection vanishes. For the sum we may make a unitary change of row
+basis, since $\sum a_i$ is the squared norm of the full differential and $z$
+is invariant. Choose this basis so the compression is in pair form.
+\clearpage
+In this frame, deleting row $i$ in pair $j$ leaves its partner unpaired.
+In the Pfaffian expansion the new row must pair with that partner.
+Hence each of the two squared row norms in pair $j$ is at most
+$\prod_{l\ne j}\sigma_l^2$ by the contraction bound. No inverse has been used.
+For $b_j=\sigma_j^2$,
+\[
+ \sum_j\prod_{l\ne j}b_l-(r-1)\prod_j b_j
+ =\prod_j b_j+\sum_j(1-b_j)\prod_{l\ne j}b_l\le1 .
+\]
+The right-hand expression is the probability of at most one failure in independent
+trials with success probabilities $b_j$. Multiplying by two proves the second
+inequality of \eqref{eq:joint} for contractions. Only the \emph{unweighted}
+norm has been evaluated in the new frame.
+
+\subsection{A signed decomposition for unequal strengths}
+Return to the original frame and \eqref{eq:normal}. Choose any top set $B_0$
+of $r$ pairs and put $\tau=d_r>0$. Choose independent signs $\epsilon_j$
+with means $\tau/d_j$ for $j\in B_0$ and $d_j/\tau$ otherwise.
+All means belong to $[0,1]$. Ties at $\tau$ give deterministic positive signs.
+Write $\chi_I=\prod_{j\in I}\epsilon_j$. For $|I|=r$,
+\begin{equation}\label{eq:signs}
+ \E(\chi_{B_0}\chi_I)
+ = \prod_{j\in B_0\setminus I}\frac{\tau}{d_j}
+   \prod_{j\in I\setminus B_0}\frac{d_j}{\tau}
+ = \frac{\prod_{j\in I}d_j}{M}.
+\end{equation}
+The common signs cancel in pairs. Equal cardinalities cancel all powers of $\tau$.
+For $B_\epsilon=V\operatorname{diag}(\epsilon_j J)V^{\T}$, each $B_\epsilon$ is
+a skew contraction, and by \eqref{eq:minors}
+\[
+ \varphi(F)=\E\big[\chi_{B_0}\Pf(FB_\epsilon F^{\T})\big].
+\]
+This is an identity of alternating forms, simultaneously valid on all single-row
+replacements. The multiplier $\chi_{B_0}$ matters even for $h=r$. For strengths
+$(1,1/2)$ and $r=2$, omitting it gives coefficient $1/2$ in place of one.
+
+At the \emph{same} $U$ choose one orthonormal basis $(w_j)$ of $S^\perp$.
+The map taking an alternating form to
+\[
+ \left(\sqrt 2\,\varphi(U),\ \big(\ell_i(w_j)\big)_{i,j}\right)
+\]
+is linear. Its squared norm is the left side of the joint estimate.
+Convexity of squared norm now proves that estimate for the average. Applied to
+each whole row functional it gives $a_i\le1$. This proves Lemma~\ref{lem:joint}.
+\hfill$\square$
+
+\subsection{Why averaging the unreduced upper bounds fails}
+For $r=2$ take $D=\operatorname{diag}(J,J,0_2)$ and $U=(e_1,e_2,e_5,e_6)$.
+Represent the zero block by an independent fair sign times $J$.
+The two forms on this frame have values $\pm1$ and coefficient matrices
+$\pm U$. Averaging the bounds $\sum a_i\le 2+2z$ gives four, whereas the
+averaged form has $z=0$ and needs a bound of two. Its actual differential
+vanishes here. The failure is in moving the squared value through the average.
+Keeping the transverse coordinates together resolves it.
+\input{reduction}
