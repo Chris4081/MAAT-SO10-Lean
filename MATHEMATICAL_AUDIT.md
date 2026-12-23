@@ -1,5 +1,15 @@
 # Adversarial review of the public proof
 
+## Matrix component · 23 December 2026
+
+The [input observations, corrections and limitations](papers/projection/AUDIT.de.md) and [English theorem map](papers/projection/CROSSWALK.md) belong to a separate review. Try the following attempted reductions.
+
+* With pairing rank equal to the number of rows the polynomial reduces to a determinant. Above that rank even testing for zero on all inputs requires more linear coordinates than one square matrix. See [the dimension proof](ProjectionCompatibility/Obstruction.lean). The norm-constrained question requires the separate argument on p. 13. Two real rows are exceptional.
+* Equal left Gram matrix and value do not imply equal gradient norms. Page 9 supplies a pair of exact counterexamples to a universal speed law and to uniqueness of the maximizing spectrum. Test them with [rectangular.py](verification/projection/rectangular.py) and [controls.py](verification/projection/controls.py).
+* Moving the frame inside a weighted sum or averaging the value term separately loses information. Check pp. 4–6 against the actual row estimates. The scalar bound is known. See the [literature table](papers/projection/LITERATURE.md).
+
+## Earlier SO(10) audit
+
 **Target.** The [frozen observations](verification/FROZEN.md) precede the additional checks on this branch. The baseline is the public tree `22cbc3ac8c60a33e54cf5ab44c8e46e919054bba`. This is a reproducibility and specification audit by an AI assistant involved in the project. It is not independent peer review.
 
 **Verdict.** No counterexample to the two least-degree claims or to the eventual exact ground set was found. There is a genuine precision issue on page 6, a difference in the strength of the local interface on page 3 and several ways to overstate the extensions. The manuscript, original Lean sources and archived output were left intact. See the [page map](PAPER_LEAN_CROSSWALK.md) for what the formal result entails.

@@ -34,3 +34,7 @@ globs = [
   "Upper96",
   "Upper96.+",
 ]
+
+# Standalone matrix geometry. No imports from the two physics libraries.
+[[lean_lib]]
+name = "ProjectionCompatibility"

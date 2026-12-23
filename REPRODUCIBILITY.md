@@ -2,6 +2,10 @@
 
 **Scope.** The original proof inputs are from `22cbc3ac8c60a33e54cf5ab44c8e46e919054bba`. This review revision adds checks and documentation. Use a checkout containing this guide. A checkout of the baseline by itself lacks the new checks. [Run record](verification/RUN.md) · [Theorem crosswalk](PAPER_LEAN_CROSSWALK.md) · [Trust and limitations](AI_TRANSPARENCY.md).
 
+## Projection geometry only · 23 December 2026
+
+The [independent verification guide](papers/projection/README.md) covers the matrix library, paper, figures, exact examples and seeded tests. It does not require the SO(10) or fermion targets. A reduced review archive has its own manifest. The following full-repository checks apply to a complete Git checkout.
+
 ## Short route for a mathematician
 
 Use the separately supplied Theorem 1 archive or create it from a review checkout with the baseline commit in its Git history. The builder checks original inputs against that commit. It writes the archive outside the checkout.
@@ -24,6 +28,7 @@ Use Git, a POSIX shell, Python 3, Elan and sufficient space for Lean and Mathlib
 ```sh
 set -eu
 git rev-parse HEAD
+python3 -B verification/tracked.py
 work=$(mktemp -d)
 git archive HEAD -o "$work/input.tar"
 mkdir "$work/source"
@@ -42,6 +47,9 @@ python3 verification/ci_build.py MAATSO10.Exact MAATSO10.TableA MAATSO10.TableB 
 python3 verification/ci_build.py MAATSO10
 python3 verification/ci_build.py Purity.Rest Purity.Yang Purity.Minus Purity.Trial Upper96.Candidate
 python3 verification/ci_build.py Upper96.Stationary FermionPurity
+python3 -B verification/ci_build.py ProjectionCompatibility
+python3 -B verification/projection/check.py "$work/geometry"
+diff -u verification/projection/types.txt "$work/geometry/types.txt"
 python3 -B verification/review.py "$work/reports"
 python3 -B research/purity/verify.py --jobs 2
 python3 -B verification/ci_build.py --direct
@@ -51,9 +59,9 @@ python3 -B tools/check_purity.py
 sha256sum -c SHA256SUMS
 ```
 
-Use a temporary source copy even if a working tree already exists. Never copy a previous project build. The local run reused only the external package directory under `.lake/packages` with pinned revisions and clean tracked content. No project library path was inherited. Downloading Mathlib's external cache is optional. If omitting it, allow time to build dependencies. Do not update the manifest. The driver requires Git-backed dependency directories so it can inspect each revision. The standard target alone does not include FermionPurity. The old `tools/check.sh` refreshes tracked logs. This route writes reports to a separate directory.
+Use a temporary source copy even if a working tree already exists. Never copy a previous project build. The local run reused only the external package directory under `.lake/packages` with pinned revisions and clean tracked content. No project library path was inherited. Downloading Mathlib's external cache is optional. If omitting it, allow time to build dependencies. Do not update the manifest. The driver requires Git-backed dependency directories so it can inspect each revision. The standard target alone omits both optional libraries. The old `tools/check.sh` refreshes tracked logs. This route writes reports to a separate directory.
 
-The driver checks the two library inventories, compares selected regenerated texts to the archived reports, runs supplementary entry points and builds the eight standalone addendum modules in a temporary directory. It asks for every selected type and traverses **all** imported project constants in [the generated driver](verification/Inventory.lean.in) via Lean's own axiom collector, sharing a visited set. The union includes auxiliary declarations. These counts are not counts of independent mathematical theorems. The [independent direct check](verification/DirectFiltered.lean) recomputes all six integer totals using only the coordinate definitions. The original paper proof uses checked sparse tables.
+The matrix driver traverses all 55 matrix modules separately. The original review driver checks the two physics inventories, compares selected regenerated texts to the archived reports, runs supplementary entry points and builds the eight standalone addendum modules in a temporary directory. It asks for every selected type and traverses **all** imported project constants in [the generated driver](verification/Inventory.lean.in) via Lean's own axiom collector, sharing a visited set. The union includes auxiliary declarations. These counts are not counts of independent mathematical theorems. The [independent direct check](verification/DirectFiltered.lean) recomputes all six integer totals using only the coordinate definitions. The original paper proof uses checked sparse tables.
 
 The inventory is intentionally fixed to this snapshot. A mismatch in source count, printed output or lockfile requires investigation. Read the actual statement before interpreting a successful check. If local formatting differs, keep both files and inspect the diff. Do not repair a failure by overwriting the old log.
 
@@ -68,6 +76,8 @@ python3 -m venv "$work/venv"
 . "$work/venv/bin/activate"
 python -m pip install -r Fermion/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -B verification/projection/controls.py
+python -B verification/projection/rectangular.py
 python -B tools/regenerate.py
 for tool in benchmark cayley_coordinates cayley_exact spin_check check_channel_ranks \
   check_transfer check_six check_seven check_ninth check_tenth check_eleventh \
@@ -103,12 +113,14 @@ The supplement compares its Weyl and integer report exactly, and toleranced scal
 
 ### Hosted verification
 
-The workflow creates two independent jobs with read-only repository permissions. Each starts from a fresh checkout and verifies its inputs. Only the pinned external dependencies may use a binary cache. No project build products are transferred between runners. Both jobs must pass. Each has a 240-minute timeout. There is no concurrency cancellation rule, and matrix fail-fast is disabled so that one failure leaves the other job running.
+The workflow creates three jobs from a Lean build matrix and one separate job for external computations. All start with clean checkouts and read-only permissions. Each checks both the manifest inventory and the file hashes. Only locked external packages can use the Mathlib cache. No project object crosses between jobs. Each Lean job allows 240 minutes and uses two Lean workers in Lake. There is no concurrency cancellation rule. Matrix fail-fast is disabled. A failure still fails the workflow.
 
-* **MAATSO10** compiles all 206 modules, checks the review contract and compares the 806 live axiom reports with the archive. It also proves the six raw totals using the lower-memory calculation below.
-* **FermionPurity** compiles all 188 fermion modules and their 190 SO(10) dependencies. It then builds the remaining 16 SO(10) modules for the unchanged [combined audit](verification/review.py). That audit checks the complete set of 394 project objects, both libraries together, the additional eight modules, types, axiom dependencies and saved reports. The same job runs the 91-module check independently, then reproduces the selected external certificates and field tests.
+* **MAATSO10** compiles all 206 modules and checks the review contract and 806 archived queries. The six raw totals have a separate low-memory proof.
+* **FermionPurity** compiles the 188 fermion modules and the required SO(10) modules. It completes the original 394-module inventory for the combined audit, rebuilds the eight addendum files and the 91 standalone modules and checks generated addendum inputs. In a combined local build the review driver also permits the exact additional matrix object set. Its proofs are inspected by the dedicated matrix driver.
+* **ProjectionCompatibility** builds only the matrix library, checks the complete declaration inventory, compares 453 named types and axiom lists to the checked transcript, and requires the original source restrictions. No physics target precedes it.
+* **Independent certificates and numerical controls** allows 90 minutes. It installs the pinned Python dependencies, checks the integer, rational and interval examples, and runs seeded numerical tests separately from the Lean proofs. Its output cannot discharge a Lean hypothesis.
 
-Rebuilding shared inputs costs extra CPU time and gives each job independent source provenance. The local commands above use a single clean directory to avoid that duplication. Both paths run the same proof checks. The original PyTorch calculations and full window run are separate optional commands. There is no publishing step.
+The sequential driver records elapsed time, the high-water mark of finished child processes and available Linux cgroup counters. GNU time also reports resource use for the matrix audit and numerical scripts. None of these settings guarantees completion on every runner. The workflow does not publish artifacts or modify a remote branch.
 
 ### Six independent integer checks
 
@@ -123,3 +135,11 @@ The first two [hosted attempts](https://github.com/Chris4081/MAAT-SO10-Lean/acti
 At target boundaries and every 15 seconds, the driver logs free disk space, available host memory and readable Linux cgroup memory counters. The cgroup may include other processes. The largest completed child RSS is a high-water mark over one driver invocation. It does not measure simultaneous memory use. A shutdown may prevent the final sample. Keep the last samples and the runner diagnostics when reporting a failure. The runner image, downloads and cache remain external trust inputs. A successful hosted run of this revision and independent reproduction remain unconfirmed.
 
 **Local observations, 22 December 2026.** On macOS arm64 with Lean 4.24.0, simultaneous builds of `Purity.Rest` and `Purity.Yang` reached 17,442,880 KiB (16.63 GiB) summed resident set size in a one-second sampling experiment. Summed RSS can count shared pages twice. In separate two-worker builds their individual high-water marks were about 8.0 and 8.6 GiB. Two runs of the dense six-total check reached 37.96 and 38.31 GiB. The filtered check reached about 6.9 GiB. The latter comparison changes both the proof strategy and parallelism. No memory measurements were available for the two hosted Linux attempts.
+
+## Integration run · 23 December 2026
+
+The physics libraries were rebuilt with empty initial project output and the locked external packages. The 14 serial Lake stages took approximately 1,837 seconds in total on the local Mac with five Lean threads. The largest completed child reported 8,969.9 MiB RSS. The six filtered direct reductions took 112 seconds with one worker and 7,013.9 MiB maximum child RSS. These are local observations. The hosted jobs use a lower Lake worker count and have not yet been run on this revision.
+
+The joint checker passed for 394 modules, 7,398 constants, 5,855 theorem entries and 1,013 distinct named types. Both sets of named dependency reports (806 and 207) and the saved statement outputs matched. The eight isolated addendum modules had 21 named queries. Separately, the 91 purity modules passed with 276 named queries, and the external calculations and field tests passed. The [matrix run](verification/projection/RUN.md) records two builds, including an isolated source build, followed by the same inventory and 453 named results.
+
+The original 90-file SO(10) review kit reproduced the SHA-256 recorded in [the earlier run](verification/RUN.md). Its generator accepts the exact additional matrix target in the full configuration but exports only the original baseline configuration for the kit.

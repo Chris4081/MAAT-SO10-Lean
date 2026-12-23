@@ -1,4 +1,12 @@
-# Same Hessian, Different Ground States
+# Review guide
+
+## Reviewing the independent matrix paper · 23 December 2026
+
+[Article](output/pdf/05_Pfaffian_Profiles.pdf) · [Build independently](papers/projection/README.md) · [Formal statements by page](papers/projection/CROSSWALK.md) · [Literature](papers/projection/LITERATURE.md)
+
+Start with Theorem 1 and the endpoints. Try disproving Lemma 3 on a compression of deficient rank. Check that the signed expectation acts on the entire alternating form before one common frame is used. Next verify Proposition 2 on all matrices, then read the separate analytic Appendix C with the unit-sphere hypothesis. Neither the matrix proof nor its build requires a physics import. Please distinguish alternative proofs from prior statements of the same result.
+
+## Same Hessian, Different Ground States
 
 Christof Krieg · Paper v1.1 · Research extension of MAAT-SO10-Lean 1.0.1
 

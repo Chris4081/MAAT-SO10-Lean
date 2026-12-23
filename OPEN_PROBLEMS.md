@@ -1,5 +1,15 @@
 # Open problems and next verification targets
 
+## Matrix questions · 23 December 2026
+
+1. **Equality.** Classify all simultaneous saturators of the row and transverse inequalities. Any answer must account for both maximizing spectra on [page 9](output/pdf/05_Pfaffian_Profiles.pdf#page=9).
+2. **Stability.** Quantify near-equality with explicit dependence on the gap between the last selected and the next strength. Include ties or state a positive gap hypothesis.
+3. **Scope.** Characterize forms obeying the joint estimate on every orthonormal frame. Comass one is insufficient. Search for prior work giving the same envelope by a different argument.
+4. **Formal work.** Prove the norm-supplied observation theorem of [Appendix C](papers/projection/sphere.tex) and the chord comparison in Lean. Keep the two-real-row exception explicit. Complete the canonical-to-general transfer needed for a closed mass criterion.
+5. **Application.** Any use in a four-fermion problem must realize the measurements with the same pairing and normalization. The unrestricted maximum at the prescribed purity and the target 972 p₂ < 91 remain open.
+
+## Earlier SO(10) and fermion questions
+
 These priorities rank the risk of drawing a stronger conclusion than the checked type allows. Each item gives a proposed completion test. A conditional implication may already be a valid theorem.
 
 ## Highest priority • statements about entire spaces

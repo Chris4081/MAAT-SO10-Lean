@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{graphicx,booktabs,xcolor,enumitem,fancyhdr,titlesec,caption}
+\definecolor{ink}{HTML}{193149}
+\definecolor{sea}{HTML}{006F68}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered,
+ pdftitle={Exact Gradient Profiles and Sharp Projective Distances for Pfaffians of Alternating Gram Matrices},
+ pdfauthor={Christof Krieg}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.6em}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}C. Krieg\quad\textbar\quad Pfaffians of alternating Gram matrices}
+\fancyhead[R]{\small\color{sea}Discussion preprint}
+\fancyfoot[L]{\footnotesize\color{ink}23 December 2026\qquad\textbar\qquad Version 1.0}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=sea},justification=raggedright,singlelinecheck=false}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G_D}
+\newcommand{\Lev}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.98\linewidth]{figures/#1.pdf}
+\captionof{figure}{#2}\label{#3}\end{minipage}\par\medskip}
+\linespread{1.105}\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\bfseries\color{sea} MATRIX ANALYSIS\quad / \quad DIFFERENTIAL GEOMETRY}
+\par\smallskip\noindent\textcolor{sea}{\rule{\linewidth}{.8pt}}\par\smallskip
+\noindent{\fontsize{22.5}{25.5}\selectfont\bfseries\color{ink}Exact Gradient Profiles and Sharp Projective\\
+Distances for Pfaffians of Alternating\\Gram Matrices\par}
+\medskip\noindent\textbf{Christof Krieg}\quad Independent Researcher, Germany\par
+\noindent\href{https://maat-research.com}{maat-research.com}\par
+\bigskip
+\noindent\textbf{\color{sea}Abstract.}
+Let $D$ be a fixed real or complex skew-symmetric matrix of rank at least $n=2r>0$.
+Among unit Frobenius matrices $F$ with $n$ rows and a prescribed positive value of
+$|\Pf(2FDF^{\T})|$, we determine the greatest norm of the spherical gradient.
+The scale depends on $D$ only through the product of its $r$ largest singular pair strengths.
+One great circle attains the profile at all positive levels and realizes the minimum
+projective distance between any two levels, including zero.
+The key estimate controls the value and all transverse row differentials in a common frame.
+It permits a replacement of two squared row lengths that preserves the required product constraint.
+We then apply the equal-weight extremum of Maze and Wagner.
+We identify the sharp upper local slope at zero and show why the rectangular problem
+can have maximizers with a different singular spectrum from the square case.
+On the full matrix space, deciding vanishing alone requires exactly
+$n\rank D$ linear coordinates over the base field.
+The profile, endpoints and this ambient dimension result have Lean~4 proofs.
+
+\medskip\noindent{\small\textbf{Keywords.} Pfaffian, alternating form, unitary congruence, Frobenius sphere, projective distance.}
+\section{A question about rectangular matrices}
+How much can a Pfaffian change under a small rotation of its input matrix, if its
+present value is known? A uniform Lipschitz bound treats a zero and a maximum alike.
+At a maximum every first-order tangential variation vanishes. We seek the complete
+dependence on the level, and the least rotation needed for a prescribed finite change.
+
+For a square input the identity $\Pf(FDF^{\T})=\det(F)\Pf(D)$ reduces the first
+question to an extremum for singular values. A rectangular input samples a varying
+compression of $D$. Even fixing the entire left Gram matrix $FF^*$ and the Pfaffian
+modulus can leave two different gradient norms. Section~\ref{sec:tests} gives an exact
+$4\times6$ example. Thus the agreement of the two \emph{upper profiles} needs explanation.
+
+We first identify when the polynomial itself can factor through a square determinant.
+We then bound its first derivatives simultaneously, before assigning unequal row weights.
+This separates the geometric argument from a known scalar optimization
+\cite{maze}. Integrating the resulting bound gives the distance between full level
+sets. The proof works in the underlying real metric over either field.
+\subsection*{A concrete scale}
+For four rows and pair strengths $2,1,1/2$, the maximum value is $1/2$.
+The shortest angle from a zero to that level is $\pi/6$.
+Changing the third strength from $1/2$ to zero leaves both numbers unchanged,
+although the polynomial then factors through a single determinant.
+The distinction between an extremal value and the matrices attaining it
+will recur throughout the paper.
+\clearpage
+\section{The profile and the distance}\label{sec:main}
+Let $\K=\R$ or $\C$, $n=2r$, $r\ge1$, and $D\in\K^{m\times m}$ with $D^{\T}=-D$.
+On $\K^{n\times m}$ use the real inner product $\operatorname{Re}\tr(F^*H)$ and
+the Frobenius norm. Write $\mathbb S=\{F:\norm{F}_F=1\}$ and
+\[
+ g(F)=\Pf(FDF^{\T}),\qquad p(F)=|\Pf(2FDF^{\T})|=2^r|g(F)|,\qquad
+ \Lev_q=\{F\in\mathbb S:p(F)=q\}.
+\]
+Transposition in $g$ is bilinear. The star denotes the Hermitian adjoint.
+For $F,H\in\mathbb S$ the projective angle is $\theta(F,H)=\arccos|\tr(F^*H)|$.
+Changing the sign or complex phase of either endpoint preserves both $p$ and $\theta$.
+At a zero $F$ we use the pointwise upper slope
+\begin{equation}\label{eq:slope}
+ \inf\{b\ge0:\exists\,\delta>0,\ \forall H\in\mathbb S,\quad
+ \theta(F,H)<\delta\ \Longrightarrow\ |p(H)-p(F)|\le b\,\theta(F,H)\}.
+\end{equation}
+Let $d_1\ge\cdots\ge d_h>0$ be the positive singular values of $D$ counted once per
+pair, so $\rank D=2h$. Denote the direct sum of $r$ standard skew blocks by $J_r$.
+Put
+\[
+ M=\prod_{j=1}^r d_j\ \ (h\ge r),\quad P=r^{-r},\quad
+ L=\frac{2^r}{(n-1)^{(n-1)/2}},\quad Q=MP,\quad A=ML .
+\]
+Set $M=0$ if $h<r$. When $M>0$ define $u(q)$ on $[0,Q]$ by
+\begin{equation}\label{eq:root}
+ 0\le u\le 1/n,\qquad q^2=A^2u(1-u)^{n-1},\qquad T(q)=\arcsin\sqrt{u(q)} .
+\end{equation}
+The derivative of $u(1-u)^{n-1}$ is $(1-u)^{n-2}(1-nu)$. The function increases
+strictly from zero to $(Q/A)^2$ on the displayed interval.
+\begin{theorem}\label{th:main}
+Suppose $h\ge r$. The range on $\mathbb S$ is $[0,Q]$. The function $p$ is
+real differentiable wherever $p>0$. For $0<q\le Q$, writing $u=u(q)$,
+\begin{equation}\label{eq:profile}
+ \G(q):=\max_{F\in\Lev_q}\norm{\nabla_{\mathbb S}p(F)}_F^2
+ = A^2(1-u)^{n-2}(1-nu)^2 = M^2\mathcal G_{J_r}(q/M).
+\end{equation}
+For $0\le q,q'\le Q$,
+\begin{equation}\label{eq:distance}
+ \min_{F\in\Lev_q,\ H\in\Lev_{q'}}\theta(F,H)=|T(q)-T(q')|.
+\end{equation}
+One great-circle arc attains all these extrema. The largest slope \eqref{eq:slope}
+on $\Lev_0$ is $A$, and $\lim_{q\downarrow0}\G(q)=A^2$.
+\end{theorem}
+If $h<r$, then $p$ vanishes identically and its real derivative is zero everywhere.
+The range on $\mathbb S$ is $\{0\}$ when $m>0$ and empty when $m=0$.
+We exclude $r=0$ throughout. For $r=1$ the formula reduces to $4(M^2-q^2)$.
+The minimum in \eqref{eq:distance} concerns two freely chosen representatives.
+It need not be the distance from an arbitrary member of the first level to the second.
+\input{proof}
+\input{discussion}
+\end{document}

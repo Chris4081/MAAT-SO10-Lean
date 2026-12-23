@@ -1,0 +1,194 @@
+\clearpage
+\section{Extremizers and counterexamples}\label{sec:tests}
+\fig{distances}{Distances for $r=2$ in radians. Panel A fixes the first level and varies
+the second. Panel B compares $T(q)$ with $\arcsin(q/Q)/k$, $\arcsin(q/A)$
+and $q/A$. Each of the three simpler lower bounds is tangent at zero.}{fig:dist}
+
+\subsection{The same singular values and level can give different gradients}
+Take $D=J_3$ and the real four-row frame
+\[
+ U=(e_1,e_2,e_3,(3e_4+4e_5)/5),\qquad U'=(U_3,U_4,U_1,U_2).
+\]
+Here $M=1$, $z=9/25$, and $a=(9/25,9/25,1,1)$ for $U$.
+Indeed, when row one or two is replaced, the other pair contributes $3/5$.
+For row three or four, the first pair contributes one and the partner has unit norm.
+Permuting the pairs permutes these numbers. The sum is $68/25$ in either order.
+
+Scale the rows of each frame by $\sqrt{x_i}$ for $x=(1,2,3,4)/10$,
+obtaining $F,H$. Both left Gram matrices are $\operatorname{diag}(x)$.
+The weighted sum $(\prod x_i)\sum a_i/x_i$ changes from $337/12500$ to
+$513/12500$. Equation~\eqref{eq:rows} gives
+\[
+ p(F)^2=p(H)^2=\frac{216}{15625},\qquad
+ \norm{\nabla_{\mathbb S}p(F)}^2=\frac{3284}{15625},\qquad
+ \norm{\nabla_{\mathbb S}p(H)}^2=\frac{6804}{15625}.
+\]
+Thus even on positive levels the squared gradient need not be a function of $p$.
+This also rules out a transnormal description on this example.
+
+\subsection{Equality with different physical masses}
+Keep $U'$ and use $x=(5,5,9,9)/28$. The joint bound is saturated with both
+excesses on the two smallest coordinates. In \eqref{eq:virtual} the first
+two roots are $1/28,9/28$. Thus the scalar bound is attained, with
+\[
+ q^2=729/38416,\qquad \norm{\nabla_{\mathbb S}p}^2=972/2401 .
+\]
+The attaining arc for this level has masses $(1,9,9,9)/28$.
+The spectra differ, so even unrestricted left and right unitary transformations
+cannot connect these two maximizers. The scalar equality pattern is a statement
+about the comparison list, and does not classify the matrices.
+
+\clearpage
+\section{Scope and related results}\label{sec:prior}
+\subsection{Why unit comass is insufficient}
+The comass is the maximum absolute evaluation on orthonormal frames.
+The normalization $g/M$ has comass one by Lemma~\ref{lem:joint} and $W$.
+In the real standard case the corresponding volume estimate is the Wirtinger
+inequality for a normalized power of a Kähler form \cite{calibration}.
+The proof from \eqref{eq:rows} onward applies to any alternating form of
+comass one satisfying \eqref{eq:joint} at every orthonormal frame, with $M=1$.
+Indeed the maximum is attained by compactness, and that frame supplies the same arc.
+
+For a counterexample to removing the joint hypothesis, identify $\R^8$ with $\C^4$
+and take the real part of the complex volume form, as a real alternating four-form
+$\varphi$. Complex Hadamard gives comass at most one, with equality on the real
+coordinate frame. The four rows $e^{it}e_j/2$ form a real matrix curve of
+Frobenius speed one, and $4|\varphi|=|\cos(4t)|/4$. At $t=\pi/12$ the value
+is $1/8$ and the squared directional derivative is $3/4>16/27=L^2$.
+Thus the putative extension fails even at the level of a global bound.
+
+\subsection{What the comparison with determinants establishes}
+The value bound alone is classical in substance. In the setting of singular-value
+products \cite{horn}, apply the $n$th exterior power to $FDF^{\T}$.
+By a singular value decomposition, the operator norm of this power is the
+product of the largest $n$ singular values, with zero padding if necessary.
+Submultiplicativity gives $|g(F)|^2=|\det(FDF^{\T})|\le M^2\det(FF^*)$.
+Here the square identity also follows by applying \eqref{eq:normal} and
+\eqref{eq:minors} to the compression itself. AM--GM gives $p\le Q$. The factorization in \eqref{eq:normal},
+the minor identity and the differential are classical.
+Determinant perturbation bounds \cite{ipsen} and derivative norms for exterior
+powers \cite{tensor} treat related conditioning questions. Uniform estimates
+for Pfaffians of fermionic covariance matrices \cite{aza} concern different input
+constraints. The coefficients in \eqref{eq:minors} are selected Plücker coordinates
+with weights. Their transverse changes on one frame enter the sharper problem here.
+
+For $m=n$ the matrix derivative is determined by the singular values and
+the reciprocal-sum extremum \cite{maze} already yields the gradient formula.
+There is also a quantum-information precedent for the distance to the top level.
+For a square matrix of unit Frobenius norm viewed as the coefficient array of
+a pure bipartite state, the G-concurrence is $n|\det F|^{2/n}=(p/Q)^{2/n}$.
+The pure-state optimization of Sentís et al.\ \cite[Eq.~(7) and supplement]{sentis}
+at prescribed fidelity to a maximally entangled vector gives the corresponding
+positive branch. On \eqref{eq:arc} the fidelity to the top point is
+$\cos^2(t_*-t)$. A minimum distance to one fixed set alone does not determine
+minimum distances between two arbitrary sets.
+
+For transnormal functions, integration of the reciprocal speed between regular
+levels is classical \cite[Proposition 4.4]{transnormal}. The unequal gradients in
+Section~\ref{sec:tests} rule out that hypothesis here in general. Instead one
+needs a bound everywhere and one simultaneous attaining arc.
+The proposed contribution is the passage from \eqref{eq:joint} to the exact
+envelope and all pairwise level distances for arbitrary fixed skew pairings,
+particularly when $h>r$. Proposition~\ref{prop:essential} excludes one simple
+reduction. It does not establish historical priority or exclude all other proofs.
+
+\clearpage
+\section{A compatibility test and independent verification}
+\subsection{Common matrix data}
+Suppose two measurements refer to unit matrices in the \emph{same} space with
+the \emph{same} $D$, $h\ge r$, and exact levels $q,q'$. If the model also requires
+$|\tr(F^*H)|\ge b$ for some $b\in[0,1]$, a necessary condition is
+\begin{equation}\label{eq:test}
+ b\le\sqrt{u(q)u(q')}+\sqrt{(1-u(q))(1-u(q'))}.
+\end{equation}
+It is sufficient for these data alone, by choosing the two arc points.
+For instance, zero and top allow overlap at most $\sqrt{1-1/n}$.
+Extra row constraints, prescribed phases or additional observables may destroy
+sufficiency. Pairwise optimal overlaps need not certify a prescribed full Gram matrix.
+
+A companion feasibility test concerns pairs of columns $u_i,v_i\in\K^a$.
+For prescribed $A_0=\sum_i(u_i u_i^*+v_i v_i^*)$ and
+$W_0=\sum_i(u_i v_i^{\T}-v_i u_i^{\T})$, existence with $s$ pairs is equivalent to
+\[
+ B=\begin{pmatrix}A_0&W_0\\-\overline{W_0}&\overline{A_0}\end{pmatrix}
+ \succeq 0,\qquad \rank B\le 2s .
+\]
+To see this, each pair contributes the two outer products of
+$(u_i,\bar v_i)$ and $(v_i,-\bar u_i)$, written as stacked columns.
+Conversely $B$ commutes with the antiunitary $J'(x,y)=(\bar y,-\bar x)$
+in the complex case, or the analogous orthogonal operator in the real case.
+Each positive eigenspace therefore splits into orthogonal pairs $w,J'w$:
+their inner product vanishes directly, and the orthogonal complement is invariant.
+Scale each pair by the square root of its eigenvalue and read the first vector
+as $(u,\bar v)$. Pad with zeros if necessary. This gives minimum count
+$\rank B/2$ for positive semidefinite $B$. For related quaternionic
+factorizations see \cite{loring,needham}.
+
+\subsection{Origins and limits}
+The question arose while checking whether several projected quantities in
+a four-fermion optimization could be realized by common coefficients. The
+matrix statements have no physical assumptions. For four fermions in ten
+orbitals at one-particle purity $p_1=7/54$, they leave open the global
+inequality $972p_2<91$, optimality of $89/972$ outside the five-pair model,
+and a general reduction to that model. Here $p_i$ is the purity of the
+trace-one $i$-particle marginal.
+
+\subsection{What Lean verifies}
+The accompanying Lean~4 library \texttt{ProjectionCompatibility} uses
+\texttt{RCLike}, including both $\R$ and $\C$, and any finite column type.
+\texttt{FullPf.full\_profile} quantifies over actual matrices,
+with $r>0$, skew-symmetry and sufficient rank. It returns an attained maximum
+and minimum. The zero and deficient-rank statements are separate.
+The common arc is built in \texttt{FullPf.family} and used in the attainment
+proofs. The block criterion is \texttt{PCT.gram\_iff}.
+Proposition~\ref{prop:essential} is formalized by \texttt{FullPf.detector\_dimension}
+and \texttt{FullPf.detector\_sharp}. The convex-chord proof, the counterexamples
+and the interpretation of \eqref{eq:test} are analytic additions.
+The accompanying concordance states the formal scope by result.
+
+\clearpage
+\section{Conclusion and open questions}
+The product of the leading pair strengths determines an entire extremal profile.
+The minimum number of linear coordinates needed to decide
+vanishing on all inputs depends on the full rank of $D$.
+The row-by-row changes in the underlying function still depend on the embedding
+of the frame. The simultaneous estimate in Lemma~\ref{lem:joint} is what lets
+the square scalar optimum survive that dependence. A classification of all
+attaining matrices, a characterization of forms satisfying \eqref{eq:joint},
+and effective stability estimates uniform in the pair strengths remain
+questions for further work. In particular, how does a gap at the last
+selected strength constrain near-maximizing frames?
+
+\appendix
+\section{Reproducing the results}
+The \href{https://github.com/Chris4081/MAAT-SO10-Lean}{MAAT-SO10-Lean}
+project is the intended repository. Use a snapshot containing the companion
+\texttt{ProjectionCompatibility} directory. The earlier SO(10) archive predates
+this work. With Lean and Mathlib v4.24.0, use the included manifest and run
+the following from the snapshot root.
+\begin{verbatim}
+lake exe cache get
+lake build ProjectionCompatibility
+python3 -B verification/projection/check.py reports
+\end{verbatim}
+The last command checks the module inventory, axiom dependencies and named
+types. The scripts \texttt{controls.py} and \texttt{rectangular.py} in the same
+verification directory give separate exact examples and seeded numerical checks.
+The plots come from \texttt{papers/projection/figures.py}. The repository guide
+provides dependency versions and the correspondence with this text.
+
+\section{Contributions and AI assistance}
+Christof Krieg initiated and coordinated the investigation, selected the
+questions and takes responsibility for the manuscript. OpenAI ChatGPT
+(Maatis Cloud) assisted with mathematical ideas, derivations and counterchecks.
+OpenAI Codex assisted with proofs, the literature comparison, implementation,
+Lean formalization, tests, figures and drafting. Lean and Mathlib provided the
+formal verification environment. AI assistance and machine checks do not
+constitute independent peer review. This discussion preprint makes no priority claim.
+
+\input{sphere}
+\clearpage
+\begingroup\normalsize
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup

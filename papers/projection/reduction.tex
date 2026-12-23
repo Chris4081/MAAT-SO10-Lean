@@ -1,0 +1,133 @@
+\clearpage
+\section{Reducing the fixed-level problem to positive numbers}\label{sec:reduce}
+Take $F\in\mathbb S$ with $p(F)=q>0$. Its rows are independent by alternation.
+Diagonalize $FF^*$ by left unitary multiplication, then order the rows so that
+\[
+ F_i=\sqrt{x_i}\,U_i,\qquad 0<x_1\le\cdots\le x_n,\qquad
+ \sum_i x_i=1,\quad UU^*=I_n .
+\]
+Here and below we use the transformed $F$. Apply Lemma~\ref{lem:joint} to
+this one $U$. Replacing row $i$ removes its own factor $\sqrt{x_i}$ and
+retains every other factor. Thus $z>0$ and
+\begin{equation}\label{eq:rows}
+ q^2=2^{2r}M^2z\prod_i x_i,\qquad
+ \norm{\nabla_{\mathbb S}p(F)}_F^2
+ =q^2\left(\frac1z\sum_i\frac{a_i}{x_i}-n^2\right).
+\end{equation}
+In particular $q\le 2^r M n^{-n/2}=Q$ by AM--GM. The excesses $b_i=a_i-z$
+satisfy $0\le b_i\le1-z$ and $\sum b_i\le2(1-z)$. Consequently
+\[
+ \sum_i b_i/x_i\le b_1(1/x_1-1/x_2)+\sum_i b_i/x_2
+ \le (1-z)(1/x_1+1/x_2) .
+\]
+Replace $x_1,x_2$ by the roots of $t^2-(x_1+x_2)t+zx_1x_2=0$.
+They are real and positive since $0<z\le1$. The resulting list $y$ satisfies
+\begin{equation}\label{eq:virtual}
+ \sum_i y_i=1,\qquad
+ \prod_i y_i=\frac{q^2}{2^{2r}M^2},\qquad
+ \frac1z\sum_i\frac{a_i}{x_i}\le\sum_i\frac1{y_i}.
+\end{equation}
+Indeed, the two new reciprocals sum to $(1/x_1+1/x_2)/z$.
+This replacement produces a comparison list. Its entries need not be the
+squared singular values of $F$.
+
+\subsection{The scalar extremum}
+For fixed positive product and sum one, the largest reciprocal sum occurs
+at $(u,v,\ldots,v)$ up to permutation, with $u\le v=(1-u)/(n-1)$.
+This is the equal-weight instance of Maze and Wagner \cite[Theorem 1.1]{maze}:
+the numbers $ny_i$ have arithmetic mean one, harmonic mean $n^2/\sum_i y_i^{-1}$
+and smaller exceptional entry $nu$. Here is a short proof for this instance.
+
+Every coordinate is bounded below by the fixed product, so a maximum exists by
+compactness. If at a maximum three entries satisfy $a\le b<c$, put
+$P_0(t)=(t-a)(t-b)(t-c)$ and $w=(b+c)/2$. For
+$0<\varepsilon<-P_0(w)/w$, the polynomial $P_0(t)+\varepsilon t$
+has signs $-,+,-,+$ at $0,a,w,c$. Its three positive roots retain the sum
+and product of the triple, but increase the reciprocal sum by $\varepsilon/(abc)$.
+This contradiction forces all except possibly the smallest entry to coincide.
+For $n=2$ the form is automatic. The fixed product gives precisely \eqref{eq:root}.
+Finally
+\[
+ q^2\left(\frac1u+\frac{(n-1)^2}{1-u}-n^2\right)
+ =q^2\frac{(1-nu)^2}{u(1-u)}=A^2(1-u)^{n-2}(1-nu)^2 .
+\]
+This proves the upper bound. Replacing $q$ by $q/M$ in the standard case
+leaves $u$ unchanged, which gives the scaling once attainment is established.
+
+\clearpage
+\section{One arc for all levels}\label{sec:arc}
+Select the first $r$ pairs in \eqref{eq:normal} and let $W$ be the adjoint
+of that column submatrix of $V$. Then $WW^*=I_n$ and $g(W)=M$.
+Let $Y$ have just the first row of $W$, with all other rows zero, and set
+$X=(W-Y)/\sqrt{n-1}$. These matrices are orthonormal even for the Hermitian inner product.
+For $0\le t\le t_*=\arcsin(1/\sqrt n)$ put
+\begin{equation}\label{eq:arc}
+ F(t)=X\cos t+Y\sin t,\qquad p(F(t))=A\sin t\,\cos^{n-1}t .
+\end{equation}
+The arc has unit speed. It runs from zero to $Q$ in value, so the entire range
+is attained. On it $T(p(F(t)))=t$. The derivative of the displayed value is
+$A\cos^{n-2}t(1-n\sin^2t)$, whose square agrees with the upper bound at
+every positive level. Taking this tangent direction proves equality in
+\eqref{eq:profile}. In particular the gradient vanishes at every top point.
+
+\fig{arc}{The attaining arc for $n=4$. The axes in panel A are orthonormal matrices.
+The marked parameters in both panels are $s=0.30t_*$ and $t=(43/60)t_*$. The same
+arc works for unequal strengths after rescaling the ordinate by $Q$.}{fig:arc}
+
+\subsection{The converse distance inequality}
+The Hermitian overlap of the two arc points at $s,t$ is $\cos(t-s)$, giving
+the upper bound in \eqref{eq:distance}. For the reverse inequality multiply the
+second arbitrary endpoint by a unit scalar so the overlap becomes real and
+nonnegative. If $\theta=0$ the aligned endpoints agree. Otherwise, calling them
+$F,H$, put $Z=(H-F\cos\theta)/\sin\theta$. Then $F\cos s+Z\sin s$ is a real
+unit-speed spherical path from $F$ to $H$ on $[0,\theta]$.
+
+Write $w$ for $T\circ p$ along this path. Wherever $0<w<t_*$, inverse
+differentiation of \eqref{eq:arc} gives $T'(q)=1/\sqrt{\G(q)}$, hence $|w'|\le1$.
+Suppose $w(0)<w(\theta)$. For any $w(0)<a<b<w(\theta)$ take the first time
+$w=b$ and the last time $w=a$ preceding it. By continuity the intermediate
+values lie strictly between $a$ and $b$. The mean value theorem gives
+$b-a\le\theta$. Let $a,b$ tend to the endpoint values. Reverse the path if
+necessary. This proves \eqref{eq:distance} without differentiating at a zero
+or dividing by a vanishing speed at the top.
+
+\clearpage
+\section{Endpoint behavior and comparison bounds}\label{sec:end}
+At a zero of $g$, $p$ is real differentiable in the ambient space exactly when
+$\dd g=0$. In fact, a derivative of $p$ there would vanish by minimality.
+The expansion $p(F+tH)=2^r|t|\,|\dd g_F(H)|+o(|t|)$ forces $\dd g_F(H)=0$
+for every $H$. Conversely $\dd g=0$ gives the required little-oh estimate.
+The slope in \eqref{eq:slope} makes sense in both cases.
+
+For $F\in\Lev_0$, the distance formula gives $p(H)\le A T(p(H))\le A\theta(F,H)$
+by \eqref{eq:arc}. At $F(0)$ the right derivative on that arc is $A>0$,
+so the upper slope there equals $A$ and $p$ is nondifferentiable there.
+Continuity of $u$ at zero gives the stated right limit of the positive squared
+profile. This finishes the proof of Theorem~\ref{th:main}.
+
+\fig{profiles}{Squared gradient profiles. Panel A uses the right limit at zero.
+Panel B fixes $r=2$ and takes strengths $(M,1,1/2)$.
+A horizontal dilation by $M$ and a vertical dilation by $M^2$ give all three graphs.}{fig:profiles}
+
+\subsection{Sharp angle and Lipschitz bounds}
+\begin{cor}\label{cor:old}
+For $M>0$ put $k=A/Q=L/P$. For unit $F,H$ with levels $q,q'$,
+\[
+ \Delta:=|\arcsin(q/Q)-\arcsin(q'/Q)|\le k\,\theta(F,H),\qquad
+ |q-q'|\le Q\sin\Delta\le A\sin\theta(F,H)\le A\theta(F,H).
+\]
+The constants $k$ in the first and $A$ in the last two bounds are optimal.
+\end{cor}
+\begin{proof}
+Put $x=q^2/A^2$ and $y=\G(q)/A^2$, extending at zero. From \eqref{eq:root}
+and \eqref{eq:profile},
+\[
+ \frac{\dd y}{\dd x}=-2n-(n-2)\frac{1-nu}{1-u}.
+\]
+This increases weakly, so $y$ lies below the chord $1-k^2 x$.
+Along the attaining arc, $\arcsin(p(F(t))/Q)$ has derivative at most $k$
+in the interior. Continuity and \eqref{eq:distance} give the first bound.
+For the others use the sine difference on $[0,\pi/2]$ and
+$\sin(\Delta/k)\ge\sin\Delta/k$ by concavity, since $k\ge1$.
+The arc starting at zero gives both limiting ratios.
+\end{proof}

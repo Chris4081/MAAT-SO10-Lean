@@ -6,7 +6,7 @@ from pathlib import Path
 src = Path(__file__).resolve().parent
 repo = Path.cwd()
 allowed = {'propext','Classical.choice','Quot.sound'}
-reports = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)")
+reports = re.compile(r"'([^\s]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)")
 forbidden = re.compile(r'\b(?:sorry|sorryAx|admit|axiom|unsafe|native_decide|implemented_by|extern|opaque|ofReduceBool|ofReduceNat|admitAx)\b|^\s*(?:partial\s+def|set_option\s+(?:debug\.skipKernelTC|allowUnsafeReducibility))',re.M)
 def need(p,msg):
     if not p: raise SystemExit(msg)
@@ -82,7 +82,13 @@ if __name__=='__main__':
     ferm=['.'.join(p.relative_to('Fermion').with_suffix('').parts) for p in Path('Fermion').rglob('*.lean')]
     mods=sorted(main+ferm)
     objs=sorted('.'.join(p.relative_to('.lake/build/lib/lean').with_suffix('').parts) for p in Path('.lake/build/lib/lean').rglob('*.olean'))
-    need(len(main)==206 and len(ferm)==188 and mods==objs, 'Incomplete build or unexpected project object')
+    # A standalone CI worker builds just these two targets. Locally a complete
+    # third library is permitted. Partial inventories and unknown objects fail.
+    geo = ['ProjectionCompatibility'] + ['.'.join(p.with_suffix('').parts)
+        for p in Path('ProjectionCompatibility').rglob('*.lean')]
+    need(len(main)==206 and len(ferm)==188 and
+         (mods==objs or (len(geo)==55 and sorted(mods+geo)==objs)),
+         'Incomplete build or unexpected project object')
     allnames=[]
     for tool,total,baseline in [('Audit',806,'axioms'),('PurityAudit',207,'purity-axioms'),
             ('Statements',0,'statements'),('Proof28Statements',0,'purity-proof28-types'),
