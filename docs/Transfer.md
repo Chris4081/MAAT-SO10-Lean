@@ -11,11 +11,11 @@ Die Rechnung aus `Transfer.lean` hält der Prüfung stand. Alle geometrischen Vo
 Mit einer zweiten, nach dem Vergleich entwickelten Rechnung erhält man sogar
 
 $$
- \boxed{0.76453729957994237228 < \kappa_{\rm C}\le\kappa_*
- <\kappa_{\rm S}<2.162442185333484.}
+ \boxed{0.76453729957994237228 < \kappa_{\mathrm{C}}\le\kappa_*
+ <\kappa_{\mathrm{S}}<2.162442185333484.}
 $$
 
-Die einfache Bahn ist bereits am exakten Wert $\kappa_{\rm S}$ die gesamte Grundzustandsmenge. Abschnitt 6 zeigt, warum bei echten Vierformen die Schranke strikt ist. Die mögliche Gleichheit $\kappa_*=\kappa_{\rm C}$ bleibt offen.
+Die einfache Bahn ist bereits am exakten Wert $\kappa_{\mathrm{S}}$ die gesamte Grundzustandsmenge. Abschnitt 6 zeigt, warum bei echten Vierformen die Schranke strikt ist. Die mögliche Gleichheit $\kappa_*=\kappa_{\mathrm{C}}$ bleibt offen.
 
 ## 1. Was genau widerlegt wurde
 
@@ -69,13 +69,13 @@ Hier geht die frühere Schranke $\|y\|^2\le\|w\|^2\|x\|^2$ ein. Die feste Achse 
 
 ## 3. Die kubische Abschätzung
 
-Für die **geordneten** Paare des Lean-Projekts sei $G=QQ^\mathsf T$, $J_{ij}=\delta_{ij}-\delta_{i^{\rm swap},j}$. Dann gelten $\|J\|^2=180$, $\langle J,Q\rangle=0$ und $\langle J,G\rangle=48N$. Subtraktion der Komponente in Richtung $J$ erhält die Paarung mit $Q$ und ergibt
+Für die **geordneten** Paare des Lean-Projekts sei $G=QQ^\mathsf T$, $J_{ij}=\delta_{ij}-\delta_{i^{\mathrm{swap}},j}$. Dann gelten $\|J\|^2=180$, $\langle J,Q\rangle=0$ und $\langle J,G\rangle=48N$. Subtraktion der Komponente in Richtung $J$ erhält die Paarung mit $Q$ und ergibt
 
 $$
- \|G-\tfrac4{15}NJ\|^2=16\operatorname{tr}_4-\tfrac{64}5N^2 .
+ \|G-\tfrac4{15}NJ\|^2=16\mathrm{tr}_4-\tfrac{64}5N^2 .
 $$
 
-Zusammen mit $\|Q\|^2=24N$, $\langle G,Q\rangle=8C$ und $\operatorname{tr}_4\le6N^2$ folgt aus Cauchy–Schwarz
+Zusammen mit $\|Q\|^2=24N$, $\langle G,Q\rangle=8C$ und $\mathrm{tr}_4\le6N^2$ folgt aus Cauchy–Schwarz
 
 $$
  |C|^2\le\tfrac{156}{5}N^3 .
@@ -100,16 +100,16 @@ Hier werden die vier Bedingungen mit den festgelegten $a,b$ isoliert untersucht.
 
 $$
  f=\frac{135}{128},\qquad m=\frac{6+2b^2/9}{6+2fa},\qquad
- \kappa_{\rm S}=\frac{8b^2}{3-(3+fa)m^2}.
+ \kappa_{\mathrm{S}}=\frac{8b^2}{3-(3+fa)m^2}.
 $$
 
-Warum ist $f$ die zentrale Zahl? Die Schranken $p\ge(5/4)n(n-r^2)$ und $p\ge8r^2(n-r^2)$ schneiden sich für $d>0$ bei $r^2=5n/32$. Dort ist $p\ge fn^2$. Für $p\ge fn^2$ hinterlässt die quadratische Ergänzung in $c$ bei $\kappa_{\rm S}$ den nichtnegativen Rest $(3+fa)(n-m)^2$.
+Warum ist $f$ die zentrale Zahl? Die Schranken $p\ge(5/4)n(n-r^2)$ und $p\ge8r^2(n-r^2)$ schneiden sich für $d>0$ bei $r^2=5n/32$. Dort ist $p\ge fn^2$. Für $p\ge fn^2$ hinterlässt die quadratische Ergänzung in $c$ bei $\kappa_{\mathrm{S}}$ den nichtnegativen Rest $(3+fa)(n-m)^2$.
 
 ### Ausschluss des zweiten Bereichs
 
-Angenommene negative Energie würde daher $p<fn^2$ erzwingen. Aus beiden unteren Schranken folgt $r^2>27n/32$. [SharpScalar](../MAATSO10/SharpScalar.lean) beweist dann $r^2>0.795$ sowie die Alternative $r^2>0.82$ oder $n<0.975$. Zusätzlich gelten $n<1.23$ und $K_{\rm eff}\ge0.0628$. Für $u=|c|/p$ liefert die Kubikschranke
+Angenommene negative Energie würde daher $p<fn^2$ erzwingen. Aus beiden unteren Schranken folgt $r^2>27n/32$. [SharpScalar](../MAATSO10/SharpScalar.lean) beweist dann $r^2>0.795$ sowie die Alternative $r^2>0.82$ oder $n<0.975$. Zusätzlich gelten $n<1.23$ und $K_{\mathrm{eff}}\ge0.0628$. Für $u=|c|/p$ liefert die Kubikschranke
 
-| Bereich | Schranken | Untere Schranke für $(ap+bc+K_{\rm eff}c^2)/p$ |
+| Bereich | Schranken | Untere Schranke für $(ap+bc+K_{\mathrm{eff}}c^2)/p$ |
 |---|---|---:|
 | $r^2>0.82$ | $p\ge6.56d^2$, $u\le0.415+0.853d$ | $0.0001$ |
 | verbleibender Bereich | $p\ge6.36d^2$, $u\le0.421+0.88d$ | $-0.0015$ |
@@ -122,10 +122,10 @@ Das neue abstrakte Tupel
 
 $$
  n=m,\quad r^2=5m/32,\quad d^2=27m/32,\quad p=fm^2,\quad
- c=-2b(8/\kappa_{\rm S}+2m/9)
+ c=-2b(8/\kappa_{\mathrm{S}}+2m/9)
 $$
 
-erfüllt alle vier Bedingungen. Bei $\kappa_{\rm S}=2.162442185333483327889\ldots$ hat es Energie null, für jedes $0\le\kappa<\kappa_{\rm S}$ negative Energie. [`Strong.scalar_limit`](../MAATSO10/SharpResult.lean) beweist genau diese Aussage. Die vier Bedingungen allein können daher keine kleinere universelle Obergrenze für diese skalare Aufgabe liefern.
+erfüllt alle vier Bedingungen. Bei $\kappa_{\mathrm{S}}=2.162442185333483327889\ldots$ hat es Energie null, für jedes $0\le\kappa<\kappa_{\mathrm{S}}$ negative Energie. [`Strong.scalar_limit`](../MAATSO10/SharpResult.lean) beweist genau diese Aussage. Die vier Bedingungen allein können daher keine kleinere universelle Obergrenze für diese skalare Aufgabe liefern.
 
 ## 6. Warum das neue Zahlentupel keine echte Vierform sein kann
 

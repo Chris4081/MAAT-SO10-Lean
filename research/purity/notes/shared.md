@@ -47,7 +47,7 @@ $$
 $$
 Das ergibt exakt $1,4/3,3/2$. Addiert folgt
 $$
-j_F:=\|JF\|^2\le u+\tfrac43 w+\tfrac32t. \tag{1}
+j_F:=\|JF\|^2\le u+\tfrac43 w+\tfrac32t. \qquad\text{(1)}
 $$
 Scharfe Beispiele sind $J_n=\sum_{i=1}^n e_iw_i/\sqrt n$, $F=J_n w_{n+1}w_{n+2}$ für $n=2,3,4$. Dann ist $\|F\|=1$ und $\|JF\|^2=2-2/n$. Nullsingulärwerte sind zulässig.
 
@@ -74,9 +74,9 @@ $$
 f\le 2\sqrt{ut}+w,\quad
  f^2\le(4u+4w/3)(t+3w/4)\le(4u+4w/3)d .
 $$
-Für die erste quadratische Abschätzung ist die Differenz genau $w(3\sqrt u-2\sqrt t)^2/3$. Zusammen mit (1) folgt $8d\,j_F+f^2\le12d^2$. Das komplementäre Testprodukt $[JCF]_{\rm vol}$ ist durch $\sqrt{c\,j_F}$ beschränkt. Wegen des Bigrads von $CF$ liefert das Supremum über diese $J$ exakt $\|CF\|$. Für komplexe Koeffizienten wählt man dafür den antilinearen Hodge-Stern. Also gilt Clouds Vorschlag
+Für die erste quadratische Abschätzung ist die Differenz genau $w(3\sqrt u-2\sqrt t)^2/3$. Zusammen mit (1) folgt $8d\,j_F+f^2\le12d^2$. Das komplementäre Testprodukt $[JCF]_{\mathrm{vol}}$ ist durch $\sqrt{c\,j_F}$ beschränkt. Wegen des Bigrads von $CF$ liefert das Supremum über diese $J$ exakt $\|CF\|$. Für komplexe Koeffizienten wählt man dafür den antilinearen Hodge-Stern. Also gilt Clouds Vorschlag
 $$
-\boxed{8d\|CF\|^2+cf^2\le12cd^2.}\tag{2}
+\boxed{8d\|CF\|^2+cf^2\le12cd^2.}\qquad\text{(2)}
 $$
 
 ### 3.1 Verbesserung der Konstante bei festem f
@@ -89,11 +89,11 @@ Denn $2\ell\sqrt{ut}\le(1/2+\mu)u+\mu t$ und $\ell w\le(1/6+\mu)w$. Die allgemei
 
 Schreibe $r=f/d\in[0,1]$. Bis $r=4/5$ wähle $\ell=r/(4\sqrt{1-r^2})$ und $\mu=(1/\sqrt{1-r^2}-1)/4$. Danach wähle $\ell=1/3,\mu=1/6$. Das liefert für **jedes** normierte $J$
 $$
-\frac{j_F}{d}\le K_{\rm lin}(r)=
+\frac{j_F}{d}\le K_{\mathrm{lin}}(r)=
  \begin{cases}
   3/2-(1-\sqrt{1-r^2})/4 & 0\le r\le4/5,\\
   5/3-r/3 & 4/5\le r\le1.
- \end{cases} \tag{3}
+ \end{cases} \qquad\text{(3)}
 $$
 Diese Wahl maximiert $\ell r-\mu$ innerhalb der angegebenen Familie. Die beiden Beschränkungen für $\ell$ schneiden sich bei $\mu=1/6$. Davor liefert die Ableitung von $r\sqrt{\mu(1/2+\mu)}-\mu$ den angegebenen inneren Punkt, danach ist $r(1/6+\mu)-\mu$ fallend oder konstant. (3) verbessert $3/2-r^2/8$ für $r>0$. Für große $r$ bleibt auch $1+\sqrt{(1-r^2)/2}$ aus der Vorarbeit relevant. Wir benutzen jeweils das Minimum. Schärfe der vollständigen Kurve wird nicht behauptet.
 
@@ -105,14 +105,14 @@ $$
 $$
 Die Basen in §2 und hier dürfen verschieden sein, weil $K$ die Gesamtnorm desselben $JF$ beschränkt. Gewichtetes Cauchy liefert nach Rückkehr zu beliebigen positiven Massen
 $$
-\frac{|[JCF]_{\rm vol}|^2}{cd}\le
- \mathcal B(K,s,p):=((1-p)K+2p)\left(1-\frac{ps}{1+p}\right). \tag{4}
+\frac{|[JCF]_{\mathrm{vol}}|^2}{cd}\le
+ \mathcal B(K,s,p):=((1-p)K+2p)\left(1-\frac{ps}{1+p}\right). \qquad\text{(4)}
 $$
 Ist $K$ von $J$ unabhängig, gilt dies auch für $g^2$. Bei einer testspezifischen Grenze gilt es für den Beitrag dieses Tests. Diese Unterscheidung ist für §5 entscheidend.
 
 Für $1\le K<2$ und $0\le s<1$ minimiert man (4) mit
 $$
-p_*=\operatorname{clip}_{[0,1]}
+p_*=\mathrm{clip}_{[0,1]}
  \left(\sqrt{\frac{2(K-1)s}{(2-K)(1-s)}}-1\right).
 $$
 Die Ableitung ist $(2-K)(1-s)-2(K-1)s/(1+p)^2$. Bei $s=1$ genügt $p=1$. Die Familie selbst ist für alle reellen $p\in[0,1]$ in [Family.lean](../lean/Family.lean) verifiziert. Die Minimierungsformel wurde analytisch hergeleitet.
@@ -121,7 +121,7 @@ Die Ableitung ist $(2-K)(1-s)-2(K-1)s/(1+p)^2$. Bei $s=1$ genügt $p=1$. Die Fam
 
 Bei $v>0$ wähle $J=\star(2BE+2CF)/v$, bis auf eine gemeinsame Phase. Bei $v=0$ genügt ein beliebiger normierter Test. Dann
 $$
-v\le2|[JBE]_{\rm vol}|+Z,\qquad Z=2|[JCF]_{\rm vol}|\le2g\sqrt{cd}.
+v\le2|[JBE]_{\mathrm{vol}}|+Z,\qquad Z=2|[JCF]_{\mathrm{vol}}|\le2g\sqrt{cd}.
 $$
 Die beiden Beträge dürfen ihre Phasen verlieren, aber die Singulärwerte von $J$ sind **dieselben**. Ordne sie absteigend und setze $\Lambda=\lambda_1^2+\lambda_2^2\in[1/2,1]$.
 
@@ -140,10 +140,10 @@ $$
  m&\le 2\sqrt{aU}+2\sqrt{dh}+qc,\\
  v&\le X_0+Y_0+Z,\qquad y\le2\eta+f,\\
  X_0^2&\le4(b-h)U,\qquad Y_0^2\le4bR\Lambda,\qquad (X_0+Y_0)^2\le4be\Lambda,\\
- Z^2&\le4cd\,\mathcal B\left(\min\{K_{\rm lin},1+\sqrt{(1-r^2)/2},1+\sqrt{\Lambda(1-\Lambda)}\},s,p\right).
-\end{aligned}\tag{5}
+ Z^2&\le4cd\,\mathcal B\left(\min\{K_{\mathrm{lin}},1+\sqrt{(1-r^2)/2},1+\sqrt{\Lambda(1-\Lambda)}\},s,p\right).
+\end{aligned}\qquad\text{(5)}
 $$
-Hier wurde auf den Rest $E_\perp$ und auf $E$ jeweils die neue Abschätzung für $JD$ angewendet. Für den projizierten Teil genügt $\|BH\|^2=b-h$. Die nichtnegativen Rechenzeugen $X_0,Y_0$ kann man bei Bedarf proportional verkleinern, bis ihre Summe genau $2|[JBE]_{\rm vol}|$ beträgt. Die drei Zeilen dürfen nicht als unabhängige Maxima behandelt werden. [SameTest.lean](../lean/SameTest.lean) prüft das Gewicht der fehlenden zwei Achsen und die Zeilenabschätzung für $\|F\|=1$.
+Hier wurde auf den Rest $E_\perp$ und auf $E$ jeweils die neue Abschätzung für $JD$ angewendet. Für den projizierten Teil genügt $\|BH\|^2=b-h$. Die nichtnegativen Rechenzeugen $X_0,Y_0$ kann man bei Bedarf proportional verkleinern, bis ihre Summe genau $2|[JBE]_{\mathrm{vol}}|$ beträgt. Die drei Zeilen dürfen nicht als unabhängige Maxima behandelt werden. [SameTest.lean](../lean/SameTest.lean) prüft das Gewicht der fehlenden zwei Achsen und die Zeilenabschätzung für $\|F\|=1$.
 
 ## 6. Was den dritten Kandidaten ausschließt
 
@@ -194,7 +194,7 @@ Die Beweisfrage ist, ob aus genau den verwendeten Ungleichungen bereits $972p_2<
 $$
 I=\sum_{i=1}^4(t_i-L/4)^2
 $$
-bei. Mit $z$ als kleinster quadrierter Paarstärke von $\star H$ setze $k(z)=(\sqrt z+\sqrt{4-3z})/2$. Es gilt $0\le z\le1/3$. Wir messen die spurlosen inneren Beiträge durch die Hilbert–Schmidt-Normen $u_B=\|(T_{B,\rm in}+T_{F,\rm in})^\circ\|$ und $x_C=\|T_{C,\rm in}^\circ\|$. [VZero21, §§4 und 6](zero.md) liefert
+bei. Mit $z$ als kleinster quadrierter Paarstärke von $\star H$ setze $k(z)=(\sqrt z+\sqrt{4-3z})/2$. Es gilt $0\le z\le1/3$. Wir messen die spurlosen inneren Beiträge durch die Hilbert–Schmidt-Normen $u_B=\|(T_{B,\mathrm{in}}+T_{F,\mathrm{in}})^\circ\|$ und $x_C=\|T_{C,\mathrm{in}}^\circ\|$. [VZero21, §§4 und 6](zero.md) liefert
 $$
 \begin{aligned}
  &I\le(u_B+x_C)^2,\quad h\le(1-z)b,\\
@@ -235,7 +235,7 @@ $$
 W=0.886^2+0.58^2+0.32^2=1.223796,\qquad
  58+27W=91.042492.
 $$
-Der Beweis prüft insbesondere $W-v^2+v^2/320\le31/27$, die beiden älteren gemeinsamen Projektionsbedingungen, die variable $CF$-Grenze aus VPositive21, die gesamte Familie (4), die gemeinsame Testform im Umfang von (5) und die Kopplung an $I$. Der Test mit $K=1.38$ bei $g^2$ ist sogar für die optimierte Linie (3) ausreichend, da $f/d=11/14$ und $K_{\rm lin}(11/14)\ge1.38$. Dies wird zusätzlich mit rationalen Zahlen in [rational.py](../checks/shared/rational.py) geprüft.
+Der Beweis prüft insbesondere $W-v^2+v^2/320\le31/27$, die beiden älteren gemeinsamen Projektionsbedingungen, die variable $CF$-Grenze aus VPositive21, die gesamte Familie (4), die gemeinsame Testform im Umfang von (5) und die Kopplung an $I$. Der Test mit $K=1.38$ bei $g^2$ ist sogar für die optimierte Linie (3) ausreichend, da $f/d=11/14$ und $K_{\mathrm{lin}}(11/14)\ge1.38$. Dies wird zusätzlich mit rationalen Zahlen in [rational.py](../checks/shared/rational.py) geprüft.
 
 **Aussagegrenze.** Der in Lean bewiesene Satz SharedJ.Refined.fourthB betrifft exakt die Definitionen Axes und Chan in [Refined.lean](../lean/Refined.lean). Er widerlegt den Schluss unter 91 aus dieser skalaren Relaxation. Die Hilfsgrößen sind Zahlen mit den angegebenen einseitigen Schranken. Es wurde keine gemeinsame Vierform und kein tatsächliches Paar von Matrizen $H,J$ konstruiert. Damit bleibt auch offen, ob eine tiefere Auswertung derselben Testform unter 91 führen kann.
 

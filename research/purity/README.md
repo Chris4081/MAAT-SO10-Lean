@@ -2,7 +2,7 @@
 
 Christof Krieg · [Repository overview](../../README.md) · [Deutsche Lesehilfe](README.de.md) · [Earlier addendum](../../output/pdf/04_Nine_and_Ten.pdf) · [Proof status](../../VERIFICATION_STATUS.md)
 
-**What is the largest two-particle purity at $p_1=7/54$?** For trace-one marginals write $p_k=\operatorname{tr}(\gamma_k^2)$. In the five-pair model we partition the ten orbitals into five pairs and occupy two complete pairs at a time. This allows $\binom{5}{2}=10$ amplitudes among the $\binom{10}{4}=210$ available in the full problem. The [five-pair construction](../../Fermion/FreeL/README.md) attains $89/972$. The analytical argument for real or complex states now gives
+**What is the largest two-particle purity at $p_1=7/54$?** For trace-one marginals write $p_k=\mathrm{tr}(\gamma_k^2)$. In the five-pair model we partition the ten orbitals into five pairs and occupy two complete pairs at a time. This allows $\binom{5}{2}=10$ amplitudes among the $\binom{10}{4}=210$ available in the full problem. The [five-pair construction](../../Fermion/FreeL/README.md) attains $89/972$. The analytical argument for real or complex states now gives
 
 $$
 89 \le 972 \max p_2 < 91.5475 .

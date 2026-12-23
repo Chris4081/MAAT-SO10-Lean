@@ -28,7 +28,7 @@ Die beiden äußeren Bereiche sind hinreichende Tests. Der exakte Übergang ist 
 
 ## 1. Abgleich der Konventionen
 
-Die Ursprungsarbeit verwendet $N(X)=\|X\|^2$, $P=6N^2-\operatorname{tr}Q^4$ und $C=\operatorname{tr}Q^3$. Die Symmetrienotiz und das Zweifeldmodell verwenden dieselben Größen und $U=\nabla C/6$. Die zwei Felder besitzen je 210 reelle Komponenten. Für die Rechnung gelten durchgehend
+Die Ursprungsarbeit verwendet $N(X)=\|X\|^2$, $P=6N^2-\mathrm{tr}\thinspace Q^4$ und $C=\mathrm{tr}\thinspace Q^3$. Die Symmetrienotiz und das Zweifeldmodell verwenden dieselben Größen und $U=\nabla C/6$. Die zwei Felder besitzen je 210 reelle Komponenten. Für die Rechnung gelten durchgehend
 
 $$
 v=1,\quad \lambda=3,\quad
@@ -92,7 +92,7 @@ $$
 
 Die zwei Vorzeichen heben in der Summe der beiden $P$-Werte den ungeraden Term auf. Mit der internen Paargewichtung $w_2$ des ersten Projekts ist diese Summe $2P(Z)+2r^2(12d^2-w_2)$. Aus [ConeWeights](../MAATSO10/ConeWeights.lean) folgt $w_2\le2I$. Subtraktion von $P(-re+Z)\le2D(-re+Z)$ und $P(Z)\ge D(Z)$ ergeben $P(re+Z)\ge8r^2d^2$.
 
-Für die dritte Ungleichung genügt Cauchy–Schwarz in der Paardarstellung. Es gilt $C(Z)^2\le6N(Z)\operatorname{tr} Q(Z)^4\le36N(Z)^3$. Der schon formal geprüfte gemischte Beitrag ist höchstens $3rd^2$ im Betrag.
+Für die dritte Ungleichung genügt Cauchy–Schwarz in der Paardarstellung. Es gilt $C(Z)^2\le6N(Z)\mathrm{tr}\thinspace Q(Z)^4\le36N(Z)^3$. Der schon formal geprüfte gemischte Beitrag ist höchstens $3rd^2$ im Betrag.
 
 ### Rationale Rechnung
 

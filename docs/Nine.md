@@ -23,7 +23,7 @@ Die Schranke ist unabhängig von $C$. Bei $|C|=2$ folgt für das unten angegeben
 In beiden Zeilen gelten $v=1$, $\lambda=3$, $a=0.08355109347883612$ und $b=0.14786264428575807$. Für die [globale Schwelle](KappaStar.md) folgt
 
 $$
-0.76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1.256.
+0.76453729957994237228 < \kappa_{\mathrm{C}} \le \kappa_* < 1.256.
 $$
 
 Die Gleichheit der globalen und der Cayley-Schwelle sowie das Einfeldproblem bei $K=0.03$ sind offen. Die Resultate betreffen die globalen Minima des statischen Potentials. Daraus folgt keine Auswahl der Kopplungen durch die Natur und keine Aussage über Quantenschleifen.
@@ -39,9 +39,9 @@ $$
  |C(X)|=\epsilon C(Z)+3rz,\qquad |z|\le s_2\le q.
 $$
 
-Der unorientierte Wert ist $\operatorname{tr}(Q(e)Q(Z)^2)$ in der Basis der **ungeordneten** Paare. Der Lean-Code rechnet mit geordneten Paaren, also $C=\operatorname{tr}(\mathrm{op}^3)/8$ und $s_2=\mathrm{weight2}/4$. Mit $e=e_{1234}$ und $Z=e_{1256}+e_{3456}$ erhält man unorientiert $z=s_2=2$. Die Orientierung beeinflusst die siebte Bedingung. Die neunte verwendet nur $|z|$.
+Der unorientierte Wert ist $\mathrm{tr}(Q(e)Q(Z)^2)$ in der Basis der **ungeordneten** Paare. Der Lean-Code rechnet mit geordneten Paaren, also $C=\mathrm{tr}(\mathrm{op}^3)/8$ und $s_2=\mathrm{weight2}/4$. Mit $e=e_{1234}$ und $Z=e_{1256}+e_{3456}$ erhält man unorientiert $z=s_2=2$. Die Orientierung beeinflusst die siebte Bedingung. Die neunte verwendet nur $|z|$.
 
-Setze $W=\|X\wedge X\|^2$, $D=4n^2-\operatorname{tr}(T^2)$ und $P=2D-W$. Für $Z$ gelten entsprechende Bezeichnungen mit Index $Z$. Im Normalrahmen gelten exakt
+Setze $W=\|X\wedge X\|^2$, $D=4n^2-\mathrm{tr}(T^2)$ und $P=2D-W$. Für $Z$ gelten entsprechende Bezeichnungen mit Index $Z$. Im Normalrahmen gelten exakt
 
 $$
  D=D_Z+R(8s_0+6s_1+4s_2),\qquad

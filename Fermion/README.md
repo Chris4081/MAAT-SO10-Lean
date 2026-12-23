@@ -2,7 +2,7 @@
 
 Christof Krieg · 20 December 2026 · [Papers I–III](../papers/README.md) · [Deutsch](README.de.md) · [Analysis](Analysis.md) · [Repository overview](../README.md)
 
-How much two-particle purity is compatible with a prescribed one-particle purity? Write $p_k=\operatorname{tr}(\gamma_k^2)$ for reduced density matrices normalized to trace one. We fix $p_1=7/54$ throughout. For a normalized four-form $X$, put $W=\lVert X\wedge X\rVert^2$. Then $36p_2=W+58/27$. The variable $L$ is the sum of the four largest eigenvalues of the occupation matrix $T=4\gamma_1$.
+How much two-particle purity is compatible with a prescribed one-particle purity? Write $p_k=\mathrm{tr}(\gamma_k^2)$ for reduced density matrices normalized to trace one. We fix $p_1=7/54$ throughout. For a normalized four-form $X$, put $W=\lVert X\wedge X\rVert^2$. Then $36p_2=W+58/27$. The variable $L$ is the sum of the four largest eigenvalues of the occupation matrix $T=4\gamma_1$.
 
 ## Results and limits
 

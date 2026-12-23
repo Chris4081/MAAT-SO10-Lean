@@ -70,11 +70,11 @@ The bounds below use $v=1$, $\lambda=3$, $a=0.08355109347883612$ and $b=0.147862
 
 [Lean proofs of both bounds](../MAATSO10/TwelveResult.lean) · [Fixed example at κ = 1/2 and κ = 4](../MAATSO10/BenchmarkGlobal.lean) · [Threshold derivation in German](../docs/KappaStar.md)
 
-The [Cayley threshold](../MAATSO10/CayleyLine.lean) $\kappa_{\rm C}$ and the global threshold $\kappa_*$ satisfy
+The [Cayley threshold](../MAATSO10/CayleyLine.lean) $\kappa_{\mathrm{C}}$ and the global threshold $\kappa_*$ satisfy
 
 $$
-0.76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1.1575,
-\qquad \kappa_{\rm C} < 0.76453729957994237229.
+0.76453729957994237228 < \kappa_{\mathrm{C}} \le \kappa_* < 1.1575,
+\qquad \kappa_{\mathrm{C}} < 0.76453729957994237229.
 $$
 
 At $\kappa_*$, an [additional ground state](../MAATSO10/ThresholdLaw.lean) ties with the reference. The table gives sufficient values for the stated parameters. The exact global thresholds remain open.

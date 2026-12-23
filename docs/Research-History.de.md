@@ -70,11 +70,11 @@ Die folgenden Schranken gelten für $v=1$, $\lambda=3$, $a=0{,}08355109347883612
 
 [Lean-Beweise beider Schranken](../MAATSO10/TwelveResult.lean) · [Vergleich bei κ = 1/2 und κ = 4](../docs/Kappa4.md) · [Herleitung der Schwelle](../docs/KappaStar.md)
 
-Für die [Schwelle auf der Cayley-Geraden](../MAATSO10/CayleyLine.lean) $\kappa_{\rm C}$ und die globale Schwelle $\kappa_*$ gilt
+Für die [Schwelle auf der Cayley-Geraden](../MAATSO10/CayleyLine.lean) $\kappa_{\mathrm{C}}$ und die globale Schwelle $\kappa_*$ gilt
 
 $$
-0{,}76453729957994237228 < \kappa_{\rm C} \le \kappa_* < 1{,}1575,
-\qquad \kappa_{\rm C} < 0{,}76453729957994237229.
+0{,}76453729957994237228 < \kappa_{\mathrm{C}} \le \kappa_* < 1{,}1575,
+\qquad \kappa_{\mathrm{C}} < 0{,}76453729957994237229.
 $$
 
 Bei $\kappa_*$ kommt [mindestens ein weiterer Grundzustand](../MAATSO10/ThresholdLaw.lean) hinzu. Die beiden Werte in der Tabelle sind hinreichend. Die genauen globalen Schwellen bleiben offen.

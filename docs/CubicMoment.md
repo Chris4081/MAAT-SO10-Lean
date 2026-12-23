@@ -27,12 +27,12 @@ $$
 mit streng aufsteigender Indexfolge. Jedes nichtleere gerade Wort vom Grad kleiner als zehn ist spurfrei. Konjugation durch ein Produkt aus einem enthaltenen und einem fehlenden Generator kehrt sein Vorzeichen um und erhält die Parität. Das Volumenwort hat rein imaginäre Spur. Damit gelten
 
 $$
- \operatorname{tr} S=0,\quad
- \operatorname{tr} S^2=16N,\quad \operatorname{tr} S^3=16C,\quad
- \operatorname{tr}(S\,i\gamma_a\gamma_b)=0\quad(a\ne b).
+ \mathrm{tr}\thinspace S=0,\quad
+ \mathrm{tr}\thinspace S^2=16N,\quad \mathrm{tr}\thinspace S^3=16C,\quad
+ \mathrm{tr}(S\,i\gamma_a\gamma_b)=0\quad(a\ne b).
 $$
 
-Für die kubische Spur tragen zum Realteil genau die Tripel bei, deren drei Indexmengen symmetrische Differenz null haben. Sie bestehen aus drei disjunkten Paaren, die zyklisch zu Vierermengen vereinigt werden. Ihre Vorzeichen sind das Produkt der drei Shuffle-Vorzeichen in der Paarmatrix $Q$. Das zusätzliche Minus in $S$ kompensiert das Quadrat eines Clifford-Paars. Die Spur von $S^3$ ist reell. Die [Kontrolle](../logs/spin_check.txt) zählt 18 900 nichtverschwindende geordnete Einträge und vergleicht alle Koeffizienten mit $\operatorname{tr}(Q^3)$ in aufsteigenden Paaren.
+Für die kubische Spur tragen zum Realteil genau die Tripel bei, deren drei Indexmengen symmetrische Differenz null haben. Sie bestehen aus drei disjunkten Paaren, die zyklisch zu Vierermengen vereinigt werden. Ihre Vorzeichen sind das Produkt der drei Shuffle-Vorzeichen in der Paarmatrix $Q$. Das zusätzliche Minus in $S$ kompensiert das Quadrat eines Clifford-Paars. Die Spur von $S^3$ ist reell. Die [Kontrolle](../logs/spin_check.txt) zählt 18 900 nichtverschwindende geordnete Einträge und vergleicht alle Koeffizienten mit $\mathrm{tr}(Q^3)$ in aufsteigenden Paaren.
 
 ## 2. Zu jedem Eigenvektor gibt es eine passende Ebene
 
@@ -61,7 +61,7 @@ $$
  \Pi=\tfrac12(I-i\gamma(v)\gamma(w))
 $$
 
-ist eine orthogonale Projektion mit Rang acht. Die Gleichung aus Abschnitt 2 gibt $\Pi\psi=\psi$. Nach Abschnitt 1 ist $\operatorname{tr}(S\Pi)=0$. Ergänze $\psi$ zu einer orthonormalen Eigenbasis mit restlichen Eigenwerten $x_i$ und setze $w_i=\langle e_i,\Pi e_i\rangle$. Dann
+ist eine orthogonale Projektion mit Rang acht. Die Gleichung aus Abschnitt 2 gibt $\Pi\psi=\psi$. Nach Abschnitt 1 ist $\mathrm{tr}(S\Pi)=0$. Ergänze $\psi$ zu einer orthonormalen Eigenbasis mit restlichen Eigenwerten $x_i$ und setze $w_i=\langle e_i,\Pi e_i\rangle$. Dann
 
 $$
  0\le w_i\le1,\quad \sum w_i=7,\quad \sum w_i x_i=-\ell,
@@ -74,7 +74,7 @@ Die Projektion braucht mit $S$ nicht zu kommutieren. Nur ihre Diagonale in der E
 
 ## 4. In Lean verifizierte skalare Abschätzung
 
-Für $\ell\le12$ gilt $\operatorname{tr} S^3\le\ell\operatorname{tr} S^2\le2688$. Sonst setze $m=\ell/7$ und
+Für $\ell\le12$ gilt $\mathrm{tr}\thinspace S^3\le\ell\mathrm{tr}\thinspace S^2\le2688$. Sonst setze $m=\ell/7$ und
 
 $$
  D_i=w_i(x_i+m)^2+(1-w_i)x_i^2,\qquad

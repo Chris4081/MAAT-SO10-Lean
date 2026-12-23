@@ -25,7 +25,7 @@ Die letzten drei Vektoren des Orthonormalrahmens spannen $F$ auf. Sind die Achse
 | Erste Ersatzdaten mit denselben sechs Skalaren | Durch gemeinsamen Blocktest ausgeschlossen | [Versuch](../MAATSO10/ElevenNext.lean) · [Gegenbeweis](../MAATSO10/ElevenWeighted.lean) |
 | Zweite Ersatzdaten mit $H=0.216$ bei $N=1$ | Skalare Tests bestanden, Realisierbarkeit offen | [`LastThree`](../MAATSO10/ElevenChallenge.lean) |
 
-Die beste quadratische Korrektur, die Stabilität bei $K=0.03$ und die Gleichheit $\kappa_*=\kappa_{\rm C}$ bleiben offen. Die Resultate gehören zur Forschungserweiterung. Paper v1.1 bleibt unverändert.
+Die beste quadratische Korrektur, die Stabilität bei $K=0.03$ und die Gleichheit $\kappa_*=\kappa_{\mathrm{C}}$ bleiben offen. Die Resultate gehören zur Forschungserweiterung. Paper v1.1 bleibt unverändert.
 
 ## 1. Versuch der Widerlegung
 
@@ -95,7 +95,7 @@ Es gelten $v=1$, $\lambda=3$, $a_V=0.08355109347883612$, $b_V=0.1478626442857580
 
 $$
 \widehat V_K=3(N-1)^2+a_VP+b_VC+KC^2,\qquad
-K_{\rm eff}(N)=\frac{9\kappa}{8(36+\kappa N)} .
+K_{\mathrm{eff}}(N)=\frac{9\kappa}{8(36+\kappa N)} .
 $$
 
 Für eine global nächstgelegene einfache Einheitsvierform $x$ setze $R=\langle X,x\rangle^2$. Der [Transfer](../MAATSO10/ElevenResult.lean) `eleven_nearest` beweist
@@ -122,7 +122,7 @@ Die übrigen Schritte `radius` und `positive` liefern $R>0.49$, $N\le1.25$ und $
 Folglich ist die einfache Einheitsbahn genau die Grundmenge für konstantes $K\ge0.03517$. Für $\kappa\ge1.16$ ist die Grundmenge im vollen Modell dieselbe Bahn mit schwerem Feld null. Die [Schwellenlogik](KappaStar.md) liefert
 
 $$
-0.76453729957994237228<\kappa_{\rm C}\le\kappa_*<1.16 .
+0.76453729957994237228<\kappa_{\mathrm{C}}\le\kappa_*<1.16 .
 $$
 
 Diese hinreichenden Werte sind keine Vorhersagen für eine physikalisch bevorzugte Kopplung.

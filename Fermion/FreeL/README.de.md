@@ -67,7 +67,7 @@ Die zehn Besetzungen sind $d_0,d_0,\dots,d_4,d_4$. Die Größe $L$ ist also das 
 **Abgleich mit dem Fockraum.** Für eine geordnete Auswahl von $r$ Orbitalen liefert die Kontraktion die signierten Koeffizienten auf den übrigen $4-r$ Orbitalen. Das Vorzeichen zählt die Inversionen beim Zusammenfügen der beiden aufsteigend geordneten Listen. Die Gram-Matrizen dieser Kontraktionen haben für $r=1,2$ die Spuren $4N,6N$. [`fock.py`](fock.py) prüft mit ganzzahligen Polynomen in den zehn Amplituden und ihren Konjugierten die Diagonalgestalt des Einteilchentensors $T$, die äußere Norm und die Identität
 
 $$
-\operatorname{tr}(\Gamma_2^2)=W+2\operatorname{tr}(T^2)-2N^2 .
+\mathrm{tr}(\Gamma_2^2)=W+2\mathrm{tr}(T^2)-2N^2 .
 $$
 
 Diese Zuordnung ist eine separate exakte Rechnung. Inzwischen prüft [Proof28](../Proof28/README.md) auch die signierten Zweiteilchenkoordinaten, die Spur und die Reinheit in Lean.
@@ -160,7 +160,7 @@ Das unabhängige Skript verwendet eine Walk-Matrix und Knotengrade. Die Aufteilu
 
 Die freien Multiplikatoren sind am positiven Repräsentanten eindeutig $a=29/18$, $b=-1$. In der früheren Schreibweise mit zusätzlichem Term $-2cL$ ist $c=0$ die freie Wahl. Die Eindeutigkeit bezieht sich auf die zwei Multiplikatoren des freien Problems.
 
-Die Ableitungen, die Regularität und die strikte lokale Maximalität auf der offenen Umgebung $x_e>0$ und $x_{01}>1/2$ folgen in Lean. Die Hesse-Eigenwerte sind separat mit exakter Arithmetik kontrolliert. Dazu wird mit $u=(3,1,\ldots,1)$, der Inzidenzmatrix $B$ und $J=[u,\operatorname{diag}(B^Td)u]$ der rationale Orthogonalprojektor $P=I-J(J^TJ)^{-1}J^T$ gebildet. Nach Entfernen der zwei normalen Nullrichtungen von $P\nabla^2 F P$ ist das charakteristische Polynom
+Die Ableitungen, die Regularität und die strikte lokale Maximalität auf der offenen Umgebung $x_e>0$ und $x_{01}>1/2$ folgen in Lean. Die Hesse-Eigenwerte sind separat mit exakter Arithmetik kontrolliert. Dazu wird mit $u=(3,1,\ldots,1)$, der Inzidenzmatrix $B$ und $J=[u,\mathrm{diag}(B^Td)u]$ der rationale Orthogonalprojektor $P=I-J(J^TJ)^{-1}J^T$ gebildet. Nach Entfernen der zwei normalen Nullrichtungen von $P\nabla^2 F P$ ist das charakteristische Polynom
 
 $$
 (t+32/9)^4(t+56/9)^3(t+184/45).

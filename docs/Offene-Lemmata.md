@@ -10,7 +10,7 @@
 |---|---|
 | Positive Krümmung und lokale Nichtnegativität | `uniform_normal` und `local_orbit` in [Positive.lean](../MAATSO10/Positive.lean) |
 | Obere Schranke von sieben Invarianten | `rank_upper` in [Upper.lean](../MAATSO10/Upper.lean), ergänzt durch die gradweise Zerlegung [Grading.lean](../MAATSO10/Grading.lean) |
-| \(\|X\wedge X\|^2\le D(X)\) | `wedge_le_defect` in [Total.lean](../MAATSO10/Total.lean) |
+| $\lVert X\wedge X\rVert^2\le D(X)$ | `wedge_le_defect` in [Total.lean](../MAATSO10/Total.lean) |
 
 Die drei Schritte sind unabhängig von der Wahl eines numerischen Testfelds. Die Bahncharakterisierung `orbit_iff` und die zweiseitige Beweiskette über `theorem_one_of_wedge` benötigen keine zusätzlichen Postulate.
 

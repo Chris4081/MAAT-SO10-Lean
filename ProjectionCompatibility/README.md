@@ -8,7 +8,7 @@ A matrix of measurements can have two constraints at once. One may prescribe a H
 
 ## One example
 
-Take four rows, six columns, and the skew pairing with three blocks of strengths $2,1,1/2$. On the unit Frobenius sphere the modulus of $\operatorname{Pf}(2FDF^{\mathsf T})$ ranges from zero to $1/2$. The nearest zero and maximum lie $\pi/6$ radians apart.
+Take four rows, six columns, and the skew pairing with three blocks of strengths $2,1,1/2$. On the unit Frobenius sphere the modulus of $\mathrm{Pf}(2FDF^{\mathsf T})$ ranges from zero to $1/2$. The nearest zero and maximum lie $\pi/6$ radians apart.
 
 Dropping the third block to zero leaves both numbers unchanged. Yet a linear observation that can decide zero versus nonzero on **all** inputs requires 24 field coordinates before the change and only 16 after it. The extremal profile and the entire polynomial carry different information.
 

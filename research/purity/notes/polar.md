@@ -14,7 +14,7 @@ m=\|2AE+C^2+2BF\|,\qquad v=\|2BE+2CF\|,\qquad y=\|2CE+F^2\|.
 $$
 Dann $W=m^2+v^2+y^2$. Sei $H$ die äußere Einheitsvierform in Richtung des ersten Ausgangs nach Abspaltung des inneren Volumens, $U=|\langle H,E\rangle|^2$, $R=e-U$ und $h=b-\|BH\|^2$. Für $v>0$ sei $J=\star(2BE+2CF)/v$ mit antilinearem Hodge-Stern. Bei $v=0$ ist die gewünschte obere Schranke für $v$ trivial. Schreibe
 $$
-j=\|JF\|^2,\quad f=\|F^2\|,\quad \eta=\|CE\|,\quad Z=2|[JCF]_{\rm vol}|,\quad \Lambda=\lambda_1^2+\lambda_2^2
+j=\|JF\|^2,\quad f=\|F^2\|,\quad \eta=\|CE\|,\quad Z=2|[JCF]_{\mathrm{vol}}|,\quad \Lambda=\lambda_1^2+\lambda_2^2
 $$
 für die beiden größten Singularwerte von $J$. Wir unterscheiden drei Aussagen.
 
@@ -26,14 +26,14 @@ für die beiden größten Singularwerte von $J$. Wir unterscheiden drei Aussagen
 
 Bei $f>0$ sei $D=F^2/f$ nach Abspaltung des äußeren Volumens. Wähle eine unitäre Schiefnormalbasis mit $D=s e_{12}+t e_{34}$, $s\ge t\ge0$, $s^2+t^2=1$. Die [Existenz der beiden Ebenen](../lean/Frame.lean) folgt aus der Schiefsymmetrie der komplexen bilinearen Paarung. Phasen der beiden Koeffizienten lassen sich durch Basisphasen fixieren. In dieser Basis sei $\Omega=e_{12}+e_{34}$. Dann
 $$
-\|\Omega\|^2=2,\qquad \|\operatorname{Mat}(\Omega)\|_{\rm op}=1,\qquad
+\|\Omega\|^2=2,\qquad \|\mathrm{Mat}(\Omega)\|_{\mathrm{op}}=1,\qquad
  |\langle\Omega,F^2\rangle|=f(s+t).
 $$
 Bei $t=0$ darf das zweite Paar beliebig unitär ergänzt werden. Bei $f=0$ genügt die alte Schranke mit verschwindendem Paarterm und man normiert $F^2$ nicht. Der Gewinn gegenüber $f/s$ ist $ft(s-t)/s$. Er verschwindet sowohl bei $t=0$ als auch bei $s=t$.
 
-Die Form ist im Skalarprodukt an erster Stelle konjugiert. Für komplexe Spalten ist die Auswertung $x^T\overline{\operatorname{Mat}(\Omega)}y$ bilinear. In Normalform ist sie das hermitesche Skalarprodukt von $\bar x$ mit $(y_2,-y_1,y_4,-y_3)$. Somit ist ihr Betrag höchstens $\|x\|\|y\|$. Eine gemeinsame unitäre Koordinatentransformation beider Spalten erhält die Schranke. Die SVD-Basis von $J$ braucht dazu nicht die Normalbasis von $D$ zu sein. Äußere Volumenphasen multiplizieren die Gesamtsumme mit einer Zahl vom Betrag eins.
+Die Form ist im Skalarprodukt an erster Stelle konjugiert. Für komplexe Spalten ist die Auswertung $x^T\overline{\mathrm{Mat}(\Omega)}y$ bilinear. In Normalform ist sie das hermitesche Skalarprodukt von $\bar x$ mit $(y_2,-y_1,y_4,-y_3)$. Somit ist ihr Betrag höchstens $\|x\|\|y\|$. Eine gemeinsame unitäre Koordinatentransformation beider Spalten erhält die Schranke. Die SVD-Basis von $J$ braucht dazu nicht die Normalbasis von $D$ zu sein. Äußere Volumenphasen multiplizieren die Gesamtsumme mit einer Zahl vom Betrag eins.
 
-**Kontrolle ohne Wahl einer Normalbasis.** In vier inneren Dimensionen schreibe $P=[D^2]_{\rm vol}$ und $\xi=P/|P|$ für $P\ne0$, sonst $\xi=1$. Dann liefert
+**Kontrolle ohne Wahl einer Normalbasis.** In vier inneren Dimensionen schreibe $P=[D^2]_{\mathrm{vol}}$ und $\xi=P/|P|$ für $P\ne0$, sonst $\xi=1$. Dann liefert
 $$
 \Omega=\frac{D+\xi\star_4D}{\sqrt{1+|P|}}
 $$
@@ -55,7 +55,7 @@ Falls $P_1\ge Q_1$, ist die rechte Produktgrenze höchstens $4P_1Q_1$, da $(H_1-
 
 Clouds Warnung vor der Konstante 1.4995 ist berechtigt. Im Beweis mit einer normierten Zweiform war die Spur der quadrierten Testmatrix 2. Bei der vollen Polarform ist sie 4. Tatsächlich ist die Übertragung der kleineren Konstante **falsch**.
 
-Wähle $\lambda=(2,2,1,1)/\sqrt{10}$, $F_1=0$ und nutze die Vorzeichenkonvention von [VColumns21, §2](columns.md). Die Matrix $X$ habe $X_{12}=-X_{21}=a'$, $X_{34}=-X_{43}=b'$ und sonst null, $Y=\operatorname{diag}(c',c',d',d')$. Teile beide durch $\sqrt{2n}$ mit $n=a'^2+b'^2+c'^2+d'^2$. Damit ist $\|F\|^2=1$. Für nichtnegative Parameter gilt
+Wähle $\lambda=(2,2,1,1)/\sqrt{10}$, $F_1=0$ und nutze die Vorzeichenkonvention von [VColumns21, §2](columns.md). Die Matrix $X$ habe $X_{12}=-X_{21}=a'$, $X_{34}=-X_{43}=b'$ und sonst null, $Y=\mathrm{diag}(c',c',d',d')$. Teile beide durch $\sqrt{2n}$ mit $n=a'^2+b'^2+c'^2+d'^2$. Damit ist $\|F\|^2=1$. Für nichtnegative Parameter gilt
 $$
 j=\frac{.8a'^2+.2b'^2+c'^2+d'^2+.8c'd'}{n},
  \quad F^2=\frac{2a'c'e_{12}+2b'd'e_{34}}{n}
@@ -115,7 +115,7 @@ Jeder Einheitsvektor des reellen führenden Raums hat bis auf eine gemeinsame Ph
 
 Die äußere Multiplikation einer Dreiform mit $\psi$ hat Norm höchstens $\sqrt{1-z}$. Testet man das Ergebnis gegen eine komplementäre Einheits-Einsform $\alpha$, genügt Cauchy mit $\|\alpha\psi\|^2=\sum_i(1-u_i^2)\|\alpha_i\|^2\le1-z$, wobei $\alpha_i$ die Anteile in den drei Paaren sind. Für das Tensorprodukt multiplizieren sich die Operatornormen.
 
-Seien $x,y'$ die Normen der beiden orthogonalen Anteile des reellen Rieszvektors für $C'\mapsto\operatorname{Re}[JC'F]_{\rm vol}/\sqrt d$ mit passend gewählter Phase, zuerst im positiven führenden Raum, dann im Komplement. Es gilt
+Seien $x,y'$ die Normen der beiden orthogonalen Anteile des reellen Rieszvektors für $C'\mapsto\mathrm{Re}[JC'F]_{\mathrm{vol}}/\sqrt d$ mit passend gewählter Phase, zuerst im positiven führenden Raum, dann im Komplement. Es gilt
 $$
 x^2\le(1-z)/2,\qquad x^2+y'^2\le j/d,\qquad
  Z\le2\sqrt{cd}\,(\sqrt S\,x+\sqrt{1-S}\,y').
@@ -179,7 +179,7 @@ Die älteren Nebenvariablen in der Tabelle gehören zur [vorherigen Relaxation](
 
 Die neue Mindestforderung $q>1$ aus den Daten von 6B entfällt. Die Massen und $h$ haben sich geändert. Die Aussage in §5 mit ihren festen Daten gilt daher nicht für 7. Die früher nur abgeschätzte parallele Komponente ist durch die Normidentität festgelegt,
 $$
-u=\operatorname{Re}\langle D,CE\rangle=\frac{y^2-4\eta^2-f^2}{4f}\simeq .105850001564<\eta .
+u=\mathrm{Re}\langle D,CE\rangle=\frac{y^2-4\eta^2-f^2}{4f}\simeq .105850001564<\eta .
 $$
 Die komplette gerichtete Familie $Z^2\le4(j+pdr_D)(c-pu^2/((1+p)e))$ für $p\ge0$ wird nach Multiplikation mit $1+p$ als quadratische Ungleichung geprüft. Dasselbe gilt für die frühere Familie mit $\eta$ bei $0\le p\le1$. Für die Stützfamilie von VB.Allows genügt der Rayleigh-Quotient am Vektor $(2,5)$. Sein konstanter Teil $(4\cdot.8+25\cdot1.4)/29$ übertrifft $1.28$, seine Steigung $20/29$ übertrifft $.609(s+t)$. Das umfasst alle nichtnegativen Steigungen und auch die ältere Stütze mit $f/s$. Weiter ist $1.28+.35\cdot.609=1.49315<1.4995$.
 
