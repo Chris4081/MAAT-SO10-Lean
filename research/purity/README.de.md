@@ -4,7 +4,7 @@ Christof Krieg · 22. Dezember 2026 · [English and formal hypotheses](README.md
 
 ## Welche Frage wollen wir beantworten?
 
-Vier Fermionen bilden zusammen einen reinen Quantenzustand. Betrachtet man nur ein Teilchen oder ein Paar, erhält man jeweils eine reduzierte Dichtematrix $\gamma_k$ mit Spur eins. Ihre Reinheit $p_k=\operatorname{tr}(\gamma_k^2)$ ist die Summe der Quadrate ihrer Eigenwerte.
+Vier Fermionen bilden zusammen einen reinen Quantenzustand. Betrachtet man nur ein Teilchen oder ein Paar, erhält man jeweils eine reduzierte Dichtematrix $\gamma_k$ mit Spur eins. Ihre Reinheit $p_k=\mathrm{tr}(\gamma_k^2)$ ist die Summe der Quadrate ihrer Eigenwerte.
 
 Wir halten die Einteilchenreinheit bei $p_1=7/54$ fest. Wie groß kann dann die Reinheit $p_2$ eines Paars werden? Zehn Orbitale ergeben $\binom{10}{4}=210$ mögliche Viererbesetzungen. Im Fünf-Paare-Modell werden die Orbitale zuerst zu fünf festen Paaren gruppiert. Jeder Basiszustand besetzt genau zwei dieser Paare. Das lässt $\binom{5}{2}=10$ Amplituden übrig. Damit lässt sich das eingeschränkte Problem vollständig lösen.
 

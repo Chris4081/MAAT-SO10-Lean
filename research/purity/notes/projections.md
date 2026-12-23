@@ -6,13 +6,13 @@ Christof Krieg · MAAT · 21. Dezember 2026 · Mit Unterstützung von Codex
 
 ## 1. Aussage und Normierung
 
-Sei $X$ eine normierte Vierform über $\mathbb R^{10}$ oder $\mathbb C^{10}$ mit orthonormaler aufsteigender Determinantenbasis. Für die auf Spur eins normierten reduzierten Dichtematrizen sei $p_i=\operatorname{tr}(\gamma_i^2)$. Für jedes der beiden Grundfelder ergibt sich nach dem folgenden analytischen Argument
+Sei $X$ eine normierte Vierform über $\mathbb R^{10}$ oder $\mathbb C^{10}$ mit orthonormaler aufsteigender Determinantenbasis. Für die auf Spur eins normierten reduzierten Dichtematrizen sei $p_i=\mathrm{tr}(\gamma_i^2)$. Für jedes der beiden Grundfelder ergibt sich nach dem folgenden analytischen Argument
 
 $$
 \boxed{89/972\ \le\ \max_{p_1=7/54}p_2\ <\ 92/972=23/243.}
 $$
 
-Wir setzen $T=4\gamma_1$, $S=\operatorname{tr}T^2=56/27$, $D=4-S=52/27$ und $W=\|X\wedge X\|^2$. Die alternierende Produktformel aus der [Ergänzung zu Paper I](../../../output/pdf/04_Nine_and_Ten.pdf), Gl. (1), gibt $W=2-2S+36p_2$. Damit ist $972p_2=58+27W$. Der Widerspruchszweig lautet im Folgenden stets $W\ge34/27$. Wir schreiben $t_1\ge\cdots\ge t_{10}=j$ für die Eigenwerte von $T$, $L_i=\sum_{k\le i}t_k$ und $P_i=\sum_{k\le i}(1-t_k)^2$.
+Wir setzen $T=4\gamma_1$, $S=\mathrm{tr}\thinspace T^2=56/27$, $D=4-S=52/27$ und $W=\|X\wedge X\|^2$. Die alternierende Produktformel aus der [Ergänzung zu Paper I](../../../output/pdf/04_Nine_and_Ten.pdf), Gl. (1), gibt $W=2-2S+36p_2$. Damit ist $972p_2=58+27W$. Der Widerspruchszweig lautet im Folgenden stets $W\ge34/27$. Wir schreiben $t_1\ge\cdots\ge t_{10}=j$ für die Eigenwerte von $T$, $L_i=\sum_{k\le i}t_k$ und $P_i=\sum_{k\le i}(1-t_k)^2$.
 
 Der Zeuge hat in einer orthonormalen Paarbasis $f_i=e_{2i-1}\wedge e_{2i}$ die zehn Koeffizienten von $f_i f_k$, $i<k$, gleich $1/\sqrt{18}$, außer dem Koeffizienten $3/\sqrt{18}$ von $f_1 f_2$. Produkte von Formen bezeichnen Keilprodukte. Vier Besetzungen sind $12/18$, sechs sind $4/18$. Die fünf Beträge in $X^2$ sind dreimal $10/18$ und zweimal $6/18$. Damit gilt $S=56/27$ und $W=31/27$. Das Niveau ist nichtleer und kompakt. Ob außerhalb des Paarmodells ein größerer Wert möglich ist, bleibt offen.
 
@@ -25,9 +25,9 @@ R\le (N-t)^2,\quad W-R=4\|AB\|^2\le6t(N-t),\quad
 W\le F_1(N,t):=N^2+4Nt-5t^2.
 $$
 
-Zum ersten Schritt wählt man die zu $\star_9 A^2$ orthogonale Acht-Ebene. Die Projektion von $A$ darauf erzeugt das gesamte $A^2$. Die komplementäre Paarung liefert die Normschranke. Bei $A^2=0$ ist sie unmittelbar erfüllt. Für den zweiten Schritt testet man $AB$ gegen eine komplementäre Einheitszweiform und benutzt das Dreiformprodukt aus Abschnitt 3 der Ergänzung. Damit gilt auch $4W\le3(4N^2-\operatorname{tr}T^2)$ durch Summieren über alle zehn natürlichen Achsen.
+Zum ersten Schritt wählt man die zu $\star_9 A^2$ orthogonale Acht-Ebene. Die Projektion von $A$ darauf erzeugt das gesamte $A^2$. Die komplementäre Paarung liefert die Normschranke. Bei $A^2=0$ ist sie unmittelbar erfüllt. Für den zweiten Schritt testet man $AB$ gegen eine komplementäre Einheitszweiform und benutzt das Dreiformprodukt aus Abschnitt 3 der Ergänzung. Damit gilt auch $4W\le3(4N^2-\mathrm{tr}\thinspace T^2)$ durch Summieren über alle zehn natürlichen Achsen.
 
-Hier sind die weiteren Eingaben der damaligen Schranke für $N=1$. Mit $T_0=T_A+T_B$, $c=t^2+\operatorname{tr}(T_0T_B)$ und $P=t^2+\operatorname{tr}(T_B^2)$ gelten
+Hier sind die weiteren Eingaben der damaligen Schranke für $N=1$. Mit $T_0=T_A+T_B$, $c=t^2+\mathrm{tr}(T_0T_B)$ und $P=t^2+\mathrm{tr}(T_B^2)$ gelten
 
 $$
 \begin{aligned}

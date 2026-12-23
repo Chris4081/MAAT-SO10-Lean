@@ -4,7 +4,7 @@
 
 ## Conventions
 
-Let $X$ be a four-form on ten orthonormal orbitals, with the increasing determinant basis orthonormal. Write $N=\|X\|^2$, $S=\operatorname{tr}(T^2)$ and $W=\|X\wedge X\|^2$, where $T$ has trace $4N$. Let $L$ be the sum of its four largest eigenvalues. We impose $N=1$ and $S=56/27$, so $p_1=S/16=7/54$ and $p_2=(W+58/27)/36$. The calculations below concern this constraint surface. For Hessians the constraints are differentiated before substituting their fixed values.
+Let $X$ be a four-form on ten orthonormal orbitals, with the increasing determinant basis orthonormal. Write $N=\|X\|^2$, $S=\mathrm{tr}(T^2)$ and $W=\|X\wedge X\|^2$, where $T$ has trace $4N$. Let $L$ be the sum of its four largest eigenvalues. We impose $N=1$ and $S=56/27$, so $p_1=S/16=7/54$ and $p_2=(W+58/27)/36$. The calculations below concern this constraint surface. For Hessians the constraints are differentiated before substituting their fixed values.
 
 ## The ten pair amplitudes
 
@@ -88,9 +88,9 @@ The rest of this section uses mathematical arguments and interval computations o
 $$
 \begin{aligned}
 D^2N[Y,Y]&=2\|Y\|^2,\\
-D^2W[Y,Y]&=8\|X\wedge Y\|^2+4\operatorname{Re}\langle X\wedge X,Y\wedge Y\rangle,\\
-D^2S[Y,Y]&=2\operatorname{tr}(Z^2)+4\operatorname{tr}(T(X)T(Y)),\\
-D^2L[Y,Y]&=2\operatorname{tr}(\Pi T(Y))
+D^2W[Y,Y]&=8\|X\wedge Y\|^2+4\mathrm{Re}\langle X\wedge X,Y\wedge Y\rangle,\\
+D^2S[Y,Y]&=2\mathrm{tr}(Z^2)+4\mathrm{tr}(T(X)T(Y)),\\
+D^2L[Y,Y]&=2\mathrm{tr}(\Pi T(Y))
 +2\sum_{i\le4<j}\frac{|Z_{ij}|^2}{t_i-t_j}.
 \end{aligned}
 $$

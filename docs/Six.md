@@ -27,7 +27,7 @@ $$
 Beim [exakten Minimieren über das schwere Feld](../MAATSO10/HeavyReduction.lean) tritt an die Stelle von $K$ die Funktion $K_\kappa(n)=9\kappa/[8(36+\kappa n)]$. Sie kann bei großem $n$ beliebig klein werden. Beide Aussagen werden getrennt bewiesen. Aus der [Übergangsregel](../MAATSO10/ThresholdLaw.lean) folgt die strikte Grenze, weil an der Schwelle ein weiterer Grundzustand auftritt. Der aktuelle Bereich ist
 
 $$
-0.76453729957994237228 < \kappa_{\rm C}\le\kappa_*<1.62236.
+0.76453729957994237228 < \kappa_{\mathrm{C}}\le\kappa_*<1.62236.
 $$
 
 Die Gleichheit der Cayley-Schwelle und der globalen Schwelle bleibt offen. Der frühere Test der starken Kopplung bleibt von dieser Rechnung unberührt.

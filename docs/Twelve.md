@@ -4,7 +4,7 @@
 
 ## 1. Ergebnis für den alten Kandidaten
 
-Sei $N=\|X\|^2$, $W=\|X\wedge X\|^2$, $D=4N^2-\operatorname{tr}(T^2)$ und $P=2D-W$. In einem beliebigen Orthonormalrahmen bezeichne $H_k$ die Summe der letzten $k$ Diagonaleinträge von $T$. Bei geordneten absteigenden Eigenwerten sind dies die kleinsten $k$ Besetzungszahlen. Es wird keine Entartung vorausgesetzt.
+Sei $N=\|X\|^2$, $W=\|X\wedge X\|^2$, $D=4N^2-\mathrm{tr}(T^2)$ und $P=2D-W$. In einem beliebigen Orthonormalrahmen bezeichne $H_k$ die Summe der letzten $k$ Diagonaleinträge von $T$. Bei geordneten absteigenden Eigenwerten sind dies die kleinsten $k$ Besetzungszahlen. Es wird keine Entartung vorausgesetzt.
 
 | Voraussetzung | Ursprünglicher Transfer | Gemeinsame numerisch gewählte, rational geprüfte Grenze der zwei Abschätzungen | Gewichtete Lean-Grenze |
 |---|---:|---:|---:|
@@ -88,7 +88,7 @@ $$
 
 Die acht [positiven Kombinationen](../MAATSO10/TwelveProducts.lean) trennen $R/N$ bei $0,0.22,0.24,0.25,0.255,0.26,0.28,0.31,0.44$. Sie verwenden die Achsenbedingungen, den Dreischnitt, in sieben Bereichen den Vierschnitt und die Skalierung der einfachen Komponente. Die arithmetische Gegenprüfung verifiziert jeweils 67 Koeffizienten. Die Verbesserung nutzt auch die feinere Intervallwahl.
 
-Für $v=1$, $\lambda=3$, $a_V=0.08355109347883612$, $b_V=0.14786264428575807$ ist die einfache Einheitsbahn genau die Grundmenge von $3(N-1)^2+a_VP+b_VC+KC^2$ für **$K\ge0.0351$**. Bei $M=6,g=3$ ist die Grundmenge im vollen Modell dieselbe Bahn mit schwerem Feld null für **$\kappa\ge1.1575$**. Die quadratische Ergänzung verläuft wie [zuvor](Eleven.md), mit neuem Trennpunkt $N=1.04$ für die Auswertung von $K_{\rm eff}=9\kappa/[8(36+\kappa N)]$. In Lean sind `constant`, `two_field` und `interval` bewiesen. Die exakten globalen Schwellen bleiben offen.
+Für $v=1$, $\lambda=3$, $a_V=0.08355109347883612$, $b_V=0.14786264428575807$ ist die einfache Einheitsbahn genau die Grundmenge von $3(N-1)^2+a_VP+b_VC+KC^2$ für **$K\ge0.0351$**. Bei $M=6,g=3$ ist die Grundmenge im vollen Modell dieselbe Bahn mit schwerem Feld null für **$\kappa\ge1.1575$**. Die quadratische Ergänzung verläuft wie [zuvor](Eleven.md), mit neuem Trennpunkt $N=1.04$ für die Auswertung von $K_{\mathrm{eff}}=9\kappa/[8(36+\kappa N)]$. In Lean sind `constant`, `two_field` und `interval` bewiesen. Die exakten globalen Schwellen bleiben offen.
 
 ## 6. Was ein 5+5-Schnitt zusätzlich liefert
 

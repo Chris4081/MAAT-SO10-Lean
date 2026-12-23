@@ -23,7 +23,7 @@ Für $v=1$, $\lambda=3$, $a=0.08355109347883612$, $b=0.14786264428575807$ gelten
 
 * **Konstantes $K$**. Für $K\ge0.04147$ ist die einfache Einheitsbahn genau die Menge aller globalen Minima.
 * **Zweifeldmodell mit $M=6$, $g=3$**. Für $\kappa\ge1.376$ ist dieselbe Bahn bei $Y=0$ genau die Menge aller globalen Minima. Bei der Schwelle tritt ein zusätzlicher Minimierer auf, daher gilt
-  $0.76453729957994237228<\kappa_{\rm C}\le\kappa_*<1.376$.
+  $0.76453729957994237228<\kappa_{\mathrm{C}}\le\kappa_*<1.376$.
 
 Beides sind hinreichende Schranken für das statische Modell. Die exakten globalen Schwellen bleiben offen. Die Aussagen über das ursprüngliche Paper und die frühere negative Vorhersage für die starke Kopplung bleiben unverändert.
 

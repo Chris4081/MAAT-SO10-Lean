@@ -6,7 +6,7 @@ Christof Krieg · MAAT · 22. Dezember 2026 · Mit Unterstützung von ChatGPT un
 
 ## 1. Fragestellung
 
-Für $X\in\Lambda^4\mathbb K^{10}$, $\mathbb K=\mathbb R$ oder $\mathbb C$, sei $\|X\|=1$ bei orthonormalen geordneten Monomen. Die auf Spur eins normierten Marginalen haben Reinheiten $p_i=\operatorname{tr}(\gamma_i^2)$. Es gelten $T=4\gamma_1$, $p_1=7/54$, $\operatorname{tr}(T^2)=56/27$, $W=\|X\wedge X\|^2$ und $972p_2=58+27W$. Die bisherigen geometrischen Voraussetzungen und die Herleitung der Normierungen sind in den [Vorarbeiten](shared.md) dokumentiert.
+Für $X\in\Lambda^4\mathbb K^{10}$, $\mathbb K=\mathbb R$ oder $\mathbb C$, sei $\|X\|=1$ bei orthonormalen geordneten Monomen. Die auf Spur eins normierten Marginalen haben Reinheiten $p_i=\mathrm{tr}(\gamma_i^2)$. Es gelten $T=4\gamma_1$, $p_1=7/54$, $\mathrm{tr}(T^2)=56/27$, $W=\|X\wedge X\|^2$ und $972p_2=58+27W$. Die bisherigen geometrischen Voraussetzungen und die Herleitung der Normierungen sind in den [Vorarbeiten](shared.md) dokumentiert.
 
 In der Zerlegung $4+6$ nach den ersten vier natürlichen Orbitalen heißen die Komponenten vom inneren Grad $4,3,2,1,0$ der Reihe nach $A,B,C,F,E$ mit Normquadraten $a,b,c,d,e$. Wir unterdrücken das Keilzeichen. Dann
 $$
@@ -18,13 +18,13 @@ Sei $H$ die äußere Einheitsvierform nach Abspaltung des inneren Volumens in de
 
 Bei $v>0$ sei $J=\star(2BE+2CF)/v$, mit antilinearem Hodge-Stern. Die Volumenpaarung selbst ist bilinear. Bei $v=0$ genügt eine beliebige gemischte Einheitszweiform. In einer Singularbasis gilt $J=\sum_{i=1}^4\lambda_i e_iw_i$ mit absteigenden nichtnegativen $\lambda_i$. Für eine Matrix $U_0\Sigma V^\dagger$ verwendet man außen die Spalten von $\overline V$. Setze $\Lambda=\lambda_1^2+\lambda_2^2$, $K=1+\sqrt{\Lambda(1-\Lambda)}$ und $j=\|JF\|^2$.
 
-Auf dem Raum äußerer Vierformen ist $\mathcal T(D)=[JBD]_{\rm vol}$ ein komplex lineares Funktional. Da im Ausgang von $JD$ die inneren Zeilen orthogonal sind und jedes äußere Monom nur zwei freie Achsen lässt, gilt $\|JD\|^2\le\Lambda\|D\|^2$. Komplementäres Cauchy liefert $\|\mathcal T\|^2\le b\Lambda$. Wähle $D\perp H$ normiert in Richtung von $E_\perp$ oder bei $R=0$ beliebig orthogonal. Dann
+Auf dem Raum äußerer Vierformen ist $\mathcal T(D)=[JBD]_{\mathrm{vol}}$ ein komplex lineares Funktional. Da im Ausgang von $JD$ die inneren Zeilen orthogonal sind und jedes äußere Monom nur zwei freie Achsen lässt, gilt $\|JD\|^2\le\Lambda\|D\|^2$. Komplementäres Cauchy liefert $\|\mathcal T\|^2\le b\Lambda$. Wähle $D\perp H$ normiert in Richtung von $E_\perp$ oder bei $R=0$ beliebig orthogonal. Dann
 $$
 x=|\mathcal T(H)|^2\le b-h,\qquad w=|\mathcal T(D)|^2,\qquad x+w\le b\Lambda .
 $$
 Die letzte Aussage folgt direkt durch Auswerten von $\mathcal T$ auf $\overline{\mathcal T(H)}H+\overline{\mathcal T(D)}D$. [Bessel.lean](../lean/Bessel.lean) prüft das komplexe Argument. Es folgt
 $$
-v\le X_0+Y_0+Z,\quad X_0=2\sqrt{Ux},\quad Y_0=2\sqrt{Rw},\quad Z=2|[JCF]_{\rm vol}|.
+v\le X_0+Y_0+Z,\quad X_0=2\sqrt{Ux},\quad Y_0=2\sqrt{Rw},\quad Z=2|[JCF]_{\mathrm{vol}}|.
 $$
 Insbesondere ist die Einsetzung $x=b-h$ in die kombinierte Wurzelschranke nur bei $(b-h)e\le b\Lambda U$ sicher. Das trifft bei 4B zu. Die spätere lineare Rechnung braucht diese Zusatzannahme nicht.
 
@@ -200,4 +200,4 @@ Die Verringerung beträgt exakt $0.0135$ auf der Skala $972p_2$. Für die untere
 
 ## 8. Was für einen nächsten Ausschluss fehlt
 
-Die lineare Stütze betrachtet $F_0F_2$ und die Verstärkung durch $J$ über ihre getrennten Normschranken. Die komplementären Spalten, die $F_0F_2$ groß machen, könnten in einer Richtung liegen, die den beiden Operatoren $F_i\mapsto JF_i$ wenig hilft. Ein direkter Test wäre, für jede innere Einheitszweiform $D$ das gemeinsame Maximum von $\|JF_0\|^2+\|JF_2\|^2+2\ell\operatorname{Re}\langle D,F_0F_2\rangle$ bei fester Gesamtmasse auszuwerten. Das äußere Volumen ist dabei abgespalten. Für komplexe Koeffizienten ist dieses Problem reell quadratisch. Eine beliebige relative Phase ist zulässig. Der mittlere Sektor bleibt zusätzlich zu prüfen. Aus dem Scheitern allein der oben gewählten Massen $9:0:64$ folgt noch kein Ausschluss des ganzen Punktes.
+Die lineare Stütze betrachtet $F_0F_2$ und die Verstärkung durch $J$ über ihre getrennten Normschranken. Die komplementären Spalten, die $F_0F_2$ groß machen, könnten in einer Richtung liegen, die den beiden Operatoren $F_i\mapsto JF_i$ wenig hilft. Ein direkter Test wäre, für jede innere Einheitszweiform $D$ das gemeinsame Maximum von $\|JF_0\|^2+\|JF_2\|^2+2\ell\mathrm{Re}\langle D,F_0F_2\rangle$ bei fester Gesamtmasse auszuwerten. Das äußere Volumen ist dabei abgespalten. Für komplexe Koeffizienten ist dieses Problem reell quadratisch. Eine beliebige relative Phase ist zulässig. Der mittlere Sektor bleibt zusätzlich zu prüfen. Aus dem Scheitern allein der oben gewählten Massen $9:0:64$ folgt noch kein Ausschluss des ganzen Punktes.

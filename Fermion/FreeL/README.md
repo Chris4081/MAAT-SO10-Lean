@@ -64,7 +64,7 @@ Thus `Feasible` requires $N=1$ and $27D=28$, giving $36p_2=W+58/27$. The older `
 [`fock.py`](fock.py) checks the correspondence independently over integer polynomials in the amplitudes and their conjugates. It builds signed contractions in the ten-orbital determinant basis. Their Gram matrices $T$ and $\Gamma_2$ have traces $4N$ and $6N$. The check includes the identity
 
 $$
-\operatorname{tr}(\Gamma_2^2)=W+2\operatorname{tr}(T^2)-2N^2.
+\mathrm{tr}(\Gamma_2^2)=W+2\mathrm{tr}(T^2)-2N^2.
 $$
 
 This calculation is independent of the [signed two-particle coordinate proof](../Proof28/Coordinates.lean) in Lean.

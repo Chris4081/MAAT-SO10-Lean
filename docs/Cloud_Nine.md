@@ -15,7 +15,7 @@ $$
 
 im Eigenrahmen von $T$. Der Hodge-Faktor 1 ist scharf. Bei $X=e_{1234}+e_{5678}$ und $i=10$ sind beide Seiten der mittleren Ungleichung gleich 4. Zusätzlich gilt $W\le7(P-8r^2q)$ mit $q=N-r^2$.
 
-[Die globalen Sätze](../MAATSO10/ErasedResult.lean) liefern für $v=1$, $\lambda=3$, die unten genannten Koeffizienten $a,b$ und im Zweifeldmodell $M=6$, $g=3$ $K\ge0.038$ als hinreichende Bedingung sowie $\kappa_{\rm C}\le\kappa_*<1.256$. Die exakten Schwellen sind offen.
+[Die globalen Sätze](../MAATSO10/ErasedResult.lean) liefern für $v=1$, $\lambda=3$, die unten genannten Koeffizienten $a,b$ und im Zweifeldmodell $M=6$, $g=3$ $K\ge0.038$ als hinreichende Bedingung sowie $\kappa_{\mathrm{C}}\le\kappa_*<1.256$. Die exakten Schwellen sind offen.
 
 Beim Prüfen eines zweiten Versuchs ließ sich sogar das Spektrum mit $t_{10}=0.08$ und $t_1=0.74$ aus [`trial_003`](../MAATSO10/NinthLimit.lean) ausschließen. Die [neue Rechnung](../MAATSO10/ErasedAxis.lean) entfernt Achse $j$ bereits aus der Vierform. Dann sinkt das Quadrat der Feldnorm auf $N-t_j$. Die übrigen neun Diagonaleinträge verlieren zusammen $3t_j$. Damit gilt
 

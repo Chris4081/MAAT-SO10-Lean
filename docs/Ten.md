@@ -10,7 +10,7 @@ Das Beispiel hat $v=1,\ \lambda=3,\ a=0.08355109347883612,\ b=0.1478626442857580
 
 $$
 \widehat V_K=3(n-1)^2+aP+bC+KC^2,\qquad
-K_{\rm eff}(n)=\frac{9\kappa}{8(36+\kappa n)}\quad(M=6,\ g=3).
+K_{\mathrm{eff}}(n)=\frac{9\kappa}{8(36+\kappa n)}\quad(M=6,\ g=3).
 $$
 
 | Modell | Bisher hinreichend | Jetzt in Lean bewiesen | Grundmenge |
@@ -21,7 +21,7 @@ $$
 Die [globalen Sätze](../MAATSO10/TenResult.lean) `MAAT.Benchmark.Ten.constant` und `two_field` betreffen alle 210 reellen Komponenten. Für die Schwelle gilt
 
 $$
-0.76453729957994237228 < \kappa_{\rm C}\le\kappa_*<1.17.
+0.76453729957994237228 < \kappa_{\mathrm{C}}\le\kappa_*<1.17.
 $$
 
 Die optimalen globalen Konstanten und die Gleichheit mit der [Cayley-Schwelle](KappaStar.md) bleiben offen. Die ursprüngliche Fassung des Papers und die negative Prognose für die starke Kopplung bleiben unverändert.
@@ -130,7 +130,7 @@ Zerlege den Grundraum in die vier inneren und sechs äußeren Achsen und schreib
 $$
 4(h-m)(m-l)
 \le s_2^2-z^2+s_1(s_2+s_1)+2s_1(s_0+3s_2).
-\tag{G}
+\qquad\text{(G)}
 $$
 
 1. Der Operator $(T-lI)(T-hI)$ ist positiv semidefinit. Die Spur seines inneren Blocks ergibt $4(h-m)(m-l)\le\|A-mI\|_F^2+\|B\|_F^2$. Eine gemeinsame Diagonalisierung von $A$ und $T$ ist dabei unnötig.

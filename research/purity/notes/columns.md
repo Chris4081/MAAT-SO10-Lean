@@ -127,7 +127,7 @@ Hier ist $M^2-\ell^2-T^2=206063/576000000>0$. Außerdem ist $g\le4/3$, denn $(4/
 
 ## 6. Ausschluss von 5 mit freien Größen
 
-Sei $J=\star(2BE+2CF)/v$ für $v>0$ mit antilinearem Hodge-Stern. Der Fall $v=0$ ist für den Ausschluss trivial. Definiere $Z=2|[JCF]_{\rm vol}|$, $\eta=\|CE\|$. Für die äußere Einheitsrichtung $H$ des ersten Ausgangs nach Abspaltung des inneren Volumens seien $U=|\langle H,E\rangle|^2$, $R=e-U$, $h=b-\|BH\|^2$. Für die beiden Teile von $BE$ liefert [Bessel mit demselben J](bessel.md)
+Sei $J=\star(2BE+2CF)/v$ für $v>0$ mit antilinearem Hodge-Stern. Der Fall $v=0$ ist für den Ausschluss trivial. Definiere $Z=2|[JCF]_{\mathrm{vol}}|$, $\eta=\|CE\|$. Für die äußere Einheitsrichtung $H$ des ersten Ausgangs nach Abspaltung des inneren Volumens seien $U=|\langle H,E\rangle|^2$, $R=e-U$, $h=b-\|BH\|^2$. Für die beiden Teile von $BE$ liefert [Bessel mit demselben J](bessel.md)
 $$
 v\le X_0+Y_0+Z,\quad X_0^2\le4Ux,\quad Y_0^2\le4Rw,\quad x\le b-h,\quad x+w\le b\Lambda .
 $$
@@ -148,7 +148,7 @@ Der zweite Wert für $v$ verwendet die feinere Rundung der [Bruchrechnung](../lo
 
 ### Die Richtung von F²
 
-Bei $f>0$ sei $D=F^2/f$ nach Abspalten des äußeren Volumens. Hier bezeichnet $D$ die tatsächliche normierte Richtung, die Testform in §3 war frei. Setze $u=\operatorname{Re}\langle D,CE\rangle$ mit gleicher Volumenkonvention. Dann
+Bei $f>0$ sei $D=F^2/f$ nach Abspalten des äußeren Volumens. Hier bezeichnet $D$ die tatsächliche normierte Richtung, die Testform in §3 war frei. Setze $u=\mathrm{Re}\langle D,CE\rangle$ mit gleicher Volumenkonvention. Dann
 $$
 y^2=4\eta^2+f^2+4fu,\qquad u^2\le\eta^2 .
 $$
@@ -191,9 +191,9 @@ Dies schließt den Zielwert für diese Daten aus. Mit veränderlichem $v$ folgt 
 
 ## 7. Zwei Gegenproben und der nächste Kandidat
 
-**6A scheitert.** Setze $\lambda=(2,2,1,1)/\sqrt{10}$, $F_1=0$. Wähle $X_{12}=12$, $X_{21}=-12$, die sonstigen Einträge null, $Y=\operatorname{diag}(22,22,17,17)$ und skaliere beide Matrizen mit $\sqrt{.14/1834}$. Dies ergibt reelle Formen $J,F$ mit
+**6A scheitert.** Setze $\lambda=(2,2,1,1)/\sqrt{10}$, $F_1=0$. Wähle $X_{12}=12$, $X_{21}=-12$, die sonstigen Einträge null, $Y=\mathrm{diag}(22,22,17,17)$ und skaliere beide Matrizen mit $\sqrt{.14/1834}$. Dies ergibt reelle Formen $J,F$ mit
 $$
-d=.14,\quad j/d=5937/4585,\quad f=264/3275,\qquad \eta_{\rm Ziel}=(.32-f)/2=392/3275 .
+d=.14,\quad j/d=5937/4585,\quad f=264/3275,\qquad \eta_{\mathrm{Ziel}}=(.32-f)/2=392/3275 .
 $$
 Die letzte Größe ist eine Vorgabe für einen noch fehlenden Block. Mit $X_0=.0965,Y_0=.0579,Z=.4256$ bestehen die Bessel-Bedingungen und die bisherige gewichtete $Z$-Familie. Der neue Test in §6 schließt diese Zahlen sogar bei freiem $j,f$ aus. Die vorstehende Matrix hat eine einfache $F^2$-Richtung.
 

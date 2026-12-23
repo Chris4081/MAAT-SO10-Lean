@@ -31,7 +31,7 @@ Wir schreiben $W_0=m^2+y^2=W-v^2$, $T_0=31/27$, $o=b+d$, $n=c+e$, $N=n+o$ und $f
 
 ## 2. Zwei Zweiergruppen über den komplexen Zahlen
 
-Für die vier äußeren Dreiformzeilen $F_i$ von $F$ ist $Q_{ij}=[F_iF_j]_{\rm vol_6}$ **komplex bilinear** und schiefsymmetrisch. Ein unitärer Basiswechsel auf dem Zeilenraum wirkt durch Kongruenz $U^{\mathsf T}QU$. Die adjungierte Matrix an der ersten Stelle wäre hier falsch.
+Für die vier äußeren Dreiformzeilen $F_i$ von $F$ ist $Q_{ij}=[F_iF_j]_{\mathrm{vol}_6}$ **komplex bilinear** und schiefsymmetrisch. Ein unitärer Basiswechsel auf dem Zeilenraum wirkt durch Kongruenz $U^{\mathsf T}QU$. Die adjungierte Matrix an der ersten Stelle wäre hier falsch.
 
 Es gibt eine Orthonormalbasis, in der nur die Paare 12 und 34 übrig bleiben. Schreibe $Q(x,y)=\langle Tx,y\rangle$ mit antilinearem $T$ und Skalarprodukt linear im zweiten Argument. Dann ist $T^2$ selbstadjungiert, denn $\langle T^2x,y\rangle=-\langle Ty,Tx\rangle$. Für $T\ne0$ gibt es in einer orthonormalen Eigenbasis von $T^2$ ein $x$ mit $Tx\ne0$. Der Vektor $Tx/\|Tx\|$ ist orthogonal zu $x$. Beide werden durch $T$ in ihre Ebene abgebildet. Ergänzen zur Orthonormalbasis liefert die gewünschte Form. Für $T=0$ genügt jede Basis. Dies ist in [Frame.lean](../lean/Frame.lean) bewiesen. Die Basis hängt nur von $F$ ab.
 
@@ -48,7 +48,7 @@ $$
  \le d+\min\left(\frac d2,\sqrt{\frac{d^2-f^2}{2}}\right).
 \end{aligned}
 $$
-Komplementäre Dualität mit dem **antilinearen** Hodge-Stern liefert $\|CF\|=\sup_{\|J\|=1}|[CJF]_{\rm vol_{10}}|$. Da $CF$ Grad $(3,5)$ hat, genügen gemischte $J$. Somit
+Komplementäre Dualität mit dem **antilinearen** Hodge-Stern liefert $\|CF\|=\sup_{\|J\|=1}|[CJF]_{\mathrm{vol}_{10}}|$. Da $CF$ Grad $(3,5)$ hat, genügen gemischte $J$. Somit
 $$
 \boxed{\|CF\|^2\le c\left(d+\min\left(\frac d2,\sqrt{\frac{d^2-f^2}{2}}\right)\right).}
 $$
@@ -77,7 +77,7 @@ Es gilt zusätzlich
 $$
 q\le1\quad\text{oder}\quad
  \exists w\ge0:\qquad q^2+\tfrac23w^2\le\tfrac43,\qquad
- g^2\le\tfrac12+w+\tfrac12w^2. \tag{1}
+ g^2\le\tfrac12+w+\tfrac12w^2. \qquad\text{(1)}
 $$
 Insbesondere erzwingt $q=2/\sqrt3$ schon $g^2\le1/2$. Für die Herleitung reichen normierte $C,F$ aus. Ist $d=0$ und $q>1$, ergibt die unten bewiesene Schranke $q^2\le4/3$ die Aussage mit $w=0$.
 
@@ -229,7 +229,7 @@ $$
 \begin{aligned}
  L&=2.52,\quad (a,b,c,d,e)=(0.3125,0.21,0.25,0.14,0.0875),\\
  (U,R,h,q,g)&=(0.082,0.0055,0.198,1,1.22),\\
- (f,r,\|CE\|_{\rm angesetzt})&=(0.06,0.07,0.14),\\
+ (f,r,\|CE\|_{\mathrm{angesetzt}})&=(0.06,0.07,0.14),\\
  (m,v,y)&=(0.898,0.568,0.31).
 \end{aligned}
 $$
@@ -243,7 +243,7 @@ Das Beispiel in §6 lässt sich durch einen zweiten Basiswechsel ausschließen. 
 
 Bei $cde>0$ sei $s=\|CE\|^2/(ce)$. Dann gilt die scharfe Abschätzung
 $$
-\boxed{\frac{\|CF\|^2}{cd}+\frac{\|CE\|^2}{ce}\le2.} \tag{2}
+\boxed{\frac{\|CF\|^2}{cd}+\frac{\|CE\|^2}{ce}\le2.} \qquad\text{(2)}
 $$
 Sie gilt für beliebige Blockdaten. Die Form ohne Nenner ist $e\|CF\|^2+d\|CE\|^2\le2cde$ und gilt auch in den Nullfällen.
 
@@ -263,7 +263,7 @@ $$
 $$
 Die letzte Ungleichung benutzt $2\sqrt{j_1d_2j_2d_1}\le j_1d_2+j_2d_1$. Hier wird keine Nullbedingung für die Kreuzkeile von $F$ benötigt. Die inneren Komplementzeilen vertauschen 12 und 34 und erhalten auch den Raum der anderen vier Zeilen. Setze $u=\|\Pi C\|$, $v'=\|(I-\Pi)C\|$, $x=\|\Pi\star(JF)\|$, $y'=\|(I-\Pi)\star(JF)\|$. Dann
 $$
-|[CJF]_{\rm vol}|^2\le (ux+v'y')^2
+|[CJF]_{\mathrm{vol}}|^2\le (ux+v'y')^2
  \le(u^2/2+v'^2)(2x^2+y'^2)
  \le2-u^2\le2-s .
 $$
@@ -282,8 +282,8 @@ Der erste Summand ist zusätzlich höchstens $1+\min(1/2,\sqrt{(1-f^2/d^2)/2})$ 
 
 **Dritter Zeuge.** Die verschärfte (2) schließt auch die Variante mit $\|CE\|=0.125$ aus. Behalte nun alle anderen Zahlen aus §6 einschließlich $m,v,y$ bei und ändere nur
 $$
-f=0.0989,\qquad \|CE\|_{\rm angesetzt}=0.10555 .
+f=0.0989,\qquad \|CE\|_{\mathrm{angesetzt}}=0.10555 .
 $$
-Dann ist $2\|CE\|_{\rm angesetzt}+f=0.31$. Sowohl (2) als auch die gesamte Gewichtsfamilie, die gemeinsame Bedingung Coupled und die neue quantitative Bilanz sind mit diesen Zahlen vereinbar. [Diagonal.lean](../lean/Diagonal.lean), final_gap, prüft das exakt. Das Beispiel ist nahe beiden Übergängen $g^2+s=2$ und $2f^2=d^2$. Es zeigt, dass diese Blockinformation allein nicht ausreicht. Es gibt keinen zugehörigen Feldzeugen in diesem Paket.
+Dann ist $2\|CE\|_{\mathrm{angesetzt}}+f=0.31$. Sowohl (2) als auch die gesamte Gewichtsfamilie, die gemeinsame Bedingung Coupled und die neue quantitative Bilanz sind mit diesen Zahlen vereinbar. [Diagonal.lean](../lean/Diagonal.lean), final_gap, prüft das exakt. Das Beispiel ist nahe beiden Übergängen $g^2+s=2$ und $2f^2=d^2$. Es zeigt, dass diese Blockinformation allein nicht ausreicht. Es gibt keinen zugehörigen Feldzeugen in diesem Paket.
 
 Ein nächster Versuch sollte den gemeinsamen Gleichheitsfall der beiden verschiedenen Zweiergruppen untersuchen. Für nahezu maximales $g^2$ muss das Produkt in §2 nahezu alle Zeilenabschätzungen sättigen. Gleichzeitig verlangt (2) in der von $CE$ bestimmten Basis fast gleiche Beiträge in der gewichteten Cauchy-Ungleichung. Eine quantitative Vereinbarkeit dieser Anforderungen bleibt offen.

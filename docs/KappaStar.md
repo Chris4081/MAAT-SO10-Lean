@@ -9,11 +9,11 @@
 Für die im [vorigen Bericht](Kappa4.md) fixierten Werte $v=1,\ \lambda=3,\ M=6,\ g=3,\ a=0.08355109347883612,\ b=0.14786264428575807$ ist in Lean bewiesen
 
 $$
- \boxed{0.76453729957994237228 < \kappa_{\rm C}
+ \boxed{0.76453729957994237228 < \kappa_{\mathrm{C}}
  \le \kappa_* < 1.1575 .}
 $$
 
-Die exakte Schwelle auf der ganzen vorzeichenbehafteten Geraden $X=-t\Phi$ heißt hier $\kappa_{\rm C}$. Sie ist kleiner als $0.76453729957994237229$. Das globale Maximum über alle 210 reellen Koordinaten heißt $\kappa_*$. **Die Gleichheit $\kappa_*=\kappa_{\rm C}$ ist offen.** Selbst eine bewiesene Gleichheit würde weitere gleich starke Richtungen zulassen.
+Die exakte Schwelle auf der ganzen vorzeichenbehafteten Geraden $X=-t\Phi$ heißt hier $\kappa_{\mathrm{C}}$. Sie ist kleiner als $0.76453729957994237229$. Das globale Maximum über alle 210 reellen Koordinaten heißt $\kappa_*$. **Die Gleichheit $\kappa_*=\kappa_{\mathrm{C}}$ ist offen.** Selbst eine bewiesene Gleichheit würde weitere gleich starke Richtungen zulassen.
 
 | Bereich für $\kappa\ge0$ | Aussage über das ursprüngliche Zweifeldpotential $E_\kappa$ |
 |---|---|
@@ -63,15 +63,15 @@ $$
  [0.25808139045131233211842875,\ 0.25808139045131233211842876].
 $$
 
-Die Division durch $t$ wird im Polynom vor der Auswertung gekürzt. In [CayleyRoot](../MAATSO10/CayleyRoot.lean) liefern exakte Vorzeichen und der Zwischenwertsatz eine Nullstelle und die Schranken für $\kappa_{\rm C}=-288v(u)/d(u)$. Numerisch ist $N(-u\Phi)\simeq0.9324840573619582$. Die Rechnung berücksichtigt also eine Änderung des Radius.
+Die Division durch $t$ wird im Polynom vor der Auswertung gekürzt. In [CayleyRoot](../MAATSO10/CayleyRoot.lean) liefern exakte Vorzeichen und der Zwischenwertsatz eine Nullstelle und die Schranken für $\kappa_{\mathrm{C}}=-288v(u)/d(u)$. Numerisch ist $N(-u\Phi)\simeq0.9324840573619582$. Die Rechnung berücksichtigt also eine Änderung des Radius.
 
-Für $G(t)=288v(t)+\kappa_{\rm C}d(t)$ verschwinden Wert und erste Ableitung bei $u$. In [CayleyLine](../MAATSO10/CayleyLine.lean) liefert `certificate` nach Einsetzen dieser Bedingungen die Faktorisierung $G(t)=(t-u)^2 R(t)$. Alle Koeffizienten von $R$ sind positiv. Für $t<0$ ist $G(t)>G(-t)$. Damit ist $u$ der einzige Nullpunkt auf der Geraden. `root_unique`, `line_threshold` und `line_max` schließen die globale Radialrechnung ohne lokale Optimierungsannahme ab.
+Für $G(t)=288v(t)+\kappa_{\mathrm{C}}d(t)$ verschwinden Wert und erste Ableitung bei $u$. In [CayleyLine](../MAATSO10/CayleyLine.lean) liefert `certificate` nach Einsetzen dieser Bedingungen die Faktorisierung $G(t)=(t-u)^2 R(t)$. Alle Koeffizienten von $R$ sind positiv. Für $t<0$ ist $G(t)>G(-t)$. Damit ist $u$ der einzige Nullpunkt auf der Geraden. `root_unique`, `line_threshold` und `line_max` schließen die globale Radialrechnung ohne lokale Optimierungsannahme ab.
 
-[`global_cayley_iff`](../MAATSO10/CayleySphere.lean) formuliert den Test direkt für die Konfiguration $(-u\Phi,Y_*(-u\Phi))$ im vollen Modell. [`refutation_iff`](../MAATSO10/CayleyLine.lean) macht die Falsifikation konkret. Ein einziges $X$ mit $W_{\kappa_{\rm C}}(X)<0$ widerlegt die Vermutung.
+[`global_cayley_iff`](../MAATSO10/CayleySphere.lean) formuliert den Test direkt für die Konfiguration $(-u\Phi,Y_*(-u\Phi))$ im vollen Modell. [`refutation_iff`](../MAATSO10/CayleyLine.lean) macht die Falsifikation konkret. Ein einziges $X$ mit $W_{\kappa_{\mathrm{C}}}(X)<0$ widerlegt die Vermutung.
 
 ## 3. Wie weit die bisherigen Abschätzungen reichen
 
-Der [Transfer mit der zwölften Bedingung](Twelve.md) liefert die oben genannte Schranke. Die nachfolgende ältere Schranke $\kappa_{\rm R}$ zeigt die Grenze der gröberen Bedingungen. Die [vollständige Prüfung des Cloud-Transfers](Transfer.md) liefert $\kappa_*<\kappa_{\rm S}=2.162442185333483327889\ldots$. Der [strikte Rand](../MAATSO10/SharpStrict.lean) nutzt einen zusätzlichen Restterm bei der Projektion.
+Der [Transfer mit der zwölften Bedingung](Twelve.md) liefert die oben genannte Schranke. Die nachfolgende ältere Schranke $\kappa_{\mathrm{R}}$ zeigt die Grenze der gröberen Bedingungen. Die [vollständige Prüfung des Cloud-Transfers](Transfer.md) liefert $\kappa_*<\kappa_{\mathrm{S}}=2.162442185333483327889\ldots$. Der [strikte Rand](../MAATSO10/SharpStrict.lean) nutzt einen zusätzlichen Restterm bei der Projektion.
 
 Für jede Vierform existieren $r,d\ge0$ mit $n=r^2+d^2$ und
 
@@ -83,13 +83,13 @@ Betrachtet man diese Bedingungen isoliert, ist die genaue Schwelle für Nichtneg
 
 $$
  n_0=\frac{6+2b^2/9}{6+7a/4},\qquad
- \kappa_{\rm R}=\frac{8b^2}{3-(3+7a/8)n_0^2}
+ \kappa_{\mathrm{R}}=\frac{8b^2}{3-(3+7a/8)n_0^2}
  \simeq2.62531626615951877 .
 $$
 
-[ThresholdUpper](../MAATSO10/ThresholdUpper.lean) ergänzt das Quadrat in $c$. Für $p\ge7n^2/8$ bleibt mindestens $(3+7a/8)(n-n_0)^2$. Ein negativer Wert im Rest würde $r^2>0.82$ und $n<1.3$ erzwingen. Mit $q=|c|/p$ folgen $q\le0.415+0.915d$, $p\ge6.56d^2$ und $K_{\rm eff}\ge0.073$. Das positive Polynom aus `small` schließt diese Möglichkeit aus. Bei $p=0$ gilt für Vierformen bereits $c=0$.
+[ThresholdUpper](../MAATSO10/ThresholdUpper.lean) ergänzt das Quadrat in $c$. Für $p\ge7n^2/8$ bleibt mindestens $(3+7a/8)(n-n_0)^2$. Ein negativer Wert im Rest würde $r^2>0.82$ und $n<1.3$ erzwingen. Mit $q=|c|/p$ folgen $q\le0.415+0.915d$, $p\ge6.56d^2$ und $K_{\mathrm{eff}}\ge0.073$. Das positive Polynom aus `small` schließt diese Möglichkeit aus. Bei $p=0$ gilt für Vierformen bereits $c=0$.
 
-`scalar_obstruction` setzt $n=n_0$, $r^2=n_0/8$, $d^2=7n_0/8$, $p=7n_0^2/8$ und $c=-2b(8/\kappa_{\rm R}+2n_0/9)$. Dieses Zahlentupel erfüllt die drei Bedingungen, hat bei $\kappa_{\rm R}$ Energie null und darunter negative Energie. **Es ist kein nachgewiesenes Feld.** Es erklärt, weshalb jede Verbesserung mit diesem Ansatz zusätzliche Information über echte Vierformen braucht.
+`scalar_obstruction` setzt $n=n_0$, $r^2=n_0/8$, $d^2=7n_0/8$, $p=7n_0^2/8$ und $c=-2b(8/\kappa_{\mathrm{R}}+2n_0/9)$. Dieses Zahlentupel erfüllt die drei Bedingungen, hat bei $\kappa_{\mathrm{R}}$ Energie null und darunter negative Energie. **Es ist kein nachgewiesenes Feld.** Es erklärt, weshalb jede Verbesserung mit diesem Ansatz zusätzliche Information über echte Vierformen braucht.
 
 ## 4. Das verbleibende geometrische Problem
 
@@ -102,7 +102,7 @@ $$
 
 Der [Spinorbeweis für die erste Schranke](CubicMoment.md) ist zur Begutachtung ausgearbeitet. Der skalare Teil ist formal geprüft. Die Spektraldaten sind bislang außerhalb von Lean hergeleitet. **Die zweite Schranke ist für allgemeine Vierformen offen.** Ein Gegenbeispiel zur zweiten Schranke allein würde nur diesen hinreichenden Weg ausschließen.
 
-Zur Herleitung schreibe $X=tY$ mit $t\ge0$ und $s=|C(Y)|/168\in[0,1]$. Dann ist $P(X)\ge588t^4s(2-s)$. Setze $K=9\kappa_{\rm C}/(8(36+14\kappa_{\rm C} t^2))$. Die untere Schranke für $W$ ist
+Zur Herleitung schreibe $X=tY$ mit $t\ge0$ und $s=|C(Y)|/168\in[0,1]$. Dann ist $P(X)\ge588t^4s(2-s)$. Setze $K=9\kappa_{\mathrm{C}}/(8(36+14\kappa_{\mathrm{C}} t^2))$. Die untere Schranke für $W$ ist
 
 $$
  3(14t^2-1)^2+(1176at^4-168bt^3)s+
@@ -128,7 +128,7 @@ $$
  P=3N^2-48d^2(s^2-2z^2).
 $$
 
-[`family_safe`](../MAATSO10/CayleyFamily.lean) beweist $W_{\kappa_{\rm C}}\ge0$ für alle Felder mit diesen Invarianten. Die Zuordnung der drei Koordinatenformeln zum Feld wurde separat in SymPy geprüft. Auf $N=14$ genügt nach Betragsbildung $s,z\ge0$. Schreibe $T=7-z^2(3s+4z)$ und $L=7-8z^2$. Es gilt $T=\tfrac32 z((s-z)^2+d^2)+\tfrac72(z-1)^2(z+2)\ge0$. Der kritische Rest ist
+[`family_safe`](../MAATSO10/CayleyFamily.lean) beweist $W_{\kappa_{\mathrm{C}}}\ge0$ für alle Felder mit diesen Invarianten. Die Zuordnung der drei Koordinatenformeln zum Feld wurde separat in SymPy geprüft. Auf $N=14$ genügt nach Betragsbildung $s,z\ge0$. Schreibe $T=7-z^2(3s+4z)$ und $L=7-8z^2$. Es gilt $T=\tfrac32 z((s-z)^2+d^2)+\tfrac72(z-1)^2(z+2)\ge0$. Der kritische Rest ist
 
 $$
 \begin{aligned}
@@ -147,13 +147,13 @@ In der orthonormalen Basis aufsteigender Vierergruppen bezeichne $B_i$ den Beitr
 
 $$
 \begin{aligned}
- (H_C)_{ij}&=3\operatorname{tr} B_i(B_j Q+Q B_j),\\
+ (H_C)_{ij}&=3\mathrm{tr}\thinspace B_i(B_j Q+Q B_j),\\
  (H_P)_{ij}&=336\delta_{ij}+48\Phi_i\Phi_j
- -4\operatorname{tr} B_i(B_j Q^2+Q B_j Q+Q^2 B_j).
+ -4\mathrm{tr}\thinspace B_i(B_j Q^2+Q B_j Q+Q^2 B_j).
 \end{aligned}
 $$
 
-Die Formeln folgen durch Ableitung von $C=\operatorname{tr}Q^3$, $P=6N^2-\operatorname{tr}Q^4$. Die Matrizen sind symmetrisch und kommutieren. Das [Protokoll](../logs/cayley_exact.txt) berechnet die Dimensionen als Nullitäten der vertikal kombinierten Matrizen $H_P-pI,H_C-cI$. Die Summe ist 210.
+Die Formeln folgen durch Ableitung von $C=\mathrm{tr}\thinspace Q^3$, $P=6N^2-\mathrm{tr}\thinspace Q^4$. Die Matrizen sind symmetrisch und kommutieren. Das [Protokoll](../logs/cayley_exact.txt) berechnet die Dimensionen als Nullitäten der vertikal kombinierten Matrizen $H_P-pI,H_C-cI$. Die Summe ist 210.
 
 | $p$ | $c$ | Dimension | Typ |
 |---:|---:|---:|---|
@@ -168,7 +168,7 @@ Die Formeln folgen durch Ableitung von $C=\operatorname{tr}Q^3$, $P=6N^2-\operat
 Bei $X=-u\Phi$ ist der Gradient parallel zu $\Phi$ und wegen der Radialgleichung null. Schreibe $W=F(N,C)+aP$. Aus der Stationarität folgt $2F_N=36u F_C-168au^2$. Auf $\Phi^\perp$ verschwinden die äußeren Produkte der Gradienten von $N,C$. Daher ist der Eigenwert des reduzierten Hessians
 
 $$
- au^2(p-168)+u\left[b-2K_{\rm eff}(14u^2)\,168u^3\right]\,(36-c).
+ au^2(p-168)+u\left[b-2K_{\mathrm{eff}}(14u^2)\,168u^3\right]\,(36-c).
 $$
 
 [`transverse`](../MAATSO10/CayleySphere.lean) prüft die strikte Positivität für die fünf Querblöcke. Der radiale Eigenwert ist positiv durch den positiven Restfaktor der doppelten Nullstelle. Die 45 infinitesimalen Rotationen spannen nach der exakten Rangrechnung den gesamten 23-dimensionalen Nullraum auf. Die übrigen 187 Richtungen bilden den positiven Normalraum.
@@ -179,7 +179,7 @@ Damit ist die Cayley-Bahn lokal minimal. Für eine nahe Konfiguration wähle ein
 
 Die Suche ist explorativ. Ein Vorlauf mit 300 Starts und Profile bei festgehaltenem $C$ motivierten weitere Tests. Bei der Hauptsuche waren alle 210 Koordinaten einschließlich des Radius frei. Die neun Gruppen enthielten dichte, dünn besetzte und räumlich eingeschränkte Startwerte, Nachbarschaften einfacher, Cayley- und Kähler-Formen sowie Vorzeichenwechsel und Mischungen. Die Startbereiche beschränkten die Optimierung nicht.
 
-- [1 440 Minimierungen von W](../logs/cayley_search.txt) bei gerundetem $\kappa_{\rm C}$, kein Wert unter $-10^{-9}$. Kleinster Wert etwa $-3.94\cdot10^{-16}$. Der größte Fehler von 32 Richtungsableitungsvergleichen lag bei $1.54\cdot10^{-10}$. Zwei Läufe mit Warnstatus und 33 weitere Endpunkte mit anderen Invarianten wurden nachträglich je dreimal mit BFGS geprüft. Bei den 105 Nachprüfungen trat eine Warnung auf. Die 99 übrigen andersartigen Endpunkte lagen bei etwa $+0.04622$.
+- [1 440 Minimierungen von W](../logs/cayley_search.txt) bei gerundetem $\kappa_{\mathrm{C}}$, kein Wert unter $-10^{-9}$. Kleinster Wert etwa $-3.94\cdot10^{-16}$. Der größte Fehler von 32 Richtungsableitungsvergleichen lag bei $1.54\cdot10^{-10}$. Zwei Läufe mit Warnstatus und 33 weitere Endpunkte mit anderen Invarianten wurden nachträglich je dreimal mit BFGS geprüft. Bei den 105 Nachprüfungen trat eine Warnung auf. Die 99 übrigen andersartigen Endpunkte lagen bei etwa $+0.04622$.
 - [Je 1 440 weitere Minimierungen](../logs/angle_search.txt) für die kubische und quartische Bedingung. Kein Wert unterschritt $-10^{-9}$. Der Optimierer meldete 54 bzw. 166 Warnungen. Nach Normierung lag die Norm des tangentialen Gradienten in allen diesen Suchen unter $10^{-6}$. Die Rechnung lief auf der Einheitssphäre mit $s=-C/\sqrt{72/7}$, beide Vorzeichen sind durch $X\mapsto-X$ zugänglich.
 - Die Klassifizierung nach $N,P,C$ identifiziert keine Bahn. Eine endliche Suche kann isolierte oder schwer erreichbare Minima verfehlen. Die Zahlen sind keine Wahrscheinlichkeiten für die Vermutung.
 
@@ -194,6 +194,6 @@ python3 -B tools/search_cayley.py
 python3 -B tools/search_angles.py
 ```
 
-Der nächste Beweisversuch sollte die Differenz $48P+C^2-336|C|$ auf $N=14$ kontrollieren. Für einen numerischen Verletzer wäre erst die Minimierung von $W_{\kappa_{\rm C}}$ über seinen Radius entscheidend. Ein Feld mit rationalen Koordinaten und $W_{0.76453729957994237229}(X)<0$ würde dank Monotonie und der exakten oberen Cayley-Klammer bereits zur Widerlegung genügen.
+Der nächste Beweisversuch sollte die Differenz $48P+C^2-336|C|$ auf $N=14$ kontrollieren. Für einen numerischen Verletzer wäre erst die Minimierung von $W_{\kappa_{\mathrm{C}}}$ über seinen Radius entscheidend. Ein Feld mit rationalen Koordinaten und $W_{0.76453729957994237229}(X)<0$ würde dank Monotonie und der exakten oberen Cayley-Klammer bereits zur Widerlegung genügen.
 
 Fragestellung von Christof Krieg. Herleitungen, Implementierung, Prüfungen und diese Arbeitsnotiz wurden mit OpenAI Codex erstellt. Externe Reproduktion, Neuheitsprüfung und Begutachtung stehen aus. Das ursprüngliche Paper und die archivierte Version 1.0.1 bleiben unverändert.

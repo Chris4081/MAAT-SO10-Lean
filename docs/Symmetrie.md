@@ -8,7 +8,7 @@ Zwei Modelle mit je zwei reellen Vierformen können **dieselben inneren Symmetri
 
 ## 1. Was in den Beweis eingeht
 
-Für reelle Vierformen $X,Y\in\Lambda^4\mathbb R^{10}$ mit orthonormaler aufsteigender Basis seien $N(X)=\|X\|^2$, $C=\operatorname{tr} Q^3$, $U=\nabla C/6$ und $P=6N^2-\operatorname{tr} Q^4$. Das Projekt verwendet die 210 unabhängigen Koordinaten von [Four.lean](../MAATSO10/Four.lean). Es gilt
+Für reelle Vierformen $X,Y\in\Lambda^4\mathbb R^{10}$ mit orthonormaler aufsteigender Basis seien $N(X)=\|X\|^2$, $C=\mathrm{tr}\thinspace Q^3$, $U=\nabla C/6$ und $P=6N^2-\mathrm{tr}\thinspace Q^4$. Das Projekt verwendet die 210 unabhängigen Koordinaten von [Four.lean](../MAATSO10/Four.lean). Es gilt
 
 $$
 V_0(X)=\lambda(N(X)-v^2)^2+aP(X)+bvC(X),
@@ -71,7 +71,7 @@ Y_*=\frac{g}{M}\left(U-\frac{\kappa C}{2d}X\right),\qquad
 W_\kappa(X)=V_0(X)+\frac{\kappa g^2}{8d}\,C(X)^2.
 $$
 
-Mit $w=Y-Y_*$ ist der Rest exakt $M^2N(w)/2+\kappa\langle X,w\rangle^2/2$. In der Schreibweise des ersten Papers ist $K_{\rm eff}(X)=v^2\kappa g^2/(8d)$. Seine Feldabhängigkeit bleibt erhalten.
+Mit $w=Y-Y_*$ ist der Rest exakt $M^2N(w)/2+\kappa\langle X,w\rangle^2/2$. In der Schreibweise des ersten Papers ist $K_{\mathrm{eff}}(X)=v^2\kappa g^2/(8d)$. Seine Feldabhängigkeit bleibt erhalten.
 
 **Quantoren.** Für jedes $v,a,\lambda>0$ mit $\sqrt{14}/4<|b|/a<8/3$, jedes $M>0$ und jedes gewählte $\kappa_+>0$ existiert $G>0$. Für **jedes** $g\ge G$ gibt es ein $0<\kappa_-<\kappa_+$ mit folgenden Eigenschaften. Innerhalb des Paars ändert sich nur $\kappa$.
 
@@ -80,7 +80,7 @@ Mit $w=Y-Y_*$ ist der Rest exakt $M^2N(w)/2+\kappa\langle X,w\rangle^2/2$. In de
 3. Für $E_+$ ist die Minimierermenge exakt die einfache Bahn mit $Y=0$.
 4. Für $E_-$ besitzt eine explizit konstruierbare Konkurrenz niedrigere Energie als $(X_0,0)$.
 
-**Beweisidee.** Die bereits verifizierte Stabilisierung gibt einen konstanten hinreichenden Wert $K$. Wo $V_0\le0$, ist $N(X)$ nach oben beschränkt. Dort dominiert $K_{\rm eff}$ bei hinreichend großem $g$ diesen Wert. Außerhalb genügt $V_0>0$. Für das zweite Potential setzt man am Cayley-Zeugen $Y=gU/M$. Dann fällt das schwere Quadrat weg und der verbleibende positive Aufschlag kann durch ein kleines positives $\kappa_-$ beliebig klein werden. Für die Ableitungen genügen $C=0$ und $\mathrm d C=0$ auf der Bahn sowie der glatte Vorfaktor von $C^2$.
+**Beweisidee.** Die bereits verifizierte Stabilisierung gibt einen konstanten hinreichenden Wert $K$. Wo $V_0\le0$, ist $N(X)$ nach oben beschränkt. Dort dominiert $K_{\mathrm{eff}}$ bei hinreichend großem $g$ diesen Wert. Außerhalb genügt $V_0>0$. Für das zweite Potential setzt man am Cayley-Zeugen $Y=gU/M$. Dann fällt das schwere Quadrat weg und der verbleibende positive Aufschlag kann durch ein kleines positives $\kappa_-$ beliebig klein werden. Für die Ableitungen genügen $C=0$ und $\mathrm d C=0$ auf der Bahn sowie der glatte Vorfaktor von $C^2$.
 
 Der Existenzsatz gibt keine perturbativ kleine Schranke für $G$. Der [separate Beweis mit konkreten Konstanten](Kappa4.md) behandelt $g=3$ direkt.
 
@@ -98,6 +98,6 @@ Der Existenzsatz gibt keine perturbativ kleine Schranke für $G$. Der [separate 
 
 Für die Publikation ist die Trennung von statischer Reduktion und dynamischer Diagonalisierung zentral. Die vollständige Spektralrechnung, die Vertizes in der Masseneigenbasis, Quantenschleifen, die komplexe supersymmetrische Erweiterung, die Klassifikation mit Chows Satz und die Rangzahlen der Projektoren sind außerhalb dieser Lean-Aussage. Das Rechenpaket der Symmetrienotiz wurde ergänzend erneut ausgeführt. Die [Rangrechnung](../tools/check_channel_ranks.py) mit [Protokoll](../logs/channel_ranks.txt) ist separat enthalten. Sie bestätigt die Ränge mit exakter Matrixarithmetik. Die beiden Arbeitsentwürfe bleiben getrennt vom archivierten Paper.
 
-Für $M=6,g=3$ gibt es jetzt einen [Beweis des Übergangs](KappaStar.md) mit 0,76453729957994237228 < $\kappa_{\rm C}$ ≤ $\kappa_*$ < 1,1575. Die neue Obergrenze folgt aus dem [Transfer mit der zwölften Bedingung](Twelve.md). Ob die Cayley-Gerade den globalen Wert erreicht, ist offen. Die Aussagen über die leichten Masseneigenzustände sind gesondert zu vergleichen. Aus der Symmetrie folgt keine Auswahl des physikalischen Kopplungswertes und keine Vorhersage des gemessenen Teilchenspektrums.
+Für $M=6,g=3$ gibt es jetzt einen [Beweis des Übergangs](KappaStar.md) mit 0,76453729957994237228 < $\kappa_{\mathrm{C}}$ ≤ $\kappa_*$ < 1,1575. Die neue Obergrenze folgt aus dem [Transfer mit der zwölften Bedingung](Twelve.md). Ob die Cayley-Gerade den globalen Wert erreicht, ist offen. Die Aussagen über die leichten Masseneigenzustände sind gesondert zu vergleichen. Aus der Symmetrie folgt keine Auswahl des physikalischen Kopplungswertes und keine Vorhersage des gemessenen Teilchenspektrums.
 
 Die Prüfung erfolgte lokal mit OpenAI Codex. Christof Krieg gab die Forschungsfrage vor. Die neue Herleitung, Formalisierung und interne Gegenprüfung sind noch nicht unabhängig begutachtet. Die archivierte Version 1.0.1 enthält diese Erweiterung nicht.

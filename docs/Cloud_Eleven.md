@@ -14,7 +14,7 @@ $$
 
 Dein ursprüngliches $2/5$ lässt sich also verdreifachen. Für das alte $H=0.126$ ist jetzt $W\le0.4849488$. Bei $N=1$ und $W=0.71$ muss $H\ge0.1881163255\ldots$ sein. Die schärfste Korrektur ist offen. Der symmetrische Fünf-Paare-Test setzt die Obergrenze $25/12$.
 
-Im festen Beispiel sind **$K\ge0.03517$** und im Zweifeldmodell **$\kappa\ge1.16$** global hinreichend. Für die Schwelle gilt $\kappa_{\rm C}\le\kappa_*<1.16$. Die Frage nach $K=0.03$ bleibt offen.
+Im festen Beispiel sind **$K\ge0.03517$** und im Zweifeldmodell **$\kappa\ge1.16$** global hinreichend. Für die Schwelle gilt $\kappa_{\mathrm{C}}\le\kappa_*<1.16$. Die Frage nach $K=0.03$ bleibt offen.
 
 ## Mein erster Ersatz ist schon wieder ausgeschieden
 

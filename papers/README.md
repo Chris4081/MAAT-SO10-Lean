@@ -2,7 +2,7 @@
 
 Christof Krieg · Papers I–III and an addendum to I · 21 December 2026 · [BibTeX](papers.bib) · [Deutsch](../README.de.md)
 
-In ten orbitals a pure four-fermion state has 210 complex determinant amplitudes. Can one particle marginal tell us how pure another can be? The first paper gives an affine bound. The second solves a restricted optimization problem. The third compares two local solutions under one additional constraint. The addendum determines the nine-orbital boundary and tightens the ten-orbital bound. All use trace-one marginals and $p_j=\operatorname{tr}(\gamma_j^2)$.
+In ten orbitals a pure four-fermion state has 210 complex determinant amplitudes. Can one particle marginal tell us how pure another can be? The first paper gives an affine bound. The second solves a restricted optimization problem. The third compares two local solutions under one additional constraint. The addendum determines the nine-orbital boundary and tightens the ten-orbital bound. All use trace-one marginals and $p_j=\mathrm{tr}(\gamma_j^2)$.
 
 | Read | Question and answer | Sources |
 |---|---|---|
