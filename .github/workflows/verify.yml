@@ -62,7 +62,7 @@ jobs:
         run: |
           lake build ProjectionCompatibility.Blocks ProjectionCompatibility.Completion \
             ProjectionCompatibility.Energy ProjectionCompatibility.Mass \
-            FreeL.Regular Proof28.Purity SymCheck.Crossing SymCheck.LocalData
+            FreeL.Regular Proof28.Purity SymCheck.Crossing SymCheck.LocalData SymCheck.Attained
           python3 -B research/transfers/verify.py -j 2 --report "$RUNNER_TEMP/transfers.txt"
           # The first line contains the OS and architecture of the local Lean executable.
           tail -n +2 research/transfers/verification.txt > "$RUNNER_TEMP/expected-transfers.txt"
@@ -149,6 +149,8 @@ jobs:
           python papers/addendum/verification/audit.py
           python papers/addendum/verification/witnesses.py
           python research/purity/reproduce.py --fields
+          python research/transfers/Range91/reconstruct.py
+          python research/transfers/Joint/check_traces.py
           python tools/check_twelfth.py
           python -B -I verification/geometry/verify_witness.py
           python -B -I verification/geometry/cut_obstruction.py

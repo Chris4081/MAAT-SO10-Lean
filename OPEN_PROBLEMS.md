@@ -4,8 +4,8 @@
 
 The [transfer supplement](research/transfers/README.md) supersedes the earlier checklists below for the complex affine classification, the addendum bound, particle–hole maxima through dimension nine, the moving projector and the closed unit-pair mass test.
 
-1. For the [ten-orbital bound](research/transfers/Global/Proof.md), carry the joint geometry through the tighter certificates. In particular prove the full `PositiveCap.Joint` on the same state and cut, including the even-sector estimate. The unrestricted 91 and 89 questions remain open.
-2. For the [crossing](research/transfers/Hessian/README.md), identify the two pair-chart marginals in the ordered 210-entry model, certify the interval blocks and inertia, identify the orbital kernel and justify the constrained local maxima. The paper's wider continuation window remains separate.
+1. The [global proof](research/transfers/Joint/README.md) gives $89\le972\max p_2<91.5475$. Can a normalized state at $p_1=7/54$ reach $972p_2\ge91$ or exceed 89? At the first threshold the spectral argument would have to work at $W=11/9$ instead of $497/400$. Deriving the earlier `PositiveCap.Joint` from the same state is a separate open problem. [A scalar counterexample](research/transfers/Joint/Separation.lean) rules out deducing its `Common` condition from the new `Common` condition alone.
+2. For the [crossing](research/transfers/Hessian/README.md), extend the [real pair transfer with an occupation gap](research/transfers/Joint/Realizes.lean) to the full crossing analysis, certify the interval blocks and inertia, identify the orbital kernel and justify the constrained local maxima. The paper's wider continuation window remains separate.
 3. For the [matrix result](research/transfers/Mass/README.md), separate general unequal weights and partially fixed pairs from the proved unit-strength free case. A claim about fermionic realizability still needs a common state.
 
 ## Four-fermion geometry · 24 December 2026

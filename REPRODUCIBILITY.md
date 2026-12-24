@@ -2,7 +2,16 @@
 
 ## Transfer supplement · 24 December 2026
 
-The [supplement guide](research/transfers/README.md) and [statement transcript](research/transfers/verification.txt) cover a separate build. From the repository root run `lake build MAATSO10 FermionPurity ProjectionCompatibility FermionGeometry` and then `python3 -B research/transfers/verify.py --report /tmp/transfer-check.txt`. This rebuilds the supplement and its four addendum dependencies in temporary storage. The guide also gives a smaller set of Lake targets for the supplement alone. The optional certificate reconstruction `python3 -B research/transfers/spectrum.py` needs SymPy.
+The [supplement guide](research/transfers/README.md) and [statement transcript](research/transfers/verification.txt) cover a separate build. From the repository root run `lake build MAATSO10 FermionPurity ProjectionCompatibility FermionGeometry` and then `python3 -B research/transfers/verify.py --report /tmp/transfer-check.txt`. This rebuilds the supplement, four addendum dependencies and three earlier scalar modules in temporary storage.
+
+For a fresh build of **all local dependencies** of the supplement, use the matching external package cache and run
+
+~~~sh
+python3 -B research/transfers/verify.py --packages .lake/packages -j 3 \
+  --report /tmp/transfer-check.txt --full-report /tmp/transfer-full.txt
+~~~
+
+This mode checks the pinned package revisions and their tracked files. It excludes the repository's existing project objects from the Lean search path. To see the complete source list use `--list-sources`. For independent checks, `python3 -B research/transfers/Joint/check_traces.py` uses the standard library. The reconstructions `python3 -B research/transfers/spectrum.py` and `python3 -B research/transfers/Range91/reconstruct.py` need SymPy.
 
 **Scope.** The original proof inputs are from `22cbc3ac8c60a33e54cf5ab44c8e46e919054bba`. This review revision adds checks and documentation. Use a checkout containing this guide. A checkout of the baseline by itself lacks the new checks. [Run record](verification/RUN.md) · [Theorem crosswalk](PAPER_LEAN_CROSSWALK.md) · [Trust and limitations](AI_TRANSPARENCY.md).
 
@@ -130,7 +139,7 @@ The workflow creates four jobs from a Lean build matrix and one separate job for
 * **MAATSO10** compiles all 206 modules and checks the review contract and 806 archived queries. The six raw totals have a separate low-memory proof.
 * **FermionPurity** compiles the 188 fermion modules and the required SO(10) modules. It completes the original 394-module inventory for the combined audit, rebuilds the eight addendum files and the 91 standalone modules and checks generated addendum inputs. In a combined local build the review driver accepts either or both independent libraries only when each loaded library has its complete object set. Each is audited separately.
 * **ProjectionCompatibility** builds only the matrix library, checks the complete declaration inventory, compares 453 named types and axiom lists to the checked transcript, and requires the original source restrictions. No physics target precedes it.
-* **FermionGeometry** builds its own 69 modules with warnings treated as errors, checks every declaration, compares 504 theorem types and axiom lists to the reference, and compares a separate selection of definitions and statements. The library itself shares no project imports with the other libraries. After this independent audit, the same job builds the extra dependencies of the [transfer supplement](research/transfers/README.md), rebuilds the 90 modules with two concurrent Lean processes and compares all but the platform line of the report.
+* **FermionGeometry** builds its own 69 modules with warnings treated as errors, checks every declaration, compares 504 theorem types and axiom lists to the reference, and compares a separate selection of definitions and statements. The library itself shares no project imports with the other libraries. After this independent audit, the same job builds the extra dependencies of the [transfer supplement](research/transfers/README.md), rebuilds the 135 modules with two concurrent Lean processes and compares all but the platform line of the report.
 * **Independent certificates and numerical controls** allows 90 minutes. It installs the pinned Python dependencies, checks the integer, rational and interval examples, and runs seeded numerical tests separately from the Lean proofs. The new examples cover the sparse family and the obstruction to placing every state in the mass region. Its output cannot discharge a Lean hypothesis.
 
 The sequential driver records elapsed time, the high-water mark of finished child processes and available Linux cgroup counters. GNU time also reports resource use for the matrix audit and numerical scripts. None of these settings guarantees completion on every runner. The workflow does not publish artifacts or modify a remote branch.

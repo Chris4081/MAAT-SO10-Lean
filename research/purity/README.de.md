@@ -12,7 +12,7 @@ Wir halten die Einteilchenreinheit bei $p_1=7/54$ fest. Wie groß kann dann die 
 |---|---|---|
 | Fünf feste Paare, reell oder komplex | Maximum $89$ | [Exakter Beweis im Paarmodell](../../Fermion/FreeL/README.de.md) |
 | Alle 210 reellen Amplituden | Maximum mindestens $89$, kleiner als $94{,}6984$ | [Lean-Satz im reellen Koordinatenraum](../../Fermion/SymCheck/Global.lean) |
-| Alle 210 reellen oder komplexen Amplituden | Nach der neuen Herleitung mindestens $89$, kleiner als $91{,}5475$ | [Analytischer Entwurf, §7](notes/bessel.md) und [bedingter Lean-Satz](lean/FreshGlobal.lean) |
+| Alle 210 reellen oder komplexen Amplituden | Mindestens $89$, kleiner als $91{,}5475$ | Seit 24. Dezember [vollständiger Lean-Beweis](../transfers/README.de.md) über eine stärkere Besetzungsabschätzung. Der [frühere skalare Beweis](lean/FreshGlobal.lean) bleibt an seine Voraussetzungen gebunden. |
 
 Die Zahl $89$ ist erreichbar. Ob ein allgemeiner Zustand sie übertreffen kann, bleibt offen.
 
@@ -34,7 +34,7 @@ Setzt man $W=31/27$ ein, erhält man $58+31=89$. Die neue Rechnung gibt unter ih
 2. [Eine gemeinsame Testform](notes/shared.md) und [die Bessel-Abschätzung](notes/bessel.md) zeigen, wie zwei Beiträge voneinander abhängen. Abschnitt 7 der zweiten Notiz enthält die neue Obergrenze. Sie folgt unabhängig vom Ausschluss einzelner Kandidaten.
 3. [Vier Spalten](notes/columns.md) und [die Polarform](notes/polar.md) behandeln die Kandidaten 5 bis 7. Welche Werte feststehen und welche verändert werden dürfen, ist für jeden Ausschluss entscheidend.
 
-Für die formale Prüfung lohnt es sich, [FreshCap.scalar_cap](lean/FreshGlobal.lean) direkt mit der [Liste seiner Voraussetzungen](README.md#how-to-review-the-bound) zu vergleichen. Zum Beispiel muss **derselbe Restwert** $R$ gleichzeitig drei Projektionstests bestehen. Drei separat gefundene Werte würden diesen Schritt offenlassen. Auch $W-v^2\le31/27$ ist eine Eingabe des [gemeinsamen Systems](lean/Support91.lean). Die vollständige Ableitung aller Eingaben aus demselben Zustand steht in Lean noch aus.
+Für die formale Prüfung lohnt es sich, [FreshCap.scalar_cap](lean/FreshGlobal.lean) direkt mit der [Liste seiner Voraussetzungen](README.md#how-to-review-the-bound) zu vergleichen. Zum Beispiel muss **derselbe Restwert** $R$ gleichzeitig drei Projektionstests bestehen. Drei separat gefundene Werte würden diesen Schritt offenlassen. Auch $W-v^2\le31/27$ ist eine Eingabe des [gemeinsamen Systems](lean/Support91.lean). Die vollständige Ableitung aller Eingaben dieses älteren Systems aus demselben Zustand steht in Lean noch aus. Der [neue Beweis](../transfers/Joint/Second.lean) benötigt diese zusätzliche Schranke nicht.
 
 ## Wie kann ich die Rechnungen wiederholen?
 

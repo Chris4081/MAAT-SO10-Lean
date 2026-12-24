@@ -8,7 +8,7 @@ $$
 89 \le 972 \max p_2 < 91.5475 .
 $$
 
-The upper bound is **conditional in Lean**. The implication from explicit scalar premises is checked. Deriving all those premises together from an arbitrary normalized four-form with 210 amplitudes remains a separate mathematical obligation. The exact unrestricted maximum is open. The [full real-coordinate theorem](../../Fermion/SymCheck/Global.lean) gives the weaker strict upper bound $118373/1215000$ at the same $p_1$.
+**24 December update.** The [field-level proof](../transfers/Joint/README.md) now establishes this bound for all 210 complex amplitudes and proves existence of a greatest value. It uses a stronger occupation test to bypass one of the older conditions. The 22 December scalar implication described below retains its hypotheses. The exact unrestricted maximum remains open.
 
 ## How to review the bound
 

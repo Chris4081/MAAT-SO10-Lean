@@ -6,6 +6,8 @@ Wir fixieren die Einteilchenreinheit $p_1=7/54$ und untersuchen die größtmögl
 
 ## Stand der Beweise
 
+**[24. Dezember 2026 · Vollständiger geometrischer Beweis](../research/transfers/README.de.md)** Bei Norm eins und $p_1=7/54$ gilt $89\le972\max p_2<91{,}5475$ im komplexen Gesamtzustandsraum. Der Beweis verwendet zwei gekoppelte Zeilenabschätzungen. Die Bestimmung des genauen Maximums bleibt offen.
+
 **[22. Dezember 2026 · Neue Rechnungen](../research/purity/README.de.md)** Bei gleichem $p_1$ ergibt die neue analytische Herleitung $972\max p_2<91{,}5475$. [FreshCap.scalar_cap](../research/purity/lean/FreshGlobal.lean) setzt geometrische Eingaben voraus. Die 91 zusätzlichen Module werden [separat geprüft](../research/purity/verify.py). Kandidat 7 erfüllt ein skalares Bedingungssystem.
 
 **[Ergänzung vom 21. Dezember 2026](../output/pdf/04_Nine_and_Ten.pdf)** Die engere Schranke $89/972\le\max p_2<1157/12150$ gilt nach der analytischen Herleitung für zehn Orbitale über beiden Zahlkörpern. Der [separate Lean-Nachweis](../papers/addendum/README.md) setzt sechs geometrische Bedingungen voraus. Die folgende Tabelle dokumentiert die Ergebnisse der bisherigen Bibliothek `FermionPurity`.

@@ -6,6 +6,8 @@ How much two-particle purity is compatible with a prescribed one-particle purity
 
 ## Results and limits
 
+**[24 December 2026 · Complete geometric proof](../research/transfers/Joint/README.md)** At norm one and $p_1=7/54$, Lean gives $89\le972\max p_2<91.5475$ over all complex inputs. Two coupled row estimates allow a different argument from the earlier scalar calculation. The exact maximum remains open.
+
 **[22 December 2026 · New calculations](../research/purity/README.md)** At the same $p_1$, the new analytical bound is $972\max p_2<91.5475$. [FreshCap.scalar_cap](../research/purity/lean/FreshGlobal.lean) takes geometric inputs. The 91 additional modules have a [separate build](../research/purity/verify.py). Candidate 7 tests the scalar conditions only.
 
 **[Addendum of 21 December 2026](../output/pdf/04_Nine_and_Ten.pdf)** The analytic argument gives the tighter interval $89/972\le\max p_2<1157/12150$ for ten orbitals over both fields. The [separate Lean check](../papers/addendum/README.md) assumes six geometric inputs. The following table records the results in the existing `FermionPurity` library.
