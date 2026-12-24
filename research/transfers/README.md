@@ -40,7 +40,7 @@ python3 -B research/transfers/verify.py --packages .lake/packages -j 3 \
 
 Here the only reused Lean objects are from the pinned external packages and toolchain. The script starts with a new project output directory and checks package commits and tracked edits. `--list-sources` prints the transitive source inventory. For the [independent ordered traces](Joint/check_traces.py) use `python3 -B research/transfers/Joint/check_traces.py`. The [three additional spectral identities](Range91/reconstruct.py) can be reconstructed with `python3 -B research/transfers/Range91/reconstruct.py` and SymPy.
 
-The [24 December run](verification.txt) covered 128 supplement modules and seven earlier scalar modules, 1,703 declarations and 256 named statements. A separate inventory of the same clean build including all local imports covered 251 modules, 4,804 declarations and 264 named statements. The only axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`.
+The [24 December run](verification.txt) covered 128 supplement modules and seven earlier scalar modules, 1,703 declarations and 256 named statements. A [separate inventory](verification-full.txt) of the same clean build including all local imports covered 251 modules, 4,804 declarations and 264 named statements. The only axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`.
 
 The optional `python3 -B research/transfers/spectrum.py` uses SymPy to reconstruct the 54 rational weights and compare the Lean source. The Lean proof checks the polynomial identity and all sign conditions directly. The search for weights and the choice of thresholds are exploratory.
 

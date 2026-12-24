@@ -30,7 +30,24 @@ A measurement of the Pfaffian modulus constrains how far the input matrix must r
 * **21 December** · [Nine and ten orbitals](output/pdf/04_Nine_and_Ten.pdf) and [the four fermion manuscripts](papers/README.md).
 * **19 December and earlier** · [Detailed research history, SO(10) hypotheses and citations](docs/Research-History.md). [Zenodo v1.0.1](https://doi.org/10.5281/zenodo.25340168) archives the original formalization. Cite the particular revision for later work.
 
-## Verify the new library
+## Verify the new purity bounds
+
+From the root of the extracted ZIP or Git checkout, use Elan, Git and Python 3.11. The first run downloads the compiler and external packages. The check rebuilds all 251 required project modules from source.
+
+```sh
+set -eu
+lake exe cache get
+reports=$(mktemp -d)
+python3 -B research/transfers/verify.py --packages .lake/packages -j 2 \
+  --report "$reports/transfers.txt" --full-report "$reports/full.txt"
+tail -n +2 research/transfers/verification-full.txt > "$reports/expected.txt"
+tail -n +2 "$reports/full.txt" > "$reports/actual.txt"
+diff -u "$reports/expected.txt" "$reports/actual.txt"
+```
+
+Expect 4,804 declarations and 264 named results in the full inventory. The comparison skips only the platform header of the [reference transcript](research/transfers/verification-full.txt). An empty `diff` means the reports match. See the [proof guide](research/transfers/Joint/README.md) for the assumptions, the two distinct arguments and the open maximum problem.
+
+## Verify the underlying fermion geometry alone
 
 Use the pinned Lean and Mathlib v4.24.0 environment. The fermion geometry target depends only on Mathlib. The [matrix library](papers/projection/README.md) has its own build instructions.
 
@@ -40,6 +57,7 @@ lake build FermionGeometry
 reports=$(mktemp -d)
 python3 -B verification/geometry/check.py "$reports"
 diff -u verification/geometry/types.txt "$reports/types.txt"
+diff -u verification/geometry/statements.txt "$reports/statements.txt"
 ```
 
 For the larger builds use the [memory-aware commands](REPRODUCIBILITY.md). The [workflow](.github/workflows/verify.yml) runs four library jobs and separate numerical checks. The default target stays `MAATSO10`. [Review](REVIEW.md) · [Verification status](VERIFICATION_STATUS.md) · [Open problems](OPEN_PROBLEMS.md) · [AI assistance](AI_TRANSPARENCY.md) · [Attribution and licenses](ATTRIBUTION.md)

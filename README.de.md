@@ -30,7 +30,24 @@ Wie weit muss sich eine normierte Matrix mindestens drehen, damit der Pfaffianbe
 * **21. Dezember** · [Neun und zehn Orbitale](output/pdf/04_Nine_and_Ten.pdf) und [die vier Fermionenarbeiten](papers/README.md).
 * **19. Dezember und früher** · [Forschungsverlauf, SO(10)-Voraussetzungen und Zitierhinweise](docs/Research-History.de.md). [Zenodo v1.0.1](https://doi.org/10.5281/zenodo.25340168) archiviert die ursprüngliche Formalisierung. Für Erweiterungen die jeweilige Git-Version angeben.
 
-## Die neue Bibliothek prüfen
+## Die neuen Reinheitsschranken prüfen
+
+Nach dem Entpacken oder Klonen im Ordner mit `lakefile.toml` starten. Benötigt werden Elan, Git und Python 3.11. Der erste Lauf lädt Lean und die externen Pakete. Die Prüfung baut alle 251 benötigten Projektmodule aus den Quellen neu auf.
+
+```sh
+set -eu
+lake exe cache get
+reports=$(mktemp -d)
+python3 -B research/transfers/verify.py --packages .lake/packages -j 2 \
+  --report "$reports/transfers.txt" --full-report "$reports/full.txt"
+tail -n +2 research/transfers/verification-full.txt > "$reports/expected.txt"
+tail -n +2 "$reports/full.txt" > "$reports/actual.txt"
+diff -u "$reports/expected.txt" "$reports/actual.txt"
+```
+
+Bei Erfolg meldet Lean über das Prüfprogramm 4.804 Deklarationen und 264 benannte Ergebnisse. Der Vergleich mit dem [vollständigen Protokoll](research/transfers/verification-full.txt) überspringt nur die Plattformzeile. Bei Übereinstimmung bleibt `diff` still. Die [deutsche Lesehilfe](research/transfers/README.de.md) führt zu beiden Beweisen und den offenen Fragen.
+
+## Nur die Grundlagen der Fermionengeometrie prüfen
 
 Lean und Mathlib sind auf v4.24.0 festgelegt. Die neue Fermionengeometrie benötigt nur Mathlib. Für die [Matrixbibliothek](papers/projection/README.md) gibt es eine eigene Anleitung.
 
@@ -40,6 +57,7 @@ lake build FermionGeometry
 reports=$(mktemp -d)
 python3 -B verification/geometry/check.py "$reports"
 diff -u verification/geometry/types.txt "$reports/types.txt"
+diff -u verification/geometry/statements.txt "$reports/statements.txt"
 ```
 
 Für größere Builds gibt es eine [speicherschonende Anleitung](REPRODUCIBILITY.md). Der [Workflow](.github/workflows/verify.yml) trennt vier Bibliotheksprüfungen und die numerischen Kontrollen. Standardziel bleibt `MAATSO10`. [Begutachtung](REVIEW.md) · [Beweisstand](VERIFICATION_STATUS.md) · [Offene Fragen](OPEN_PROBLEMS.md) · [KI-Einsatz](AI_TRANSPARENCY.md) · [Lizenzen](ATTRIBUTION.md)

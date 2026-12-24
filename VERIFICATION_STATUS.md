@@ -2,7 +2,7 @@
 
 ## Five transfers · 24 December 2026
 
-The [separate proof inventory](research/transfers/verification.txt) updates the historical snapshots below. The [reader guide](research/transfers/README.md) links to the statements and reproduction commands.
+The [supplement inventory](research/transfers/verification.txt) and [full dependency inventory](research/transfers/verification-full.txt) update the historical snapshots below. The full run includes 251 project modules, 4,804 declarations and 264 named queries. Both reports cover the new global bounds. The [reader guide](research/transfers/README.md) links to the statements and reproduction commands.
 
 | Topic | Current scope |
 |---|---|

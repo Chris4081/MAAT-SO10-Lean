@@ -45,6 +45,6 @@ python3 -B research/transfers/verify.py --packages .lake/packages -j 3 \
 
 Die [exakte Gegenrechnung zu den Dichtematrizen](Joint/check_traces.py) läuft mit `python3 -B research/transfers/Joint/check_traces.py`. Die [Rekonstruktion der drei Spektralzertifikate](Range91/reconstruct.py) setzt zusätzlich SymPy voraus. Beide Prüfungen sind unabhängig vom Lean-Beweis.
 
-Der [Prüflauf vom 24. Dezember](verification.txt) erfasste 128 Zusatzmodule und sieben frühere Module mit 1.703 Deklarationen und 256 benannten Ergebnissen. Mit den lokalen Abhängigkeiten umfasste der Neuaufbau aus dem frisch entpackten Archiv 251 Module, 4.804 Deklarationen und 264 benannte Ergebnisse. Insgesamt kommen nur `propext`, `Classical.choice` und `Quot.sound` vor.
+Der [Prüflauf vom 24. Dezember](verification.txt) erfasste 128 Zusatzmodule und sieben frühere Module mit 1.703 Deklarationen und 256 benannten Ergebnissen. Mit den lokalen Abhängigkeiten umfasste der [Neuaufbau](verification-full.txt) aus dem frisch entpackten Archiv 251 Module, 4.804 Deklarationen und 264 benannte Ergebnisse. Insgesamt kommen nur `propext`, `Classical.choice` und `Quot.sound` vor.
 
 Die Arbeit wurde mit OpenAI ChatGPT und Codex entwickelt. Die [Satztypen](verification.txt) zeigen, welche Annahmen Lean tatsächlich verwendet. Die inhaltliche Zuordnung zu den Papers bleibt einer unabhängigen wissenschaftlichen Prüfung zugänglich.

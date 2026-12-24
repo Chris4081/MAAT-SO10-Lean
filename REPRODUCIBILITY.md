@@ -11,6 +11,8 @@ python3 -B research/transfers/verify.py --packages .lake/packages -j 3 \
   --report /tmp/transfer-check.txt --full-report /tmp/transfer-full.txt
 ~~~
 
+Compare the two reports with [the supplement inventory](research/transfers/verification.txt) and [the full dependency inventory](research/transfers/verification-full.txt). The [ZIP quick start](README.md#verify-the-new-purity-bounds) compares the full report without requiring repository history. Only the first line identifies the compiler platform.
+
 This mode checks the pinned package revisions and their tracked files. It excludes the repository's existing project objects from the Lean search path. To see the complete source list use `--list-sources`. For independent checks, `python3 -B research/transfers/Joint/check_traces.py` uses the standard library. The reconstructions `python3 -B research/transfers/spectrum.py` and `python3 -B research/transfers/Range91/reconstruct.py` need SymPy.
 
 **Scope.** The original proof inputs are from `22cbc3ac8c60a33e54cf5ab44c8e46e919054bba`. This review revision adds checks and documentation. Use a checkout containing this guide. A checkout of the baseline by itself lacks the new checks. [Run record](verification/RUN.md) · [Theorem crosswalk](PAPER_LEAN_CROSSWALK.md) · [Trust and limitations](AI_TRANSPARENCY.md).
@@ -73,6 +75,10 @@ diff -u verification/geometry/types.txt "$work/fermion-geometry/types.txt"
 diff -u verification/geometry/statements.txt "$work/fermion-geometry/statements.txt"
 python3 -B verification/review.py "$work/reports"
 python3 -B research/purity/verify.py --jobs 2
+python3 -B research/transfers/verify.py -j 2 --report "$work/transfers.txt"
+tail -n +2 research/transfers/verification.txt > "$work/expected-transfers.txt"
+tail -n +2 "$work/transfers.txt" > "$work/actual-transfers.txt"
+diff -u "$work/expected-transfers.txt" "$work/actual-transfers.txt"
 python3 -B verification/ci_build.py --direct
 python3 -B verification/controls.py
 python3 -B tools/check_audit.py
@@ -97,6 +103,8 @@ python3 -m venv "$work/venv"
 . "$work/venv/bin/activate"
 python -m pip install -r Fermion/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -B research/transfers/Joint/check_traces.py
+python -B research/transfers/Range91/reconstruct.py
 python -B verification/projection/controls.py
 python -B verification/projection/rectangular.py
 python -B tools/regenerate.py

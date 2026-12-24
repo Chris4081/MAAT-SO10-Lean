@@ -1,0 +1,1510 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+checked 251 modules, 4804 constants, 4022 theorem entries, union #[Quot.sound, Classical.choice, propext]
+264 distinct statement and axiom queries.
+
+module FermionGeometry.Shuffle16 26
+module FermionGeometry.Tensor16 29
+module FermionGeometry.Purity16 22
+module FermionGeometry.Unitary16 9
+module FermionGeometry.Orbit16 7
+module FermionGeometry.OrbitSum16 12
+module FermionGeometry.Fock16 46
+module FermionGeometry.Grade16 12
+module FermionGeometry.Deletion16 10
+module FermionGeometry.DeletionFock16 29
+module FermionGeometry.Poly15 5
+module FermionGeometry.CF15 14
+module FermionGeometry.Balance15 12
+module FermionGeometry.Master15 36
+module FermionGeometry.DeleteMass16 24
+module FermionGeometry.Blade16 18
+module FermionGeometry.EightSign16 10
+module FermionGeometry.PairSupport16 10
+module FermionGeometry.PairTensor16 20
+module FermionGeometry.FockPurity16 3
+module FermionGeometry.DeleteBlocks16 15
+module FermionGeometry.Load16 21
+module FermionGeometry.Density16 8
+module FermionGeometry.Compress16 6
+module FermionGeometry.Slices16 24
+module FermionGeometry.CFCore16 29
+module FermionGeometry.Blocks16 22
+module FermionGeometry.Small16 6
+module FermionGeometry.Spec16 2
+module FermionGeometry.Holes16 5
+module FermionGeometry.Phi16 12
+module FermionGeometry.Cost16 13
+module FermionGeometry.Fields16 18
+module FermionGeometry.DeleteSector16 46
+module FermionGeometry.DeleteSigns16 9
+module FermionGeometry.Factor16 14
+module FermionGeometry.CFRows16 33
+module FermionGeometry.CFFrame16 3
+module FermionGeometry.CFBounds16 11
+module FermionGeometry.CFPair16 12
+module FermionGeometry.CFGeom16 4
+module FermionGeometry.CFNormal16 3
+module FermionGeometry.VTest16 18
+module FermionGeometry.BE16 8
+module FermionGeometry.TopMap16 26
+module FermionGeometry.BF16 6
+module FermionGeometry.CFFock16 16
+module FermionGeometry.Enum16 113
+module FermionGeometry.ZRows16 15
+module FermionGeometry.PairFlip16 1
+module FermionGeometry.YRows16 16
+module FermionGeometry.VDrop16 8
+module FermionGeometry.Slice15 4
+module FermionGeometry.Box15 2
+module FermionGeometry.Bridge16 11
+module FermionGeometry.Paper16 11
+module FermionGeometry.KyFan16 10
+module FermionGeometry.Repack16 15
+module FermionGeometry.Adapt16 23
+module FermionGeometry.Challenge15 4
+module FermionGeometry.Scaling15 11
+module FermionGeometry.Split15 7
+module FermionGeometry.SplitGeom16 8
+module FermionGeometry.Uniform16 6
+module FermionGeometry.Cases16 2
+module FermionGeometry.Cut16 9
+module Affine.Pair 25
+module Affine.Sharp 8
+module Affine.Incident 23
+module Affine.Occupation 5
+module Global.Natural 27
+module Affine.Bound 8
+module Affine.Scale 32
+module Affine.Row 11
+module Affine.Raise 10
+module Affine.Endpoints 7
+module Affine.Shape 7
+module Global.Yang 18
+module Global.Std 3
+module Global.Square 26
+module Global.Standard 16
+module ProjectionCompatibility.Axis 18
+module ProjectionCompatibility.Peel 13
+module ProjectionCompatibility.KernelPf 18
+module ProjectionCompatibility.Pairs 15
+module ProjectionCompatibility.Minors 11
+module ProjectionCompatibility.Form 21
+module ProjectionCompatibility.Signs 15
+module ProjectionCompatibility.Budget 4
+module ProjectionCompatibility.Mixture 6
+module ProjectionCompatibility.Youla 21
+module ProjectionCompatibility.Compression 10
+module ProjectionCompatibility.Blocks 10
+module ProjectionCompatibility.Completion 5
+module Global.Youla 20
+module Global.Slater 13
+module Affine.Classification 2
+module BFProj.Axis 5
+module BFProj.Blocks 5
+module BFProj.Common 5
+module BFProj.Cost 10
+module Global.Balance 8
+module Global.Four 22
+module BFProj.Joint 4
+module PairAxis.Product 21
+module PairAxis.Contraction 9
+module PairAxis.Erasure 4
+module PairAxis.Mass 4
+module PairAxis.Projection 12
+module BFProj.Packet 1
+module BFProj.Volume 17
+module Holes.Dual 24
+module BFProj.Kernel 4
+module PairAxis.Overlap 12
+module BFProj.Compressed 11
+module BFProj.Mixed 5
+module PairAxis.Complete 1
+module BFProj.Coupled 1
+module Blocks 10
+module Cascade 13
+module Sectors 11
+module Products 1
+module Bound9256 16
+module Finish 5
+module SymCheck.Contraction 60
+module SymCheck.Crossing 80
+module SymCheck.Polynomial 303
+module SymCheck.Inverse 274
+module SymCheck.Lift 43
+module SymCheck.PairModel 24
+module SymCheck.LocalData 9
+module SymCheck.Endpoint 20
+module SymCheck.Attained 6
+module FreeL.Base 24
+module FreeL.Shared 181
+module FreeL.Squares0 98
+module FreeL.Squares1 86
+module FreeL.Squares2 62
+module FreeL.Squares3 93
+module FreeL.Invariant 16
+module FreeL.Linear0 103
+module FreeL.Linear1 100
+module FreeL.Sharp 8
+module FreeL.Rigid 10
+module FreeL.Complex 18
+module FreeL.Quantitative 8
+module FreeL.Regular 22
+module FreeL.Support 5
+module Holes.Invariant 27
+module Holes.Small 23
+module Holes.Complement 15
+module Global.Angular 13
+module Global.Attainment 12
+module Global.Deletion 17
+module Global.Axis 14
+module Global.Three 41
+module Global.Balanced 5
+module Global.Upper 18
+module Global.Support 7
+module Global.Cap 8
+module Global.Reflect 16
+module Global.Commute 6
+module Global.OffDiag 24
+module Global.Compress 9
+module Global.Choose 2
+module Global.Eliminate 10
+module Global.Triple 5
+module Global.Five 16
+module Global.Cuts 9
+module Global.Reduce 1
+module Global.Product 5
+module Holes.Straight 18
+module Holes.Curve 7
+module Global.Occupied 6
+module Global.Mixed 16
+module Global.Bound 4
+module Global.NestedRows 5
+module Global.ScalarTail 39
+module Global.Nested 1
+module Global.Rigidity 2
+module Global.Spectrum 1
+module Global.Tight 2
+module Global.Sharper 6
+module Hessian.Branches 32
+module Hessian.Projector 29
+module Hessian.Construct 6
+module Hessian.Inverse 8
+module Hessian.Lift 12
+module Hessian.Path 10
+module Hessian.Occupation 7
+module Hessian.Crossing 9
+module Hessian.Selection 31
+module Hessian.Separate 4
+module Hessian.Variation 44
+module Hessian.Principal 5
+module Hessian.Intrinsic 10
+module Proof28.Defect 26
+module Proof28.Blocks 32
+module Proof28.Masses 3
+module Proof28.Phases 18
+module Proof28.Orbit 15
+module Proof28.PairSpectrum 22
+module Proof28.FullSpectrum 8
+module Proof28.Coordinates 27
+module Proof28.Purity 11
+module Hessian.PairMatrices 29
+module Holes.Transfer 31
+module Holes.Order 27
+module Holes.Expansion 48
+module Holes.Wedge 19
+module Holes.Nine 6
+module Holes.Attain 23
+module Holes.Design 38
+module Holes.Sharp 16
+module Holes.Frontier 21
+module Holes.SmallDesign 39
+module Holes.Rank 7
+module Holes.Intervals 9
+module Holes.Domain 23
+module Holes.Maximum 7
+module Joint.Chart 22
+module Joint.Dual 4
+module Range91.SharedProducts 1
+module Range91.Threshold 20
+module Joint.First 5
+module Joint.Pairs 24
+module Joint.Spectrum 20
+module Joint.Realizes 6
+module Joint.Supports 4
+module Range91.FreshProducts 1
+module Range91.Cuts 9
+module Range91.Nested 2
+module Range91.Leading 3
+module Range91.Coupled 8
+module Range91.Lines 4
+module Range91.JointRows 4
+module Range91.NestedLines 34
+module Range91.Spectrum0 1
+module Range91.Spectrum1 1
+module Range91.Spectrum2 1
+module Range91.Strong 1
+module Joint.Second 2
+module Joint.Maximum 8
+module Support91 13
+module Joint.Separation 1
+module ProjectionCompatibility.Gram 38
+module ProjectionCompatibility.Estimates 12
+module ProjectionCompatibility.Mass 27
+module Mass.General 35
+module ProjectionCompatibility.Energy 22
+module Mass.Fixed 7
+checked 251 modules, 4804 constants, 4022 theorem entries, union #[Quot.sound, Classical.choice, propext]
+AffineAttainment.least_affine (p : ℝ) (hl : 1 / 10 ≤ p) (hr : p ≤ 1 / 4) :
+  IsLeast {q | ∃ a b, AffineAttainment.Majorizes a b ∧ q = a + b * p} ((1 + 20 * p) / 36)
+'AffineAttainment.least_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+AffineAttainment.slater_witness :
+  ∃ x, ∑ i, ‖x i‖ ^ 2 = 1 ∧ Slater.SlaterOrbit x ∧ Paper16.P₁ x = 1 / 4 ∧ Paper16.P₂ x = 1 / 6
+'AffineAttainment.slater_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+AffineAttainment.yang_witness :
+  ∃ x, ∑ i, ‖x i‖ ^ 2 = 1 ∧ YangOrbit.Yang x ∧ Paper16.P₁ x = 1 / 10 ∧ Paper16.P₂ x = 1 / 12
+'AffineAttainment.yang_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+AxisBalance.deletion_all {n : ℕ} (x : Fock16.H (Fin 10)) (e : Fin n ↪ Fin 10) :
+  ↑n * ∑ i, ‖(DeletionFock16.sq x) (DeletionFock16.axis (e i))‖ ^ 2 ≤
+    (∑ i, ‖(Fock16.create (DeletionFock16.axis (e i))) x‖ ^ 2) ^ 2
+'AxisBalance.deletion_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.BF_paid (B : Fin 4 → Holes16.Out) (F : Fin 4 → Holes16.Ext) (v : Holes16.Ext) :
+  ‖inner ℂ v (Cost16.BF B F)‖ ^ 2 ≤ (∑ i, ‖F i‖ ^ 2) * BFProj.paid B v
+'BFProj.BF_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.K_frame (X : Fields16.X10) (hx : Fock16.grade 4 X) (v : Holes16.Ext) (hv : ‖v‖ = 1) (gv : Fock16.grade 4 v)
+  (pr : ∀ (Y : TopMap16.Ext), ‖inner ℂ (TopMap16.top X) (TopMap16.L Y)‖ ≤ ‖TopMap16.top X‖ * ‖inner ℂ v Y‖)
+  (u : Holes16.Out) (hu : ‖u‖ = 1) (z : ℝ) (hz : z = 1 - ‖(Fock16.lower u) v‖ ^ 2) (zl : 0 ≤ z) (zr : z ≤ 1 / 3)
+  (cut : ∀ (y : Holes16.Out), ‖(Fock16.lower y) v‖ ^ 2 ≤ (1 - z) * ‖y‖ ^ 2) :
+  ∃ D,
+    have C := Blocks16.C X;
+    Geom16.K X ≤ 2 * ((√z + √(4 - 3 * z)) / 2) * BFProj.left D C * BFProj.right D C + √(1 - 2 * z) * BFProj.mid D C ^ 2
+'BFProj.K_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.cf (X : Fields16.X10) (J : VDrop16.Probe) (hJ : CF16.mass Fields16.basis J = 1) :
+  |VDrop16.z X J| ^ 2 ≤ 6 * DeletionFock16.mass DeletionFock16.first X 2 * DeletionFock16.mass DeletionFock16.first X 3
+'BFProj.cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.cf_frame (X : Fields16.X10) (J : VDrop16.Probe) (hj : CF16.mass Fields16.basis J = 1) (D : BFProj.Frame) :
+  ∃ Q,
+    have C := Blocks16.C X;
+    BFProj.left D Q + BFProj.right D Q ≤ 1 ∧
+      BFProj.left D Q ^ 2 + BFProj.right D Q ^ 2 + BFProj.mid D Q ^ 2 ≤ 3 / 2 ∧
+        VDrop16.z X J ^ 2 ≤
+          4 * DeletionFock16.mass DeletionFock16.first X 3 *
+            (BFProj.left D C * BFProj.right D Q + BFProj.right D C * BFProj.left D Q +
+                BFProj.mid D C * BFProj.mid D Q) ^
+              2
+'BFProj.cf_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.cost (J B : Fin 4 → Holes16.Out) (F : Fin 4 → Holes16.Ext) (v e : Holes16.Ext) (a : ℂ) {m K z : ℝ}
+  (one : ‖v‖ = 1) (hj : Phi16.bmass J = 1) (bound : ∀ (y : Holes16.Out), ‖(Fock16.lower y) v‖ ^ 2 ≤ (1 - z) * ‖y‖ ^ 2)
+  (top : m ≤ 2 * ‖a‖ * ‖inner ℂ v e‖ + 2 * ‖inner ℂ v (Cost16.BF B F)‖ + K) :
+  BFProj.Cost (‖a‖ ^ 2) (Phi16.bmass B) (∑ i, ‖F i‖ ^ 2) (‖e‖ ^ 2) K m (Cost16.r J B e) z
+'BFProj.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.coupled (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) :
+  BFProj.Data (FourCut.M x) (FourCut.Vout x) (FourCut.occupation x)
+'BFProj.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.dual_lower (v : Holes16.Ext) (u : Holes16.Out) :
+  (Fock16.lower u) (ParticleHole.dual v) = ParticleHole.dual ((Fock16.create u) v)
+'BFProj.dual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.estimate {X : Fields16.X10} (hx : Fock16.grade 4 X) (J : VDrop16.Probe) (hj : CF16.mass Fields16.basis J = 1)
+  (v : Holes16.Ext) (hv : ‖v‖ = 1)
+  (pr : ∀ (Y : TopMap16.Ext), ‖inner ℂ (TopMap16.top X) (TopMap16.L Y)‖ ≤ ‖TopMap16.top X‖ * ‖inner ℂ v Y‖) (z : ℝ)
+  (bound : ∀ (y : Holes16.Out), ‖(Fock16.lower y) v‖ ^ 2 ≤ (1 - z) * ‖y‖ ^ 2) :
+  BFProj.Cost (DeletionFock16.mass DeletionFock16.first X 0) (DeletionFock16.mass DeletionFock16.first X 1)
+    (DeletionFock16.mass DeletionFock16.first X 3) (DeletionFock16.mass DeletionFock16.first X 4) (Geom16.K X)
+    ‖TopMap16.top X‖ (VDrop16.r X J) z
+'BFProj.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.first_cut (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1)
+  (lo : 2.5921 ≤ FourCut.occupation x) : CPair.wt (CPair.coeff x) < 251 / 200
+'BFProj.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.jf_pair (D : BFProj.Frame) (J : VDrop16.Probe) (F : Fields16.Inn →ₗ[ℂ] Holes16.Ext) (hj : CF16.mass D J = 1)
+  (hf : CF16.mass D F = 1) :
+  have Q := CF16.jf Fock16.C J F;
+  BFProj.left D Q + BFProj.right D Q ≤ 1 ∧ BFProj.left D Q ^ 2 + BFProj.right D Q ^ 2 + BFProj.mid D Q ^ 2 ≤ 3 / 2
+'BFProj.jf_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.jf_volume (D : BFProj.Frame) (Q C : BFProj.Rows) :
+  ‖CF16.volume DeletionFock16.pair Q C ⇑D‖ ≤
+    BFProj.left D C * BFProj.right D Q + BFProj.right D C * BFProj.left D Q + BFProj.mid D C * BFProj.mid D Q
+'BFProj.jf_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.joint (X : Fields16.X10) (hx : Fock16.grade 4 X) :
+  ∃ v u z J,
+    ‖v‖ = 1 ∧
+      Fock16.grade 4 v ∧
+        (∀ (Y : TopMap16.Ext), ‖inner ℂ (TopMap16.top X) (TopMap16.L Y)‖ ≤ ‖TopMap16.top X‖ * ‖inner ℂ v Y‖) ∧
+          ‖u‖ = 1 ∧
+            z = 1 - ‖(Fock16.lower u) v‖ ^ 2 ∧
+              0 ≤ z ∧
+                z ≤ 1 / 3 ∧
+                  (∀ (y : Holes16.Out), ‖(Fock16.lower y) v‖ ^ 2 ≤ (1 - z) * ‖y‖ ^ 2) ∧
+                    BFProj.Cost (DeletionFock16.mass DeletionFock16.first X 0)
+                        (DeletionFock16.mass DeletionFock16.first X 1) (DeletionFock16.mass DeletionFock16.first X 3)
+                        (DeletionFock16.mass DeletionFock16.first X 4) (Geom16.K X) (FourCut.M X) (VDrop16.r X J) z ∧
+                      |VDrop16.z X J| ^ 2 ≤
+                          6 * DeletionFock16.mass DeletionFock16.first X 2 *
+                            DeletionFock16.mass DeletionFock16.first X 3 ∧
+                        FourCut.Vout X = |VDrop16.r X J + VDrop16.z X J|
+'BFProj.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.minimum (v : Holes16.Ext) (hv : ‖v‖ = 1) (gv : Fock16.grade 4 v) :
+  ∃ u z,
+    ‖u‖ = 1 ∧
+      z = 1 - ‖(Fock16.lower u) v‖ ^ 2 ∧
+        0 ≤ z ∧ z ≤ 1 / 3 ∧ ∀ (y : Holes16.Out), ‖(Fock16.lower y) v‖ ^ 2 ≤ (1 - z) * ‖y‖ ^ 2
+'BFProj.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.mixed_cap (v : Holes16.Ext) (hv : ‖v‖ = 1) (gv : Fock16.grade 4 v) (z : ℝ)
+  (cut : ∀ (u : Holes16.Out), ‖(Fock16.lower u) v‖ ^ 2 ≤ (1 - z) * ‖u‖ ^ 2) {x y : Holes16.Ext} (hx : Fock16.grade 2 x)
+  (hy : Fock16.grade 2 y) (orth : inner ℂ (ParticleHole.dual v) x = 0) :
+  ‖((BFProj.form v) x) y‖ ≤ √(1 - 2 * z) * ‖x‖ * ‖y‖
+'BFProj.mixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.normal (M : TopMap16.Target) :
+  ∃ v, ‖v‖ = 1 ∧ Fock16.grade 4 v ∧ ∀ (Y : TopMap16.Ext), ‖inner ℂ M (TopMap16.L Y)‖ ≤ ‖M‖ * ‖inner ℂ v Y‖
+'BFProj.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.packet (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) :
+  BFProj.Blocks (FourCut.M x) (FourCut.Vout x) (FourCut.occupation x)
+'BFProj.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.packet_of_projection (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1)
+  (projection :
+    ∀ (v : Holes16.Ext),
+      ‖v‖ = 1 →
+        Fock16.grade 4 v →
+          (∀ (Y : TopMap16.Ext), ‖inner ℂ (TopMap16.top x) (TopMap16.L Y)‖ ≤ ‖TopMap16.top x‖ * ‖inner ℂ v Y‖) →
+            ∀ (u : Holes16.Out),
+              ‖u‖ = 1 →
+                ∀ (z : ℝ),
+                  z = 1 - ‖(Fock16.lower u) v‖ ^ 2 →
+                    0 ≤ z → z ≤ 1 / 3 → Geom16.K x ≤ (√z + √(4 - 3 * z)) / 2 * Geom16.blocks x 2) :
+  BFProj.Blocks (FourCut.M x) (FourCut.Vout x) (FourCut.occupation x)
+'BFProj.packet_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.pair_dual (v w : Holes16.Ext) : (DeletionFock16.pair (ParticleHole.dual v)) w = inner ℂ v w
+'BFProj.pair_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.pure_cap (v : Holes16.Ext) (hv : ‖v‖ = 1) (u : Holes16.Out) (hu : ‖u‖ = 1) (z : ℝ)
+  (hz : z = 1 - ‖(Fock16.lower u) v‖ ^ 2) (zl : 0 ≤ z) (zr : z ≤ 1 / 3) {x y : Holes16.Ext} (hx : Fock16.grade 2 x)
+  (hy : Fock16.grade 2 y) : ‖((BFProj.form v) x) y‖ ≤ (√z + √(4 - 3 * z)) / 2 * ‖x‖ * ‖y‖
+'BFProj.pure_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.rotated_grade (X : Fields16.X10) (hx : Fock16.grade 4 X) (u w : Fields16.Inn) :
+  Fock16.grade 2 (((Blocks16.C X) u) w)
+'BFProj.rotated_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.shared_cut (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) :
+  SharedR.Top4 (CPair.wt (CPair.coeff x)) (FourCut.occupation x) ((4 - FourCut.occupation x) ^ 2 / 4)
+'BFProj.shared_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.toShared {m v L : ℝ} (h : BFProj.Blocks m v L) : SharedR.Blocks m v L
+'BFProj.toShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.volume_eq (X : Fields16.X10) (v : Holes16.Ext) :
+  inner ℂ v (PairAxis.cc X) = CF16.volume (BFProj.form v) (Blocks16.C X) (Blocks16.C X) ⇑Fields16.basis
+'BFProj.volume_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFProj.zero_axis : ∃ v u, Fock16.grade 4 v ∧ ‖v‖ = 1 ∧ ‖u‖ = 1 ∧ ‖(Fock16.lower u) v‖ ^ 2 = 1
+'BFProj.zero_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.analytic_path :
+  ∃ z,
+    ContDiffAt ℝ ⊤ z 0 ∧
+      ∀ᶠ (r : ℝ) in nhds 0,
+        BranchTransfer.Stationary (z r) ∧
+          BranchTransfer.Chart (z r) ∧
+            10 ^ 144 * ((PairBox.W (PairBox.minus (z r)) - PairBox.W (PairBox.plus (z r))) / 4) = r
+'BranchTransfer.analytic_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.anchored :
+  ∃ z,
+    PairBox.Valid z ∧
+      PairBox.gap (PairBox.minus z) ∧
+        PairBox.gap (PairBox.plus z) ∧
+          2.56204556485920824162892578 < z 18 ∧
+            z 18 < 2.56204556485920824162892580 ∧
+              z 18 ∈ BranchTransfer.I ∧
+                ∀ (u v : ℝ → PairBox.PairAmp),
+                  BranchTransfer.Continuation u BranchTransfer.minusc →
+                    BranchTransfer.Continuation v BranchTransfer.plusc →
+                      u (z 18) = PairBox.minus z →
+                        v (z 18) = PairBox.plus z →
+                          ∀ r ∈ BranchTransfer.I,
+                            (PairBox.value (u r) = PairBox.value (v r) ↔ r = z 18) ∧
+                              (r < z 18 → PairBox.value (v r) < PairBox.value (u r)) ∧
+                                (z 18 < r → PairBox.value (u r) < PairBox.value (v r))
+'BranchTransfer.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.crossing :
+  ∃ l a b z,
+    2.56204556485920824162892578 < l ∧
+      l < 2.56204556485920824162892580 ∧
+        a < l ∧
+          l < b ∧
+            (∀ r ∈ Set.Ioo a b, BranchTransfer.Data z r) ∧
+              ∀ r ∈ Set.Ioo a b,
+                (PairBox.value (PairBox.minus (z r)) = PairBox.value (PairBox.plus (z r)) ↔ r = l) ∧
+                  (r < l → PairBox.value (PairBox.plus (z r)) < PairBox.value (PairBox.minus (z r))) ∧
+                    (l < r → PairBox.value (PairBox.minus (z r)) < PairBox.value (PairBox.plus (z r)))
+'BranchTransfer.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.invert_step (R : Fin 19 → PairBox.Row) (d : ℕ) (hd : 0 < d)
+  (test : ∀ (i : Fin 19), 2 * PairBox.sizeR (R i) < d) (u : PairBox.X) (hu : ‖u‖ ≤ 1)
+  (fixed : ∀ (i : Fin 19), ↑d * u i = PairBox.evalR (R i) u) :
+  ∃ g, ContDiffAt ℝ ⊤ g 0 ∧ g 0 = u ∧ ∀ᶠ (y : PairBox.X) in nhds 0, g y - PairBox.step R d (g y) = y
+'BranchTransfer.invert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.lifted (u : PairBox.X) (r : ℝ) (h : BranchTransfer.residual u = BranchTransfer.target r) :
+  BranchTransfer.Stationary (PairBox.actual u) ∧
+    10 ^ 144 * ((PairBox.W (PairBox.minus (PairBox.actual u)) - PairBox.W (PairBox.plus (PairBox.actual u))) / 4) = r
+'BranchTransfer.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.local_branches :
+  ∃ l z,
+    ContDiffAt ℝ ⊤ z l ∧
+      (∀ᶠ (r : ℝ) in nhds l, BranchTransfer.Stationary (z r) ∧ BranchTransfer.Chart (z r) ∧ z r 18 = r) ∧
+        PairBox.value (PairBox.minus (z l)) = PairBox.value (PairBox.plus (z l))
+'BranchTransfer.local_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.marginals (x : PairBox.PairAmp) (ℓ : ℝ) (a : PairBox.admissible x ℓ) :
+  (BranchTransfer.gammaOne x).trace = 1 ∧
+    (BranchTransfer.gammaOne x ^ 2).trace = 7 / 54 ∧
+      (BranchTransfer.gammaTwo x).trace = 1 ∧ BranchTransfer.physical x = PairBox.value x
+'BranchTransfer.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.physical_crossing :
+  ∃ l a b z,
+    2.56204556485920824162892578 < l ∧
+      l < 2.56204556485920824162892580 ∧
+        a < l ∧
+          l < b ∧
+            ∀ r ∈ Set.Ioo a b,
+              BranchTransfer.Data z r ∧
+                BranchTransfer.Measured (PairBox.minus (z r)) r ∧
+                  BranchTransfer.Measured (PairBox.plus (z r)) r ∧
+                    (∃ i, 0.7 < BranchTransfer.occupation (PairBox.minus (z r)) i i) ∧
+                      (∀ (i : BranchTransfer.One), BranchTransfer.occupation (PairBox.plus (z r)) i i < 0.65) ∧
+                        (BranchTransfer.physical (PairBox.minus (z r)) = BranchTransfer.physical (PairBox.plus (z r)) ↔
+                            r = l) ∧
+                          (r < l →
+                              BranchTransfer.physical (PairBox.plus (z r)) <
+                                BranchTransfer.physical (PairBox.minus (z r))) ∧
+                            (l < r →
+                              BranchTransfer.physical (PairBox.minus (z r)) <
+                                BranchTransfer.physical (PairBox.plus (z r)))
+'BranchTransfer.physical_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.secant {u v : ℝ → PairBox.PairAmp} (hu : BranchTransfer.Continuation u BranchTransfer.minusc)
+  (hv : BranchTransfer.Continuation v BranchTransfer.plusc) {r t : ℝ} (hr : r ∈ BranchTransfer.I)
+  (ht : t ∈ BranchTransfer.I) (hlt : r < t) :
+  6820618e-9 < (BranchTransfer.contrast u v t - BranchTransfer.contrast u v r) / (t - r) ∧
+    (BranchTransfer.contrast u v t - BranchTransfer.contrast u v r) / (t - r) < 6820642e-9
+'BranchTransfer.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.selector (x : PairBox.PairAmp) (ℓ : ℝ) (a : PairBox.admissible x ℓ) (g : PairBox.gap x) :
+  IsGreatest {r | ∃ p, BranchTransfer.feasibleDiag p ∧ ∑ i, p i * BranchTransfer.occupation x i i = r} ℓ
+'BranchTransfer.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+BranchTransfer.slope {f : ℝ → PairBox.PairAmp} {y : PairBox.PairAmp} {s : ℝ} (a b c : ℝ)
+  (h : BranchTransfer.diffAt f y s) (adm : ∀ᶠ (r : ℝ) in nhds s, PairBox.admissible (f r) r)
+  (crit : PairBox.normal (f s) a b c = 0) : HasDerivAt (fun r => PairBox.value (f r)) (c / 18) s
+'BranchTransfer.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.affine (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) : 36 * Paper16.P₂ x ≤ 1 + 20 * Paper16.P₁ x
+'CPair.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.angular {b z : Purity16.Space} (hb : Fock16.grade 3 b) (hz : Fock16.grade 3 z) :
+  (3 * inner ℂ b z ^ 2 -
+          ∑ i,
+            ∑ j, inner ℂ ((Fock16.take i) b) ((Fock16.take j) z) * inner ℂ ((Fock16.take j) b) ((Fock16.take i) z)).re ^
+      2 ≤
+    (3 * (‖b‖ ^ 2) ^ 2 - ParticleHole.S b) * (3 * (‖z‖ ^ 2) ^ 2 - ParticleHole.S z)
+'CPair.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.angular_pos {z : Purity16.Space} (hz : Fock16.grade 3 z) : 0 ≤ 3 * (‖z‖ ^ 2) ^ 2 - ParticleHole.S z
+'CPair.angular_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.balanced_top3 (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) :
+  DoubleStep.Top3 (CPair.wt (CPair.coeff x)) (CPair.occ x 0 + CPair.occ x 1 + CPair.occ x 2)
+    ((3 - (CPair.occ x 0 + CPair.occ x 1 + CPair.occ x 2)) ^ 2 / 3)
+'CPair.balanced_top3' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.base (x : Purity16.Space) (hx : Fock16.grade 4 x) (i : Purity16.Orb) :
+  DoubleStep.Base (‖x‖ ^ 2) (CPair.wt (CPair.coeff x)) (CPair.occ x i)
+'CPair.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.choose_axis (j k : Purity16.Orb) (ne : j ≠ k) (a b : ℂ) :
+  ∃ u,
+    ‖u‖ = 1 ∧
+      (∀ (i : Purity16.Orb), i ≠ j → i ≠ k → u i = 0) ∧
+        a - 2 * (starRingEnd ((fun x => ℂ) j)) (u j) * (u j * a + u k * b) = 0
+'CPair.choose_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.classification (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  36 * Paper16.P₂ x ≤ 1 + 20 * Paper16.P₁ x ∧
+    (36 * Paper16.P₂ x = 1 + 20 * Paper16.P₁ x ↔ Slater.SlaterOrbit x ∨ YangOrbit.Yang x)
+'CPair.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.compressed_axis {x : Purity16.Space} {S : Finset Purity16.Orb} {U : ℝ} (h : CPair.Compressed x S U)
+  {i : Purity16.Orb} (hi : i ∈ S) : CPair.occ x i ≤ U
+'CPair.compressed_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.compressed_flip {x : Purity16.Space} {S : Finset Purity16.Orb} {U : ℝ} (h : CPair.Compressed x S U)
+  {u : Fock16.V Purity16.Orb} (hu : ‖u‖ = 1) (su : ∀ i ∉ S, u i = 0) : CPair.Compressed (CPair.flipU u x) S U
+'CPair.compressed_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.compressed_init (x : Purity16.Space) (hx : Fock16.grade 4 x)
+  (diag : ∀ (i j : Purity16.Orb), i ≠ j → (Purity16.gamma (Purity16.tensor x) 1 (fun x => i) fun x => j) = 0)
+  {S : Finset Purity16.Orb} {U : ℝ} (h : ∀ i ∈ S, CPair.occ x i ≤ U) : CPair.Compressed x S U
+'CPair.compressed_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.contraction_entry (x : Purity16.Space) (hx : Fock16.grade 4 x) (i j : Purity16.Orb) :
+  (4 * Purity16.gamma (Purity16.tensor x) 1 (fun x => i) fun x => j) = inner ℂ ((Fock16.take j) x) ((Fock16.take i) x)
+'CPair.contraction_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.data (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  ∃ U,
+    Unitary16.Unitary U ∧
+      have y := Purity16.load (Cut16.move U x);
+      Fock16.grade 4 y ∧
+        ‖y‖ ^ 2 = 1 ∧
+          Antitone (CPair.occ y) ∧
+            (∀ (i : Purity16.Orb), CPair.occ y i ∈ Set.Icc 0 1) ∧
+              ∑ i, CPair.occ y i = 4 ∧
+                ∑ i, CPair.occ y i ^ 2 = 16 * Paper16.P₁ x ∧
+                  CPair.wt (CPair.coeff y) = 2 - 32 * Paper16.P₁ x + 36 * Paper16.P₂ x ∧
+                    ∀ (i j : Purity16.Orb), i ≠ j → (Purity16.gamma (Purity16.tensor y) 1 (fun x => i) fun x => j) = 0
+'CPair.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.dil_flip (x : Purity16.Space) (i : Purity16.Orb) (r : ℝ) (u : Fock16.V Purity16.Orb) (e : u i = 0) :
+  CPair.dil (CPair.flipU u x) i r = CPair.flipU u (CPair.dil x i r)
+'CPair.dil_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.endpoints (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (h : 36 * Paper16.P₂ x = 1 + 20 * Paper16.P₁ x) :
+  Paper16.P₁ x = 1 / 4 ∧ Paper16.P₂ x = 1 / 6 ∨ Paper16.P₁ x = 1 / 10 ∧ Paper16.P₂ x = 1 / 12
+'CPair.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.flip_energy (u : Fock16.V Purity16.Orb) (hu : ‖u‖ = 1) (x : Purity16.Space) :
+  CPair.wt (CPair.coeff (CPair.flipU u x)) = CPair.wt (CPair.coeff x)
+'CPair.flip_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.flip_rem (x : Purity16.Space) (u : Fock16.V Purity16.Orb) (n : ‖u‖ = 1) (z : u 9 = 0) :
+  CPair.remW (CPair.flipU u x) 9 = CPair.remW x 9
+'CPair.flip_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.global_cap (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  972 * Paper16.P₂ x < 95.26
+'CPair.global_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.high (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) : DoubleStep.High (CPair.wt (CPair.coeff x)) (CPair.occ x i)
+'CPair.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.high061 (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) : SharedR.High (CPair.wt (CPair.coeff x)) (CPair.occ x i)
+'CPair.high061' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.high_candidate (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) (hw : 32 / 25 ≤ CPair.wt (CPair.coeff x))
+  (ht : 0.7051 ≤ CPair.occ x i) :
+  ¬CPair.ProductDefect (CPair.test x i) ((Fock16.take i) x) ∧
+    2.557 * CPair.occ x i ^ 2 + 8.5 * (CPair.occ x i - 0.7051) < CPair.moment x i ∧
+      0.8687 * CPair.inc x i * CPair.occ x i < ‖CPair.kill (CPair.test x i) ((Fock16.take i) x)‖ ^ 2
+'CPair.high_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.high_of_defect (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb)
+  (hd : CPair.ProductDefect (CPair.test x i) ((Fock16.take i) x)) :
+  DoubleStep.High (CPair.wt (CPair.coeff x)) (CPair.occ x i)
+'CPair.high_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.high_spread (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) (spread : CPair.moment x i ≤ 5 / 2 * CPair.occ x i ^ 2) :
+  DoubleStep.High (CPair.wt (CPair.coeff x)) (CPair.occ x i)
+'CPair.high_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.incident (x : Purity16.Space) (hx : Fock16.grade 4 x) (i : Purity16.Orb) :
+  CPair.inc x i ≤ 6 * CPair.occ x i * (‖x‖ ^ 2 - CPair.occ x i)
+'CPair.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.keep_occ (x : Purity16.Space) (i : Purity16.Orb) (u : Fock16.V Purity16.Orb) (hu : ‖u‖ = 1) (e : u i = 0) :
+  CPair.occ (CPair.flipU u x) i = CPair.occ x i
+'CPair.keep_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.leading91885 (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (tr : ∑ i, CPair.occ x i = 4) (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (diag : CPair.Diagonal x)
+  (h : 251 / 200 ≤ CPair.wt (CPair.coeff x)) : 2.5921 ≤ FourCut.occupation x
+'CPair.leading91885' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.leading_cut (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (hi : CPair.occ x 0 ≤ 0.7051) (lo : 2.586 ≤ CPair.occ x 0 + CPair.occ x 1 + CPair.occ x 2 + CPair.occ x 3) :
+  CPair.wt (CPair.coeff x) < 32 / 25
+'CPair.leading_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.low (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) : DoubleStep.Low (CPair.wt (CPair.coeff x)) (CPair.occ x i)
+'CPair.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.mixed_upper {w : CPair.Form} (hw : CPair.Alt w) (z : Purity16.Space) (hz : Fock16.grade 3 z) :
+  have y := CPair.kill w z;
+  have b := CPair.make w y;
+  (∑ i, ∑ j, inner ℂ ((Fock16.take i) b) ((Fock16.take j) z) * inner ℂ ((Fock16.take j) b) ((Fock16.take i) z)).re ≤
+    (‖y‖ ^ 2) ^ 2 + ‖y‖ ^ 2 * ∑ i, ‖(CPair.dn w i) z‖ ^ 2
+'CPair.mixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.natural_bound (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (tr : ∑ i, CPair.occ x i = 4) (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (diag : CPair.Diagonal x) :
+  CPair.wt (CPair.coeff x) < 32 / 25
+'CPair.natural_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.natural_cuts (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  ∃ U,
+    Unitary16.Unitary U ∧
+      have y := Purity16.load (Cut16.move U x);
+      Fock16.grade 4 y ∧
+        ‖y‖ ^ 2 = 1 ∧
+          Antitone (CPair.occ y) ∧
+            ∑ i, CPair.occ y i = 4 ∧
+              ∑ i, CPair.occ y i ^ 2 = 56 / 27 ∧
+                CPair.wt (CPair.coeff y) = 36 * Paper16.P₂ x - 58 / 27 ∧
+                  (∀ (i j : Purity16.Orb), i ≠ j → (Purity16.gamma (Purity16.tensor y) 1 (fun x => i) fun x => j) = 0) ∧
+                    (CPair.occ y 0 ≤ 0.7051 →
+                        2.586 ≤ CPair.occ y 0 + CPair.occ y 1 + CPair.occ y 2 + CPair.occ y 3 →
+                          Paper16.P₂ x < 1157 / 12150) ∧
+                      (DoubleStep.High (CPair.wt (CPair.coeff y)) (CPair.occ y 0) →
+                        DoubleStep.Tail3 (CPair.wt (CPair.coeff y)) (CPair.occ y 9) (CPair.occ y 7) →
+                          DoubleStep.Tail5 (CPair.wt (CPair.coeff y)) (CPair.occ y 9) (CPair.occ y 5) →
+                            Paper16.P₂ x < 1157 / 12150)
+'CPair.natural_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.natural_inner (x : Purity16.Space) (hx : Fock16.grade 4 x) (i j : Purity16.Orb)
+  (diag : (Purity16.gamma (Purity16.tensor x) 1 (fun x => i) fun x => j) = 0) :
+  inner ℂ ((Fock16.take i) x) ((Fock16.take j) x) = 0
+'CPair.natural_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.necessary91885 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54)
+  (score : 91.885 ≤ 972 * Paper16.P₂ x) :
+  ∃ U,
+    Unitary16.Unitary U ∧
+      have y := Purity16.load (Cut16.move U x);
+      Fock16.grade 4 y ∧
+        ‖y‖ ^ 2 = 1 ∧
+          CPair.Diagonal y ∧
+            Antitone (CPair.occ y) ∧
+              2.5921 ≤ FourCut.occupation y ∧
+                251 / 200 ≤ CPair.wt (CPair.coeff y) ∧ 972 * Paper16.P₂ x = 58 + 27 * CPair.wt (CPair.coeff y)
+'CPair.necessary91885' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.nested (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (diag : CPair.Diagonal x)
+  (o : Antitone (CPair.occ x)) (big : 251 / 200 ≤ CPair.wt (CPair.coeff x))
+  (th : 1977 / 5000 < CPair.occ x 7 + 57 / 50 * CPair.occ x 9)
+  (bad : CPair.occ x 5 + 1.2 * CPair.occ x 7 + 1.6 * CPair.occ x 9 ≤ 0.76875) :
+  SharedR.Nested (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7) (CPair.occ x 5) (CPair.remW x 9)
+'CPair.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.nested91 (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (diag : CPair.Diagonal x)
+  (o : Antitone (CPair.occ x)) (big : 497 / 400 ≤ CPair.wt (CPair.coeff x))
+  (th : 19497 / 50000 < CPair.occ x 7 + 57 / 50 * CPair.occ x 9)
+  (bad : CPair.occ x 5 + 1.2 * CPair.occ x 7 + 1.6 * CPair.occ x 9 ≤ 0.75719) :
+  SharedR.Nested (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7) (CPair.occ x 5) (CPair.remW x 9)
+'CPair.nested91' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.nested_rows (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (diag : CPair.Diagonal x)
+  (o : Antitone (CPair.occ x)) :
+  ∃ a,
+    CPair.Frame a (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 5) ∧
+      CPair.occ a 7 ≤ CPair.occ x 7 ∧
+        CPair.remW a 9 = CPair.remW x 9 ∧
+          CPair.coeff a 9 7 = 0 ∧ CPair.coeff a 9 5 = 0 ∧ CPair.coeff (CPair.after a 9 1.44) 7 5 = 0
+'CPair.nested_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.occupied {w : CPair.Form} (hw : CPair.Alt w) {y : Purity16.Space} (hy : Fock16.grade 1 y) {i : Purity16.Orb}
+  (e : (Fock16.take i) y = 0) (v : ∀ (j : Purity16.Orb), w i j = 0) :
+  3 * (‖CPair.make w y‖ ^ 2) ^ 2 - ParticleHole.S (CPair.make w y) ≤ 3 / 2 * (‖CPair.make w y‖ ^ 2) ^ 2
+'CPair.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.occupied_grade (w : CPair.Form) {y : Purity16.Space} (hy : Fock16.grade 1 y) : Fock16.grade 3 (CPair.make w y)
+'CPair.occupied_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.occupied_trace (x : Purity16.Space) (hx : Fock16.grade 3 x) (u : Fock16.V Purity16.Orb) (huv : ‖u‖ = 1)
+  (hu : (Fock16.create u) x = 0) {j : Purity16.Orb} (e : (Fock16.take j) x = 0) (v : u j = 0) :
+  3 * (‖x‖ ^ 2) ^ 2 - ParticleHole.S x ≤ 3 / 2 * (‖x‖ ^ 2) ^ 2
+'CPair.occupied_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.paper_cap (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) : Paper16.P₂ x < 143 / 1458
+'CPair.paper_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.product_defect {w : CPair.Form} (hw : CPair.Alt w) {z : Purity16.Space} (hz : Fock16.grade 3 z) {i : Purity16.Orb}
+  (e : (Fock16.take i) z = 0) (v : ∀ (j : Purity16.Orb), w i j = 0) : CPair.ProductDefect w z
+'CPair.product_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.product_of_mixed {w : CPair.Form} (hw : CPair.Alt w) {z : Purity16.Space} (hz : Fock16.grade 3 z)
+  {i : Purity16.Orb} (e : (Fock16.take i) z = 0) (dn : 0 ≤ 3 * (‖z‖ ^ 2) ^ 2 - ParticleHole.S z)
+  (mix :
+    have y := CPair.kill w z;
+    have b := CPair.make w y;
+    (∑ i, ∑ j, inner ℂ ((Fock16.take i) b) ((Fock16.take j) z) * inner ℂ ((Fock16.take j) b) ((Fock16.take i) z)).re ≤
+      (‖y‖ ^ 2) ^ 2 + ‖y‖ ^ 2 * ∑ i, ‖(CPair.dn w i) z‖ ^ 2)
+  (occupied :
+    have b := CPair.make w (CPair.kill w z);
+    3 * (‖b‖ ^ 2) ^ 2 - ParticleHole.S b ≤ 3 / 2 * (‖b‖ ^ 2) ^ 2)
+  (angular :
+    have b := CPair.make w (CPair.kill w z);
+    (3 * inner ℂ b z ^ 2 -
+            ∑ i,
+              ∑ j,
+                inner ℂ ((Fock16.take i) b) ((Fock16.take j) z) * inner ℂ ((Fock16.take j) b) ((Fock16.take i) z)).re ^
+        2 ≤
+      (3 * (‖b‖ ^ 2) ^ 2 - ParticleHole.S b) * (3 * (‖z‖ ^ 2) ^ 2 - ParticleHole.S z)) :
+  CPair.ProductDefect w z
+'CPair.product_of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.real915475 (x : Fin 210 → ℝ) (unit : ∑ i, x i ^ 2 = 1) (p : (Paper16.P₁ fun i => ↑(x i)) = 7 / 54) :
+  (972 * Paper16.P₂ fun i => ↑(x i)) < 91.5475
+'CPair.real915475' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.real91885 (x : Fin 210 → ℝ) (unit : ∑ i, x i ^ 2 = 1) (p : (Paper16.P₁ fun i => ↑(x i)) = 7 / 54) :
+  (972 * Paper16.P₂ fun i => ↑(x i)) < 91.885
+'CPair.real91885' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.real92 (x : Fin 210 → ℝ) (unit : ∑ i, x i ^ 2 = 1) (p : (Paper16.P₁ fun i => ↑(x i)) = 7 / 54) :
+  (972 * Paper16.P₂ fun i => ↑(x i)) < 92
+'CPair.real92' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.restricted_cap (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (tr : ∑ i, CPair.occ x i = 4) (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27)
+  (hh : DoubleStep.High (CPair.wt (CPair.coeff x)) (CPair.occ x 0))
+  (t3 : DoubleStep.Tail3 (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7))
+  (t5 : DoubleStep.Tail5 (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 5)) :
+  CPair.wt (CPair.coeff x) < 32 / 25
+'CPair.restricted_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.same_tail (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (diag : CPair.Diagonal x)
+  (o : Antitone (CPair.occ x)) :
+  SharedR.First (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7) (CPair.remW x 9) ∧
+    SharedR.Second (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7) (CPair.remW x 9)
+'CPair.same_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.same_tail91 (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (diag : CPair.Diagonal x)
+  (o : Antitone (CPair.occ x)) :
+  FreshCap.First (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7) (CPair.remW x 9) ∧
+    SharedR.Second (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7) (CPair.remW x 9)
+'CPair.same_tail91' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.sharp {w : CPair.Form} (hw : CPair.Alt w) {x : Purity16.Space} (hx : Fock16.grade 3 x) {i : Purity16.Orb}
+  (hi : (Fock16.take i) x = 0) : ‖CPair.make w x‖ ^ 2 ≤ 3 / 2 * CPair.wt w * ‖x‖ ^ 2
+'CPair.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.sharper (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (tr : ∑ i, CPair.occ x i = 4) (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (diag : CPair.Diagonal x) :
+  CPair.wt (CPair.coeff x) < 34 / 27
+'CPair.sharper' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.square_shape (x : Purity16.Space) (hx : Fock16.grade 4 x) (nx : ‖x‖ ^ 2 = 1)
+  (w : CPair.wt (CPair.coeff x) = 9 / 5) :
+  ∃ B,
+    CPair.Alt B ∧
+      (∀ (i j : Purity16.Orb), ∑ k, B i k * (starRingEnd ℂ) (B j k) = if i = j then 9 / 25 else 0) ∧
+        ∃ c, x = c • CPair.make B (CPair.make B Purity16.vac)
+'CPair.square_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.star_bound {x : Purity16.Space} (hx : Fock16.grade 4 x) {j : Purity16.Orb} (e : (Fock16.take j) x = 0) :
+  2 * CPair.wt (CPair.coeff x) ≤ CPair.D x
+'CPair.star_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.strict (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (l : 1 / 10 < Paper16.P₁ x) (u : Paper16.P₁ x < 1 / 4) :
+  36 * Paper16.P₂ x < 1 + 20 * Paper16.P₁ x
+'CPair.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.tail3 (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (diag : CPair.Diagonal x)
+  (o : Antitone (CPair.occ x)) : DoubleStep.Tail3 (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7)
+'CPair.tail3' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.tail5 (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (diag : CPair.Diagonal x)
+  (o : Antitone (CPair.occ x)) (big : 32 / 25 ≤ CPair.wt (CPair.coeff x))
+  (small : CPair.occ x 5 + 0.65 * CPair.occ x 9 ≤ 0.3358) :
+  DoubleStep.Tail5 (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 5)
+'CPair.tail5' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.ten_axes (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  ∃ U,
+    Unitary16.Unitary U ∧
+      have y := Purity16.load (Cut16.move U x);
+      Antitone (CPair.occ y) ∧
+        ∑ i, CPair.occ y i = 4 ∧
+          ∑ i, CPair.occ y i ^ 2 = 56 / 27 ∧
+            CPair.wt (CPair.coeff y) = 36 * Paper16.P₂ x - 58 / 27 ∧
+              (∀ (i : Purity16.Orb), DoubleStep.Low (CPair.wt (CPair.coeff y)) (CPair.occ y i)) ∧
+                (∀ (i : Purity16.Orb),
+                    2 * CPair.corr y i ≤ CPair.moment y i + 56 / 27 - 16 * (1 - CPair.occ y i) ^ 2 / 9) ∧
+                  ∀ (i : Purity16.Orb) (h : ℝ),
+                    -1 ≤ h →
+                      4 * ((1 + h) * CPair.wt (CPair.coeff y) - h * CPair.remW y i) ≤
+                        3 *
+                          (52 / 27 + h * (8 * CPair.occ y i - 2 * CPair.corr y i) +
+                            h ^ 2 * (4 * CPair.occ y i ^ 2 - CPair.moment y i))
+'CPair.ten_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.ten_orbitals (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  Paper16.P₂ x < 1157 / 12150 ∧ 972 * Paper16.P₂ x < 92.56
+'CPair.ten_orbitals' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.triple (x : Purity16.Space) (hx : Fock16.grade 4 x) (u : ℝ) (a : CPair.occ x 5 ≤ u) (b : CPair.occ x 6 ≤ u)
+  (h : u ≤ ‖x‖ ^ 2 / 2) (z : CPair.coeff x 5 6 = 0) : DoubleStep.Triple (‖x‖ ^ 2) (CPair.wt (CPair.coeff x)) u
+'CPair.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.two_rows {x : Purity16.Space} {w j f : ℝ} (h : CPair.Frame x w j f) :
+  ∃ a, CPair.Frame a w j f ∧ CPair.coeff a 9 5 = 0 ∧ CPair.coeff a 9 6 = 0 ∧ CPair.coeff (CPair.after a 9 1.4) 5 6 = 0
+'CPair.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.unrestricted915475 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  972 * Paper16.P₂ x < 91.5475
+'CPair.unrestricted915475' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.unrestricted91885 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  972 * Paper16.P₂ x < 91.885
+'CPair.unrestricted91885' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.unrestricted92 (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) :
+  972 * Paper16.P₂ x < 92
+'CPair.unrestricted92' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.upper_cut (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) (hw : 32 / 25 ≤ CPair.wt (CPair.coeff x))
+  (limit : CPair.moment x i ≤ 2.557 * CPair.occ x i ^ 2) : CPair.occ x i < 0.7051
+'CPair.upper_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.upper_cut_slope (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) (hw : 32 / 25 ≤ CPair.wt (CPair.coeff x))
+  (limit : CPair.moment x i ≤ 2.557 * CPair.occ x i ^ 2 + 8.5 * (CPair.occ x i - 0.7051)) : CPair.occ x i < 0.7051
+'CPair.upper_cut_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.upper_of_defect (x : Purity16.Space) (hx : Fock16.grade 4 x) (n : ‖x‖ ^ 2 = 1) (tr : ∑ i, CPair.occ x i = 4)
+  (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (i : Purity16.Orb) (hw : 32 / 25 ≤ CPair.wt (CPair.coeff x))
+  (hd : CPair.ProductDefect (CPair.test x i) ((Fock16.take i) x)) : CPair.occ x i < 0.7051
+'CPair.upper_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.upper_only (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (tr : ∑ i, CPair.occ x i = 4) (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (diag : CPair.Diagonal x)
+  (hh : DoubleStep.High (CPair.wt (CPair.coeff x)) (CPair.occ x 0)) : CPair.wt (CPair.coeff x) < 32 / 25
+'CPair.upper_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+CPair.yang_iff (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  Paper16.P₁ x = 1 / 10 ∧ Paper16.P₂ x = 1 / 12 ↔ YangOrbit.Yang x
+'CPair.yang_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.base (N W t : ℝ) (h : DoubleStep.Base N W t) : W ≤ N ^ 2 + 4 * N * t - 5 * t ^ 2
+'DoubleStep.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.extremes (W a j : ℝ) (hw : 32 / 25 ≤ W) (h : DoubleStep.High W a) (l : DoubleStep.Low W j) :
+  a ≤ 0.7051 ∧ 0.115 ≤ j
+'DoubleStep.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.finish (W L P : ℝ) (hl : 2.586 ≤ L) (hl' : L ≤ 4) (hp : P ≤ 0.514) (h : DoubleStep.Top4 W L P) : W < 32 / 25
+'DoubleStep.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.four (a b c d : ℝ) (ha : a ≤ 0.7051) (ab : b ≤ a) (bc : c ≤ b) (cd : d ≤ c) (three : a + b + c ≤ 2.001)
+  (lo : 2.586 ≤ a + b + c + d) : (1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2 + (1 - d) ^ 2 ≤ 0.514
+'DoubleStep.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.scalar_cap (W a b c d e f g h i j : ℝ)
+  (ord : b ≤ a ∧ c ≤ b ∧ d ≤ c ∧ e ≤ d ∧ f ≤ e ∧ g ≤ f ∧ h ≤ g ∧ i ≤ h ∧ j ≤ i)
+  (tr : a + b + c + d + e + f + g + h + i + j = 4)
+  (sqtr : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 = 56 / 27)
+  (hh : DoubleStep.High W a) (ll : DoubleStep.Low W j) (t3 : DoubleStep.Tail3 W j h) (t5 : DoubleStep.Tail5 W j f)
+  (h3 : DoubleStep.Top3 W (a + b + c) ((1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2))
+  (h4 : DoubleStep.Top4 W (a + b + c + d) ((1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2 + (1 - d) ^ 2)) :
+  W < 32 / 25 ∧ (W + 58 / 27) / 36 < 1157 / 12150 ∧ (W + 58 / 27) / 36 < 93 / 972
+'DoubleStep.scalar_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.spectrum (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 7051 / 10000 - a) (h10 : 0 ≤ j - 23 / 200) (h11 : 0 ≤ -a - b - c - d + 1293 / 500)
+  (h12 : 0 ≤ -a - b - c + 2001 / 1000) (h13 : 0 ≤ h + 11 * j / 10 - 397 / 1000)
+  (h14 : 0 ≤ f + 13 * j / 20 - 1679 / 5000) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+'DoubleStep.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.tail3 (W j u : ℝ) (hi : 32 / 25 ≤ W) (hj : 0 ≤ j) (ord : j ≤ u) (h : DoubleStep.Tail3 W j u) :
+  0.397 < u + 1.1 * j
+'DoubleStep.tail3' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.tail5 (W j u : ℝ) (hi : 32 / 25 ≤ W) (hj : 0 ≤ j) (ord : j ≤ u) (h : DoubleStep.Tail5 W j u) :
+  0.3358 < u + 0.65 * j
+'DoubleStep.tail5' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.third (N W u : ℝ) (h : DoubleStep.Triple N W u) : W ≤ 5 / 8 * N ^ 2 + 19 / 4 * N * u - 5797 / 1400 * u ^ 2
+'DoubleStep.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+DoubleStep.three (W a b c : ℝ) (hw : 32 / 25 ≤ W) (hu : a ≤ 0.7051) (ab : b ≤ a) (bc : c ≤ b)
+  (h : DoubleStep.Top3 W (a + b + c) ((1 - a) ^ 2 + (1 - b) ^ 2 + (1 - c) ^ 2)) : a + b + c < 2.001
+'DoubleStep.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+FieldHessian.S_purity (x : FieldHessian.X) : FieldHessian.S x = 16 * Paper16.P₁ x
+'FieldHessian.S_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+FieldHessian.intrinsic_second (a b c : ℝ) (u : Finset FieldHessian.A) (t : FieldHessian.A → ℝ) (x y : FieldHessian.X)
+  (t0 : FieldHessian.T x = MovingTrace.ref t) (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) :
+  HasDerivAt (deriv fun r => FieldHessian.intrinsic a b c u.card (FieldHessian.line x y r))
+    (FieldHessian.HW x y - 4 * a * (2 * FieldHessian.N y) -
+        b *
+          (2 * (FieldHessian.Z x y * FieldHessian.Z x y).trace.re +
+            4 * (FieldHessian.T x * FieldHessian.T y).trace.re) -
+      2 * c *
+        (2 * (MovingTrace.proj u * FieldHessian.T y).trace.re +
+          2 * ∑ i, ∑ j, MovingTrace.term u t (FieldHessian.Z x y) i j))
+    0
+'FieldHessian.intrinsic_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+FieldHessian.principal_path (u : Finset FieldHessian.A) (t : FieldHessian.A → ℝ) (x y : FieldHessian.X)
+  (t0 : FieldHessian.T x = MovingTrace.ref t) (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) :
+  ∃ P,
+    P 0 = MovingTrace.proj u ∧
+      (MovingTrace.Follows P fun r => FieldHessian.T (FieldHessian.line x y r)) ∧
+        ∀ᶠ (r : ℝ) in nhds 0,
+          FieldHessian.L (P r) (FieldHessian.line x y r) = FieldHessian.spectralL u.card (FieldHessian.line x y r)
+'FieldHessian.principal_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+FieldHessian.secondVariation (a b c : ℝ) (u : Finset FieldHessian.A) (t : FieldHessian.A → ℝ)
+  (P : ℝ → MovingTrace.Mat FieldHessian.A) (x y : FieldHessian.X)
+  (fp : MovingTrace.Follows P fun r => FieldHessian.T (FieldHessian.line x y r)) (p0 : P 0 = MovingTrace.proj u)
+  (t0 : FieldHessian.T x = MovingTrace.ref t) (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) :
+  HasDerivAt (deriv fun r => FieldHessian.lagrange a b c (P r) (FieldHessian.line x y r))
+    (FieldHessian.HW x y - 4 * a * (2 * FieldHessian.N y) -
+        b *
+          (2 * (FieldHessian.Z x y * FieldHessian.Z x y).trace.re +
+            4 * (FieldHessian.T x * FieldHessian.T y).trace.re) -
+      2 * c *
+        (2 * (MovingTrace.proj u * FieldHessian.T y).trace.re +
+          2 * ∑ i, ∑ j, MovingTrace.term u t (FieldHessian.Z x y) i j))
+    0
+'FieldHessian.secondVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourCut.four (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) :
+  FourCut.occupation x ≤ 4 ∧
+    4 - FourCut.occupation x =
+        DeletionFock16.mass DeletionFock16.first x 1 + 2 * DeletionFock16.mass DeletionFock16.first x 2 +
+            3 * DeletionFock16.mass DeletionFock16.first x 3 +
+          4 * DeletionFock16.mass DeletionFock16.first x 4 ∧
+      FourCut.occupation x =
+          4 * DeletionFock16.mass DeletionFock16.first x 0 + 3 * DeletionFock16.mass DeletionFock16.first x 1 +
+              2 * DeletionFock16.mass DeletionFock16.first x 2 +
+            DeletionFock16.mass DeletionFock16.first x 3 ∧
+        CPair.wt (CPair.coeff x) = FourCut.M x ^ 2 + FourCut.Vout x ^ 2 + FourCut.Yout x ^ 2 ∧
+          FourCut.Vout x ^ 2 + 2 * FourCut.Yout x ^ 2 ≤ (4 - FourCut.occupation x) ^ 2 / 4 ∧
+            6 * (FourCut.Vout x ^ 2 + 2 * FourCut.M x ^ 2) ≤ (2 + FourCut.occupation x) ^ 2 ∧
+              12 * FourCut.M x ^ 2 ≤ (6 - FourCut.occupation x) ^ 2
+'FourCut.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourCut.tight (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (lo : 2.597 ≤ FourCut.occupation x) :
+  CPair.wt (CPair.coeff x) < 34 / 27
+'FourCut.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourCut.tight_lower (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1)
+  (lo : 2.5958 ≤ FourCut.occupation x) : CPair.wt (CPair.coeff x) < 34 / 27
+'FourCut.tight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourCut.top4 (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) :
+  DoubleStep.Top4 (CPair.wt (CPair.coeff x)) (FourCut.occupation x) (FourCut.penalty x)
+'FourCut.top4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FreshCap.first_cut (W j t R : ℝ) (hw : 1.2425 ≤ W) (hj : 8e-2 ≤ j) (floor : W - R ≤ 6 * j * (1 - j))
+  (h : FreshCap.First W j t R) : 19497 / 50000 < t + 57 / 50 * j
+'FreshCap.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+FreshCap.major (W j r u x R : ℝ) (hj : 8e-2 ≤ j) (floor : W - R ≤ 6 * j * (1 - j)) (rr : R ≤ 4 * x * (1 - j - x))
+  (a : SharedR.Again (1 + 1.44 * j) (2.44 * W - 1.44 * R) (2.44 * r - 1.44 * x) (2.44 * u - 1.44 * x)) (z : ℝ)
+  (hz : r ≤ z) : W ≤ SharedR.Q j z u
+'FreshCap.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+FreshCap.nested_cut (W j t z R : ℝ) (hw : 1.2425 ≤ W) (hj : 8e-2 ≤ j) (jt : j ≤ t) (tz : t ≤ z)
+  (floor : W - R ≤ 6 * j * (1 - j)) (h : SharedR.Nested W j t z R) : 0.75719 < z + 1.2 * t + 1.6 * j
+'FreshCap.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+FreshCap.second_cut (W j t R : ℝ) (hw : 1.2425 ≤ W) (hj : 8e-2 ≤ j) (floor : W - R ≤ 6 * j * (1 - j))
+  (h : SharedR.Second W j t R) : 13057 / 25000 < t + 21 / 10 * j
+'FreshCap.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+FreshProducts.spectrum (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 3603 / 5000 - a) (h10 : 0 ≤ j - 2 / 25) (h11 : 0 ≤ -a - b - c - d + 12789 / 5000)
+  (h12 : 0 ≤ -a - b - c + 101 / 50) (h13 : 0 ≤ h + 57 * j / 50 - 19497 / 50000)
+  (h14 : 0 ≤ h + 21 * j / 10 - 13057 / 25000) (h15 : 0 ≤ f + 6 * h / 5 + 8 * j / 5 - 75719 / 100000) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+'FreshProducts.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalRigidity.classify (t : Purity16.Orb → ℝ) (p : Purity16.Orb → Purity16.Orb → ℝ)
+  (tn : ∀ (i : Purity16.Orb), 0 ≤ t i) (tr : ∑ i, t i = 4) (row : ∀ (i : Purity16.Orb), ∑ k, p i k = 4 * t i)
+  (pn : ∀ (i j : Purity16.Orb), 0 ≤ p i j) (pair : ∀ (i j : Purity16.Orb), 0 ≤ 1 - t i - t j + p i j)
+  (stationary : ∀ (i j : Purity16.Orb), i ≠ j → (t i - t j) * (1 - t i - t j + 2 * p i j) = 0)
+  (cover : ∀ (i j k : Purity16.Orb), t k ≤ p i k + p j k + (1 - t i - t j + p i j)) :
+  (∀ (i : Purity16.Orb), t i = 2 / 5) ∨ ∀ (i : Purity16.Orb), t i = 0 ∨ t i = 1
+'GlobalRigidity.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalRigidity.complementary (t : Purity16.Orb → ℝ) (p : Purity16.Orb → Purity16.Orb → ℝ)
+  (pn : ∀ (i j : Purity16.Orb), 0 ≤ p i j) (pair : ∀ (i j : Purity16.Orb), 0 ≤ 1 - t i - t j + p i j)
+  (stationary : ∀ (i j : Purity16.Orb), i ≠ j → (t i - t j) * (1 - t i - t j + 2 * p i j) = 0) (i j : Purity16.Orb)
+  (ne : t i ≠ t j) : t i + t j = 1 ∧ p i j = 0
+'GlobalRigidity.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.close (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (lo : 2.584 ≤ FourCut.occupation x)
+  (d : BFProj.Data (FourCut.M x) (FourCut.Vout x) (FourCut.occupation x)) : CPair.wt (CPair.coeff x) < 497 / 400
+'Joint91.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.common1 (q g : ℝ) (h : BFProj.Common q g) : q + 85e-3 * g ^ 2 ≤ 1.211
+'Joint91.common1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.common2 (q g : ℝ) (h : BFProj.Common q g) : q + 0.185 * g ^ 2 ≤ 1.33
+'Joint91.common2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.line1 (m v L : ℝ) (data : BFProj.Data m v L) : m + 0.18 * v ≤ 1.869 - 0.329 * L
+'Joint91.line1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.line2 (m v L : ℝ) (data : BFProj.Data m v L) : m + 0.33 * v ≤ 2.15 - 0.41 * L
+'Joint91.line2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.separate : BFProj.Common 1.003 1.22 ∧ ¬PositiveCap.Common 1.003 1.22
+'Joint91.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.support (m v L D l τ A B E σ : ℝ) (data : BFProj.Data m v L) (d0 : 0 < D) (a0 : 0 < A) (b0 : 0 < B) (e0 : 0 < E)
+  (t0 : 0 ≤ τ) (aa : A = D - 4 * l) (bb : B = D - 3 * l - τ ^ 2 / D) (ee : E = D - l - 1 / B) (ss : σ = τ ^ 2 / E)
+  (cond : 1 / A + τ ^ 2 / B ≤ D) (cg : ∀ (q g : ℝ), BFProj.Common q g → q + σ * g ^ 2 ≤ D - 2 * l) :
+  m + τ * v ≤ D - l * L
+'Joint91.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint91.weighted (q g k β i j s t σ H K B : ℝ) (norm : s ^ 2 + t ^ 2 = 1) (ip : i ^ 2 ≤ 1 / 2)
+  (cap : i ^ 2 + j ^ 2 ≤ 3 / 2) (pr : q ≤ k * s ^ 2 + β * t ^ 2) (cf : g ^ 2 ≤ (i * s + j * t) ^ 2) (kp : k ≤ K)
+  (bp : β ≤ B) (ord : B ≤ K) (hk : K < H) (sp : 0 ≤ σ) (det : σ * ((H - B) / 2 + (H - K)) ≤ (H - K) * (H - B)) :
+  q + σ * g ^ 2 ≤ H
+'Joint91.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+MovingTrace.construct {ι : Type} [Fintype ι] [DecidableEq ι] (u : Finset ι) (S B T : ℝ → MovingTrace.Mat ι)
+  (h : ∀ (i j : ι), ContDiffAt ℝ ⊤ (fun r => S r i j) 0) (s : S 0 = 1)
+  (e : ∀ᶠ (r : ℝ) in nhds 0, T r * S r = S r * B r ∧ B r * MovingTrace.proj u = MovingTrace.proj u * B r) :
+  ∃ P,
+    P 0 = MovingTrace.proj u ∧ MovingTrace.Follows P T ∧ ∀ᶠ (r : ℝ) in nhds 0, P r = S r * MovingTrace.proj u * (S r)⁻¹
+'MovingTrace.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+MovingTrace.on_curve {ι : Type} [Fintype ι] [DecidableEq ι] (u : Finset ι) (t : ι → ℝ) (P : ℝ → MovingTrace.Mat ι)
+  (Z Y : MovingTrace.Mat ι) (fp : MovingTrace.Follows P (MovingTrace.curve (MovingTrace.ref t) Z Y))
+  (p0 : P 0 = MovingTrace.proj u) (hz : ∀ (i j : ι), Z j i = (starRingEnd ℂ) (Z i j))
+  (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) :
+  HasDerivAt (deriv fun r => (P r * MovingTrace.curve (MovingTrace.ref t) Z Y r).trace.re)
+    (2 * (MovingTrace.proj u * Y).trace.re + 2 * ∑ i, ∑ j, MovingTrace.term u t Z i j) 0
+'MovingTrace.on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+MovingTrace.second {ι : Type} [Fintype ι] [DecidableEq ι] (u : Finset ι) (t : ι → ℝ) (P T T' : ℝ → MovingTrace.Mat ι)
+  (Z Y : MovingTrace.Mat ι) (fp : MovingTrace.Follows P T) (p0 : P 0 = MovingTrace.proj u)
+  (t0 : T 0 = MovingTrace.ref t) (dt : ∀ᶠ (r : ℝ) in nhds 0, MovingTrace.D T (T' r) r) (z0 : T' 0 = Z)
+  (ddt : MovingTrace.D T' (Y + Y) 0) (hz : ∀ (i j : ι), Z j i = (starRingEnd ℂ) (Z i j))
+  (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) :
+  HasDerivAt (deriv fun r => (P r * T r).trace.re)
+    (2 * (MovingTrace.proj u * Y).trace.re + 2 * ∑ i, ∑ j, MovingTrace.term u t Z i j) 0
+'MovingTrace.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+MovingTrace.selection {ι : Type} [Fintype ι] [DecidableEq ι] (u : Finset ι) (t : ι → ℝ) (Z Y : MovingTrace.Mat ι)
+  (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) :
+  ∃ S B,
+    S 0 = 1 ∧
+      B 0 = MovingTrace.ref t ∧
+        (∀ (i j : ι), ContDiffAt ℝ ⊤ (fun r => S r i j) 0) ∧
+          (∀ (i j : ι), ContDiffAt ℝ ⊤ (fun r => B r i j) 0) ∧
+            ∀ᶠ (r : ℝ) in nhds 0,
+              MovingTrace.curve (MovingTrace.ref t) Z Y r * S r = S r * B r ∧
+                B r * MovingTrace.proj u = MovingTrace.proj u * B r
+'MovingTrace.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+MovingTrace.selection_local {ι : Type} [Fintype ι] [DecidableEq ι] (u : Finset ι) (t : ι → ℝ)
+  (T : ℝ → MovingTrace.Mat ι) (t0 : T 0 = MovingTrace.ref t) (h : ∀ (i j : ι), ContDiffAt ℝ ⊤ (fun r => T r i j) 0)
+  (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) :
+  ∃ S B,
+    S 0 = 1 ∧
+      B 0 = MovingTrace.ref t ∧
+        (∀ (i j : ι), ContDiffAt ℝ ⊤ (fun r => S r i j) 0) ∧
+          (∀ (i j : ι), ContDiffAt ℝ ⊤ (fun r => B r i j) 0) ∧
+            ∀ᶠ (r : ℝ) in nhds 0, T r * S r = S r * B r ∧ B r * MovingTrace.proj u = MovingTrace.proj u * B r
+'MovingTrace.selection_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+MovingTrace.separate {ι : Type} [Fintype ι] [DecidableEq ι] (u : Finset ι) (t : ι → ℝ) (B : ℝ → MovingTrace.Mat ι)
+  (gap : ∀ i ∈ u, ∀ j ∉ u, t j < t i) (cont : ∀ (i j : ι), ContinuousAt (fun r => B r i j) 0)
+  (b0 : B 0 = MovingTrace.ref t) (comm : ∀ᶠ (r : ℝ) in nhds 0, B r * MovingTrace.proj u = MovingTrace.proj u * B r) :
+  ∃ c,
+    ∀ᶠ (r : ℝ) in nhds 0,
+      ∀ (v : ι → ℂ) (l : ℝ),
+        Matrix.mulVec (B r) v = ↑l • v → Matrix.mulVec (MovingTrace.proj u) v = if c < l then v else 0
+'MovingTrace.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+NaturalOrbitals.covariance (U : Matrix Purity16.Orb Purity16.Orb ℂ) (hu : Unitary16.Unitary U) (ψ : Purity16.State) :
+  NaturalOrbitals.rho (Unitary16.act U ψ) = U * NaturalOrbitals.rho ψ * U.conjTranspose
+'NaturalOrbitals.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+NaturalOrbitals.exists_rotation (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  ∃ U,
+    Unitary16.Unitary U ∧
+      Antitone (NaturalOrbitals.t (Cut16.move U x)) ∧
+        (∀ (i : Purity16.Orb), 0 ≤ NaturalOrbitals.t (Cut16.move U x) i) ∧
+          ∑ i, NaturalOrbitals.t (Cut16.move U x) i = 4 ∧
+            ∑ i, NaturalOrbitals.t (Cut16.move U x) i ^ 2 = 16 * Paper16.P₁ x ∧
+              ∀ (i j : Purity16.Orb),
+                i ≠ j →
+                  (Purity16.gamma (Purity16.tensor (Purity16.load (Cut16.move U x))) 1 (fun x => i) fun x => j) = 0
+'NaturalOrbitals.exists_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+NaturalOrbitals.sorted_diagonal (ψ : Purity16.State) :
+  ∃ U d,
+    Unitary16.Unitary U ∧
+      Antitone d ∧
+        (∀ (i : Purity16.Orb), 0 ≤ d i) ∧ NaturalOrbitals.rho (Unitary16.act U ψ) = Matrix.diagonal fun i => ↑(d i)
+'NaturalOrbitals.sorted_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.MassTransfer.cost_normal.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] {h : ℕ} [Fintype I] [DecidableEq I]
+  {W : Matrix I I K} {d : Fin h → ℝ} {V : Matrix I (FullPf.Rows h) K} (N : FullPf.Normal W d V) :
+  PCT.MassTransfer.cost W = ∑ i, 2 * d i
+'PCT.MassTransfer.cost_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.MassTransfer.criterion.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] [DecidableEq I]
+  (W : Matrix I I K) (m : ℝ) (n : ℕ) :
+  (∃ u v, PCT.alt u v = W ∧ RCLike.re (PCT.gram u v).trace = m) ↔
+    W.transpose = -W ∧ W.rank ≤ 2 * n ∧ PCT.MassTransfer.cost W ≤ m ∧ (m = 0 ∨ Nonempty I ∧ 0 < n)
+'PCT.MassTransfer.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.MassTransfer.eliminate_gram.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] [DecidableEq I]
+  (W : Matrix I I K) (m : ℝ) (n : ℕ) :
+  (∃ A, (PCT.blk A W).PosSemidef ∧ (PCT.blk A W).rank ≤ 2 * n ∧ RCLike.re A.trace = m) ↔
+    W.transpose = -W ∧ W.rank ≤ 2 * n ∧ PCT.MassTransfer.cost W ≤ m ∧ (m = 0 ∨ Nonempty I ∧ 0 < n)
+'PCT.MassTransfer.eliminate_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.MassTransfer.fixed_target.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2} {J : Type u_3} [RCLike K] [Fintype I]
+  [DecidableEq I] [Fintype J] (R : Matrix I J K) (A : Matrix J J K) (Q : Matrix I I K) (M : ℝ) (n : ℕ) :
+  (∃ Y,
+      2 • (R * A * R.transpose + (Y * FullPf.blocks fun x => 1) * Y.transpose) = Q ∧
+        FullPf.mass R + FullPf.mass Y = M) ↔
+    have W := 2⁻¹ • Q - R * A * R.transpose;
+    have m := M - FullPf.mass R;
+    W.transpose = -W ∧ W.rank ≤ 2 * n ∧ PCT.MassTransfer.cost W ≤ m ∧ (m = 0 ∨ Nonempty I ∧ 0 < n)
+'PCT.MassTransfer.fixed_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.MassTransfer.matrix_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] [Fintype I] [DecidableEq I]
+  (W : Matrix I I K) (m : ℝ) (n : ℕ) :
+  (∃ Y, (Y * FullPf.blocks fun x => 1) * Y.transpose = W ∧ FullPf.mass Y = m) ↔
+    W.transpose = -W ∧ W.rank ≤ 2 * n ∧ PCT.MassTransfer.cost W ≤ m ∧ (m = 0 ∨ Nonempty I ∧ 0 < n)
+'PCT.MassTransfer.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCT.MassTransfer.normal_iff.{u_1, u_2} {K : Type u_1} {I : Type u_2} [RCLike K] {h : ℕ} [Fintype I] [DecidableEq I]
+  {W : Matrix I I K} {d : Fin h → ℝ} {V : Matrix I (FullPf.Rows h) K} [NeZero h] (N : FullPf.Normal W d V) (m : ℝ)
+  (n : ℕ) : (∃ u v, PCT.alt u v = W ∧ RCLike.re (PCT.gram u v).trace = m) ↔ W.rank ≤ 2 * n ∧ PCT.MassTransfer.cost W ≤ m
+'PCT.MassTransfer.normal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.combine (k β a b i j C D c d K Z : ℝ) (hk : 0 ≤ k) (hb : 0 ≤ β) (ha : 0 ≤ a) (hb' : 0 ≤ b) (hi : 0 ≤ i)
+  (hj : 0 ≤ j) (hC : 0 ≤ C) (hD : 0 ≤ D) (hd : 0 ≤ d) (cap : i + j ≤ 1) (tot : i ^ 2 + j ^ 2 + D ^ 2 ≤ 3 / 2)
+  (mass : a ^ 2 + b ^ 2 + C ^ 2 = c) (kc : K ≤ 2 * k * a * b + β * C ^ 2)
+  (zc : Z ^ 2 ≤ 4 * d * (a * j + b * i + C * D) ^ 2) :
+  ∃ q g s t I J,
+    s ^ 2 + t ^ 2 = 1 ∧
+      I ^ 2 ≤ 1 / 2 ∧
+        I ^ 2 + J ^ 2 ≤ 3 / 2 ∧
+          q ≤ k * s ^ 2 + β * t ^ 2 ∧ g ^ 2 ≤ (I * s + J * t) ^ 2 ∧ K ≤ q * c ∧ Z ^ 2 ≤ 4 * c * d * g ^ 2
+'PairAxis.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.commute_energy (A x : Holes16.Ext) (ha : Fock16.grade 2 A) :
+  ‖PairAxis.mul2 A x‖ ^ 2 + ∑ i, ‖(Fock16.lower (PairAxis.oneForm ((Fock16.take i) A))) x‖ ^ 2 =
+    ‖PairAxis.kill A x‖ ^ 2 + ‖A‖ ^ 2 * ‖x‖ ^ 2
+'PairAxis.commute_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.coord {x : Holes16.Ext} (hx : Fock16.grade 2 x) (y : Holes16.Ext) (i j : PairAxis.I) :
+  (DeletionFock16.pair ((Fock16.put i) x)) ((Fock16.put j) y) =
+    -Phi16.vol ((Fock16.put i) ((Fock16.put j) (PairAxis.mul2 x y)))
+'PairAxis.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.create_norm {x y : Holes16.Ext} (hx : Fock16.grade 2 x) (hy : Fock16.grade 2 y) (u : Holes16.Out)
+  (hu : ‖u‖ = 1) : ‖(Fock16.create u) (PairAxis.mul2 x y)‖ ≤ ‖(Fock16.create u) x‖ * ‖(Fock16.create u) y‖
+'PairAxis.create_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.identify {X : Fields16.X10} (hx : Fock16.grade 4 X) :
+  TopMap16.top (DeletionFock16.block X 2) = TopMap16.L (PairAxis.cc X)
+'PairAxis.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.link {x y z : Holes16.Ext} (_hx : Fock16.grade 2 x) (_hy : Fock16.grade 2 y) (_hz : Fock16.grade 2 z) :
+  ‖(DeletionFock16.pair x) (PairAxis.mul2 y z)‖ = ‖(DeletionFock16.pair (PairAxis.mul2 x y)) z‖
+'PairAxis.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.lower_norm {x y : Holes16.Ext} (hx : Fock16.grade 2 x) (hy : Fock16.grade 2 y) (u : Holes16.Out)
+  (hu : ‖u‖ = 1) :
+  ‖(Fock16.lower u) (PairAxis.mul2 x y)‖ ≤
+    ‖(Fock16.lower u) x‖ * ‖(Fock16.create u) y‖ + ‖(Fock16.lower u) y‖ * ‖(Fock16.create u) x‖
+'PairAxis.lower_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.mul2_comm {x y : Holes16.Ext} (hx : Fock16.grade 2 x) (hy : Fock16.grade 2 y) :
+  PairAxis.mul2 x y = PairAxis.mul2 y x
+'PairAxis.mul2_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.overlap (A D : Holes16.Ext) (ha : Fock16.grade 2 A) (hd : Fock16.grade 2 D) (z : ℝ)
+  (hz : ∀ (u : Holes16.Out), z * ‖u‖ ^ 2 ≤ ‖(Fock16.lower u) A‖ ^ 2) :
+  ‖PairAxis.mul2 A D‖ ^ 2 ≤ ‖A‖ ^ 2 * ‖D‖ ^ 2 + ‖inner ℂ A D‖ ^ 2 - 2 * z * ‖D‖ ^ 2
+'PairAxis.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.projected_mul (v : Holes16.Ext) (hv : ‖v‖ = 1) (u : Holes16.Out) (hu : ‖u‖ = 1) (z : ℝ)
+  (hz : z = 1 - ‖(Fock16.lower u) v‖ ^ 2) (zl : 0 ≤ z) (zr : z ≤ 1 / 3) {x y : Holes16.Ext} (hx : Fock16.grade 2 x)
+  (hy : Fock16.grade 2 y) : ‖inner ℂ v (PairAxis.mul2 x y)‖ ≤ (√z + √(4 - 3 * z)) / 2 / 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2)
+'PairAxis.projected_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairAxis.projection (X : Fields16.X10) (hx : Fock16.grade 4 X) (v : Holes16.Ext) (hv : ‖v‖ = 1) (_gv : Fock16.grade 4 v)
+  (pr : ∀ (Y : TopMap16.Ext), ‖inner ℂ (TopMap16.top X) (TopMap16.L Y)‖ ≤ ‖TopMap16.top X‖ * ‖inner ℂ v Y‖)
+  (u : Holes16.Out) (hu : ‖u‖ = 1) (z : ℝ) (hz : z = 1 - ‖(Fock16.lower u) v‖ ^ 2) (zl : 0 ≤ z) (zr : z ≤ 1 / 3) :
+  Geom16.K X ≤ (√z + √(4 - 3 * z)) / 2 * Geom16.blocks X 2
+'PairAxis.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.any_pair (x : PairBox.PairAmp) (L : ℝ) (adm : PairBox.admissible x L) :
+  PairBox.W x ≤ (6 - L) ^ 2 / 12 + 2 * (1 - L / 4) ^ 2
+'PairBox.any_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.at_endpoint (x : PairBox.PairAmp) (adm : PairBox.admissible x (8 / 3)) : PairBox.value x ≤ 89 / 972
+'PairBox.at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.crossingBox : ∃! x, ‖x‖ ≤ 1 ∧ ∀ (i : Fin 19), ↑PairBox.den * x i = PairBox.evalR (PairBox.matrix i) x
+'PairBox.crossingBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.localized :
+  ∃ z,
+    PairBox.Valid z ∧
+      PairBox.gap (PairBox.minus z) ∧
+        PairBox.gap (PairBox.plus z) ∧
+          8879461406121816e-17 < PairBox.value (PairBox.minus z) ∧
+            PairBox.value (PairBox.minus z) < 8879461406121817e-17 ∧
+              PairBox.value (PairBox.minus z) = PairBox.value (PairBox.plus z) ∧
+                2.56204556485920824162892578 < z 18 ∧
+                  z 18 < 2.56204556485920824162892580 ∧
+                    0 < z 9 / 18 ∧
+                      z 9 / 18 < z 17 / 18 ∧
+                        0.7 < PairBox.degree (PairBox.minus z) 0 ∧
+                          PairBox.degree (PairBox.plus z) 0 < 0.65 ∧
+                            (∀ (i : Fin 10), 0 < PairBox.minus z i) ∧ ∀ (i : Fin 10), 0 < PairBox.plus z i
+'PairBox.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.pair_root :
+  ∃ z,
+    PairBox.Valid z ∧
+      2.562045564859208241628 < z 18 ∧
+        z 18 < 2.562045564859208241630 ∧
+          1475e-5 < z 9 / 18 ∧
+            z 9 / 18 < 1476e-5 ∧
+              2157e-5 < z 17 / 18 ∧
+                z 17 / 18 < 2158e-5 ∧
+                  (∀ (i : Fin 10), 0 < PairBox.minus z i) ∧
+                    (∀ (i : Fin 10), 0 < PairBox.plus z i) ∧
+                      PairBox.degree (PairBox.plus z) 0 = PairBox.degree (PairBox.plus z) 1 ∧
+                        0.7 < PairBox.degree (PairBox.minus z) 0 ∧ PairBox.degree (PairBox.plus z) 0 < 0.65
+'PairBox.pair_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.rawRoot : ∃ u, ‖u‖ ≤ 1 ∧ PairBox.equations (PairBox.actual u) = 0
+'PairBox.rawRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.sharp_endpoint : IsGreatest {p | ∃ x, PairBox.admissible x (8 / 3) ∧ PairBox.value x = p} (89 / 972)
+'PairBox.sharp_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBox.solve (R : Fin 19 → PairBox.Row) (d : ℕ) (hd : 0 < d) (test : ∀ (i : Fin 19), 2 * PairBox.sizeR (R i) < d) :
+  ∃! x, ‖x‖ ≤ 1 ∧ ∀ (i : Fin 19), ↑d * x i = PairBox.evalR (R i) x
+'PairBox.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.attained89 :
+  ∃ x, ∑ i, ‖x i‖ ^ 2 = 1 ∧ Paper16.P₁ x = 7 / 54 ∧ Paper16.P₂ x = 89 / 972 ∧ FieldHessian.spectralL 4 x = 8 / 3
+'PairLift.attained89' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.compact : IsCompact PairLift.fields
+'PairLift.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.continuous_purity (n : ℕ) : Continuous fun x => Purity16.purity (Purity16.tensor (Purity16.load x)) n
+'PairLift.continuous_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.diagonalized (x : PairBox.PairAmp) : FieldHessian.T (PairLift.lift x) = MovingTrace.ref (PairLift.diag x)
+'PairLift.diagonalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.entry (x : PairBox.PairAmp) (i j : Purity16.Orb) :
+  (4 * Purity16.gamma (Purity16.tensor (Purity16.load (PairLift.lift x))) 1 (fun x => i) fun x => j) =
+    if i = j then ↑(PairBox.degree x (PairLift.block i)) else 0
+'PairLift.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.exterior (x : PairBox.PairAmp) :
+  ∑ i,
+      ∑ j with i < j,
+        ‖(DeletionFock16.pair ((Fock16.put i) (PairLift.state x))) ((Fock16.put j) (PairLift.state x))‖ ^ 2 =
+    PairBox.W x
+'PairLift.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.hessian (x : PairBox.PairAmp) (g : PairBox.gap x) (a b c : ℝ) (y : Paper16.Input) :
+  HasDerivAt (deriv fun r => FieldHessian.intrinsic a b c 4 (FieldHessian.line (PairLift.lift x) y r))
+    (FieldHessian.HW (PairLift.lift x) y - 4 * a * (2 * FieldHessian.N y) -
+        b *
+          (2 * (FieldHessian.Z (PairLift.lift x) y * FieldHessian.Z (PairLift.lift x) y).trace.re +
+            4 * (FieldHessian.T (PairLift.lift x) * FieldHessian.T y).trace.re) -
+      2 * c *
+        (2 * (MovingTrace.proj PairLift.topFour * FieldHessian.T y).trace.re +
+          2 * ∑ i, ∑ j, MovingTrace.term PairLift.topFour (PairLift.diag x) (FieldHessian.Z (PairLift.lift x) y) i j))
+    0
+'PairLift.hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.leading (x : PairBox.PairAmp) (g : PairBox.gap x) :
+  FieldHessian.spectralL 4 (PairLift.lift x) = 2 * (PairBox.degree x 0 + PairBox.degree x 1)
+'PairLift.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.maximum915475 :
+  ∃ m,
+    IsGreatest {q | ∃ x, ∑ i, ‖x i‖ ^ 2 = 1 ∧ Paper16.P₁ x = 7 / 54 ∧ Paper16.P₂ x = q} m ∧
+      89 ≤ 972 * m ∧ 972 * m < 91.5475
+'PairLift.maximum915475' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.norm_sq (x : PairBox.PairAmp) : ∑ i, ‖PairLift.lift x i‖ ^ 2 = ∑ i, x i ^ 2
+'PairLift.norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.realizes (x : PairBox.PairAmp) (r : ℝ) (a : PairBox.admissible x r) (g : PairBox.gap x) : PairLift.Realizes x r
+'PairLift.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift.totalSq (x : PairBox.PairAmp) : 16 * Paper16.P₁ (PairLift.lift x) = 2 * ∑ a, PairBox.degree x a ^ 2
+'PairLift.totalSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.Design.sharp (p : ℝ) (lo : 1 / 9 ≤ p) (hi : p ≤ 1 / 8) :
+  IsGreatest {q | ∃ x, Fock16.grade 4 x ∧ ‖x‖ ^ 2 = 1 ∧ ParticleHole.purity1 4 x = p ∧ ParticleHole.purity2 4 x = q}
+    (ParticleHole.Design.branch p)
+'ParticleHole.Design.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.Low.domain2 {d : ℕ} (lo : 4 ≤ d) (hi : d ≤ 9) (p : ℝ) :
+  (ParticleHole.fibre (Fin d) 2 p).Nonempty ↔ p ∈ Set.Icc (1 / ↑(2 * (d / 2))) (1 / 2)
+'ParticleHole.Low.domain2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.Low.domain3 {d : ℕ} (lo : 6 ≤ d) (hi : d ≤ 9) (p : ℝ) :
+  (ParticleHole.fibre (Fin d) 3 p).Nonempty ↔ p ∈ Set.Icc (1 / ↑d) (1 / 3)
+'ParticleHole.Low.domain3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.StraightWitness.sharp (ι : Type) [LinearOrder ι] [Fintype ι] (d : Fintype.card ι = 8 ∨ Fintype.card ι = 9)
+  (p : ℝ) (lo : 1 / 8 ≤ p) (hi : p ≤ 1 / 4) :
+  IsGreatest {q | ∃ x, Fock16.grade 4 x ∧ ‖x‖ ^ 2 = 1 ∧ ParticleHole.purity1 4 x = p ∧ ParticleHole.purity2 4 x = q}
+    (2 / 3 * p)
+'ParticleHole.StraightWitness.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.StraightWitness.sharp84 (ι : Type) [LinearOrder ι] [Fintype ι]
+  (d : Fintype.card ι = 8 ∨ Fintype.card ι = 9) :
+  IsGreatest
+    {q | ∃ x, Fock16.grade 4 x ∧ ‖x‖ ^ 2 = 1 ∧ ParticleHole.purity1 4 x = 7 / 54 ∧ ParticleHole.purity2 4 x = q}
+    (84 / 972)
+'ParticleHole.StraightWitness.sharp84' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.all_sectors {ι : Type} [LinearOrder ι] [Fintype ι] {n : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (hu : ‖x‖ ^ 2 = 1) (d : Fintype.card ι ≤ 9) (hn : 2 ≤ n) (hn' : n ≤ Fintype.card ι) :
+  have k := min n (Fintype.card ι - n);
+  have D := ↑n - ↑n ^ 2 * ParticleHole.purity1 n x;
+  ParticleHole.purity2 n x ≤
+    (ParticleHole.count2 n - (↑n - 2) * D + if k ≤ 3 then 0 else ParticleHole.upper (Fintype.card ι) D) /
+      ParticleHole.count2 n ^ 2
+'ParticleHole.all_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.at_seven_over_54 {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x)
+  (hu : ‖x‖ ^ 2 = 1) (d : Fintype.card ι = 8 ∨ Fintype.card ι = 9) (p : ParticleHole.purity1 4 x = 7 / 54)
+  (c : ParticleHole.Compatible x) : ParticleHole.purity2 4 x ≤ 84 / 972
+'ParticleHole.at_seven_over_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.attained {n d : ℕ} (hn : 2 ≤ n) (h : n ≤ d) (hd : d ≤ 9) (p : ℝ)
+  (hp : (ParticleHole.fibre (Fin d) n p).Nonempty) :
+  IsGreatest (ParticleHole.fibre (Fin d) n p) (ParticleHole.boundary d n p)
+'ParticleHole.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.by_purity {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (hu : ‖x‖ ^ 2 = 1) (dim : Fintype.card ι = n + m) (hn : 2 ≤ n) (hm : 2 ≤ m) :
+  have a := ↑n - ↑n ^ 2 * ParticleHole.purity1 n x;
+  a = ↑m - ↑m ^ 2 * ParticleHole.purity1 m (ParticleHole.dual x) ∧
+    ParticleHole.count2 n ^ 2 * ParticleHole.purity2 n x - ParticleHole.count2 n + (↑n - 2) * a =
+      ParticleHole.count2 m ^ 2 * ParticleHole.purity2 m (ParticleHole.dual x) - ParticleHole.count2 m + (↑m - 2) * a
+'ParticleHole.by_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.compatible8 {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x)
+  (hu : ‖x‖ ^ 2 = 1) (d : Fintype.card ι = 8) : ParticleHole.Compatible x
+'ParticleHole.compatible8' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.compatible9 {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x)
+  (hu : ‖x‖ ^ 2 = 1) (d : Fintype.card ι = 9) : ParticleHole.Compatible x
+'ParticleHole.compatible9' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.contract_two {ι : Type} [LinearOrder ι] [Fintype ι] {n : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (i k : ι) : ∑ j, ParticleHole.two x i j k j = (↑n - 1) * ParticleHole.one x i k
+'ParticleHole.contract_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.curve {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x) (hu : ‖x‖ ^ 2 = 1)
+  (d : Fintype.card ι = 9) : ParticleHole.W x ≤ (5 + √(72 * ParticleHole.S x - 128)) ^ 2 / 81
+'ParticleHole.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.curved_geometry {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x)
+  (hu : ‖x‖ ^ 2 = 1) (d : Fintype.card ι = 9) (hn : ParticleHole.direction x ≠ 0) :
+  ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ ParticleHole.W x ≤ (1 - t) ^ 2 ∧ t ^ 2 + (4 - t) ^ 2 / 8 ≤ ParticleHole.S x
+'ParticleHole.curved_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.domain5 (p : ℝ) : (ParticleHole.fibre (Fin 9) 5 p).Nonempty ↔ p ∈ Set.Icc (1 / 9) (1 / 5)
+'ParticleHole.domain5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.domain8 (p : ℝ) : (ParticleHole.fibre (Fin 8) 4 p).Nonempty ↔ p ∈ Set.Icc (1 / 8) (1 / 4)
+'ParticleHole.domain8' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.domain9 (p : ℝ) : (ParticleHole.fibre (Fin 9) 4 p).Nonempty ↔ p ∈ Set.Icc (1 / 9) (1 / 4)
+'ParticleHole.domain9' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.domain_all {d n : ℕ} (hn : 2 ≤ n) (h : n ≤ d) (hd : d ≤ 9) (p : ℝ) :
+  (ParticleHole.fibre (Fin d) n p).Nonempty ↔ ↑n - ↑n ^ 2 * p ∈ Set.Icc 0 (ParticleHole.cap d (min n (d - n)))
+'ParticleHole.domain_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.dual_delta {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (hu : ‖x‖ ^ 2 = 1) (dim : Fintype.card ι = n + m) :
+  ParticleHole.delta m (ParticleHole.dual x) = ParticleHole.delta n x
+'ParticleHole.dual_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.dual_grade {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (dim : Fintype.card ι = n + m) : Fock16.grade m (ParticleHole.dual x)
+'ParticleHole.dual_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.dual_residual {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (hu : ‖x‖ ^ 2 = 1) (dim : Fintype.card ι = n + m) :
+  ParticleHole.residual m (ParticleHole.dual x) = ParticleHole.residual n x
+'ParticleHole.dual_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.dual_take {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (i : ι) :
+  (Fock16.take i) (ParticleHole.dual x) = ParticleHole.dual ((Fock16.put i) x)
+'ParticleHole.dual_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.eight {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x) (hu : ‖x‖ ^ 2 = 1)
+  (d : Fintype.card ι = 8) : 2 * ‖inner ℂ x (ParticleHole.dual x)‖ ^ 2 ≤ ParticleHole.delta 4 x
+'ParticleHole.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.eight_nine_84 {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x)
+  (hu : ‖x‖ ^ 2 = 1) (d : Fintype.card ι = 8 ∨ Fintype.card ι = 9) (p : ParticleHole.purity1 4 x = 7 / 54) :
+  ParticleHole.purity2 4 x ≤ 84 / 972
+'ParticleHole.eight_nine_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.maximum {n d : ℕ} (hn : 2 ≤ n) (h : n ≤ d) (hd : d ≤ 9) (p q : ℝ) :
+  IsGreatest (ParticleHole.fibre (Fin d) n p) q ↔
+    ↑n - ↑n ^ 2 * p ∈ Set.Icc 0 (ParticleHole.cap d (min n (d - n))) ∧ q = ParticleHole.boundary d n p
+'ParticleHole.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.nine {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x) (hu : ‖x‖ ^ 2 = 1)
+  (d : Fintype.card ι = 9) : 2 * ParticleHole.W x ≤ ParticleHole.delta 4 x
+'ParticleHole.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.normal_order {ι : Type} [LinearOrder ι] [Fintype ι] {n : ℕ} (x : Fock16.H ι) (q p : ℕ) (a b c : Fock16.H ι)
+  (ha : Fock16.grade (n + p) a) :
+  ParticleHole.transfer x (q + 1) (p + 1) a b c =
+    (↑q + 1) * ↑n * ParticleHole.transfer x q p a b c +
+      (-1) ^ (q + p + 1) * ∑ i, ParticleHole.transfer x (q + 1) p ((Fock16.take i) a) b ((Fock16.take i) c)
+'ParticleHole.normal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.ordered_residual {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (hx : Fock16.grade 4 x)
+  (hu : ‖x‖ ^ 2 = 1) : ParticleHole.transfer x 4 4 x x x = 576 * ↑(ParticleHole.residual 4 x)
+'ParticleHole.ordered_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.sharp5 (p : ℝ) (lo : 1 / 9 ≤ p) (hi : p ≤ 1 / 5) :
+  IsGreatest (ParticleHole.fibre (Fin 9) 5 p) (ParticleHole.F5 p)
+'ParticleHole.sharp5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.sharp8 (p : ℝ) (lo : 1 / 8 ≤ p) (hi : p ≤ 1 / 4) : IsGreatest (ParticleHole.fibre (Fin 8) 4 p) (2 / 3 * p)
+'ParticleHole.sharp8' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.sharp9 (p : ℝ) (lo : 1 / 9 ≤ p) (hi : p ≤ 1 / 4) :
+  IsGreatest (ParticleHole.fibre (Fin 9) 4 p) (ParticleHole.F9 p)
+'ParticleHole.sharp9' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.singleton {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (dim : Fintype.card ι = n + m) (hn : 2 ≤ n)
+  (h : min n m ≤ 3) {p : ℝ} (feasible : (ParticleHole.fibre ι n p).Nonempty) :
+  ParticleHole.fibre ι n p = {(ParticleHole.count2 n - (↑n - 2) * (↑n - ↑n ^ 2 * p)) / ParticleHole.count2 n ^ 2}
+'ParticleHole.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.small_side {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (hu : ‖x‖ ^ 2 = 1) (dim : Fintype.card ι = n + m) (h : min n m ≤ 3) : ParticleHole.residual n x = 0
+'ParticleHole.small_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.through_nine {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (x : Fock16.H ι) (hx : Fock16.grade n x)
+  (hu : ‖x‖ ^ 2 = 1) (dim : Fintype.card ι = n + m) (d : Fintype.card ι ≤ 9) :
+  min n m ≤ 3 ∧
+      ParticleHole.purity2 n x =
+        (ParticleHole.count2 n - (↑n - 2) * ParticleHole.delta n x) / ParticleHole.count2 n ^ 2 ∨
+    min n m = 4 ∧
+      8 ≤ Fintype.card ι ∧
+        ∃ y,
+          (y = x ∨ y = ParticleHole.dual x) ∧
+            Fock16.grade 4 y ∧
+              ‖y‖ ^ 2 = 1 ∧
+                ParticleHole.delta 4 y = ParticleHole.delta n x ∧
+                  ParticleHole.residual 4 y = ParticleHole.residual n x ∧
+                    ParticleHole.purity2 n x =
+                      (ParticleHole.count2 n - (↑n - 2) * ParticleHole.delta 4 y + ParticleHole.residual 4 y) /
+                        ParticleHole.count2 n ^ 2
+'ParticleHole.through_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.through_nine_upper {ι : Type} [LinearOrder ι] [Fintype ι] {n m : ℕ} (x : Fock16.H ι)
+  (hx : Fock16.grade n x) (hu : ‖x‖ ^ 2 = 1) (dim : Fintype.card ι = n + m) (d : Fintype.card ι ≤ 9)
+  (c :
+    min n m = 4 → ∀ (y : Fock16.H ι), y = x ∨ y = ParticleHole.dual x → Fock16.grade 4 y → ParticleHole.Compatible y) :
+  ParticleHole.purity2 n x ≤
+    (ParticleHole.count2 n - (↑n - 2) * ParticleHole.delta n x +
+        if min n m ≤ 3 then 0 else ParticleHole.upper (Fintype.card ι) (ParticleHole.delta n x)) /
+      ParticleHole.count2 n ^ 2
+'ParticleHole.through_nine_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ParticleHole.two_car {ι : Type} [LinearOrder ι] [Fintype ι] (x : Fock16.H ι) (i j k l : ι) :
+  ParticleHole.two (ParticleHole.dual x) i j k l - ParticleHole.two x i j k l =
+    (((if j = l then ParticleHole.one (ParticleHole.dual x) i k else 0) -
+          if j = k then ParticleHole.one (ParticleHole.dual x) i l else 0) +
+        if i = l then ParticleHole.one x j k else 0) -
+      if i = k then ParticleHole.one x j l else 0
+'ParticleHole.two_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveCap.finish (W L : ℝ) (low : 2.565 ≤ L) (joint : PositiveCap.Joint W L) : W < 56 / 45
+'PositiveCap.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveCap.support (m v L D l τ A B E σ : ℝ) (data : PositiveCap.Data m v L) (d0 : 0 < D) (a0 : 0 < A) (b0 : 0 < B)
+  (e0 : 0 < E) (t0 : 0 ≤ τ) (aa : A = D - 4 * l) (bb : B = D - 3 * l - τ ^ 2 / D) (ee : E = D - l - 1 / B)
+  (ss : σ = τ ^ 2 / E) (cond : 1 / A + τ ^ 2 / B ≤ D)
+  (cg : ∀ (q g : ℝ), PositiveCap.Common q g → q + σ * g ^ 2 ≤ D - 2 * l) : m + τ * v ≤ D - l * L
+'PositiveCap.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveCap.support1 (m v L : ℝ) (data : PositiveCap.Data m v L) : m + 0.22 * v ≤ 1.922 - 0.34644 * L
+'PositiveCap.support1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveCap.support2 (m v L : ℝ) (data : PositiveCap.Data m v L) : m + 0.4 * v ≤ 2.26 - 0.44424 * L
+'PositiveCap.support2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveCap.young (x a b r : ℝ) (ra : 0 ≤ a) (rb : 0 ≤ b) (p : 0 < r) (h : x ^ 2 ≤ 4 * a * b) : x ≤ r * a + 1 / r * b
+'PositiveCap.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.common (x : Purity16.Space) (hx : Fock16.grade 4 x) (i j : Purity16.Orb) (ne : j ≠ i)
+  (z : CPair.coeff x i j = 0) :
+  Range91.Two (‖x‖ ^ 2) (CPair.wt (CPair.coeff x)) (CPair.occ x i) (CPair.occ x j) (CPair.joint x i j)
+'Range91.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.cut0 (W m n p : ℝ) (hw : 497 / 400 ≤ W) (hn : 0 ≤ n) (h : Range91.Two 1 W m n p) : 18699 / 50000 < n + 1 * m
+'Range91.cut0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.cut1 (W m n p : ℝ) (hw : 497 / 400 ≤ W) (hn : 0 ≤ n) (h : Range91.Two 1 W m n p) :
+  42467 / 100000 < n + 13 / 10 * m
+'Range91.cut1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.cut2 (W m n p : ℝ) (hw : 497 / 400 ≤ W) (hn : 0 ≤ n) (h : Range91.Two 1 W m n p) :
+  25201 / 50000 < n + 19 / 10 * m
+'Range91.cut2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.cut3 (W m n p : ℝ) (hw : 497 / 400 ≤ W) (hn : 0 ≤ n) (h : Range91.Two 1 W m n p) :
+  52639 / 100000 < n + 21 / 10 * m
+'Range91.cut3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.extremes (W a j : ℝ) (hw : 1.2425 ≤ W) (h : SharedR.High W a) (l : SharedR.Low W j) : a ≤ 0.7206 ∧ 8e-2 ≤ j
+'Range91.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.last_pair (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (diag : CPair.Diagonal x) :
+  ∃ n p, n ≤ CPair.occ x 7 ∧ 0 ≤ n ∧ Range91.Two 1 (CPair.wt (CPair.coeff x)) (CPair.occ x 9) n p
+'Range91.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.leading (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (tr : ∑ i, CPair.occ x i = 4) (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (diag : CPair.Diagonal x)
+  (hw : 497 / 400 ≤ CPair.wt (CPair.coeff x)) : 2.5578 ≤ FourCut.occupation x
+'Range91.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.nested0 (W j t f : ℝ) (hj : 0 ≤ j) (j0 : j ≤ 0.241) (t0 : t ≤ 0.321) (f0 : f ≤ 0.348)
+  (hh : Range91.NestedTwo W j t f) : W ≤ Range91.bound0 j t f
+'Range91.nested0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.nested1 (W j t f : ℝ) (hj : 0 ≤ j) (j0 : j ≤ 0.241) (t0 : t ≤ 0.321) (f0 : f ≤ 0.348)
+  (hh : Range91.NestedTwo W j t f) : W ≤ Range91.bound1 j t f
+'Range91.nested1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.nested_pair (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (diag : CPair.Diagonal x) :
+  Range91.NestedTwo (CPair.wt (CPair.coeff x)) (CPair.occ x 9) (CPair.occ x 7) (CPair.occ x 5)
+'Range91.nested_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.spectrum0 (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 3603 / 5000 - a) (h10 : 0 ≤ -a - b - c + 101 / 50)
+  (h11 : 0 ≤ -a - b - c - d + 25879 / 10000) (h12 : 0 ≤ h + j - 18699 / 50000)
+  (h13 : 0 ≤ h + 13 * j / 10 - 42467 / 100000) (h14 : 0 ≤ h + 19 * j / 10 - 25201 / 50000)
+  (h15 : 0 ≤ h + 21 * j / 10 - 52639 / 100000) (h16 : 0 ≤ f + 6 * h / 5 + 8 * j / 5 - 75719 / 100000)
+  (h18 : 0 ≤ 123 / 1000 - j) (q1 : 0 ≤ Range91.bound1 j h f - 497 / 400) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+'Range91.spectrum0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.spectrum1 (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 3603 / 5000 - a) (h10 : 0 ≤ -a - b - c + 101 / 50)
+  (h11 : 0 ≤ -a - b - c - d + 25879 / 10000) (h12 : 0 ≤ h + j - 18699 / 50000)
+  (h13 : 0 ≤ h + 13 * j / 10 - 42467 / 100000) (h14 : 0 ≤ h + 19 * j / 10 - 25201 / 50000)
+  (h16 : 0 ≤ f + 6 * h / 5 + 8 * j / 5 - 75719 / 100000) (h17 : 0 ≤ j - 123 / 1000) (h18 : 0 ≤ 81 / 500 - j)
+  (q0 : 0 ≤ Range91.bound0 j h f - 497 / 400) (q1 : 0 ≤ Range91.bound1 j h f - 497 / 400) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+'Range91.spectrum1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.spectrum2 (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 3603 / 5000 - a) (h10 : 0 ≤ -a - b - c + 101 / 50)
+  (h11 : 0 ≤ -a - b - c - d + 25879 / 10000) (h12 : 0 ≤ h + j - 18699 / 50000)
+  (h13 : 0 ≤ h + 13 * j / 10 - 42467 / 100000) (h15 : 0 ≤ h + 21 * j / 10 - 52639 / 100000)
+  (h16 : 0 ≤ f + 6 * h / 5 + 8 * j / 5 - 75719 / 100000) (h17 : 0 ≤ j - 81 / 500) (h18 : 0 ≤ 241 / 1000 - j)
+  (q0 : 0 ≤ Range91.bound0 j h f - 497 / 400) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+'Range91.spectrum2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.strong (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) (o : Antitone (CPair.occ x))
+  (tr : ∑ i, CPair.occ x i = 4) (s : ∑ i, CPair.occ x i ^ 2 = 56 / 27) (diag : CPair.Diagonal x)
+  (hw : 497 / 400 ≤ CPair.wt (CPair.coeff x)) : 2.5879 ≤ FourCut.occupation x
+'Range91.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Range91.three (W a b c : ℝ) (hw : 1.2425 ≤ W) (hu : a ≤ 0.7206) (ab : b ≤ a) (bc : c ≤ b)
+  (h : DoubleStep.Top3 W (a + b + c) ((3 - (a + b + c)) ^ 2 / 3)) : a + b + c < 2.0200
+'Range91.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.again (N W b v : ℝ) (h : SharedR.Again N W b v) : W ≤ SharedR.G N b v
+'SharedR.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.blend (z b c d h q t β G C E τ : ℝ) (hc : 0 ≤ c) (hd : 0 ≤ d) (hh : 0 ≤ h) (hmax : h ≤ (1 - z) * b)
+  (bound1 : q ^ 2 ≤ 4 * d * h) (bound2 : t ^ 2 ≤ 6 * c * d) (z1 : z ≤ 1 / 3) (gb : β ≤ G) (yp : 0 < G - β * z)
+  (cp : 0 ≤ C) (ep : 0 ≤ E * (G - β * z) - (1 - z))
+  (cond : 3 * τ ^ 2 * (G - β * z) ≤ 2 * C * (E * (G - β * z) - (1 - z))) :
+  q + τ * t ≤ G * b - β * (b - h) + C * c + E * d
+'SharedR.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.finish (W L P : ℝ) (hl : 2.5921 ≤ L) (hl' : L ≤ 4) (hp : P ≤ (4 - 2.5921) ^ 2 / 4) (h : SharedR.Top4 W L P) :
+  W < 251 / 200
+'SharedR.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.first_cut (W j t R : ℝ) (hw : 251 / 200 ≤ W) (hj : 9e-2 ≤ j) (floor : W - R ≤ 6 * j * (1 - j))
+  (h : SharedR.First W j t R) : 1977 / 5000 < t + 57 / 50 * j
+'SharedR.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.grow (N b c v : ℝ) (h : 0 ≤ N) (hb : 0 ≤ b) (hv : 2 * v ≤ N) (lo : b ≤ c) : SharedR.G N b v ≤ SharedR.G N c v
+'SharedR.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.major (W j r u x R : ℝ) (hj : 9e-2 ≤ j) (floor : W - R ≤ 6 * j * (1 - j)) (rr : R ≤ 4 * x * (1 - j - x))
+  (a : SharedR.Again (1 + 1.44 * j) (2.44 * W - 1.44 * R) (2.44 * r - 1.44 * x) (2.44 * u - 1.44 * x)) (z : ℝ)
+  (hz : r ≤ z) : W ≤ SharedR.Q j z u
+'SharedR.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.nested_cut (W j t z R : ℝ) (hw : 251 / 200 ≤ W) (hj : 9e-2 ≤ j) (jt : j ≤ t) (tz : t ≤ z)
+  (floor : W - R ≤ 6 * j * (1 - j)) (h : SharedR.Nested W j t z R) : 0.76875 < z + 1.2 * t + 1.6 * j
+'SharedR.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.pair_root (l n x y k z : ℝ) (hl : 0 ≤ l) (hn : 0 ≤ n) (hz : z ≤ 1 / 3) (el : l ^ 2 = z) (en : n ^ 2 = 4 - 3 * z)
+  (mass : x ^ 2 + y ^ 2 + z = 1) (root : k ^ 3 - k = 2 * x * y * l) : 1 ≤ (l + n) / 2 ∧ k ≤ (l + n) / 2
+'SharedR.pair_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.second_cut (W j t R : ℝ) (hw : 251 / 200 ≤ W) (hj : 9e-2 ≤ j) (floor : W - R ≤ 6 * j * (1 - j))
+  (h : SharedR.Second W j t R) : 26539 / 50000 < t + 21 / 10 * j
+'SharedR.second_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.spectrum (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 14309 / 20000 - a) (h10 : 0 ≤ j - 9 / 100) (h11 : 0 ≤ -a - b - c - d + 25921 / 10000)
+  (h12 : 0 ≤ -a - b - c + 20113 / 10000) (h13 : 0 ≤ h + 57 * j / 50 - 1977 / 5000)
+  (h14 : 0 ≤ h + 21 * j / 10 - 26539 / 50000) (h15 : 0 ≤ f + 6 * h / 5 + 8 * j / 5 - 123 / 160) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+'SharedR.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.support1 (m v L : ℝ) (b0 : SharedR.Blocks m v L) : m + 41 / 200 * v ≤ 9923 / 5000 - 72803 / 200000 * L
+'SharedR.support1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.support2 (m v L : ℝ) (b0 : SharedR.Blocks m v L) : m + 17 / 50 * v ≤ 4529 / 2000 - 445489 / 1000000 * L
+'SharedR.support2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharedR.young (X Y Z : ℝ) (x : 0 ≤ X) (y : 0 ≤ Y) (h : Z ^ 2 ≤ 4 * X * Y) : Z ≤ X + Y
+'SharedR.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slater.orbit_iff (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) : Paper16.P₁ x = 1 / 4 ↔ Slater.SlaterOrbit x
+'Slater.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slater.two_body (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (h : Slater.SlaterOrbit x) : Paper16.P₂ x = 1 / 6
+'Slater.two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeCut.top3 (x : Purity16.Space) (hx : Fock16.grade 4 x) (unit : ‖x‖ ^ 2 = 1) :
+  DoubleStep.Top3 (CPair.wt (CPair.coeff x)) (∑ i ∈ ThreeCut.axes, CPair.occ x i)
+    (∑ i ∈ ThreeCut.axes, (1 - CPair.occ x i) ^ 2)
+'ThreeCut.top3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer92.spectrum (a b c d e f g h i j : ℝ) (tr : a + b + c + d + e + f + g + h + i + j = 4) (h0 : 0 ≤ a - b)
+  (h1 : 0 ≤ b - c) (h2 : 0 ≤ c - d) (h3 : 0 ≤ d - e) (h4 : 0 ≤ e - f) (h5 : 0 ≤ f - g) (h6 : 0 ≤ g - h) (h7 : 0 ≤ h - i)
+  (h8 : 0 ≤ i - j) (h9 : 0 ≤ 14309 / 20000 - a) (h10 : 0 ≤ j - 9 / 100) (h11 : 0 ≤ -a - b - c - d + 12979 / 5000)
+  (h12 : 0 ≤ -a - b - c + 4017 / 2000) (h13 : 0 ≤ h + 57 * j / 50 - 1977 / 5000)
+  (h14 : 0 ≤ h + 21 * j / 10 - 26539 / 50000) (h15 : 0 ≤ f + 6 * h / 5 + 8 * j / 5 - 123 / 160) :
+  a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + i ^ 2 + j ^ 2 < 56 / 27
+'Transfer92.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+YangOrbit.canonical (x : Paper16.Input) (w : CPair.Form) (hw : CPair.Alt w)
+  (norm : ∀ (i j : Purity16.Orb), ∑ k, w i k * (starRingEnd ℂ) (w j k) = if i = j then 9 / 25 else 0)
+  (e : ∃ z, Purity16.load x = z • CPair.make w (CPair.make w Purity16.vac)) :
+  ∃ U z,
+    Unitary16.Unitary U ∧
+      Purity16.load (Cut16.move U x) = z • CPair.make YangOrbit.std (CPair.make YangOrbit.std Purity16.vac)
+'YangOrbit.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+YangOrbit.covariant (U : Orbit16.Matrix10) (w : CPair.Form) (hw : CPair.Alt w) (z : ℂ)
+  (ht : CPair.Alt (YangOrbit.turn U w)) :
+  Unitary16.act U (Purity16.tensor (z • CPair.make w (CPair.make w Purity16.vac))) =
+    Purity16.tensor (z • CPair.make (YangOrbit.turn U w) (CPair.make (YangOrbit.turn U w) Purity16.vac))
+'YangOrbit.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+YangOrbit.endpoint (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (yang : YangOrbit.Yang x) :
+  Paper16.P₁ x = 1 / 10 ∧ Paper16.P₂ x = 1 / 12
+'YangOrbit.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+YangOrbit.rotate (w : CPair.Form) (hw : CPair.Alt w)
+  (norm : ∀ (i j : Purity16.Orb), ∑ k, w i k * (starRingEnd ℂ) (w j k) = if i = j then 9 / 25 else 0) :
+  ∃ U, Unitary16.Unitary U ∧ YangOrbit.turn U w = YangOrbit.std
+'YangOrbit.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+YangOrbit.signs (a : Purity16.Orb × Purity16.Orb) :
+  a ∈ YangOrbit.edges → ∑ s ∈ YangOrbit.blades, YangOrbit.term a.1 a.2 s = 6
+'YangOrbit.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+YangOrbit.standard (y : Paper16.Input) (unit : ∑ i, ‖y i‖ ^ 2 = 1) (z : ℂ)
+  (e : Purity16.load y = z • CPair.make YangOrbit.std (CPair.make YangOrbit.std Purity16.vac)) :
+  ∃ a, ‖a‖ ^ 2 = 1 / 10 ∧ Purity16.load y = YangOrbit.representative a
+'YangOrbit.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
