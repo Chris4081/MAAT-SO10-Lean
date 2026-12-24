@@ -1,5 +1,7 @@
 # Two-Particle Purity for Four Fermions in Nine and Ten Orbitals
 
+**24 December 2026 update.** [Exact maxima through nine orbitals](../../research/transfers/Holes/Maximum.lean) and the [ten-orbital upper bound](../../research/transfers/Global/Bound.lean) are now proved in Lean. The original proof map below records the earlier scope. See the [supplement](../../research/transfers/README.md) for reproduction.
+
 Christof Krieg · Research note v1.0 · 21 December 2026
 
 [Read the seven-page PDF](../../output/pdf/04_Nine_and_Ten.pdf) · [LaTeX](source/Addendum.tex) · [Paper I](../../output/pdf/01_Affine_Purity.pdf) · [All papers](../README.md) · [BibTeX](../papers.bib)

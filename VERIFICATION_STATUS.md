@@ -1,5 +1,17 @@
 # What has actually been checked
 
+## Five transfers · 24 December 2026
+
+The [separate proof inventory](research/transfers/verification.txt) updates the historical snapshots below. The [reader guide](research/transfers/README.md) links to the statements and reproduction commands.
+
+| Topic | Current scope |
+|---|---|
+| Ten orbitals | **Formal.** [CPair.unrestricted92](research/transfers/Global/Sharper.lean) gives $972p_2<92$ for all complex amplitudes at norm one and $p_1=7/54$, with a real specialization. [CPair.ten_orbitals](research/transfers/Global/Bound.lean) covers the earlier addendum bound. The $91.885$ and $91.5475$ arguments have further geometric premises. |
+| Complex affine result | **Formal.** [Classification](research/transfers/Affine/Classification.lean) proves equality precisely on the Slater and Yang orbits under the full unitary group. [Attainment](research/transfers/Global/Attainment.lean) proves least affine majorization. |
+| Through nine orbitals | **Formal.** [ParticleHole.maximum](research/transfers/Holes/Maximum.lean) proves the exact domains and maxima for normalized complex subset amplitudes at every particle count from two through the dimension. |
+| Crossing and second variation | **Formal in part.** [Local crossing](research/transfers/Hessian/PairMatrices.lean) of stationary paired branches and [directional Hessian](research/transfers/Hessian/Intrinsic.lean) in a diagonal frame with strict spectral gap. Inertia, orbit kernel and the stated wide continuation interval remain separate. |
+| Fixed mass | **Formal.** [General rows](research/transfers/Mass/General.lean) and [fixed group](research/transfers/Mass/Fixed.lean) with unit-strength free pairs and no cross-pairing. |
+
 ## Four-fermion geometry · 24 December 2026
 
 | Claim | What was verified |

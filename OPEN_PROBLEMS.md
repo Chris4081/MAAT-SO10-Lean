@@ -1,5 +1,13 @@
 # Open problems and next verification targets
 
+## Current transfer priorities · 24 December 2026
+
+The [transfer supplement](research/transfers/README.md) supersedes the earlier checklists below for the complex affine classification, the addendum bound, particle–hole maxima through dimension nine, the moving projector and the closed unit-pair mass test.
+
+1. For the [ten-orbital bound](research/transfers/Global/Proof.md), carry the joint geometry through the tighter certificates. In particular prove the full `PositiveCap.Joint` on the same state and cut, including the even-sector estimate. The unrestricted 91 and 89 questions remain open.
+2. For the [crossing](research/transfers/Hessian/README.md), identify the two pair-chart marginals in the ordered 210-entry model, certify the interval blocks and inertia, identify the orbital kernel and justify the constrained local maxima. The paper's wider continuation window remains separate.
+3. For the [matrix result](research/transfers/Mass/README.md), separate general unequal weights and partially fixed pairs from the proved unit-strength free case. A claim about fermionic realizability still needs a common state.
+
 ## Four-fermion geometry · 24 December 2026
 
 At $p_1=7/54$, reaching $972p_2\ge91$ requires $W\ge11/9$. By [Cut16.outside](FermionGeometry/Cut16.lean), every basis meeting the five mass limits would then have $K>c$. Can all such states be excluded using the [joint constraints](FermionGeometry/Cases16.lean), including those with no suitable mass split? The [three-term obstruction](verification/geometry/RUN.md) rules out a blanket coverage argument for all states at this $p_1$. Its score is only 58.

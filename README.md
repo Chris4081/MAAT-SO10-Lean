@@ -10,6 +10,8 @@
 
 ## Four fermions in ten orbitals · 24 December 2026
 
+**New Lean proofs.** Every normalized pure state of four fermions in ten orbitals at $p_1=7/54$ satisfies $972p_2<92$. The [theorem for 210 complex amplitudes](research/transfers/Global/Sharper.lean) has no pairing assumption. The [supplement](research/transfers/README.md) also covers the complex affine equality cases, sharp bounds through nine orbitals, local crossing and the Pfaffian mass criterion. Run its [separate verification](research/transfers/verify.py) after building the repository libraries.
+
 Can one choice of four orbitals rule out a high two-particle purity? **Yes, under explicit conditions.** For a normalized state with $p_1=7/54$, one basis satisfying [five mass limits and a projection test](FermionGeometry/README.md) gives $972p_2\le90.99914$. Lean derives the bound from all 210 complex amplitudes and proves that a common unitary change of basis preserves both purities. A [three-term example](verification/geometry/RUN.md) misses the mass limits in every basis. The unrestricted bound $972p_2<91$ and the optimum remain open.
 
 [Proof guide](FermionGeometry/README.md) · [Main theorem](FermionGeometry/Cut16.lean) · [Exact statements](verification/geometry/statements.txt) · [Rebuild and examples](verification/geometry/RUN.md)

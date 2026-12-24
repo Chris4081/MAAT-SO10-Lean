@@ -10,6 +10,8 @@
 
 ## Vier Fermionen in zehn Orbitalen · 24. Dezember 2026
 
+**Neue Lean-Beweise.** Für alle normierten reinen Vierfermionenzustände in zehn Orbitalen mit $p_1=7/54$ gilt $972p_2<92$. Der [Satz für 210 komplexe Amplituden](research/transfers/Global/Sharper.lean) benötigt keine zusätzliche Bedingung an die Paarstruktur. Die [Übersicht](research/transfers/README.de.md) erklärt auch die Gleichheitsfälle der affinen Schranke, die exakten Grenzen bis neun Orbitale, den lokalen Zweigwechsel und das Pfaffian-Massenkriterium. Der Zusatz hat einen [eigenen Prüflauf](research/transfers/verify.py).
+
 Lässt sich eine hohe Zweiteilchenreinheit durch eine geeignete Wahl von vier Orbitalen ausschließen? **Ja, unter konkreten Bedingungen.** Bei Norm eins und $p_1=7/54$ genügt eine einzige Basis, die [fünf Massenobergrenzen und eine Projektionsbedingung](FermionGeometry/README.de.md) erfüllt. Dann gilt $972p_2\le90{,}99914$. Lean leitet die Schranke aus allen 210 komplexen Amplituden her und prüft, dass ein gemeinsamer unitärer Basiswechsel beide Reinheiten erhält. Ein Beispiel mit drei Termen verfehlt die Massenobergrenzen in jeder Basis. Die globale Grenze $972p_2<91$ und das uneingeschränkte Maximum bleiben offen.
 
 [Lesehilfe und Gegenproben](FermionGeometry/README.de.md) · [Hauptsatz](FermionGeometry/Cut16.lean) · [Exakte Satztypen](verification/geometry/statements.txt) · [Prüfanleitung](verification/geometry/RUN.md)

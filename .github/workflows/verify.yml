@@ -57,6 +57,17 @@ jobs:
           python3 -B verification/geometry/check.py "$RUNNER_TEMP/geometry"
           diff -u verification/geometry/types.txt "$RUNNER_TEMP/geometry/types.txt"
           diff -u verification/geometry/statements.txt "$RUNNER_TEMP/geometry/statements.txt"
+      - name: Rebuild geometric transfers and compare theorem statements
+        if: matrix.library == 'FermionGeometry'
+        run: |
+          lake build ProjectionCompatibility.Blocks ProjectionCompatibility.Completion \
+            ProjectionCompatibility.Energy ProjectionCompatibility.Mass \
+            FreeL.Regular Proof28.Purity SymCheck.Crossing SymCheck.LocalData
+          python3 -B research/transfers/verify.py -j 2 --report "$RUNNER_TEMP/transfers.txt"
+          # The first line contains the OS and architecture of the local Lean executable.
+          tail -n +2 research/transfers/verification.txt > "$RUNNER_TEMP/expected-transfers.txt"
+          tail -n +2 "$RUNNER_TEMP/transfers.txt" > "$RUNNER_TEMP/actual-transfers.txt"
+          diff -u "$RUNNER_TEMP/expected-transfers.txt" "$RUNNER_TEMP/actual-transfers.txt"
       # These reductions can each use several GiB. Never overlap them on one runner.
       - name: Build shared SO(10) reductions one at a time
         if: matrix.library == 'MAATSO10' || matrix.library == 'FermionPurity'

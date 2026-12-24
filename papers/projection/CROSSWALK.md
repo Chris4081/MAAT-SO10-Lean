@@ -1,5 +1,7 @@
 # Paper to Lean concordance
 
+**24 December 2026 update.** The [closed mass test](../../research/transfers/Mass/README.md) now covers arbitrary finite row coordinates for unit-strength free pairs. The original proof map below records the earlier scope. See the [supplement](../../research/transfers/README.md) for reproduction.
+
 Use the [14-page paper](../../output/pdf/05_Pfaffian_Profiles.pdf), the [actual type output](../../verification/projection/types.txt) and the [query driver](../../verification/projection/Types.lean) together. The main entry is [Exact.lean](../../ProjectionCompatibility/Exact.lean). Unqualified names below have prefix `FullPf.`. The output files are evidence from a particular run. Regenerate them to review the current sources.
 
 ## Quantifiers and conventions

@@ -1,5 +1,7 @@
 # Paper I · Complete edition v1.2
 
+**24 December 2026 update.** [Complex equality](../../research/transfers/Affine/Classification.lean) and the [unrestricted fixed-purity bound](../../research/transfers/Global/Sharper.lean) are now proved in Lean. The original proof map below records the earlier scope. See the [supplement](../../research/transfers/README.md) for reproduction.
+
 Christof Krieg · 20 December 2026 · [Read the paper](../../output/pdf/01_Affine_Purity.pdf) · [LaTeX](../01_Affine_Purity.tex) · [Papers and addendum](../README.md)
 
 The ten-page v1.1 manuscript is the basis of this fifteen-page revision. The first ten pages keep the original mathematical argument, equation numbers (1)–(15), Figure 1 and page locations for the discussion. The abstract, links, explanatory text and verification notes have been updated. The five-page working version previously in this repository has been superseded. Use the complete edition for references to the original discussion.
