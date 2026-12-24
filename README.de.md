@@ -1,12 +1,18 @@
 # MAAT-SO10-Lean
 
-**Drei mathematische Fragen in Lean 4** · Christof Krieg · 23. Dezember 2026 · [English](README.md)
+**Drei mathematische Fragen in Lean 4** · Christof Krieg · 24. Dezember 2026 · [English](README.md)
 
 | Forschungsfrage | Ergebnis und Beweisstand | Einstieg in Lean | Paper | Offene Frage |
 |---|---|---|---|---|
 | Bestimmen lokale Messungen den Grundzustand eines SO(10)-Potentials? | Zwei Beispiele stimmen bis zur dritten Ableitung überein. Unter den Voraussetzungen des Papers ist Grad sechs minimal. **Formal bewiesen.** | [MAAT.paper_v11](MAATSO10/Paper.lean) | [Same Hessian, Different Ground States](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) | Bestimmt die Cayley-Richtung die globale Schwelle? |
 | Wie rein kann ein Fermionenpaar bei $p_1=7/54$ sein? | Im Fünf-Paare-Modell ist das Maximum $89/972$. **Formales Zertifikat und analytische komplexe Interpretation.** | [FermionPurity](Fermion/FermionPurity.lean) · [Lesehilfe](Fermion/FreeL/README.de.md) | [Exaktes Paarmaximum](output/pdf/02_Pair_Maximum.pdf) | Kann eine allgemeine Vierform den Wert übertreffen? |
 | Wie nahe können zwei Pfaffian-Niveaus liegen? | Exaktes Gradientenprofil und minimaler projektiver Abstand für feste reelle oder komplexe schiefe Paarungen. **Formal bewiesen, mit eigenen Randsätzen.** | [FullPf.full_profile](ProjectionCompatibility/Exact.lean) · [Nullniveau](ProjectionCompatibility/Zero.lean) | [Exact Gradient Profiles](output/pdf/05_Pfaffian_Profiles.pdf) | Welche Rahmen erreichen Gleichheit? |
+
+## Vier Fermionen in zehn Orbitalen · 24. Dezember 2026
+
+Lässt sich eine hohe Zweiteilchenreinheit durch eine geeignete Wahl von vier Orbitalen ausschließen? **Ja, unter konkreten Bedingungen.** Bei Norm eins und $p_1=7/54$ genügt eine einzige Basis, die [fünf Massenobergrenzen und eine Projektionsbedingung](FermionGeometry/README.de.md) erfüllt. Dann gilt $972p_2\le90{,}99914$. Lean leitet die Schranke aus allen 210 komplexen Amplituden her und prüft, dass ein gemeinsamer unitärer Basiswechsel beide Reinheiten erhält. Ein Beispiel mit drei Termen verfehlt die Massenobergrenzen in jeder Basis. Die globale Grenze $972p_2<91$ und das uneingeschränkte Maximum bleiben offen.
+
+[Lesehilfe und Gegenproben](FermionGeometry/README.de.md) · [Hauptsatz](FermionGeometry/Cut16.lean) · [Exakte Satztypen](verification/geometry/statements.txt) · [Prüfanleitung](verification/geometry/RUN.md)
 
 ## Projektionsverträglichkeit · 23. Dezember 2026
 
@@ -20,14 +26,16 @@ Wie weit muss sich eine normierte Matrix mindestens drehen, damit der Pfaffianbe
 * **21. Dezember** · [Neun und zehn Orbitale](output/pdf/04_Nine_and_Ten.pdf) und [die vier Fermionenarbeiten](papers/README.md).
 * **19. Dezember und früher** · [Forschungsverlauf, SO(10)-Voraussetzungen und Zitierhinweise](docs/Research-History.de.md). [Zenodo v1.0.1](https://doi.org/10.5281/zenodo.25340168) archiviert die ursprüngliche Formalisierung. Für Erweiterungen die jeweilige Git-Version angeben.
 
-## Eine Bibliothek prüfen
+## Die neue Bibliothek prüfen
 
-Lean und Mathlib sind auf v4.24.0 festgelegt. Die Matrixbibliothek lässt sich aus einem frischen Stand ohne die beiden Physikbibliotheken prüfen.
+Lean und Mathlib sind auf v4.24.0 festgelegt. Die neue Fermionengeometrie benötigt nur Mathlib. Für die [Matrixbibliothek](papers/projection/README.md) gibt es eine eigene Anleitung.
 
 ```sh
 lake exe cache get
-lake build ProjectionCompatibility
-python3 -B verification/projection/check.py reports
+lake build FermionGeometry
+reports=$(mktemp -d)
+python3 -B verification/geometry/check.py "$reports"
+diff -u verification/geometry/types.txt "$reports/types.txt"
 ```
 
-Für größere Builds gibt es eine [speicherschonende Anleitung](REPRODUCIBILITY.md). Der [Workflow](.github/workflows/verify.yml) trennt drei Bibliotheksprüfungen und die numerischen Kontrollen. Standardziel bleibt `MAATSO10`. [Begutachtung](REVIEW.md) · [Beweisstand](VERIFICATION_STATUS.md) · [Offene Fragen](OPEN_PROBLEMS.md) · [KI-Einsatz](AI_TRANSPARENCY.md) · [Lizenzen](ATTRIBUTION.md)
+Für größere Builds gibt es eine [speicherschonende Anleitung](REPRODUCIBILITY.md). Der [Workflow](.github/workflows/verify.yml) trennt vier Bibliotheksprüfungen und die numerischen Kontrollen. Standardziel bleibt `MAATSO10`. [Begutachtung](REVIEW.md) · [Beweisstand](VERIFICATION_STATUS.md) · [Offene Fragen](OPEN_PROBLEMS.md) · [KI-Einsatz](AI_TRANSPARENCY.md) · [Lizenzen](ATTRIBUTION.md)

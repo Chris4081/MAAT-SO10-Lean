@@ -1,0 +1,4 @@
+p1 = 7/54 972*p2 = 58
+occupations: 1 4/9 4/9 4/9 1/3 1/3 1/3 2/9 2/9 2/9
+Any cut <= 7/3 vs. box >= 6289/2500 gap 1367/7500
+PASS: this state cannot meet the mass box in any orbital frame.

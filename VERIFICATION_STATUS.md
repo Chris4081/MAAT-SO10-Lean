@@ -1,5 +1,15 @@
 # What has actually been checked
 
+## Four-fermion geometry · 24 December 2026
+
+| Claim | What was verified |
+|---|---|
+| From 210 complex amplitudes to the bound | **Formal.** [Purity identity](FermionGeometry/Paper16.lean), [common geometric data](FermionGeometry/Cases16.lean), [actual spectral parameter](FermionGeometry/KyFan16.lean) and [unitary basis change](FermionGeometry/Cut16.lean). |
+| One suitable four-orbital subspace | **Formal implication.** At norm one and $p_1=7/54$, the [mass and projection hypotheses](FermionGeometry/README.md) in one basis give $972p_2\le90.99914$. With the center masses and $K\le c$ this becomes $90.982606$. |
+| Scalar tests 15A and 15B | **Formal exclusions for specified data.** [Uniform scaling](FermionGeometry/Uniform16.lean) and [split scaling](FermionGeometry/SplitGeom16.lean) exclude their requested output norms. |
+| Nonempty region and obstruction to covering all states | **Analytic and external exact checks.** [Two examples](verification/geometry/RUN.md) with a [formal scalar intermediate-value step](FermionGeometry/Witness15.lean) for the first. |
+| Unrestricted problem | **Open.** These conditions do not establish the bound 91 or the optimum 89 in units of $972p_2$. The earlier scalar bounds have separate hypotheses. |
+
 ## Projection geometry · 23 December 2026
 
 | Claim | What was verified |

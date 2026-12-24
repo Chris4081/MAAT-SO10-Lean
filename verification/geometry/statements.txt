@@ -1,0 +1,312 @@
+Paper16.identity (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  Geom16.W (Purity16.load x) = 2 - 32 * Paper16.P₁ x + 36 * Paper16.P₂ x
+Paper16.universal (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  ∃ L,
+    0.5 ≤ L ∧
+      L ≤ 1 ∧
+        2 - 32 * Paper16.P₁ x + 36 * Paper16.P₂ x ≤
+          High15.bound (Paper16.mass x 0) (Paper16.mass x 1) (Paper16.mass x 2) (Paper16.mass x 3) (Paper16.mass x 4)
+            (Paper16.K x) L
+Paper16.center (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54)
+  (a : Paper16.mass x 0 = 0.33465) (b : Paper16.mass x 1 = 0.1694) (c : Paper16.mass x 2 = 0.27145)
+  (d : Paper16.mass x 3 = 0.1263) (e : Paper16.mass x 4 = 982e-4) (proj : Paper16.K x ≤ Paper16.mass x 2) :
+  972 * Paper16.P₂ x ≤ 90.982606
+Paper16.necessary (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54)
+  (a : Paper16.mass x 0 = 0.33465) (b : Paper16.mass x 1 = 0.1694) (c : Paper16.mass x 2 = 0.27145)
+  (d : Paper16.mass x 3 = 0.1263) (e : Paper16.mass x 4 = 982e-4) (big : 91 ≤ 972 * Paper16.P₂ x) :
+  1.00132 * Paper16.mass x 2 < Paper16.K x
+Paper16.box (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) (a : Paper16.mass x 0 ≤ 0.33469)
+  (b : Paper16.mass x 1 ≤ 0.16944) (c : Paper16.mass x 2 ≤ 0.27149) (d : Paper16.mass x 3 ≤ 0.12634)
+  (e : Paper16.mass x 4 ≤ 9824e-5) (proj : Paper16.K x ≤ Paper16.mass x 2) : 972 * Paper16.P₂ x ≤ 90.99914
+Paper16.real_box (x : Fin 210 → ℝ) (unit : ∑ i, x i ^ 2 = 1) (p : (Paper16.P₁ fun i => ↑(x i)) = 7 / 54)
+  (a : Paper16.mass (fun i => ↑(x i)) 0 ≤ 0.33469) (b : Paper16.mass (fun i => ↑(x i)) 1 ≤ 0.16944)
+  (c : Paper16.mass (fun i => ↑(x i)) 2 ≤ 0.27149) (d : Paper16.mass (fun i => ↑(x i)) 3 ≤ 0.12634)
+  (e : Paper16.mass (fun i => ↑(x i)) 4 ≤ 9824e-5)
+  (proj : (Paper16.K fun i => ↑(x i)) ≤ Paper16.mass (fun i => ↑(x i)) 2) :
+  (972 * Paper16.P₂ fun i => ↑(x i)) ≤ 90.99914
+Geom16.transfer (X : Fields16.X10) (hx : Fock16.grade 4 X) :
+  ∃ J D,
+    CF16.mass Fields16.basis J = 1 ∧
+      High15.Data (Geom16.blocks X 0) (Geom16.blocks X 1) (Geom16.blocks X 2) (Geom16.blocks X 3) (Geom16.blocks X 4)
+          (Geom16.K X) (CF16.top D J) (Geom16.M X) (VDrop16.r X J) (VDrop16.z X J) (VDrop16.y X) (VDrop16.eta X) ∧
+        Geom16.W X = Geom16.M X ^ 2 + (VDrop16.r X J + VDrop16.z X J) ^ 2 + VDrop16.y X ^ 2
+Geom16.envelope (X : Fields16.X10) (hx : Fock16.grade 4 X) :
+  ∃ L,
+    0.5 ≤ L ∧
+      L ≤ 1 ∧
+        Geom16.W X ≤
+          High15.bound (Geom16.blocks X 0) (Geom16.blocks X 1) (Geom16.blocks X 2) (Geom16.blocks X 3)
+            (Geom16.blocks X 4) (Geom16.K X) L
+Geom16.at_center (X : Fields16.X10) (hx : Fock16.grade 4 X) (unit : ‖X‖ ^ 2 = 1)
+  (p : Purity16.p₁ (Purity16.tensor X) = 7 / 54) (a : Geom16.blocks X 0 = 0.33465) (b : Geom16.blocks X 1 = 0.1694)
+  (c : Geom16.blocks X 2 = 0.27145) (d : Geom16.blocks X 3 = 0.1263) (e : Geom16.blocks X 4 = 982e-4) :
+  (Geom16.K X ≤ Geom16.blocks X 2 → 972 * Purity16.p₂ (Purity16.tensor X) ≤ 90.982606) ∧
+    (91 ≤ 972 * Purity16.p₂ (Purity16.tensor X) → 1.00132 * Geom16.blocks X 2 < Geom16.K X)
+Geom16.neighborhood (X : Fields16.X10) (hx : Fock16.grade 4 X) (unit : ‖X‖ ^ 2 = 1)
+  (p : Purity16.p₁ (Purity16.tensor X) = 7 / 54) (a : Geom16.blocks X 0 ≤ 0.33469) (b : Geom16.blocks X 1 ≤ 0.16944)
+  (c : Geom16.blocks X 2 ≤ 0.27149) (d : Geom16.blocks X 3 ≤ 0.12634) (e : Geom16.blocks X 4 ≤ 9824e-5)
+  (proj : Geom16.K X ≤ Geom16.blocks X 2) : 972 * Purity16.p₂ (Purity16.tensor X) ≤ 90.99914
+def Paper16.P₁ : Paper16.Input → ℝ :=
+fun x => Purity16.p₁ (Purity16.tensor (Purity16.load x))
+def Paper16.P₂ : Paper16.Input → ℝ :=
+fun x => Purity16.p₂ (Purity16.tensor (Purity16.load x))
+def Paper16.mass : Paper16.Input → ℕ → ℝ :=
+fun x k => Geom16.blocks (Purity16.load x) k
+def Paper16.K : Paper16.Input → ℝ :=
+fun x => Geom16.K (Purity16.load x)
+@[reducible] def Geom16.W : Fields16.X10 → ℝ :=
+fun X => DeletionFock16.mn X + DeletionFock16.vn X + DeletionFock16.yn X
+@[reducible] def Geom16.blocks : Fields16.X10 → ℕ → ℝ :=
+fun X k => DeletionFock16.mass DeletionFock16.first X k
+def BF16.projected : Fields16.X10 → ℝ :=
+fun X => TopMap16.K (TopMap16.top X) (TopMap16.top (DeletionFock16.block X 2))
+def TopMap16.K : TopMap16.Target → TopMap16.Target → ℝ :=
+fun M CC => ‖inner ℂ M CC‖ / ‖M‖
+def TopMap16.top : Fock16.H (Fin 10) → TopMap16.Target :=
+fun X =>
+  WithLp.toLp 2 fun p =>
+    if p.1 < p.2 then DeletionFock16.coeff X (DeletionFock16.last p.1) (DeletionFock16.last p.2) else 0
+def DeletionFock16.coeff : Fock16.H (Fin 10) → Fin 10 → Fin 10 → ℂ :=
+fun X i j => (DeletionFock16.pair ((Fock16.put i) X)) ((Fock16.put j) X)
+@[defeq] theorem DeletionFock16.pair_formula : ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι]
+  (x y : Fock16.H ι), (DeletionFock16.pair x) y = ∑ s, DeletionFock16.phase s * x s * y sᶜ :=
+⋯
+def DeletionFock16.first : Fin 4 ↪ Fin 10 :=
+Fin.castAddEmb 6
+def DeletionFock16.last : Fin 6 ↪ Fin 10 :=
+Fin.natAddEmb 4
+def DeletionFock16.mass : {ι : Type} → [LinearOrder ι] → [inst : Fintype ι] → (Fin 4 ↪ ι) → Fock16.H ι → ℕ → ℝ :=
+fun {ι} [LinearOrder ι] [Fintype ι] e X k => ∑ s, if DeletionFock16.miss e s = k then ‖X s‖ ^ 2 else 0
+def DeletionFock16.miss : {ι : Type} → [LinearOrder ι] → (Fin 4 ↪ ι) → Finset ι → ℕ :=
+fun {ι} [LinearOrder ι] e s => {i | e i ∉ s}.card
+def DeletionFock16.block : Slices16.Field → ℕ → Slices16.Field :=
+fun X k => WithLp.toLp 2 fun s => if DeletionFock16.miss DeletionFock16.first s = k then X s else 0
+def Purity16.gamma : Purity16.State → (n : ℕ) → Matrix (Purity16.First n) (Purity16.First n) ℂ :=
+fun ψ n a b => ∑ k, Purity16.amp ψ n a k * (starRingEnd ℂ) (Purity16.amp ψ n b k)
+def Purity16.purity : Purity16.State → ℕ → ℝ :=
+fun ψ n => (Purity16.gamma ψ n * Purity16.gamma ψ n).trace.re
+def Purity16.tensor : Purity16.Space → Purity16.Four → ℂ :=
+fun X x => Purity16.orient x * X (Purity16.supp x) / ↑√24
+def Purity16.load : (Fin 210 → ℂ) → Purity16.Space :=
+fun x => WithLp.toLp 2 fun s => if hs : s.card = 4 then x (Purity16.numbering.symm ⟨s, hs⟩) else 0
+def CF16.top.{u_1, u_3} : {U : Type u_1} →
+  {G : Type u_3} →
+    [inst : NormedAddCommGroup U] →
+      [inst_1 : InnerProductSpace ℂ U] →
+        [inst_2 : NormedAddCommGroup G] → [inst_3 : InnerProductSpace ℂ G] → CF16.Basis4 U → (U →ₗ[ℂ] G) → ℝ :=
+fun {U} {G} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [NormedAddCommGroup G] [InnerProductSpace ℂ G] B J =>
+  ‖J (B 0)‖ ^ 2 + ‖J (B 1)‖ ^ 2
+Purity16.load_norm (x : Fin 210 → ℂ) : ‖Purity16.load x‖ ^ 2 = ∑ i, ‖x i‖ ^ 2
+Purity16.load_read (X : Purity16.Space) (hx : Fock16.grade 4 X) : Purity16.load (Purity16.read X) = X
+Purity16.read_load (x : Fin 210 → ℂ) : Purity16.read (Purity16.load x) = x
+Purity16.sorted_amplitude (x : Fin 210 → ℂ) (i : Fin 210) :
+  Purity16.tensor (Purity16.load x) (Purity16.labels (Purity16.numbering i)) = x i / ↑√24
+Purity16.density_checks (x : Fin 210 → ℂ) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (n : ℕ) :
+  have M := Purity16.gamma (Purity16.tensor (Purity16.load x)) n;
+  M.PosSemidef ∧ M.IsHermitian ∧ M.trace = 1
+Purity16.purity_real (ψ : Purity16.State) (n : ℕ) :
+  ↑(Purity16.purity ψ n) = (Purity16.gamma ψ n * Purity16.gamma ψ n).trace
+Holes16.frame {U : Type} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [FiniteDimensional ℂ U] (B : CF16.Basis4 U)
+  (J : U →ₗ[ℂ] Holes16.Out) (one : CF16.mass B J = 1) :
+  ∃ D,
+    0.5 ≤ CF16.top D J ∧
+      CF16.top D J ≤ 1 ∧
+        ∀ (X : Holes16.Ext), Fock16.grade 4 X → ∑ i, ‖(Fock16.create (J (B i))) X‖ ^ 2 ≤ CF16.top D J * ‖X‖ ^ 2
+VDrop16.packet (X : Slices16.Field) :
+  ∃ J,
+    CF16.mass VTest16.B J = 1 ∧
+      DeletionFock16.vn X = (VDrop16.r X J + VDrop16.z X J) ^ 2 ∧
+        DeletionFock16.yn X = VDrop16.y X ^ 2 ∧ 0 ≤ VDrop16.y X
+Purity16.mass_total {X : Purity16.Space} (hx : ‖X‖ ^ 2 = 1) :
+  DeletionFock16.mass DeletionFock16.first X 0 + DeletionFock16.mass DeletionFock16.first X 1 +
+          DeletionFock16.mass DeletionFock16.first X 2 +
+        DeletionFock16.mass DeletionFock16.first X 3 +
+      DeletionFock16.mass DeletionFock16.first X 4 =
+    1
+DeletionFock16.split_total (X : Fock16.H (Fin 10)) :
+  ∑ i, ∑ j with i < j, ‖(DeletionFock16.pair ((Fock16.put i) X)) ((Fock16.put j) X)‖ ^ 2 =
+    DeletionFock16.mn X + DeletionFock16.vn X + DeletionFock16.yn X
+structure High15.Data (a b c d e K L m r z y η : ℝ) : Prop
+number of parameters: 12
+fields:
+  High15.Data.na : 0 ≤ a
+  High15.Data.nd : 0 ≤ d
+  High15.Data.mn : 0 ≤ m
+  High15.Data.yn : 0 ≤ y
+  High15.Data.lo : 0.5 ≤ L
+  High15.Data.hi : L ≤ 1
+  High15.Data.cost : ∃ U R x P Q u w p q,
+      e = U + R ∧
+        u ^ 2 = U ∧
+          w ^ 2 = R ∧
+            p ^ 2 = x ∧
+              q ^ 2 ≤ L * b - x ∧
+                r ^ 2 ≤ 4 * (u * p + w * q) ^ 2 ∧ x ≤ b ∧ P ^ 2 ≤ 4 * a * U ∧ Q ^ 2 ≤ 4 * d * (b - x) ∧ m ≤ P + Q + K
+  High15.Data.mixed : ∃ ρ i j f g,
+      ρ ^ 2 = L * (1 - L) ∧
+        i ^ 2 + j ^ 2 ≤ 1 + ρ ∧
+          2 * i ^ 2 + j ^ 2 ≤ 2 ∧ f ^ 2 + g ^ 2 = c ∧ η ^ 2 ≤ e * f ^ 2 ∧ z ^ 2 ≤ 4 * d * (i * f + j * g) ^ 2
+  High15.Data.del : ∃ y', (0.312 * r + 0.897 * z) ^ 2 + 2 * y' ^ 2 ≤ High15.I b c d e ^ 2 / 4 ∧ y ≤ y' + 0.8339 * η
+constructor:
+  High15.Data.mk {a b c d e K L m r z y η : ℝ} (na : 0 ≤ a) (nd : 0 ≤ d) (mn : 0 ≤ m) (yn : 0 ≤ y) (lo : 0.5 ≤ L)
+    (hi : L ≤ 1)
+    (cost :
+      ∃ U R x P Q u w p q,
+        e = U + R ∧
+          u ^ 2 = U ∧
+            w ^ 2 = R ∧
+              p ^ 2 = x ∧
+                q ^ 2 ≤ L * b - x ∧
+                  r ^ 2 ≤ 4 * (u * p + w * q) ^ 2 ∧ x ≤ b ∧ P ^ 2 ≤ 4 * a * U ∧ Q ^ 2 ≤ 4 * d * (b - x) ∧ m ≤ P + Q + K)
+    (mixed :
+      ∃ ρ i j f g,
+        ρ ^ 2 = L * (1 - L) ∧
+          i ^ 2 + j ^ 2 ≤ 1 + ρ ∧
+            2 * i ^ 2 + j ^ 2 ≤ 2 ∧ f ^ 2 + g ^ 2 = c ∧ η ^ 2 ≤ e * f ^ 2 ∧ z ^ 2 ≤ 4 * d * (i * f + j * g) ^ 2)
+    (del : ∃ y', (0.312 * r + 0.897 * z) ^ 2 + 2 * y' ^ 2 ≤ High15.I b c d e ^ 2 / 4 ∧ y ≤ y' + 0.8339 * η) :
+    High15.Data a b c d e K L m r z y η
+def High15.bound : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c d e K L => 1.56 * High15.I b c d e ^ 2 / 8 + High15.top a b d e K + High15.be b e L + High15.fc c d e L
+def KyFan16.Norming : Fields16.X10 → VDrop16.Probe → Prop :=
+fun X J =>
+  CF16.mass Fields16.basis J = 1 ∧
+    (VTest16.proj J fun i j => DeletionFock16.coeff X (DeletionFock16.first i) (DeletionFock16.last j)) =
+      √(DeletionFock16.vn X)
+def KyFan16.Lambda : VDrop16.Probe → ℝ :=
+fun J => sSup (Set.range fun D => CF16.top D J)
+KyFan16.maximum (J : VDrop16.Probe) :
+  ∃ D A l,
+    (∀ (i : Fin 4), 0 ≤ l i) ∧
+      (∀ (i : Fin 4), J (D i) = ↑(l i) • A (Sum.inl i)) ∧
+        (Antitone fun i => ‖J (D i)‖ ^ 2) ∧
+          (∀ (R : CF16.Basis4 Fields16.Inn), CF16.top R J ≤ CF16.top D J) ∧
+            KyFan16.Lambda J = CF16.top D J ∧ KyFan16.Lambda J = l 0 ^ 2 + l 1 ^ 2
+KyFan16.exists_test (X : Fields16.X10) : ∃ J, KyFan16.Norming X J
+KyFan16.transfer (X : Fields16.X10) (hx : Fock16.grade 4 X) (J : VDrop16.Probe) (hj : KyFan16.Norming X J) :
+  High15.Data (Geom16.blocks X 0) (Geom16.blocks X 1) (Geom16.blocks X 2) (Geom16.blocks X 3) (Geom16.blocks X 4)
+      (Geom16.K X) (KyFan16.Lambda J) (Geom16.M X) (VDrop16.r X J) (VDrop16.z X J) (VDrop16.y X) (VDrop16.eta X) ∧
+    Geom16.W X = Geom16.M X ^ 2 + (VDrop16.r X J + VDrop16.z X J) ^ 2 + VDrop16.y X ^ 2
+KyFan16.measured (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (J : VDrop16.Probe)
+  (hj : KyFan16.Norming (Purity16.load x) J) :
+  0.5 ≤ KyFan16.Lambda J ∧
+    KyFan16.Lambda J ≤ 1 ∧
+      2 - 32 * Paper16.P₁ x + 36 * Paper16.P₂ x ≤
+        High15.bound (Paper16.mass x 0) (Paper16.mass x 1) (Paper16.mass x 2) (Paper16.mass x 3) (Paper16.mass x 4)
+          (Paper16.K x) (KyFan16.Lambda J)
+KyFan16.threshold (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (J : VDrop16.Probe)
+  (hj : KyFan16.Norming (Purity16.load x) J) (p : Paper16.P₁ x = 7 / 54) (big : 91 ≤ 972 * Paper16.P₂ x) :
+  11 / 9 ≤
+    High15.bound (Paper16.mass x 0) (Paper16.mass x 1) (Paper16.mass x 2) (Paper16.mass x 3) (Paper16.mass x 4)
+      (Paper16.K x) (KyFan16.Lambda J)
+Adapt16.frame (C : Adapt16.Form) (E : Adapt16.O) (hC : CF16.skew C) : ∃ D, Adapt16.adapted D C E
+Repack16.repack (X : Slices16.Field) (T : Repack16.Form) (b e : ℝ) (ht : CF16.skew T) :
+  ∃ Z,
+    Blocks16.C Z = T ∧
+      Blocks16.F Z = Blocks16.F X ∧
+        Slices16.row Z ∅ = ↑e • Slices16.row X ∅ ∧
+          (∀ (i : Fin 4), Slices16.row Z {i}ᶜ = ↑b • Slices16.row X {i}ᶜ) ∧
+            DeletionFock16.mass DeletionFock16.first Z 1 = b ^ 2 * DeletionFock16.mass DeletionFock16.first X 1 ∧
+              DeletionFock16.mass DeletionFock16.first Z 4 = e ^ 2 * DeletionFock16.mass DeletionFock16.first X 4 ∧
+                DeletionFock16.vn Z + 2 * DeletionFock16.yn Z ≤
+                  (DeletionFock16.mass DeletionFock16.first Z 1 + 2 * DeletionFock16.mass DeletionFock16.first Z 2 +
+                          3 * DeletionFock16.mass DeletionFock16.first Z 3 +
+                        4 * DeletionFock16.mass DeletionFock16.first Z 4) ^
+                      2 /
+                    4
+Uniform16.physical (X : Slices16.Field) (J : VDrop16.Probe) (hJ : CF16.mass Blocks16.B J = 1) (b P e : ℝ) :
+  ∃ y',
+    (b * e * VDrop16.r X J + P * VDrop16.z X J) ^ 2 + 2 * y' ^ 2 ≤
+        (b ^ 2 * DeletionFock16.mass DeletionFock16.first X 1 +
+                  2 * P ^ 2 * DeletionFock16.mass DeletionFock16.first X 2 +
+                3 * DeletionFock16.mass DeletionFock16.first X 3 +
+              4 * e ^ 2 * DeletionFock16.mass DeletionFock16.first X 4) ^
+            2 /
+          4 ∧
+      VDrop16.y X ≤ y' + 2 * |1 - P * e| * VDrop16.eta X
+Uniform16.no15A (X : Slices16.Field) (J : VDrop16.Probe) (hJ : CF16.mass Blocks16.B J = 1)
+  (b : DeletionFock16.mass DeletionFock16.first X 1 = 0.1694)
+  (c : DeletionFock16.mass DeletionFock16.first X 2 = 0.27145)
+  (d : DeletionFock16.mass DeletionFock16.first X 3 = 0.1263)
+  (e : DeletionFock16.mass DeletionFock16.first X 4 = 982e-4) (hr : VDrop16.r X J = 0.1507)
+  (hz : VDrop16.z X J = 0.4079) (he : VDrop16.eta X = 0.14) : VDrop16.y X < 0.3286
+SplitGeom16.physical (X : Slices16.Field) (J : VDrop16.Probe) (hJ : CF16.mass Blocks16.B J = 1) (D : SplitGeom16.D4)
+  (hD : Adapt16.adapted D (Blocks16.C X) (Slices16.row X ∅)) :
+  High15.SplitTest (DeletionFock16.mass DeletionFock16.first X 1) (DeletionFock16.mass DeletionFock16.first X 3)
+    (DeletionFock16.mass DeletionFock16.first X 4) (VDrop16.r X J) (VDrop16.z X J) (VDrop16.y X)
+    (CF16.pp D (Blocks16.C X)) (CF16.mm D (Blocks16.C X)) (SplitGeom16.u X J D)
+SplitGeom16.no15B (X : Slices16.Field) (J : VDrop16.Probe) (hJ : CF16.mass Blocks16.B J = 1) (D : SplitGeom16.D4)
+  (hD : Adapt16.adapted D (Blocks16.C X) (Slices16.row X ∅)) (b : DeletionFock16.mass DeletionFock16.first X 1 = 0.1694)
+  (d : DeletionFock16.mass DeletionFock16.first X 3 = 0.1263)
+  (e : DeletionFock16.mass DeletionFock16.first X 4 = 982e-4) (hr : VDrop16.r X J = 0.1507)
+  (hz : VDrop16.z X J = 0.4079) (f : CF16.pp D (Blocks16.C X) = 0.2) (g : CF16.mm D (Blocks16.C X) = 7145e-5)
+  (k : CF16.mm D (CF16.jf Fock16.C J (Blocks16.F X)) ≤ 0.559 * 0.1263) : VDrop16.y X ^ 2 < 0.3247 ^ 2
+Cases16.combined (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) :
+  have X := Purity16.load x;
+  ∃ J D,
+    KyFan16.Norming X J ∧
+      Adapt16.adapted D (Blocks16.C X) (Slices16.row X ∅) ∧
+        High15.Data (Paper16.mass x 0) (Paper16.mass x 1) (Paper16.mass x 2) (Paper16.mass x 3) (Paper16.mass x 4)
+            (Paper16.K x) (KyFan16.Lambda J) (Geom16.M X) (VDrop16.r X J) (VDrop16.z X J) (VDrop16.y X)
+            (VDrop16.eta X) ∧
+          2 - 32 * Paper16.P₁ x + 36 * Paper16.P₂ x =
+              Geom16.M X ^ 2 + (VDrop16.r X J + VDrop16.z X J) ^ 2 + VDrop16.y X ^ 2 ∧
+            High15.SplitTest (Paper16.mass x 1) (Paper16.mass x 3) (Paper16.mass x 4) (VDrop16.r X J) (VDrop16.z X J)
+                (VDrop16.y X) (CF16.pp D (Blocks16.C X)) (CF16.mm D (Blocks16.C X)) (SplitGeom16.u X J D) ∧
+              SplitGeom16.u X J D ^ 2 ≤ 4 * CF16.mm D (CF16.jf Fock16.C J (Blocks16.F X)) * CF16.mm D (Blocks16.C X)
+Cases16.score15B (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) (J : VDrop16.Probe)
+  (hJ : KyFan16.Norming (Purity16.load x) J) (D : SplitGeom16.D4)
+  (hD : Adapt16.adapted D (Blocks16.C (Purity16.load x)) (Slices16.row (Purity16.load x) ∅))
+  (b : Paper16.mass x 1 = 0.1694) (d : Paper16.mass x 3 = 0.1263) (e : Paper16.mass x 4 = 982e-4)
+  (hm : Geom16.M (Purity16.load x) = 0.896) (hr : VDrop16.r (Purity16.load x) J = 0.1507)
+  (hz : VDrop16.z (Purity16.load x) J = 0.4079) (f : CF16.pp D (Blocks16.C (Purity16.load x)) = 0.2)
+  (g : CF16.mm D (Blocks16.C (Purity16.load x)) = 7145e-5)
+  (k : CF16.mm D (CF16.jf Fock16.C J (Blocks16.F (Purity16.load x))) ≤ 0.559 * 0.1263) : 972 * Paper16.P₂ x < 90.947562
+Witness15.existence :
+  ∃ s ∈ Set.Icc (0.1694 / 120) (0.1694 / 104),
+    Witness15.purity s = 16 * (7 / 54) ∧
+      0 < s ∧
+        0 ≤ 0.1694 - 104 * s ∧
+          97e-3 < Witness15.mixed s ∧
+            Witness15.missed < 0.11 * Witness15.mixed s ∧ 64.32 < Witness15.score s ∧ Witness15.score s < 64.35
+def Unitary16.Unitary : (Purity16.Orb → Purity16.Orb → ℂ) → Prop :=
+fun U => ∀ (i j : Purity16.Orb), ∑ k, (starRingEnd ℂ) (U k i) * U k j = if i = j then 1 else 0
+def Unitary16.act : {α : Type} →
+  [Fintype α] →
+    [DecidableEq α] → (Purity16.Orb → Purity16.Orb → ℂ) → ((α → Purity16.Orb) → ℂ) → (α → Purity16.Orb) → ℂ :=
+fun {α} [Fintype α] [DecidableEq α] U ψ x => ∑ y, (∏ i, U (x i) (y i)) * ψ y
+def Cut16.move : Orbit16.Matrix10 → Paper16.Input → Paper16.Input :=
+fun U x => Purity16.compress (Unitary16.act U (Purity16.tensor (Purity16.load x)))
+def Cut16.Center : Paper16.Input → Prop :=
+fun w =>
+  Paper16.mass w 0 = 0.33465 ∧
+    Paper16.mass w 1 = 0.1694 ∧ Paper16.mass w 2 = 0.27145 ∧ Paper16.mass w 3 = 0.1263 ∧ Paper16.mass w 4 = 982e-4
+def Cut16.InBox : Paper16.Input → Prop :=
+fun w =>
+  Paper16.mass w 0 ≤ 0.33469 ∧
+    Paper16.mass w 1 ≤ 0.16944 ∧ Paper16.mass w 2 ≤ 0.27149 ∧ Paper16.mass w 3 ≤ 0.12634 ∧ Paper16.mass w 4 ≤ 9824e-5
+Purity16.tensor_compress (ψ : Purity16.State) (h : Purity16.Alternating ψ) :
+  Purity16.tensor (Purity16.load (Purity16.compress ψ)) = ψ
+Unitary16.iso {α : Type} [Fintype α] [DecidableEq α] (U : Purity16.Orb → Purity16.Orb → ℂ) (hu : Unitary16.Unitary U)
+  (ψ φ : (α → Purity16.Orb) → ℂ) :
+  ∑ x, (starRingEnd ℂ) (Unitary16.act U ψ x) * Unitary16.act U φ x = ∑ x, (starRingEnd ℂ) (ψ x) * φ x
+Orbit16.pure_eq (U : Orbit16.Matrix10) (hu : Unitary16.Unitary U) (ψ : Purity16.State) (n : ℕ) (hn : n ≤ 4) :
+  Purity16.purity (Unitary16.act U ψ) n = Purity16.purity ψ n
+Cut16.transform (U : Orbit16.Matrix10) (x : Paper16.Input) :
+  Purity16.tensor (Purity16.load (Cut16.move U x)) = Unitary16.act U (Purity16.tensor (Purity16.load x))
+Cut16.norm_preserved (U : Orbit16.Matrix10) (hu : Unitary16.Unitary U) (x : Paper16.Input) :
+  ∑ i, ‖Cut16.move U x i‖ ^ 2 = ∑ i, ‖x i‖ ^ 2
+Cut16.unchanged (U : Orbit16.Matrix10) (hu : Unitary16.Unitary U) (x : Paper16.Input) :
+  Paper16.P₁ (Cut16.move U x) = Paper16.P₁ x ∧ Paper16.P₂ (Cut16.move U x) = Paper16.P₂ x
+Cut16.at_center (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54) (U : Orbit16.Matrix10)
+  (hu : Unitary16.Unitary U) (h : Cut16.Center (Cut16.move U x)) :
+  (Paper16.K (Cut16.move U x) ≤ Paper16.mass (Cut16.move U x) 2 → 972 * Paper16.P₂ x ≤ 90.982606) ∧
+    (91 ≤ 972 * Paper16.P₂ x → 1.00132 * Paper16.mass (Cut16.move U x) 2 < Paper16.K (Cut16.move U x))
+Cut16.one_cut (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54)
+  (h :
+    ∃ U,
+      Unitary16.Unitary U ∧
+        Cut16.InBox (Cut16.move U x) ∧ Paper16.K (Cut16.move U x) ≤ Paper16.mass (Cut16.move U x) 2) :
+  972 * Paper16.P₂ x ≤ 90.99914
+Cut16.outside (x : Paper16.Input) (unit : ∑ i, ‖x i‖ ^ 2 = 1) (p : Paper16.P₁ x = 7 / 54)
+  (big : 91 ≤ 972 * Paper16.P₂ x) (U : Orbit16.Matrix10) (hu : Unitary16.Unitary U) (h : Cut16.InBox (Cut16.move U x)) :
+  Paper16.mass (Cut16.move U x) 2 < Paper16.K (Cut16.move U x)

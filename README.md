@@ -1,12 +1,18 @@
 # MAAT-SO10-Lean
 
-**Three mathematical questions in Lean 4** · Christof Krieg · 23 December 2026 · [Deutsch](README.de.md)
+**Three mathematical questions in Lean 4** · Christof Krieg · 24 December 2026 · [Deutsch](README.de.md)
 
 | Question | Result and proof status | Lean entry point | Paper | Open question |
 |---|---|---|---|---|
 | Can local measurements determine the ground state of an SO(10) potential? | Two examples agree through order three. Degree six is minimal under the paper's assumptions. **Formal.** | [MAAT.paper_v11](MAATSO10/Paper.lean) | [Same Hessian, Different Ground States](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) | Is the Cayley direction globally decisive? |
 | How pure can a pair of fermions be at $p_1=7/54$? | The five-pair model has maximum $89/972$. **Formal certificate and analytic complex interpretation.** | [FermionPurity](Fermion/FermionPurity.lean) · [Proof guide](Fermion/FreeL/README.md) | [Exact pair maximum](output/pdf/02_Pair_Maximum.pdf) | Can an unrestricted four-form do better? |
 | How close can two Pfaffian levels be? | An exact gradient envelope and minimum projective distance for fixed real or complex skew pairings. **Formal, with separate endpoint theorems.** | [FullPf.full_profile](ProjectionCompatibility/Exact.lean) · [Zero](ProjectionCompatibility/Zero.lean) | [Exact Gradient Profiles](output/pdf/05_Pfaffian_Profiles.pdf) | Which frames realize equality? |
+
+## Four fermions in ten orbitals · 24 December 2026
+
+Can one choice of four orbitals rule out a high two-particle purity? **Yes, under explicit conditions.** For a normalized state with $p_1=7/54$, one basis satisfying [five mass limits and a projection test](FermionGeometry/README.md) gives $972p_2\le90.99914$. Lean derives the bound from all 210 complex amplitudes and proves that a common unitary change of basis preserves both purities. A [three-term example](verification/geometry/RUN.md) misses the mass limits in every basis. The unrestricted bound $972p_2<91$ and the optimum remain open.
+
+[Proof guide](FermionGeometry/README.md) · [Main theorem](FermionGeometry/Cut16.lean) · [Exact statements](verification/geometry/statements.txt) · [Rebuild and examples](verification/geometry/RUN.md)
 
 ## Projection compatibility · 23 December 2026
 
@@ -20,14 +26,16 @@ A measurement of the Pfaffian modulus constrains how far the input matrix must r
 * **21 December** · [Nine and ten orbitals](output/pdf/04_Nine_and_Ten.pdf) and [the four fermion manuscripts](papers/README.md).
 * **19 December and earlier** · [Detailed research history, SO(10) hypotheses and citations](docs/Research-History.md). [Zenodo v1.0.1](https://doi.org/10.5281/zenodo.25340168) archives the original formalization. Cite the particular revision for later work.
 
-## Verify one library
+## Verify the new library
 
-Use the pinned Lean and Mathlib v4.24.0 environment. From a clean source snapshot the matrix library needs no physics target.
+Use the pinned Lean and Mathlib v4.24.0 environment. The fermion geometry target depends only on Mathlib. The [matrix library](papers/projection/README.md) has its own build instructions.
 
 ```sh
 lake exe cache get
-lake build ProjectionCompatibility
-python3 -B verification/projection/check.py reports
+lake build FermionGeometry
+reports=$(mktemp -d)
+python3 -B verification/geometry/check.py "$reports"
+diff -u verification/geometry/types.txt "$reports/types.txt"
 ```
 
-For the larger builds use the [memory-aware commands](REPRODUCIBILITY.md). The [workflow](.github/workflows/verify.yml) runs three library jobs and separate numerical checks. The default target stays `MAATSO10`. [Review](REVIEW.md) · [Verification status](VERIFICATION_STATUS.md) · [Open problems](OPEN_PROBLEMS.md) · [AI assistance](AI_TRANSPARENCY.md) · [Attribution and licenses](ATTRIBUTION.md)
+For the larger builds use the [memory-aware commands](REPRODUCIBILITY.md). The [workflow](.github/workflows/verify.yml) runs four library jobs and separate numerical checks. The default target stays `MAATSO10`. [Review](REVIEW.md) · [Verification status](VERIFICATION_STATUS.md) · [Open problems](OPEN_PROBLEMS.md) · [AI assistance](AI_TRANSPARENCY.md) · [Attribution and licenses](ATTRIBUTION.md)

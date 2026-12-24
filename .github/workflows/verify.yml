@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        library: [MAATSO10, FermionPurity, ProjectionCompatibility]
+        library: [MAATSO10, FermionPurity, ProjectionCompatibility, FermionGeometry]
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
@@ -50,9 +50,16 @@ jobs:
           python3 -B verification/ci_build.py ProjectionCompatibility
           /usr/bin/time -v python3 -B verification/projection/check.py "$RUNNER_TEMP/projection"
           diff -u verification/projection/types.txt "$RUNNER_TEMP/projection/types.txt"
+      - name: Build four-fermion geometry and audit every declaration
+        if: matrix.library == 'FermionGeometry'
+        run: |
+          python3 -B verification/ci_build.py FermionGeometry
+          python3 -B verification/geometry/check.py "$RUNNER_TEMP/geometry"
+          diff -u verification/geometry/types.txt "$RUNNER_TEMP/geometry/types.txt"
+          diff -u verification/geometry/statements.txt "$RUNNER_TEMP/geometry/statements.txt"
       # These reductions can each use several GiB. Never overlap them on one runner.
       - name: Build shared SO(10) reductions one at a time
-        if: matrix.library != 'ProjectionCompatibility'
+        if: matrix.library == 'MAATSO10' || matrix.library == 'FermionPurity'
         run: >-
           python3 verification/ci_build.py MAATSO10.Exact
           MAATSO10.TableA MAATSO10.TableB MAATSO10.TableC MAATSO10.TableD MAATSO10.TableRef
@@ -132,6 +139,8 @@ jobs:
           python papers/addendum/verification/witnesses.py
           python research/purity/reproduce.py --fields
           python tools/check_twelfth.py
+          python -B -I verification/geometry/verify_witness.py
+          python -B -I verification/geometry/cut_obstruction.py
           /usr/bin/time -v python verification/projection/controls.py
           /usr/bin/time -v python verification/projection/rectangular.py
           /usr/bin/time -v python verification/projection/sphere.py

@@ -1,5 +1,11 @@
 # Open problems and next verification targets
 
+## Four-fermion geometry · 24 December 2026
+
+At $p_1=7/54$, reaching $972p_2\ge91$ requires $W\ge11/9$. By [Cut16.outside](FermionGeometry/Cut16.lean), every basis meeting the five mass limits would then have $K>c$. Can all such states be excluded using the [joint constraints](FermionGeometry/Cases16.lean), including those with no suitable mass split? The [three-term obstruction](verification/geometry/RUN.md) rules out a blanket coverage argument for all states at this $p_1$. Its score is only 58.
+
+The new library proves the unitary invariance of the purities and a geometric transfer for this specific test. The earlier global scalar certificates and the full orbital action on the five-pair spectral representation still require separate arguments.
+
 ## Matrix questions · 23 December 2026
 
 1. **Equality.** Classify all simultaneous saturators of the row and transverse inequalities. Any answer must account for both maximizing spectra on [page 9](output/pdf/05_Pfaffian_Profiles.pdf#page=9).

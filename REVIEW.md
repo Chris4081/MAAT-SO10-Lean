@@ -1,5 +1,9 @@
 # Review guide
 
+## Four-fermion geometry · 24 December 2026
+
+Read [Cut16.one_cut](FermionGeometry/Cut16.lean) alongside its [definitions](verification/geometry/statements.txt). Check that all five mass limits and the projection use one basis. Test the zero-output convention in [TopMap16](FermionGeometry/TopMap16.lean), then compare the common test matrix in [Cases16](FermionGeometry/Cases16.lean) with the two distinct frames in [KyFan16](FermionGeometry/KyFan16.lean) and [Adapt16](FermionGeometry/Adapt16.lean). The [external examples](verification/geometry/RUN.md) check attainability and limits of coverage. Neither example settles unrestricted optimality.
+
 ## Reviewing the independent matrix paper · 23 December 2026
 
 [Article](output/pdf/05_Pfaffian_Profiles.pdf) · [Build independently](papers/projection/README.md) · [Formal statements by page](papers/projection/CROSSWALK.md) · [Literature](papers/projection/LITERATURE.md)

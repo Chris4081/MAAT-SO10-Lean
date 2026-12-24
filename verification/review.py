@@ -62,6 +62,15 @@ def standalone(d,env):
         names+=rows
     need(len(set(names))==len(names)==21,'Expected 21 isolated reports')
     inventory(d,env,mods,mods,'addendum',names)
+def check_objects(required, built):
+    expected = set(required)
+    for name, count in [('ProjectionCompatibility', 55), ('FermionGeometry', 69)]:
+        modules = {name} | {'.'.join(p.with_suffix('').parts) for p in Path(name).rglob('*.lean')}
+        need(len(modules) == count, 'Source inventory changed for ' + name)
+        if modules.intersection(built):
+            expected.update(modules)
+    need(sorted(expected) == sorted(built), 'Incomplete build or unexpected project object')
+
 if __name__=='__main__':
     need(len(sys.argv)==2,'Use python3 verification/review.py OUTPUT_DIRECTORY')
     log=Path(sys.argv[1]).resolve()
@@ -82,13 +91,10 @@ if __name__=='__main__':
     ferm=['.'.join(p.relative_to('Fermion').with_suffix('').parts) for p in Path('Fermion').rglob('*.lean')]
     mods=sorted(main+ferm)
     objs=sorted('.'.join(p.relative_to('.lake/build/lib/lean').with_suffix('').parts) for p in Path('.lake/build/lib/lean').rglob('*.olean'))
-    # A standalone CI worker builds just these two targets. Locally a complete
-    # third library is permitted. Partial inventories and unknown objects fail.
-    geo = ['ProjectionCompatibility'] + ['.'.join(p.with_suffix('').parts)
-        for p in Path('ProjectionCompatibility').rglob('*.lean')]
-    need(len(main)==206 and len(ferm)==188 and
-         (mods==objs or (len(geo)==55 and sorted(mods+geo)==objs)),
-         'Incomplete build or unexpected project object')
+    # CI builds the two original libraries together. A local checkout may also
+    # have complete independent libraries, each checked by its own driver.
+    need(len(main)==206 and len(ferm)==188, 'Original module inventory changed')
+    check_objects(mods, objs)
     allnames=[]
     for tool,total,baseline in [('Audit',806,'axioms'),('PurityAudit',207,'purity-axioms'),
             ('Statements',0,'statements'),('Proof28Statements',0,'purity-proof28-types'),

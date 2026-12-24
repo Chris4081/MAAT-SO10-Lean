@@ -38,3 +38,8 @@ globs = [
 # Standalone matrix geometry. No imports from the two physics libraries.
 [[lean_lib]]
 name = "ProjectionCompatibility"
+
+# Four-fermion geometry from complex amplitudes. Depends only on Mathlib.
+[[lean_lib]]
+name = "FermionGeometry"
+moreLeanArgs = ["-DwarningAsError=true"]

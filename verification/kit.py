@@ -9,10 +9,12 @@ def take(name):
     expected = subprocess.check_output(['git', 'show', BASE+':'+name], cwd=ROOT)
     if name == 'lakefile.toml':
         # The old kit must export the same historical input. Permit only
-        # this exact, independent library append in the current repository.
+        # the exact standalone library additions in the current repository.
         suffix = (b'\n# Standalone matrix geometry. No imports from the two physics libraries.\n'
                   b'[[lean_lib]]\nname = "ProjectionCompatibility"\n')
-        if data == expected + suffix:
+        geom = (b'\n# Four-fermion geometry from complex amplitudes. Depends only on Mathlib.\n'
+                b'[[lean_lib]]\nname = "FermionGeometry"\nmoreLeanArgs = ["-DwarningAsError=true"]\n')
+        if data in (expected + suffix, expected + suffix + geom):
             return expected
     if data != expected:
         raise SystemExit('Changed baseline input: '+name)

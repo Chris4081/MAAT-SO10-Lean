@@ -2,6 +2,10 @@
 
 **Scope.** The original proof inputs are from `22cbc3ac8c60a33e54cf5ab44c8e46e919054bba`. This review revision adds checks and documentation. Use a checkout containing this guide. A checkout of the baseline by itself lacks the new checks. [Run record](verification/RUN.md) · [Theorem crosswalk](PAPER_LEAN_CROSSWALK.md) · [Trust and limitations](AI_TRANSPARENCY.md).
 
+## Four-fermion geometry only · 24 December 2026
+
+The [geometry guide](verification/geometry/RUN.md) gives the commands for the independent target `FermionGeometry`. It includes a declaration audit, the actual types for the one-cut theorem and separate exact controls. The 22 December scalar calculations retain their own build.
+
 ## Projection geometry only · 23 December 2026
 
 The [independent verification guide](papers/projection/README.md) covers the matrix library, paper, figures, exact examples and seeded tests. It does not require the SO(10) or fermion targets. A reduced review archive has its own manifest. The following full-repository checks apply to a complete Git checkout.
@@ -50,6 +54,10 @@ python3 verification/ci_build.py Upper96.Stationary FermionPurity
 python3 -B verification/ci_build.py ProjectionCompatibility
 python3 -B verification/projection/check.py "$work/geometry"
 diff -u verification/projection/types.txt "$work/geometry/types.txt"
+python3 -B verification/ci_build.py FermionGeometry
+python3 -B verification/geometry/check.py "$work/fermion-geometry"
+diff -u verification/geometry/types.txt "$work/fermion-geometry/types.txt"
+diff -u verification/geometry/statements.txt "$work/fermion-geometry/statements.txt"
 python3 -B verification/review.py "$work/reports"
 python3 -B research/purity/verify.py --jobs 2
 python3 -B verification/ci_build.py --direct
@@ -59,7 +67,7 @@ python3 -B tools/check_purity.py
 sha256sum -c SHA256SUMS
 ```
 
-Use a temporary source copy even if a working tree already exists. Never copy a previous project build. The local run reused only the external package directory under `.lake/packages` with pinned revisions and clean tracked content. No project library path was inherited. Downloading Mathlib's external cache is optional. If omitting it, allow time to build dependencies. Do not update the manifest. The driver requires Git-backed dependency directories so it can inspect each revision. The standard target alone omits both optional libraries. The old `tools/check.sh` refreshes tracked logs. This route writes reports to a separate directory.
+Use a temporary source copy even if a working tree already exists. Never copy a previous project build. The local run reused only the external package directory under `.lake/packages` with pinned revisions and clean tracked content. No project library path was inherited. Downloading Mathlib's external cache is optional. If omitting it, allow time to build dependencies. Do not update the manifest. The driver requires Git-backed dependency directories so it can inspect each revision. The standard target alone omits all three optional libraries. The old `tools/check.sh` refreshes tracked logs. This route writes reports to a separate directory.
 
 The matrix driver traverses all 55 matrix modules separately. The original review driver checks the two physics inventories, compares selected regenerated texts to the archived reports, runs supplementary entry points and builds the eight standalone addendum modules in a temporary directory. It asks for every selected type and traverses **all** imported project constants in [the generated driver](verification/Inventory.lean.in) via Lean's own axiom collector, sharing a visited set. The union includes auxiliary declarations. These counts are not counts of independent mathematical theorems. The [independent direct check](verification/DirectFiltered.lean) recomputes all six integer totals using only the coordinate definitions. The original paper proof uses checked sparse tables.
 
@@ -113,12 +121,13 @@ The supplement compares its Weyl and integer report exactly, and toleranced scal
 
 ### Hosted verification
 
-The workflow creates three jobs from a Lean build matrix and one separate job for external computations. All start with clean checkouts and read-only permissions. Each checks both the manifest inventory and the file hashes. Only locked external packages can use the Mathlib cache. No project object crosses between jobs. Each Lean job allows 240 minutes and uses two Lean workers in Lake. There is no concurrency cancellation rule. Matrix fail-fast is disabled. A failure still fails the workflow.
+The workflow creates four jobs from a Lean build matrix and one separate job for external computations. All start with clean checkouts and read-only permissions. Each checks both the manifest inventory and the file hashes. Only locked external packages can use the Mathlib cache. No project object crosses between jobs. Each Lean job allows 240 minutes and uses two Lean workers in Lake. There is no concurrency cancellation rule. Matrix fail-fast is disabled. A failure still fails the workflow.
 
 * **MAATSO10** compiles all 206 modules and checks the review contract and 806 archived queries. The six raw totals have a separate low-memory proof.
-* **FermionPurity** compiles the 188 fermion modules and the required SO(10) modules. It completes the original 394-module inventory for the combined audit, rebuilds the eight addendum files and the 91 standalone modules and checks generated addendum inputs. In a combined local build the review driver also permits the exact additional matrix object set. Its proofs are inspected by the dedicated matrix driver.
+* **FermionPurity** compiles the 188 fermion modules and the required SO(10) modules. It completes the original 394-module inventory for the combined audit, rebuilds the eight addendum files and the 91 standalone modules and checks generated addendum inputs. In a combined local build the review driver accepts either or both independent libraries only when each loaded library has its complete object set. Each is audited separately.
 * **ProjectionCompatibility** builds only the matrix library, checks the complete declaration inventory, compares 453 named types and axiom lists to the checked transcript, and requires the original source restrictions. No physics target precedes it.
-* **Independent certificates and numerical controls** allows 90 minutes. It installs the pinned Python dependencies, checks the integer, rational and interval examples, and runs seeded numerical tests separately from the Lean proofs. Its output cannot discharge a Lean hypothesis.
+* **FermionGeometry** builds its own 69 modules with warnings treated as errors, checks every declaration, compares 504 theorem types and axiom lists to the reference, and compares a separate selection of definitions and statements. It shares no project imports with the other libraries.
+* **Independent certificates and numerical controls** allows 90 minutes. It installs the pinned Python dependencies, checks the integer, rational and interval examples, and runs seeded numerical tests separately from the Lean proofs. The new examples cover the sparse family and the obstruction to placing every state in the mass region. Its output cannot discharge a Lean hypothesis.
 
 The sequential driver records elapsed time, the high-water mark of finished child processes and available Linux cgroup counters. GNU time also reports resource use for the matrix audit and numerical scripts. None of these settings guarantees completion on every runner. The workflow does not publish artifacts or modify a remote branch.
 

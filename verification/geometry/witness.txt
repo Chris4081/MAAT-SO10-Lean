@@ -1,0 +1,15 @@
+Python 3.11.8 SymPy 1.14.0
+PASS: all five masses, C wedge C = 0, direct one- and two-body traces
+tr(T^2) = -38003*sqrt(2526)*sqrt(s)/18250000 + 64*s**2 - 5869444*s/136875 + 41074072111103/19184400000000
+W = 4211*s/1875 + 405117269/1752000000
+v² = 4370398949/43800000000 - 982*s/625 missed by rows 3 and 4 = 111994841/10950000000
+T[2,10] = -sqrt(13386)*sqrt(s)/100 (not a natural split)
+p1 target bracket 2.07667469971178 > 56/27 > 2.06711225589891
+PASS: ordered wavefunction gives all five masses in the fixed cut
+PASS: ordered density 1 has trace 1 and the predicted purity
+PASS: ordered density 2 has trace 1 and the predicted purity
+PASS: C wedge C = 0, W, mixed norm and loss on rows 1,2
+PASS: rational lower bounds for the two strict endpoint margins: 3647033225893/1438830000000000 65518231185419/9726490800000000
+PASS: polynomial part strictly decreasing, subtracted radical increasing
+PASS: min v^2 = 55357953329/569400000000 and minimum mass on rows 3,4 = 7076317371/7908279047
+PASS: exact range for 58+27W = 4696005815809/73000000000 to 12212114676377/189800000000

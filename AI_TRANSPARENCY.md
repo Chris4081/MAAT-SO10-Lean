@@ -1,5 +1,9 @@
 # AI assistance and responsibility
 
+## Four-fermion geometry · 24 December 2026
+
+Christof Krieg directed the work. OpenAI ChatGPT and Codex assisted with the mathematical search, proposed inequalities and counterexamples. Codex assisted with formalization, proof review, executable controls, documentation and integration. The [geometry audit](verification/geometry/RUN.md) identifies the kernel-checked declarations and the two examples evaluated separately. Local checks and comparisons of generated outputs do not establish external replication or priority.
+
 ## Matrix paper and formalization · 23 December 2026
 
 Christof Krieg initiated and coordinated the research, chose the questions and is responsible for the claims and release decisions. OpenAI ChatGPT (Maatis Cloud) helped formulate ideas, explore derivations and countercheck calculations. OpenAI Codex assisted with the mathematical proofs, the rectangular examples and observation results, literature review, code, Lean development and integration, figures, tests and drafting. Lean 4 and Mathlib provided the formal verification environment. The [statement map](papers/projection/CROSSWALK.md) distinguishes checked results from the analytic additions, including Appendix C. Local reruns used one installation. No independent peer review, priority determination or hosted run is claimed.
