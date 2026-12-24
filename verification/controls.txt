@@ -1,4 +1,6 @@
+PASS Cayley Q^2 = 2Q + 3 projection (2,025 entries), zero complement, seven signed blocks
 PASS traces, contraction, wedge, sign reversal, Cayley and 5-pair saturation
-PASS all 44,100 entries per Hessian. Multiplicities 15,80,45,45,24,1
+PASS 44,100 entries per Hessian of D, P, C at e1234, including all 90 nonzero Hodge signs
+PASS sector dimensions 15,80,45,45,24,1
 PASS det = -2304. Changing b to -b interchanges k=2 sectors.
 PASS sufficient coefficient 1385.8860830705567 and negative ray at K=.022, t=.258: -0.01188658541809638

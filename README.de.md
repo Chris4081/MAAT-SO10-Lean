@@ -1,12 +1,18 @@
 # MAAT-SO10-Lean
 
-**Drei mathematische Fragen in Lean 4** · Christof Krieg · 24. Dezember 2026 · [English](README.md)
+**Drei mathematische Fragen in Lean 4** · Christof Krieg · 25. Dezember 2026 · [English](README.md)
 
 | Forschungsfrage | Ergebnis und Beweisstand | Einstieg in Lean | Paper | Offene Frage |
 |---|---|---|---|---|
 | Bestimmen lokale Messungen den Grundzustand eines SO(10)-Potentials? | Zwei Beispiele stimmen bis zur dritten Ableitung überein. Unter den Voraussetzungen des Papers ist Grad sechs minimal. **Formal bewiesen.** | [MAAT.paper_v11](MAATSO10/Paper.lean) | [Same Hessian, Different Ground States](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) | Bestimmt die Cayley-Richtung die globale Schwelle? |
 | Wie rein kann ein Fermionenpaar bei $p_1=7/54$ sein? | Im Fünf-Paare-Modell ist das Maximum $89/972$. **Formales Zertifikat und analytische komplexe Interpretation.** | [FermionPurity](Fermion/FermionPurity.lean) · [Lesehilfe](Fermion/FreeL/README.de.md) | [Exaktes Paarmaximum](output/pdf/02_Pair_Maximum.pdf) | Kann eine allgemeine Vierform den Wert übertreffen? |
 | Wie nahe können zwei Pfaffian-Niveaus liegen? | Exaktes Gradientenprofil und minimaler projektiver Abstand für feste reelle oder komplexe schiefe Paarungen. **Formal bewiesen, mit eigenen Randsätzen.** | [FullPf.full_profile](ProjectionCompatibility/Exact.lean) · [Nullniveau](ProjectionCompatibility/Zero.lean) | [Exact Gradient Profiles](output/pdf/05_Pfaffian_Profiles.pdf) | Welche Rahmen erreichen Gleichheit? |
+
+## Den SO(10)-Hauptsatz nachprüfen · 25. Dezember 2026
+
+Die beiden Potentiale stimmen auf der Referenzbahn bis zur dritten Ableitung überein. Am Referenzpunkt hängt der Unterschied vierter Ordnung von der Richtung ab. Für dasselbe stabilisierende $K$ beträgt er entlang $(e_{1256}+e_{3456})/\sqrt{2}$ genau $216K$ und entlang $e_{5678}$ null. Hier stehen die [Voraussetzungen und Prüfschritte](verification/CONVENTIONS.md) sowie die [Lean-Aussagen mit Axiomen](verification/conventions.txt).
+
+Die neuen Prüfungen erfassen die Gruppenwirkung, die Bahn der Minima und die Cayley-Koordinaten samt Vorzeichen. Die [Schranken im Zahlenbeispiel](MAATSO10/TwelveResult.lean) sind hinreichend. Ob die Cayley-Richtung die globale Schwelle bestimmt, [bleibt offen](OPEN_PROBLEMS.md).
 
 ## Vier Fermionen in zehn Orbitalen · 24. Dezember 2026
 

@@ -1,5 +1,9 @@
 # Reproduce the review
 
+## SO(10) convention checks · 25 December 2026
+
+Use a full checkout for the [additional checks](verification/CONVENTIONS.md). They leave the historical 79-module kit intact. After building `MAATSO10.Paper` and `MAATSO10.Fourth`, the [review driver](verification/check_conventions.py) checks both review files against the printed types and axiom lists. It also checks every declaration in their local dependency closure. The independent integer and signed coordinate checks require only the Python standard library.
+
 ## Transfer supplement · 24 December 2026
 
 The [supplement guide](research/transfers/README.md) and [statement transcript](research/transfers/verification.txt) cover a separate build. From the repository root run `lake build MAATSO10 FermionPurity ProjectionCompatibility FermionGeometry` and then `python3 -B research/transfers/verify.py --report /tmp/transfer-check.txt`. This rebuilds the supplement, four addendum dependencies and three earlier scalar modules in temporary storage.
@@ -80,7 +84,11 @@ tail -n +2 research/transfers/verification.txt > "$work/expected-transfers.txt"
 tail -n +2 "$work/transfers.txt" > "$work/actual-transfers.txt"
 diff -u "$work/expected-transfers.txt" "$work/actual-transfers.txt"
 python3 -B verification/ci_build.py --direct
-python3 -B verification/controls.py
+lake env python3 -B verification/check_conventions.py
+python3 -B verification/controls.py > "$work/controls.txt"
+diff -u verification/controls.txt "$work/controls.txt"
+python3 -B tools/cayley_coordinates.py > "$work/cayley.txt"
+diff -u logs/cayley_coordinates.txt "$work/cayley.txt"
 python3 -B tools/check_audit.py
 python3 -B tools/check_purity.py
 sha256sum -c SHA256SUMS
@@ -144,7 +152,7 @@ The supplement compares its Weyl and integer report exactly, and toleranced scal
 
 The workflow creates four jobs from a Lean build matrix and one separate job for external computations. All start with clean checkouts and read-only permissions. Each checks both the manifest inventory and the file hashes. Only locked external packages can use the Mathlib cache. No project object crosses between jobs. Each Lean job allows 240 minutes and uses two Lean workers in Lake. There is no concurrency cancellation rule. Matrix fail-fast is disabled. A failure still fails the workflow.
 
-* **MAATSO10** compiles all 206 modules and checks the review contract and 806 archived queries. The six raw totals have a separate low-memory proof.
+* **MAATSO10** compiles all 206 modules and checks 806 archived queries, both review files (15 and 19 queries) and the separate 82-module inventory. The six raw totals have a separate low-memory proof.
 * **FermionPurity** compiles the 188 fermion modules and the required SO(10) modules. It completes the original 394-module inventory for the combined audit, rebuilds the eight addendum files and the 91 standalone modules and checks generated addendum inputs. In a combined local build the review driver accepts either or both independent libraries only when each loaded library has its complete object set. Each is audited separately.
 * **ProjectionCompatibility** builds only the matrix library, checks the complete declaration inventory, compares 453 named types and axiom lists to the checked transcript, and requires the original source restrictions. No physics target precedes it.
 * **FermionGeometry** builds its own 69 modules with warnings treated as errors, checks every declaration, compares 504 theorem types and axiom lists to the reference, and compares a separate selection of definitions and statements. The library itself shares no project imports with the other libraries. After this independent audit, the same job builds the extra dependencies of the [transfer supplement](research/transfers/README.md), rebuilds the 135 modules with two concurrent Lean processes and compares all but the platform line of the report.

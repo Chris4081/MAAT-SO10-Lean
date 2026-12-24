@@ -1,5 +1,11 @@
 # Adversarial review of the public proof
 
+## Convention tests · 25 December 2026
+
+At the [starting revision](https://github.com/Chris4081/MAAT-SO10-Lean/tree/54ba64d6e0bbdbaf60c7fa727c8d84501ba93c88), the monitor for the cubic Hessian checked magnitudes, support, trace and square. Reversing both entries in one unprobed complementary pair can preserve all those checks. The Cayley reader also assigned signs by branch order. Changing a literal return value could escape that reader. Neither weakness implies a false coefficient in the proof.
+
+The [new comparison](verification/CONVENTIONS.md) checks the signed action entry by entry, and Lean proves the coefficient rule for all masks. A second test rejects an overly strong reading of the fourth-derivative result. The full tensors differ for every stabilizer above the threshold, yet a unit direction exists along which the difference vanishes identically. The main theorem and the archived PDF are unchanged.
+
 ## Matrix component · 23 December 2026
 
 The [input observations, corrections and limitations](papers/projection/AUDIT.de.md) and [English theorem map](papers/projection/CROSSWALK.md) belong to a separate review. Try the following attempted reductions.
@@ -63,7 +69,7 @@ The [supplement](sources/Krieg_SO10_Supplement_v1.1_2026.zip) contains the manus
 
 [controls.py](verification/controls.py) constructs signed tensors directly from increasing wedge indices with integer arithmetic. It compares 45 and 100 coordinates per pair space, computes exterior products without the shuffle code and reconstructs Φ from the two-form and volume expansion. It uses zero, simple, Cayley, five-pair and five seeded dense inputs with orientation-preserving sign changes. These examples test conventions only.
 
-For the local table it differentiates the trace polynomials at the first unit blade. For directions A,B in matrix coordinates, writing E = Q(e), the cubic bilinear term is 6 tr(EAB), and the fourth trace contributes 8 tr(E²AB) + 4 tr(EAEB). The code uses the first variation of T for D. It compares all 44,100 entries of each Hessian for D,P,C. On the 90-dimensional k = 2 sector the cubic Hessian has trace zero, square 36I and no coupling to its complement. Hence 45 eigenvalues of each sign. The other dimensions are 15,80,24,1. The Hessian of ‖∇C/6‖² there is the square of the cubic Hessian divided by 18. The four normalized rows give determinant −2304. These finite checks supplement the proof and do not certify irreducibility.
+For the local table it differentiates the trace polynomials at the first unit blade. For directions A,B in matrix coordinates, writing E = Q(e), the cubic bilinear term is 6 tr(EAB), and the fourth trace contributes 8 tr(E²AB) + 4 tr(EAEB). The code uses the first variation of T for D. It compares all 44,100 entries of each Hessian for D, P and C at the unit reference blade against sector formulas, including the signed Hodge action. These are independently constructed invariant Hessians. No potential Hessian arrays were exported from Lean. On the 90-dimensional k = 2 sector the cubic Hessian has trace zero, square 36I and no coupling to its complement. Hence 45 eigenvalues of each sign. The other dimensions are 15,80,24,1. The Hessian of ‖∇C/6‖² there is the square of the cubic Hessian divided by 18. The four normalized rows give determinant −2304. These finite checks supplement the proof and do not certify irreducibility.
 
 ## Limits
 

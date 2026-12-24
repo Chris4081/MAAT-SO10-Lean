@@ -1,12 +1,18 @@
 # MAAT-SO10-Lean
 
-**Three mathematical questions in Lean 4** · Christof Krieg · 24 December 2026 · [Deutsch](README.de.md)
+**Three mathematical questions in Lean 4** · Christof Krieg · 25 December 2026 · [Deutsch](README.de.md)
 
 | Question | Result and proof status | Lean entry point | Paper | Open question |
 |---|---|---|---|---|
 | Can local measurements determine the ground state of an SO(10) potential? | Two examples agree through order three. Degree six is minimal under the paper's assumptions. **Formal.** | [MAAT.paper_v11](MAATSO10/Paper.lean) | [Same Hessian, Different Ground States](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) | Is the Cayley direction globally decisive? |
 | How pure can a pair of fermions be at $p_1=7/54$? | The five-pair model has maximum $89/972$. **Formal certificate and analytic complex interpretation.** | [FermionPurity](Fermion/FermionPurity.lean) · [Proof guide](Fermion/FreeL/README.md) | [Exact pair maximum](output/pdf/02_Pair_Maximum.pdf) | Can an unrestricted four-form do better? |
 | How close can two Pfaffian levels be? | An exact gradient envelope and minimum projective distance for fixed real or complex skew pairings. **Formal, with separate endpoint theorems.** | [FullPf.full_profile](ProjectionCompatibility/Exact.lean) · [Zero](ProjectionCompatibility/Zero.lean) | [Exact Gradient Profiles](output/pdf/05_Pfaffian_Profiles.pdf) | Which frames realize equality? |
+
+## Checking the SO(10) theorem · 25 December 2026
+
+At the same reference point, two potentials can agree through order three while their fourth derivatives distinguish some directions and miss others. For the same stabilizing $K$, the fourth derivative of their difference is $216K$ along $(e_{1256}+e_{3456})/\sqrt{2}$ and zero along $e_{5678}$. [Read the assumptions and checks](verification/CONVENTIONS.md) or inspect the [Lean statement and dependencies](verification/conventions.txt).
+
+The new checks cover the group action, the minimizing orbit and the signed Cayley coordinates. The [benchmark bounds](MAATSO10/TwelveResult.lean) are sufficient. Whether the Cayley direction sets the global threshold [remains open](OPEN_PROBLEMS.md).
 
 ## Four fermions in ten orbitals · 24 December 2026
 

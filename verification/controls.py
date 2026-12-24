@@ -49,6 +49,39 @@ for u in product(*pairs[:4]):
     k=sum(i%2 for i in u)
     if k%2==0: phi[u]=(-1)**(k//2)
 assert len(phi)==14 and purity(phi)[:3]==(14,168,588)
+
+# Page 2 uses the increasing pair basis. On the full 45-dimensional space
+# the last term is a projection onto the 28 pairs in the first eight axes.
+def cayley_blocks(x):
+    pair_basis = list(choose(axes, 2))
+    inner = set(choose(range(8), 2))
+    Q = matrix(x)
+    Q2 = mul(Q, Q)
+    assert len(pair_basis) == 45 and len(inner) == 28
+    for p, q in product(pair_basis, repeat=2):
+        value = Q.get((p, q), 0)
+        if p not in inner or q not in inner:
+            assert value == 0, (p, q)
+        assert Q2.get((p, q), 0) == 2*value + 3*int(p == q and p in inner), (p, q)
+
+    # A row of Q+I on the block fixes the sign vector up to an overall sign.
+    # Compare every row of the candidate block against all 45 columns.
+    remaining = inner.copy()
+    blocks = 0
+    while remaining:
+        p = min(remaining)
+        s = {q: Q.get((p, q), 0) + int(q == p)
+             for q in remaining if q == p or Q.get((p, q), 0)}
+        assert len(s) == 4 and all(abs(t) == 1 for t in s.values())
+        for i, t in s.items():
+            for j in pair_basis:
+                assert Q.get((i, j), 0) == t*s.get(j, 0) - int(i == j), (i, j)
+        remaining.difference_update(s)
+        blocks += 1
+    assert blocks == 7
+
+cayley_blocks(phi)
+print('PASS Cayley Q^2 = 2Q + 3 projection (2,025 entries), zero complement, seven signed blocks')
 yang={p+q:1 for p,q in choose(pairs,2)}
 assert purity(yang)[-2:]==(240,180)
 rng=Random(1701)
@@ -75,8 +108,13 @@ def Tprime(u):
     return out
 tp=[Tprime(x) for x in blades]
 D,P,C={},{},{}
+assert len(blades) == 210
 for i,u in enumerate(blades):
     k=len(set(u)&set(E))
+    # On k=2, C'' is six times the Hodge star on the inner pair. With
+    # zero-based indices a<b, moving them to the front costs a+b-1 swaps.
+    partner = tuple(t for t in E if t not in u) + u[2:] if k == 2 else None
+    star = (-1)**(u[0]+u[1]-1) if k == 2 else 0
     for j,v in enumerate(blades):
         I=int(i==j)
         radial=int(i==j==0)
@@ -85,12 +123,17 @@ for i,u in enumerate(blades):
         C[i,j]=6*dot(BH[i],H[j])
         assert D[i,j]==[16,12,8,0,0][k]*I
         assert P[i,j]==[24,24,16,0,0][k]*I
-        assert not C[i,j] or (k==2 and i!=j and abs(C[i,j])==6)
+        assert C[i,j] == (6*star if v == partner else 0), (u, v, C[i,j])
+assert sum(value != 0 for value in C.values()) == 90
 assert C==trans(C)
 C2=mul(C,C)
 assert C2=={(i,i):36 for i,u in enumerate(blades) if len(set(E)&set(u))==2}
 assert sum(C[i,i] for i in range(210))==0
-print('PASS all 44,100 entries per Hessian. Multiplicities 15,80,45,45,24,1')
+sectors = [sum(len(set(u) & set(E)) == k for u in blades) for k in range(5)]
+assert sectors == [15, 80, 90, 24, 1]
+# Symmetry, trace zero and the square 36I split the middle 90 equally.
+print('PASS 44,100 entries per Hessian of D, P, C at e1234, including all 90 nonzero Hodge signs')
+print('PASS sector dimensions 15,80,45,45,24,1')
 def probe(direction):
     amps={blades.index(k):v for k,v in direction.items()}
     def eval2(A):

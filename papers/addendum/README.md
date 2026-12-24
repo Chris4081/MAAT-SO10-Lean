@@ -8,9 +8,9 @@ Christof Krieg · Research note v1.0 · 21 December 2026
 
 This seven-page addendum uses Paper I, *A sharp affine purity bound for four fermions in ten orbitals*, v1.2 (20 December 2026). Equation (6) on p. 3 of Paper I fixes the normalization. Its pp. 9–10 supply the shared projection argument used on p. 7 here. The addendum retains the Academia PDF and builds separately from the original three papers.
 
-At $p_1=7/54$, the maximum for eight or nine orbitals is $84/972$. The full ten-orbital maximum lies in $[89/972,1157/12150)$. It is open whether the left endpoint is optimal. The results are proposed for independent review. There is no claim of priority.
+At $p_1=7/54$, the maximum for eight or nine orbitals is $84/972$. The printed ten-orbital interval is $[89/972,1157/12150)$. The [later Lean theorem](../../research/transfers/Joint/Maximum.lean) tightens this to $89\le972\max p_2<91.5475$. It is open whether the left endpoint is optimal. The results are proposed for independent review. There is no claim of priority.
 
-## Reading and checking
+## Original verification scope by page
 
 | Pages | Mathematical content | Reproduction and limits |
 |---|---|---|

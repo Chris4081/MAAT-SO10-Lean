@@ -78,7 +78,7 @@ jobs:
         if: matrix.library == 'MAATSO10'
         run: |
           python3 verification/ci_build.py MAATSO10
-          lake env lean verification/Check.lean
+          lake env python3 -B verification/check_conventions.py
           lake env lean tools/Audit.lean > "$RUNNER_TEMP/so10-axioms.txt"
           diff -u logs/axioms.txt "$RUNNER_TEMP/so10-axioms.txt"
           python3 tools/check_audit.py
@@ -144,7 +144,10 @@ jobs:
       - name: Run exact examples and seeded searches separately from Lean
         run: |
           source "$RUNNER_TEMP/env/bin/activate"
-          python verification/controls.py
+          python -B verification/controls.py > "$RUNNER_TEMP/coordinate-controls.txt"
+          diff -u verification/controls.txt "$RUNNER_TEMP/coordinate-controls.txt"
+          python -B tools/cayley_coordinates.py > "$RUNNER_TEMP/cayley-coordinates.txt"
+          diff -u logs/cayley_coordinates.txt "$RUNNER_TEMP/cayley-coordinates.txt"
           python Fermion/FreeL/reproduce.py
           python papers/addendum/verification/audit.py
           python papers/addendum/verification/witnesses.py

@@ -6,6 +6,8 @@ The [separate matrix concordance](papers/projection/CROSSWALK.md) covers the Pfa
 
 Start by reading page 2 against [the actual declaration](MAATSO10/Paper.lean) and [fresh printed types](verification/contract.txt). The additional [review code](verification/Check.lean) expresses invariance using a map on fields, the orbit via two scalar equations and degree via a polynomial witness. It checks these interfaces in Lean. The choice of coordinates and the match to the printed mathematical conventions still require a human reading.
 
+The [25 December checks](verification/CONVENTIONS.md) put the active group action, signed Cayley coefficients and the two fourth-derivative tests into [explicit Lean statements](verification/conventions.txt). The short historical kit below and the paper are unchanged.
+
 ## Read the quantifiers first
 
 For **every** real tuple `(v,a,b,l)`, with `l` representing λ, the only premises are
@@ -45,7 +47,7 @@ The contrast with the original quartic follows separately from [cayley_counterex
 | 4 | [Reflection](MAATSO10/Reflection.lean), [Odd](MAATSO10/Odd.lean), [Upper](MAATSO10/Upper.lean), [Lower](MAATSO10/Lower.lean) exclude degree ≤ 5. [Grading](MAATSO10/Grading.lean) counts homogeneous **O(10)** invariants in degrees 0–4 using basis uniqueness and weights, giving 1,0,1,1,4. The SO problem uses reflection averaging. [Projection](MAATSO10/Projection.lean) identifies Z4 with ‖∇C/6‖². [MatrixProof](MAATSO10/MatrixProof.lean) connects the four derivative rows, divided by norms squared 1,1,2,2, to determinant −2304. |
 | 5 | [Exterior](MAATSO10/Exterior.lean) proves P = 2D − W, W = ‖X∧X‖². [Total](MAATSO10/Total.lean) proves W ≤ D and P ≥ D ≥ 0 via operators. [Compact](MAATSO10/Compact.lean) and [Stability](MAATSO10/Stability.lean) use a positive base-energy gap and completion of the square. Neither the printed normal-form route nor the exact maximum formula (5) is a premise. |
 | 6 | The general explicit m estimate is analytical. A distinct later theorem [Twelve.constant](MAATSO10/TwelveResult.lean) implies K = 1400 at the fixed example. [BenchmarkReview](verification/BenchmarkReview.lean) checks it and the decimal caveat in the [audit](MATHEMATICAL_AUDIT.md). |
-| 7–8 | The alternative V₆ has a different cubic and a weaker parameter range. Its construction and the scattering discussion are analytical. [Fourth](MAATSO10/Fourth.lean) proves equality of V and the **squared-cubic** stabilizer on the entire indicated plane and difference 216K in the fourth directional derivative at X₀ for v > 0. |
+| 7–8 | The alternative V₆ has a different cubic and a weaker parameter range. Its construction and the scattering discussion are analytical. [Fourth](MAATSO10/Fourth.lean) proves equality of V and the **squared-cubic** stabilizer on the entire indicated plane and difference 216K in the fourth directional derivative at X₀ for v > 0. [tensor_contrast](verification/Conventions.lean) identifies this as the contraction of the difference of the ambient fourth Fréchet derivatives with four copies of the normalized direction. It also proves a zero contraction on another unit direction. |
 | 9–10 | Numerical values, open channels, renormalization assumptions and finite one-loop comparisons are outside the classical theorem. No loop-level mass identity was checked here. |
 | 11–12 | V₈ and V₊ comparisons, the separate failed running benchmark, plots, literature and auxiliary scripts have their own evidential scope. The Weyl-character computation is external. No unification conclusion follows. |
 

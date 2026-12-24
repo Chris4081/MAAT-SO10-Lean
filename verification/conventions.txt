@@ -1,0 +1,88 @@
+MAAT.blade_card : Fintype.card MAAT.Blade = 210
+MAAT.N_coords (x : MAAT.Four) : MAAT.N x = ∑ s, x s ^ 2
+def ConventionReview.active : MAAT.Rotation → MAAT.Four → MAAT.Four :=
+fun g x => MAAT.changeAxes (Matrix.transpose g) x
+ConventionReview.active_one (x : MAAT.Four) : ConventionReview.active 1 x = x
+ConventionReview.active_mul (g h : MAAT.Rotation) (x : MAAT.Four) :
+  ConventionReview.active (g * h) x = ConventionReview.active g (ConventionReview.active h x)
+ConventionReview.moves_iff (g : MAAT.Rotation) (x y : MAAT.Four) :
+  MAAT.Moves g x y ↔ Matrix.transpose g * g = 1 ∧ Matrix.det g = 1 ∧ y = ConventionReview.active g x
+ConventionReview.active_orbit {v : ℝ} (hv : 0 < v) (x : MAAT.Four) :
+  (∃ g, Matrix.transpose g * g = 1 ∧ Matrix.det g = 1 ∧ x = ConventionReview.active g (MAAT.X₀ v)) ↔
+    ∑ s, x s ^ 2 = v ^ 2 ∧ MAAT.D x = 0
+def ConventionReview.planeCoeff : ℕ → ℤ :=
+fun k =>
+  if k < 256 then
+    have a := k % 4;
+    have b := k / 4 % 4;
+    have c := k / 16 % 4;
+    have d := k / 64 % 4;
+    (if
+          (ConventionReview.whole a && ConventionReview.whole b && ConventionReview.whole c &&
+                ConventionReview.whole d &&
+              a + b + c + d == 6) =
+            true then
+        1
+      else 0) +
+      if
+          (ConventionReview.singleAxis a && ConventionReview.singleAxis b && ConventionReview.singleAxis c &&
+              ConventionReview.singleAxis d) =
+            true then
+        ConventionReview.realI (a + b + c + d - 4)
+      else 0
+  else 0
+ConventionReview.volume_term (k : ℕ) (hk : k < 256)
+  (h :
+    (ConventionReview.singleAxis (k % 4) && ConventionReview.singleAxis (k / 4 % 4) &&
+          ConventionReview.singleAxis (k / 16 % 4) &&
+        ConventionReview.singleAxis (k / 64 % 4)) =
+      true) :
+  ↑(MAAT.cayleyCoeff k) = (Complex.I ^ (k % 4 + k / 4 % 4 + k / 16 % 4 + k / 64 % 4 - 4)).re
+ConventionReview.coefficient (k : ℕ) : MAAT.cayleyCoeff k = ConventionReview.planeCoeff k
+ConventionReview.cayley_form : MAAT.phi = MAAT.integerForm ConventionReview.planeCoeff
+ConventionReview.convention_data :
+  have x := MAAT.integerForm ConventionReview.planeCoeff;
+  MAAT.N x = 14 ∧ MAAT.C x = 168 ∧ MAAT.tr4 x = 588 ∧ MAAT.P x = 588
+ConventionReview.diagonal {f : MAAT.Four → ℝ} (n : ℕ) (hf : ContDiff ℝ (↑n) f) (x y : MAAT.Four) :
+  iteratedDeriv n (f ∘ MAAT.line x y) 0 = (iteratedFDeriv ℝ n f x) fun x => y
+ConventionReview.tensor_contrast (v a b l K : ℝ) (hv : 0 < v) :
+  have T := iteratedFDeriv ℝ 4 (MAAT.Vhat v a b l K) (MAAT.X₀ v) - iteratedFDeriv ℝ 4 (MAAT.V v a b l) (MAAT.X₀ v);
+  (T fun x => MAAT.y₀) = 0 ∧ (T fun x => MAAT.wPlus) = 216 * K
+ConventionReview.simultaneous (v a b l : ℝ) (hv : 0 < v) (ha : 0 < a) (hl : 0 < l) (lo : √14 / 4 < |b| / a)
+  (hi : |b| / a < 8 / 3) :
+  MAAT.V v a b l (MAAT.XC v b) < MAAT.V v a b l (MAAT.X₀ v) ∧
+    MAAT.N MAAT.y₀ = 1 ∧
+      MAAT.N MAAT.wPlus = 1 ∧
+        ∃ K₀,
+          0 ≤ K₀ ∧
+            ∀ K > K₀,
+              have F := MAAT.Vhat v a b l K;
+              have T := iteratedFDeriv ℝ 4 F (MAAT.X₀ v) - iteratedFDeriv ℝ 4 (MAAT.V v a b l) (MAAT.X₀ v);
+              MAAT.Invariant F ∧
+                MAAT.DegreeLE 6 F ∧
+                  ¬MAAT.DegreeLE 5 F ∧
+                    (∀ (x : MAAT.Four), (∀ (y : MAAT.Four), F x ≤ F y) ↔ MAAT.N x = v ^ 2 ∧ MAAT.D x = 0) ∧
+                      (∀ (x : MAAT.Four),
+                          MAAT.Orbit v x → ∀ j ≤ 3, iteratedFDeriv ℝ j F x = iteratedFDeriv ℝ j (MAAT.V v a b l) x) ∧
+                        (∀ (r z : ℝ),
+                            F (MAAT.line (MAAT.X₀ r) MAAT.y₀ z) = MAAT.V v a b l (MAAT.line (MAAT.X₀ r) MAAT.y₀ z)) ∧
+                          (T fun x => MAAT.y₀) = 0 ∧ (T fun x => MAAT.wPlus) = 216 * K ∧ 0 < 216 * K
+'MAAT.blade_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.N_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.active_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.active_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.moves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.active_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.volume_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.realI_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.coefficient' depends on axioms: [propext, Quot.sound]
+'ConventionReview.cayley_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.convention_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.tensor_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConventionReview.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.fourth_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.wPlus_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.blind_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MAAT.paper_v11' depends on axioms: [propext, Classical.choice, Quot.sound]

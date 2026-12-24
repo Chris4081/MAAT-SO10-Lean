@@ -1,6 +1,6 @@
 # Paper I · Complete edition v1.2
 
-**24 December 2026 update.** [Complex equality](../../research/transfers/Affine/Classification.lean) and the [unrestricted fixed-purity bound](../../research/transfers/Global/Sharper.lean) are now proved in Lean. The original proof map below records the earlier scope. See the [supplement](../../research/transfers/README.md) for reproduction.
+**24 December 2026 update.** [Complex equality](../../research/transfers/Affine/Classification.lean) and the [unrestricted fixed-purity bound](../../research/transfers/Joint/Second.lean) are now proved in Lean. The original proof map below records the earlier scope. See the [supplement](../../research/transfers/README.md) for reproduction.
 
 Christof Krieg · 20 December 2026 · [Read the paper](../../output/pdf/01_Affine_Purity.pdf) · [LaTeX](../01_Affine_Purity.tex) · [Papers and addendum](../README.md)
 
@@ -12,7 +12,7 @@ The ten-page v1.1 manuscript is the basis of this fifteen-page revision. The fir
 
 | Pages | Result | Reproduction or proof |
 |---|---|---|
-| 1, 3–5 | Theorem 1, affine optimality, strict interior inequality | [Trace-one normalization](../../MAATSO10/Fermion.lean), [real wedge estimate](../../MAATSO10/SharpWedge.lean), [endpoints](../../Fermion/Purity/Endpoints.lean), [real operator criterion](../../Fermion/Purity/RealEquality.lean) and [maximum](../../Fermion/Purity/Maximum.lean). The complex proof and identification of the equality orbits are analytic. |
+| 1, 3–5 | Theorem 1, affine optimality, strict interior inequality | [Trace-one normalization](../../MAATSO10/Fermion.lean), [real wedge estimate](../../MAATSO10/SharpWedge.lean), [endpoints](../../Fermion/Purity/Endpoints.lean), [real operator criterion](../../Fermion/Purity/RealEquality.lean) and [maximum](../../Fermion/Purity/Maximum.lean). The original complex argument is now covered by [CPair.classification](../../research/transfers/Affine/Classification.lean), including the two unitary equality orbits. |
 | 2 | Signed one-parameter family, including identical one-particle matrices at opposite signs | [Exact formulas](check_example.py), [Lean witnesses](../../Fermion/Purity/Witness.lean), [figure](pairs.pdf) and [source](plot.py) |
 | 6 | Theorem 2 and strict local maximum at fixed norm and one-particle purity | [Real bound](../../Fermion/Coupled/Final.lean), [two-marginal calculation](tools/hessian.py), [exterior-square calculation](Cloud/hess89.py) and [exact output](../../logs/affine-hessian.txt) |
 | 7 | Prior work and formal scope | [16 original queries](Audit.lean) and [theorem types and dependencies](../../logs/affine-audit.txt) |

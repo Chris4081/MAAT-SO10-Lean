@@ -1,5 +1,9 @@
 # AI assistance and responsibility
 
+## SO(10) convention review · 25 December 2026
+
+Following a further AI critique, Codex compared the archived paper with the formal statements, added [Lean checks](verification/Conventions.lean) for the action, signed coefficients and fourth derivative, tested the sensitivity of the Python controls and updated the reading guides. The [scope note](verification/CONVENTIONS.md) distinguishes the shared definitions in Lean from the separate integer computations. This is an AI-assisted internal audit. Independent expert review and questions of priority remain separate.
+
 ## Four-fermion geometry · 24 December 2026
 
 Christof Krieg directed the work. OpenAI ChatGPT and Codex assisted with the mathematical search, proposed inequalities and counterexamples. Codex assisted with formalization, proof review, executable controls, documentation and integration. The [geometry audit](verification/geometry/RUN.md) identifies the kernel-checked declarations and the two examples evaluated separately. Local checks and comparisons of generated outputs do not establish external replication or priority.

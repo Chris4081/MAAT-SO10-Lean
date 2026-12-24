@@ -1,5 +1,11 @@
 # Review guide
 
+## Recheck the conventions · 25 December 2026
+
+Start with [the statement and two controls](verification/CONVENTIONS.md) and [the actual types](verification/conventions.txt). Compare the two unit directions at the *same* value of $K$. Check that the signed expression for the Cayley form selects exactly the axes used in the witness and that det $+1$ is accompanied by orthogonality.
+
+For the other papers the [current transfer guide](research/transfers/README.md) lists the [complex equality proof](research/transfers/Affine/Classification.lean), [maximum through nine orbitals](research/transfers/Holes/Maximum.lean) and [unrestricted bracket at fixed purity](research/transfers/Joint/Maximum.lean). Earlier scalar implications retain their original hypotheses.
+
 ## Four-fermion geometry · 24 December 2026
 
 Read [Cut16.one_cut](FermionGeometry/Cut16.lean) alongside its [definitions](verification/geometry/statements.txt). Check that all five mass limits and the projection use one basis. Test the zero-output convention in [TopMap16](FermionGeometry/TopMap16.lean), then compare the common test matrix in [Cases16](FermionGeometry/Cases16.lean) with the two distinct frames in [KyFan16](FermionGeometry/KyFan16.lean) and [Adapt16](FermionGeometry/Adapt16.lean). The [external examples](verification/geometry/RUN.md) check attainability and limits of coverage. Neither example settles unrestricted optimality.
@@ -28,7 +34,7 @@ Start with the [claim and proof map](Fermion/README.md). The [global real bracke
 
 Check [the constrained sum of squares](Fermion/FreeL/Sharp.lean), the [purity gap](Fermion/FreeL/Quantitative.lean) and [complex domination](Fermion/FreeL/Complex.lean). Run `python3 Fermion/FreeL/reproduce.py` to test the homogeneous identity, regenerate the sources and compare the pair formulas with the exterior algebra calculation. See the [signed contractions and phase criterion](Fermion/Proof28/README.md) in Lean. The exterior-power interpretation and the tangent Hessian require separate review.
 
-For the crossing, [inspect the amplitude equations](Fermion/SymCheck/PairModel.lean) and [the exact localization](Fermion/SymCheck/LocalData.lean). The [second variation](Fermion/Analysis.md) must include the derivative of the moving spectral projector. Verify the orbit directions and the transverse inertia separately. The [207 additional dependency lists](logs/purity-axioms.txt) cover Lean declarations. The field matrices and local branch argument are separate calculations.
+For the crossing, [inspect the amplitude equations](Fermion/SymCheck/PairModel.lean) and [the exact localization](Fermion/SymCheck/LocalData.lean). The [second variation](Fermion/Analysis.md) must include the derivative of the moving spectral projector. Verify the orbit directions and the transverse inertia separately. The [207 additional dependency lists](logs/purity-axioms.txt) cover Lean declarations. See the later [stationary branch transfer](research/transfers/Hessian/PairMatrices.lean). Full constrained inertia and the orbital kernel remain separate checks.
 
 ## Two-field extension
 
@@ -36,7 +42,7 @@ See [the branch guide](docs/Symmetry.md) for precise quantifiers and exclusions.
 
 For the fixed benchmark inspect [the proof of constant 1/10](MAATSO10/BenchmarkTenth.lean), [the transfer to κ = 4](MAATSO10/BenchmarkGlobal.lean) and [the equality case](MAATSO10/BenchmarkChecks.lean). A universal comparison with constant 1/10 fails at half the Cayley form. The transfer only uses the comparison for N ≤ 2.
 
-For the [threshold update](docs/KappaStar.md), distinguish reference minimality at the threshold from the exact ground set strictly above it. Check the [unconditional interval](MAATSO10/ErasedResult.lean) and [conditional criterion](MAATSO10/CayleySphere.lean) separately. The [spinor argument](docs/CubicMoment.md) still needs a formal bridge to the coordinate space. The quartic inequality on the full sphere is open. The matrix and coordinate checks use SymPy. The searches require NumPy and SciPy.
+For the [threshold update](docs/KappaStar.md), distinguish reference minimality at the threshold from the exact ground set strictly above it. Check the [unconditional interval and sufficient benchmark bounds](MAATSO10/TwelveResult.lean) ($K\ge 0.0351$ or $\kappa\ge1.1575$ in the respective models). The [conditional criterion](MAATSO10/CubicMoment.lean) for sharpness requires both spectral data and a quartic estimate at $N=14$. The [spinor argument](docs/CubicMoment.md) still needs a formal bridge to the coordinate space. The quartic inequality on the full sphere is open. The matrix and coordinate checks use SymPy. The searches require NumPy and SciPy.
 
 For the [geometric transfer](docs/Transfer.md), verify the occupied-axis hypothesis, the factor 45 in the cubic bound, and the same projection for all the inequalities. The exact endpoint of the four scalar conditions can be reached by an abstract tuple. The additional residual estimate rules it out in the field space. The two received certificates retain the original bytes. Run `python3 -B tools/check_transfer.py` for the rational checks.
 

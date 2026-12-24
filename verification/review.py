@@ -32,10 +32,10 @@ def validate(code,msg,count):
 def scan():
     paths = sorted([Path('MAATSO10.lean')]+[p for d in ['MAATSO10','Fermion','papers','tools'] for p in Path(d).rglob('*.lean')])
     need(len(paths)==410, 'Review source inventory changed')
-    for p in paths+[src/'Check.lean',src/'Inventory.lean.in',src/'BenchmarkReview.lean']:
+    for p in paths+[src/'Check.lean',src/'Conventions.lean',src/'Inventory.lean.in',src/'BenchmarkReview.lean']:
         hit=forbidden.search(read(p))
         need(not hit,f'Unexpected source form in {p}: {hit}')
-    print('Source scan passed for 410 original files and two review files and the generated-driver template.',flush=True)
+    print('Source scan passed for 410 original files and three review files and the generated-driver template.',flush=True)
 def inventory(d, env, imports, mods, tag, names):
     prelude = ''.join('import '+m+'\n' for m in imports)+'import Lean\n'
     driver=d/'Inspect.lean'
@@ -98,10 +98,13 @@ if __name__=='__main__':
     allnames=[]
     for tool,total,baseline in [('Audit',806,'axioms'),('PurityAudit',207,'purity-axioms'),
             ('Statements',0,'statements'),('Proof28Statements',0,'purity-proof28-types'),
-            ('FreeLStatements',0,'purity-free-types'),('Residual',3,None),('Affine',16,None),('Check',15,None),('BenchmarkReview',4,None)]:
-        path={'Affine':repo/'papers/affine/Audit.lean','Check':src/'Check.lean','BenchmarkReview':src/'BenchmarkReview.lean'}.get(tool,repo/'tools'/(tool+'.lean'))
+            ('FreeLStatements',0,'purity-free-types'),('Residual',3,None),('Affine',16,None),('Check',15,None),('Conventions',19,None),('BenchmarkReview',4,None)]:
+        path={'Affine':repo/'papers/affine/Audit.lean','Check':src/'Check.lean',
+              'Conventions':src/'Conventions.lean','BenchmarkReview':src/'BenchmarkReview.lean'}.get(tool,repo/'tools'/(tool+'.lean'))
         msg=run(path,tool,env,repo)
         rows=validate(read(path),msg,total)
+        if tool=='Conventions':
+            need(msg==read(src/'conventions.txt'),'Inspect the changed convention statements and dependencies.')
         if tool in ('Audit','PurityAudit'): allnames+=rows
         if baseline:
             old=read('logs/'+baseline+'.txt')
