@@ -1,5 +1,7 @@
 # Vier Fermionen in zehn Orbitalen
 
+**Nachtrag vom 25. Dezember.** Für $p_1=7/54$ gilt jetzt [global $89\le 972\max p_2<90{,}69808$](../tangent/README.de.md). Diese Seite dokumentiert die frühere Beweisstufe.
+
 Christof Krieg · 22. Dezember 2026 · [English and formal hypotheses](README.md) · [Hauptprojekt](../../README.de.md) · [Ergänzung zu Paper I](../../output/pdf/04_Nine_and_Ten.pdf)
 
 ## Welche Frage wollen wir beantworten?

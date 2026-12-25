@@ -5,7 +5,7 @@
 | Forschungsfrage | Ergebnis und Beweisstand | Einstieg in Lean | Paper | Offene Frage |
 |---|---|---|---|---|
 | Bestimmen lokale Messungen den Grundzustand eines SO(10)-Potentials? | Zwei Beispiele stimmen bis zur dritten Ableitung überein. Unter den Voraussetzungen des Papers ist Grad sechs minimal. **Formal bewiesen.** | [MAAT.paper_v11](MAATSO10/Paper.lean) | [Same Hessian, Different Ground States](sources/Krieg_Same_Hessian_Different_Ground_States_v1.1_2026.pdf) | Bestimmt die Cayley-Richtung die globale Schwelle? |
-| Wie rein kann ein Fermionenpaar bei $p_1=7/54$ sein? | Im Fünf-Paare-Modell ist das Maximum $89/972$. **Formales Zertifikat und analytische komplexe Interpretation.** | [FermionPurity](Fermion/FermionPurity.lean) · [Lesehilfe](Fermion/FreeL/README.de.md) | [Exaktes Paarmaximum](output/pdf/02_Pair_Maximum.pdf) | Kann eine allgemeine Vierform den Wert übertreffen? |
+| Wie rein kann ein Fermionenpaar bei $p_1=7/54$ sein? | **Global in Lean** gilt $89\le 972\max p_2<90{,}69808$. Im Fünf-Paare-Modell ist $89/972$ exakt. | [Globaler Satz](research/tangent/Seven/GlobalBound.lean) · [Lesehilfe](research/tangent/README.de.md) | [Exaktes Paarmaximum](output/pdf/02_Pair_Maximum.pdf) | Kann eine allgemeine Vierform $89/972$ übertreffen? |
 | Wie nahe können zwei Pfaffian-Niveaus liegen? | Exaktes Gradientenprofil und minimaler projektiver Abstand für feste reelle oder komplexe schiefe Paarungen. **Formal bewiesen, mit eigenen Randsätzen.** | [FullPf.full_profile](ProjectionCompatibility/Exact.lean) · [Nullniveau](ProjectionCompatibility/Zero.lean) | [Exact Gradient Profiles](output/pdf/05_Pfaffian_Profiles.pdf) | Welche Rahmen erreichen Gleichheit? |
 
 ## Den SO(10)-Hauptsatz nachprüfen · 25. Dezember 2026
@@ -14,13 +14,21 @@ Die beiden Potentiale stimmen auf der Referenzbahn bis zur dritten Ableitung üb
 
 Die neuen Prüfungen erfassen die Gruppenwirkung, die Bahn der Minima und die Cayley-Koordinaten samt Vorzeichen. Die [Schranken im Zahlenbeispiel](MAATSO10/TwelveResult.lean) sind hinreichend. Ob die Cayley-Richtung die globale Schwelle bestimmt, [bleibt offen](OPEN_PROBLEMS.md).
 
-## Vier Fermionen in zehn Orbitalen · 24. Dezember 2026
+## Vier Fermionen in zehn Orbitalen · 25. Dezember 2026
 
-**Neue Lean-Beweise.** Bei $p_1=7/54$ gilt für das uneingeschränkte Maximum $89\le972\max p_2<91{,}5475$. Die [Obergrenze](research/transfers/Joint/Second.lean) gilt für jeden normierten reinen Zustand von vier Fermionen in zehn Orbitalen. Alle 210 komplexen Amplituden sind frei. Der [Existenzbeweis](research/transfers/Joint/Maximum.lean) zeigt, dass ein Maximum existiert, und gibt ein Beispiel mit $89/972$. Auch die [Grenze von 91,885](research/transfers/Joint/First.lean) hat einen eigenen Beweis.
+**Alle 210 komplexen Amplituden sind frei.** Wir fixieren die Einteilchenreinheit eines normierten reinen Zustands auf $p_1=7/54$. Ein bekannter Paarzustand erreicht $972p_2=89$. [`Seven.tensorMaximumTight`](research/tangent/Seven/GlobalBound.lean) beweist, dass das globale Maximum existiert und strikt unter $90{,}69808$ auf dieser Skala liegt. Ob es unter 90 liegt oder sogar genau 89 beträgt, ist offen.
+
+Der [vollständige Tangentialtest](research/tangent/proof/TTest.lean) prüft notwendige Bedingungen an einen Maximierer. Für die zusätzliche [lokale Stabilitätsabschätzung](research/tangent/proof/TConclusion.lean) setzt Lean `FT.Entries` voraus. Die 44.310 Koeffizientenvergleiche sind [extern exakt geprüft](research/tangent/checks/README.md). Die globale Obergrenze ist unabhängig davon bewiesen.
+
+[Deutscher Einstieg](research/tangent/README.de.md) · [Beweisweg](research/tangent/GUIDE.md) · [20 Satztypen und Axiome](research/tangent/audit/statements.txt)
+
+### Frühere Abschätzungen · 24. Dezember 2026
+
+**Zwischenstand.** Bei $p_1=7/54$ gilt für das uneingeschränkte Maximum $89\le972\max p_2<91{,}5475$. Die [Obergrenze](research/transfers/Joint/Second.lean) gilt für jeden normierten reinen Zustand von vier Fermionen in zehn Orbitalen. Alle 210 komplexen Amplituden sind frei. Der [Existenzbeweis](research/transfers/Joint/Maximum.lean) zeigt, dass ein Maximum existiert, und gibt ein Beispiel mit $89/972$. Auch die [Grenze von 91,885](research/transfers/Joint/First.lean) hat einen eigenen Beweis.
 
 Die [Übersicht](research/transfers/README.de.md) erklärt die Beweise, die Gleichheitsfälle der affinen Schranke, die exakten Grenzen bis neun Orbitale, den lokalen Zweigwechsel und das Pfaffian-Massenkriterium. Der Zusatz hat einen [eigenen Prüflauf](research/transfers/verify.py).
 
-Lässt sich eine hohe Zweiteilchenreinheit durch eine geeignete Wahl von vier Orbitalen ausschließen? **Ja, unter konkreten Bedingungen.** Bei Norm eins und $p_1=7/54$ genügt eine einzige Basis, die [fünf Massenobergrenzen und eine Projektionsbedingung](FermionGeometry/README.de.md) erfüllt. Dann gilt $972p_2\le90{,}99914$. Lean leitet die Schranke aus allen 210 komplexen Amplituden her und prüft, dass ein gemeinsamer unitärer Basiswechsel beide Reinheiten erhält. Ein Beispiel mit drei Termen verfehlt die Massenobergrenzen in jeder Basis. Die globale Grenze $972p_2<91$ und das uneingeschränkte Maximum bleiben offen.
+Lässt sich eine hohe Zweiteilchenreinheit durch eine geeignete Wahl von vier Orbitalen ausschließen? **Ja, unter konkreten Bedingungen.** Bei Norm eins und $p_1=7/54$ genügt eine einzige Basis, die [fünf Massenobergrenzen und eine Projektionsbedingung](FermionGeometry/README.de.md) erfüllt. Dann gilt $972p_2\le90{,}99914$. Lean leitet die Schranke aus allen 210 komplexen Amplituden her und prüft, dass ein gemeinsamer unitärer Basiswechsel beide Reinheiten erhält. Ein Beispiel mit drei Termen verfehlt die Massenobergrenzen in jeder Basis. Der spätere globale Beweis kommt ohne diese Zusatzbedingungen aus.
 
 [Lesehilfe und Gegenproben](FermionGeometry/README.de.md) · [Hauptsatz](FermionGeometry/Cut16.lean) · [Exakte Satztypen](verification/geometry/statements.txt) · [Prüfanleitung](verification/geometry/RUN.md)
 
@@ -32,11 +40,22 @@ Wie weit muss sich eine normierte Matrix mindestens drehen, damit der Pfaffianbe
 
 ## Frühere Ergebnisse
 
-* **22. Dezember** · [Fermionenrechnungen mit Beispielen](research/purity/README.de.md). Bei der angegebenen Reinheit bleibt $972p_2<91$ offen.
+* **22. Dezember** · [Fermionenrechnungen mit Beispielen](research/purity/README.de.md).
 * **21. Dezember** · [Neun und zehn Orbitale](output/pdf/04_Nine_and_Ten.pdf) und [die vier Fermionenarbeiten](papers/README.md).
 * **19. Dezember und früher** · [Forschungsverlauf, SO(10)-Voraussetzungen und Zitierhinweise](docs/Research-History.de.md). [Zenodo v1.0.1](https://doi.org/10.5281/zenodo.25340168) archiviert die ursprüngliche Formalisierung. Für Erweiterungen die jeweilige Git-Version angeben.
 
-## Die neuen Reinheitsschranken prüfen
+## Die aktuelle Reinheitsschranke prüfen
+
+Im Hauptordner mit Elan, Git und Python 3.11 ausführen. Der Prüfer baut die 697 Projektmodule in einem leeren Verzeichnis neu auf. Für einen schnellen Einstieg prüft `--plan` nur die Quellliste und Importstruktur.
+
+```sh
+lake exe cache get
+python3 -B research/tangent/verify.py -j 2
+```
+
+[Anleitung und externe Gegenproben](research/tangent/README.de.md) · [Alle Prüfverfahren](REPRODUCIBILITY.md)
+
+### Frühere Übertragung vom 24. Dezember separat prüfen
 
 Nach dem Entpacken oder Klonen im Ordner mit `lakefile.toml` starten. Benötigt werden Elan, Git und Python 3.11. Der erste Lauf lädt Lean und die externen Pakete. Die Prüfung baut alle 251 benötigten Projektmodule aus den Quellen neu auf.
 
@@ -66,4 +85,4 @@ diff -u verification/geometry/types.txt "$reports/types.txt"
 diff -u verification/geometry/statements.txt "$reports/statements.txt"
 ```
 
-Für größere Builds gibt es eine [speicherschonende Anleitung](REPRODUCIBILITY.md). Der [Workflow](.github/workflows/verify.yml) trennt vier Bibliotheksprüfungen und die numerischen Kontrollen. Standardziel bleibt `MAATSO10`. [Begutachtung](REVIEW.md) · [Beweisstand](VERIFICATION_STATUS.md) · [Offene Fragen](OPEN_PROBLEMS.md) · [KI-Einsatz](AI_TRANSPARENCY.md) · [Lizenzen](ATTRIBUTION.md)
+Für größere Builds gibt es eine [speicherschonende Anleitung](REPRODUCIBILITY.md). Der [Workflow](.github/workflows/verify.yml) trennt fünf Lean-Prüfungen und die externen Rechnungen. Standardziel bleibt `MAATSO10`. [Begutachtung](REVIEW.md) · [Beweisstand](VERIFICATION_STATUS.md) · [Offene Fragen](OPEN_PROBLEMS.md) · [KI-Einsatz](AI_TRANSPARENCY.md) · [Lizenzen](ATTRIBUTION.md)

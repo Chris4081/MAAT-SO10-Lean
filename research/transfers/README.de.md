@@ -1,5 +1,7 @@
 # Welche Aussagen folgen direkt aus einem Zustand?
 
+**Nachtrag vom 25. Dezember.** Für $p_1=7/54$ gilt jetzt [global $89\le 972\max p_2<90{,}69808$](../tangent/README.de.md). Diese Seite dokumentiert die frühere Beweisstufe.
+
 [English](README.md) · [Lean-Protokoll](verification.txt) · [Zurück zum Projekt](../../README.de.md)
 
 **24. Dezember 2026.** Eine skalare Rechnung kann richtig sein und trotzdem Voraussetzungen enthalten, die für eine beliebige Vierform noch niemand in Lean bewiesen hat. Dieser Zusatz schließt mehrere dieser Lücken. Die ursprünglichen Papers sind unverändert.

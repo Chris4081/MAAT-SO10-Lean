@@ -2,7 +2,7 @@
 
 **24 December 2026 · Christof Krieg** · [Deutsch](README.de.md) · [Repository overview](../README.md) · [Reproduce the checks](../verification/geometry/RUN.md)
 
-For a pure state of four fermions in ten orbitals, fix one-particle purity at $p_1=7/54$. The [five-pair example](../papers/README.md) reaches $p_2=89/972$. Here a state is specified by 210 complex four-form amplitudes. We give a sufficient test for $972p_2<91$. **The unrestricted bound and the unrestricted optimum remain open.**
+For a pure state of four fermions in ten orbitals, fix one-particle purity at $p_1=7/54$. The [five-pair example](../papers/README.md) reaches $p_2=89/972$. Here a state is specified by 210 complex four-form amplitudes. We give a sufficient test for $972p_2<91$. The [25 December result](../research/tangent/README.md) gives the stronger unrestricted bound $972p_2<90.69808$ by a different argument. The optimum remains open.
 
 ## The test
 

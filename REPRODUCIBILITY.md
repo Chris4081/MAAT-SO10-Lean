@@ -1,5 +1,25 @@
 # Reproduce the review
 
+## Full tangent and unrestricted bound · 25 December 2026
+
+For the [proof guide](research/tangent/GUIDE.md), start at the repository root. The first command checks the [source map](research/tangent/sources.txt) and import graph without running Lean. For the second, use Lean 4.24.0 and first prepare the pinned dependencies with `lake exe cache get`. The [driver](research/tangent/verify.py) defaults to `.lake/packages`.
+
+~~~sh
+python3 -B research/tangent/verify.py --plan
+python3 -B research/tangent/verify.py -j 2
+~~~
+
+The full run compiles 697 modules (446 new and 251 shared) into a fresh temporary directory. It checks declarations, compares 20 selected theorem types and axiom lists with the [transcript](research/tangent/audit/statements.txt) and runs the kernel replay. The source plan alone cannot establish that a theorem compiles.
+
+For the [external checks](research/tangent/checks/README.md), use a separate Python 3.11 virtual environment with assertions enabled.
+
+~~~sh
+python3 -m pip install -r research/tangent/checks/requirements.txt
+python3 -B research/tangent/checks/run.py
+~~~
+
+The two coefficient calculations provide external evidence for `FT.Entries` in the local estimate. The unrestricted [`Seven.tensorMaximumTight`](research/tangent/Seven/GlobalBound.lean) needs no such assumption.
+
 ## SO(10) convention checks · 25 December 2026
 
 Use a full checkout for the [additional checks](verification/CONVENTIONS.md). They leave the historical 79-module kit intact. After building `MAATSO10.Paper` and `MAATSO10.Fourth`, the [review driver](verification/check_conventions.py) checks both review files against the printed types and axiom lists. It also checks every declaration in their local dependency closure. The independent integer and signed coordinate checks require only the Python standard library.
@@ -83,6 +103,7 @@ python3 -B research/transfers/verify.py -j 2 --report "$work/transfers.txt"
 tail -n +2 research/transfers/verification.txt > "$work/expected-transfers.txt"
 tail -n +2 "$work/transfers.txt" > "$work/actual-transfers.txt"
 diff -u "$work/expected-transfers.txt" "$work/actual-transfers.txt"
+python3 -B research/tangent/verify.py -j 2
 python3 -B verification/ci_build.py --direct
 lake env python3 -B verification/check_conventions.py
 python3 -B verification/controls.py > "$work/controls.txt"
@@ -113,6 +134,7 @@ python -m pip install -r Fermion/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -B research/transfers/Joint/check_traces.py
 python -B research/transfers/Range91/reconstruct.py
+python3 -B research/tangent/checks/run.py
 python -B verification/projection/controls.py
 python -B verification/projection/rectangular.py
 python -B tools/regenerate.py
@@ -150,13 +172,14 @@ The supplement compares its Weyl and integer report exactly, and toleranced scal
 
 ### Hosted verification
 
-The workflow creates four jobs from a Lean build matrix and one separate job for external computations. All start with clean checkouts and read-only permissions. Each checks both the manifest inventory and the file hashes. Only locked external packages can use the Mathlib cache. No project object crosses between jobs. Each Lean job allows 240 minutes and uses two Lean workers in Lake. There is no concurrency cancellation rule. Matrix fail-fast is disabled. A failure still fails the workflow.
+The workflow defines five Lean jobs and one separate `calculations` job for external computations. All start with clean checkouts and read-only permissions. Each checks both the manifest inventory and the file hashes. Only locked external packages can use the Mathlib cache. No project object crosses between jobs. The four earlier Lean jobs allow 240 minutes each. `FermionTangent` allows 350 minutes. There is no concurrency cancellation rule. Matrix fail-fast is disabled. A failure still fails the workflow.
 
 * **MAATSO10** compiles all 206 modules and checks 806 archived queries, both review files (15 and 19 queries) and the separate 82-module inventory. The six raw totals have a separate low-memory proof.
 * **FermionPurity** compiles the 188 fermion modules and the required SO(10) modules. It completes the original 394-module inventory for the combined audit, rebuilds the eight addendum files and the 91 standalone modules and checks generated addendum inputs. In a combined local build the review driver accepts either or both independent libraries only when each loaded library has its complete object set. Each is audited separately.
 * **ProjectionCompatibility** builds only the matrix library, checks the complete declaration inventory, compares 453 named types and axiom lists to the checked transcript, and requires the original source restrictions. No physics target precedes it.
 * **FermionGeometry** builds its own 69 modules with warnings treated as errors, checks every declaration, compares 504 theorem types and axiom lists to the reference, and compares a separate selection of definitions and statements. The library itself shares no project imports with the other libraries. After this independent audit, the same job builds the extra dependencies of the [transfer supplement](research/transfers/README.md), rebuilds the 135 modules with two concurrent Lean processes and compares all but the platform line of the report.
-* **Independent certificates and numerical controls** allows 90 minutes. It installs the pinned Python dependencies, checks the integer, rational and interval examples, and runs seeded numerical tests separately from the Lean proofs. The new examples cover the sparse family and the obstruction to placing every state in the mass region. Its output cannot discharge a Lean hypothesis.
+* **FermionTangent** uses the [standalone driver](research/tangent/verify.py) to rebuild all 697 modules with up to two concurrent Lean processes and replay the proof inventory.
+* **Independent certificates and numerical controls** allows 90 minutes and includes the [tangent checks](research/tangent/checks/run.py). It installs the pinned Python dependencies, checks the integer, rational and interval examples, and runs seeded numerical tests separately from the Lean proofs. The new examples cover the sparse family and the obstruction to placing every state in the mass region. Its output cannot discharge a Lean hypothesis.
 
 The sequential driver records elapsed time, the high-water mark of finished child processes and available Linux cgroup counters. GNU time also reports resource use for the matrix audit and numerical scripts. None of these settings guarantees completion on every runner. The workflow does not publish artifacts or modify a remote branch.
 

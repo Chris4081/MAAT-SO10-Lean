@@ -1,10 +1,18 @@
 # Review guide
 
+## Review the ten-orbital bound and tangent test · 25 December 2026
+
+Use the [proof guide](research/tangent/GUIDE.md) and [reproduction instructions](REPRODUCIBILITY.md) for three separate checks.
+
+1. Read [`Seven.tensorMaximumTight`](research/tangent/Seven/GlobalBound.lean) at the tensor level. Check the normalization of both marginals, the strict upper endpoint $972p_2<90.69808$ at $p_1=7/54$, and the split at $L_4=2.59710$ in a sorted natural basis. Try repeated occupations and equality at the split.
+2. In [`FT.tensor_test`](research/tangent/proof/TTest.lean), check the order of quantifiers on the multiplier and the orbital basis. Verify that the removed directions lie in the kernel of the signed Hessian. Check the orbit rank at each state before using the reduced dimension 349 found at the reference.
+3. For [`FT.tensor_near`](research/tangent/proof/TConclusion.lean), identify the premise `FT.Entries`. Compare the [direct quartic calculation](research/tangent/checks/entries.py) with the [rational matrix calculation](research/tangent/checks/exact.py), especially the repeated indices and imaginary directions. An independent proof of [`FT.Coefficients`](research/tangent/proof/TRawStar.lean) would complete this step.
+
 ## Recheck the conventions · 25 December 2026
 
 Start with [the statement and two controls](verification/CONVENTIONS.md) and [the actual types](verification/conventions.txt). Compare the two unit directions at the *same* value of $K$. Check that the signed expression for the Cayley form selects exactly the axes used in the witness and that det $+1$ is accompanied by orthogonality.
 
-For the other papers the [current transfer guide](research/transfers/README.md) lists the [complex equality proof](research/transfers/Affine/Classification.lean), [maximum through nine orbitals](research/transfers/Holes/Maximum.lean) and [unrestricted bracket at fixed purity](research/transfers/Joint/Maximum.lean). Earlier scalar implications retain their original hypotheses.
+For the other papers the [24 December transfer guide](research/transfers/README.md) lists the [complex equality proof](research/transfers/Affine/Classification.lean), [maximum through nine orbitals](research/transfers/Holes/Maximum.lean) and [earlier unrestricted bracket at fixed purity](research/transfers/Joint/Maximum.lean). Earlier scalar implications retain their original hypotheses.
 
 ## Four-fermion geometry · 24 December 2026
 

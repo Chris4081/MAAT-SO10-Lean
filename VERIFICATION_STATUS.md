@@ -1,5 +1,17 @@
 # What has actually been checked
 
+## Ten orbitals and the full tangent space · 25 December 2026
+
+For normalized pure four-fermion states in ten orbitals with $p_1=7/54$, put $q=972p_2$. The [proof guide](research/tangent/GUIDE.md) traces each claim to the tensor model. The entries below dated 24 December and earlier describe the limits of those earlier proofs.
+
+| Claim | Evidence and scope |
+|---|---|
+| Unrestricted maximum | **Formal.** [`Seven.tensorMaximumTight`](research/tangent/Seven/GlobalBound.lean) establishes existence and $89\le\max q<90.69808$. All 210 complex amplitudes are allowed. This settles $\max q<91$ independently of the local test. |
+| Second variation | **Formal, necessary condition.** [`FT.tensor_test`](research/tangent/proof/TTest.lean) supplies a common multiplier in every orbital basis at a global maximum. A positive semidefinite reduced matrix alone cannot certify global optimality. |
+| Orbit distance $d$ | **Conditional.** [`FT.tensor_near`](research/tangent/proof/TConclusion.lean) assumes [`FT.Entries`](research/tangent/proof/TBridge.lean). It gives $q+24d^2\le89$ for $d\le1/10$ and $q+47d^2\le89$ for $d\le1/200$. |
+| Finite comparison | **Formal tables, external identification.** Lean checks the [265 squares](research/tangent/proof/TLedger.lean). The [external checks](research/tangent/checks/README.md) compare the tables with the field Hessian. [`FT.coefficients_iff`](research/tangent/proof/TRawStar.lean) states exactly what remains to prove in Lean. |
+| Unrestricted $\max q<90$ and $\max q=89$ | **Open.** Neither follows from the reference spectrum or the local estimate. |
+
 ## SO(10) conventions · 25 December 2026
 
 [Conventions.lean](verification/Conventions.lean) adds the active action laws, an equivalence with the orbit in the Euclidean coordinate norm and a signed Cayley expansion by masks. `simultaneous` combines the exact orbit, degree and full three-jet with two evaluations of the fourth derivative at the same $K$. [Printed types and 19 dependency queries](verification/conventions.txt) · [Scope and reproduction](verification/CONVENTIONS.md).
@@ -26,7 +38,7 @@ The [supplement inventory](research/transfers/verification.txt) and [full depend
 | One suitable four-orbital subspace | **Formal implication.** At norm one and $p_1=7/54$, the [mass and projection hypotheses](FermionGeometry/README.md) in one basis give $972p_2\le90.99914$. With the center masses and $K\le c$ this becomes $90.982606$. |
 | Scalar tests 15A and 15B | **Formal exclusions for specified data.** [Uniform scaling](FermionGeometry/Uniform16.lean) and [split scaling](FermionGeometry/SplitGeom16.lean) exclude their requested output norms. |
 | Nonempty region and obstruction to covering all states | **Analytic and external exact checks.** [Two examples](verification/geometry/RUN.md) with a [formal scalar intermediate-value step](FermionGeometry/Witness15.lean) for the first. |
-| Unrestricted problem | **Open.** These conditions do not establish the bound 91 or the optimum 89 in units of $972p_2$. The earlier scalar bounds have separate hypotheses. |
+| Unrestricted problem | **Open on 24 December.** These conditions do not establish the bound 91 or the optimum 89 in units of $972p_2$. The earlier scalar bounds have separate hypotheses. [A later argument](research/tangent/Attack91/Global.lean) proves the bound 91. |
 
 ## Projection geometry · 23 December 2026
 

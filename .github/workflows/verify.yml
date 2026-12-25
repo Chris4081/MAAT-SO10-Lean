@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        library: [MAATSO10, FermionPurity, ProjectionCompatibility, FermionGeometry]
+        library: [MAATSO10, FermionPurity, ProjectionCompatibility, FermionGeometry, FermionTangent]
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: ${{ matrix.library == 'FermionTangent' && 350 || 240 }}
     env:
       LEAN_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
@@ -44,6 +44,9 @@ jobs:
           lake exe cache get
           git diff --exit-code -- lake-manifest.json lean-toolchain
           test -z "$(find .lake/build -name '*.olean' -print -quit 2>/dev/null || true)"
+      - name: Rebuild all 697 fermion modules and replay their logical declarations
+        if: matrix.library == 'FermionTangent'
+        run: /usr/bin/time -v python3 -B research/tangent/verify.py -j 2
       - name: Build and audit the independent matrix library
         if: matrix.library == 'ProjectionCompatibility'
         run: |
@@ -154,6 +157,7 @@ jobs:
           python research/purity/reproduce.py --fields
           python research/transfers/Range91/reconstruct.py
           python research/transfers/Joint/check_traces.py
+          python -B research/tangent/checks/run.py
           python tools/check_twelfth.py
           python -B -I verification/geometry/verify_witness.py
           python -B -I verification/geometry/cut_obstruction.py

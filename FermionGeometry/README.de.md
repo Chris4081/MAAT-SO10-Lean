@@ -2,7 +2,7 @@
 
 **24. Dezember 2026 · Christof Krieg** · [English](README.md) · [Projektübersicht](../README.de.md) · [Prüfanleitung](../verification/geometry/RUN.md)
 
-Wir untersuchen vier Fermionen in zehn Orbitalen bei fester Einteilchenreinheit $p_1=7/54$. Im [Fünf-Paare-Modell](../Fermion/FreeL/README.de.md) ist $p_2=89/972$ erreichbar und optimal. Die neue Rechnung geht von den 210 komplexen Amplituden einer beliebigen Vierform aus. Sie gibt ein Kriterium dafür, wann der Zustand sicher unter $91/972$ liegt. **Die allgemeine Grenze 91 und das uneingeschränkte Maximum 89 bleiben bei Nenner 972 offen.**
+Wir untersuchen vier Fermionen in zehn Orbitalen bei fester Einteilchenreinheit $p_1=7/54$. Im [Fünf-Paare-Modell](../Fermion/FreeL/README.de.md) ist $p_2=89/972$ erreichbar und optimal. Die neue Rechnung geht von den 210 komplexen Amplituden einer beliebigen Vierform aus. Sie gibt ein Kriterium dafür, wann der Zustand sicher unter $91/972$ liegt. Der [Beweis vom 25. Dezember](../research/tangent/README.de.md) liefert auf anderem Weg die stärkere allgemeine Grenze $972p_2<90{,}69808$. Das exakte Maximum ist offen.
 
 ## Wie funktioniert der Test?
 

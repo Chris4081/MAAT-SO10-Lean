@@ -1,0 +1,52 @@
+Excluded automatically generated nonlogical recursion helpers: #[PairBox.evalR._unsafe_rec, PairBox.evalP._unsafe_rec, PairBox.sizeR._unsafe_rec, PairBox.mon._unsafe_rec, PairBox.sizeP._unsafe_rec, ParticleHole.transfer._unsafe_rec, ParticleHole.term._unsafe_rec, ParticleHole.energy._unsafe_rec, ParticleHole.G._unsafe_rec, ParticleHole.sign._unsafe_rec, ParticleHole.gain._unsafe_rec]
+Identical external declaration already present: PiLp.normedAddCommGroup.congr_simp
+697 project modules. External root imports: 37. No project modules in target.
+Rechecking 9530 unique constants. 8019 theorem entries before merging 48 repeated declarations with matching type, value and level parameters.
+25 modules, 426 declarations replayed
+50 modules, 870 declarations replayed
+75 modules, 1173 declarations replayed
+100 modules, 2143 declarations replayed
+125 modules, 3142 declarations replayed
+150 modules, 3540 declarations replayed
+175 modules, 3814 declarations replayed
+200 modules, 4051 declarations replayed
+225 modules, 4222 declarations replayed
+250 modules, 4409 declarations replayed
+275 modules, 4635 declarations replayed
+300 modules, 4855 declarations replayed
+325 modules, 5169 declarations replayed
+350 modules, 5390 declarations replayed
+375 modules, 5709 declarations replayed
+400 modules, 6003 declarations replayed
+425 modules, 6224 declarations replayed
+450 modules, 6509 declarations replayed
+475 modules, 6803 declarations replayed
+500 modules, 7078 declarations replayed
+525 modules, 7316 declarations replayed
+550 modules, 7639 declarations replayed
+575 modules, 7908 declarations replayed
+600 modules, 8149 declarations replayed
+625 modules, 8413 declarations replayed
+650 modules, 8873 declarations replayed
+675 modules, 9246 declarations replayed
+Accepted Attack91.unrestricted91
+Accepted Attack90.unrestricted907
+Accepted Seven.unrestrictedTight
+Accepted Seven.tensorMaximumTight
+Accepted Seven.tracesTight
+Accepted Dual89.global_result
+Accepted Orbit89.orbit_iff
+Accepted Better.stability150
+Accepted Single.tensor_rigid
+Accepted Audit.tensor_bounds
+Accepted FT.tangent_dim
+Accepted FT.one_test
+Accepted FT.tensor_test
+Accepted FT.bordered
+Accepted FT.rejectD
+Accepted FT.ledger_psd
+Accepted FT.coefficients_iff
+Accepted FT.tensor_near
+Accepted FT.target_iff
+Accepted FT.Curve.sharp
+Kernel replay complete. All logical declarations checked.

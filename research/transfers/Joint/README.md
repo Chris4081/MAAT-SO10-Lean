@@ -1,5 +1,7 @@
 # Two global bounds at fixed one-particle purity
 
+**25 December update.** For $p_1=7/54$ the [unrestricted bound](../../tangent/README.md) is now $89\le 972\max p_2<90.69808$. This page documents the earlier argument.
+
 [Guide](../README.md) · [Deutsch](../README.de.md) · [Exact theorem types](../verification.txt)
 
 For a normalized **pure state of four fermions in ten orbitals**, fix $p_1=7/54$. Let $m_*$ be the largest two-particle purity among all such complex states. The [maximum theorem](Maximum.lean) gives

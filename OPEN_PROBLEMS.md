@@ -1,6 +1,14 @@
 # Open problems and next verification targets
 
-## Current transfer priorities · 24 December 2026
+## Ten orbitals · 25 December 2026
+
+**The threshold 91 is settled.** At $p_1=7/54$, write $q=972p_2$ for a normalized pure four-fermion state. [`Seven.tensorMaximumTight`](research/tangent/Seven/GlobalBound.lean) gives $89\le\max q<90.69808$ over all 210 complex amplitudes. This answers the earlier questions about reaching 91 below. See the [proof guide](research/tangent/GUIDE.md) for the successive improvements.
+
+1. Can any state reach $q\ge90$? Equivalently, can the exterior square have squared norm $W\ge32/27$ on this level?
+2. Can any state exceed 89? [`FT.target_iff`](research/tangent/proof/TDecision.lean) reduces the question to the existence of a candidate satisfying the joint necessary conditions. The paired construction attains 89.
+3. Prove [`FT.Coefficients`](research/tangent/proof/TRawStar.lean) from the actual field definitions. This would discharge `FT.Entries` in the [local theorem](research/tangent/proof/TConclusion.lean). A global argument would still have to treat states farther than $1/10$ from the reference orbit.
+
+## Earlier transfer priorities · 24 December 2026
 
 The [transfer supplement](research/transfers/README.md) supersedes the earlier checklists below for the complex affine classification, the addendum bound, particle–hole maxima through dimension nine, the moving projector and the closed unit-pair mass test.
 
@@ -20,7 +28,7 @@ The new library proves the unitary invariance of the purities and a geometric tr
 2. **Stability.** Quantify near-equality with explicit dependence on the gap between the last selected and the next strength. Include ties or state a positive gap hypothesis.
 3. **Scope.** Characterize forms obeying the joint estimate on every orthonormal frame. Comass one is insufficient. Search for prior work giving the same envelope by a different argument.
 4. **Formal work.** Prove the norm-supplied observation theorem of [Appendix C](papers/projection/sphere.tex) and the chord comparison in Lean. Keep the two-real-row exception explicit. Complete the canonical-to-general transfer needed for a closed mass criterion.
-5. **Application.** Any use in a four-fermion problem must realize the measurements with the same pairing and normalization. The unrestricted maximum at the prescribed purity and the target 972 p₂ < 91 remain open.
+5. **Application.** Any use in a four-fermion problem must realize the measurements with the same pairing and normalization. On 23 December both the unrestricted maximum at the prescribed purity and the target $972p_2<91$ were open. The [25 December result](research/tangent/Seven/GlobalBound.lean) settles the latter.
 
 ## Earlier SO(10) and fermion questions
 

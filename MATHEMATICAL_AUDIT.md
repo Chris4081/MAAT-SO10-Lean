@@ -1,5 +1,13 @@
 # Adversarial review of the public proof
 
+## Attempts to overstate the ten-orbital result · 25 December 2026
+
+The [proof guide](research/tangent/GUIDE.md) fixes $p_1=7/54$ and $q=972p_2$ on the normalized complex state space.
+
+* **Does the upper bound assume pairing or a favorable choice of basis?** [`Seven.tensorMaximumTight`](research/tangent/Seven/GlobalBound.lean) quantifies over the full tensor problem. A unitary change to natural orbitals permits the spectral estimates. The paired state supplies the lower bound. The strict upper bound $90.69808$ rules out 91 and leaves 90 open.
+* **Does stationarity certify a maximum?** The [external interval calculation](research/tangent/checks/README.md) at $q\approx83.912622$ finds three negative directions for the sign convention $K=-D^2L/2$. [`FT.rejectD`](research/tangent/proof/TDecision.lean) rejects the example under its explicit hypotheses. This tests the need for a second-order condition.
+* **Can minimum curvature 16 justify $q+48d^2\le89$ on a whole neighborhood?** The [curve calculation](research/tangent/checks/curve.py) gives a loss ratio $48-27t^2/4+O(t^4)$ near zero. [`FT.Curve.sharp`](research/tangent/proof/TSharp.lean) makes the scalar comparison with the fixed reference. The identification of this distance with the orbit distance $d$ uses the analytic nearest-point argument in the guide. The weaker local estimates still have the separate [coefficient hypothesis](research/tangent/proof/TRawStar.lean).
+
 ## Convention tests · 25 December 2026
 
 At the [starting revision](https://github.com/Chris4081/MAAT-SO10-Lean/tree/54ba64d6e0bbdbaf60c7fa727c8d84501ba93c88), the monitor for the cubic Hessian checked magnitudes, support, trace and square. Reversing both entries in one unprobed complementary pair can preserve all those checks. The Cayley reader also assigned signs by branch order. Changing a literal return value could escape that reader. Neither weakness implies a false coefficient in the proof.

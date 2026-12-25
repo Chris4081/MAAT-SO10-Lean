@@ -1,5 +1,7 @@
 # From scalar certificates to complex states
 
+**25 December update.** For $p_1=7/54$ the [unrestricted bound](../tangent/README.md) is now $89\le 972\max p_2<90.69808$. This page documents the earlier argument.
+
 [Deutsch](README.de.md) · [Verification report](verification.txt) · [Repository overview](../../README.md)
 
 **24 December 2026.** This supplement starts from the four Lake libraries at `8a37eaf`. It adds proofs in five areas. It leaves the papers, the earlier certificates and the main SO(10) theorem intact.

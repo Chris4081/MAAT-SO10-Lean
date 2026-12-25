@@ -1,5 +1,9 @@
 # AI assistance and responsibility
 
+## Four-fermion bounds and tangent tests · 25 December 2026
+
+Christof Krieg directed the research. OpenAI ChatGPT and Codex assisted with the mathematical search, counterexamples, curvature calculations, Lean proofs, computational checks and documentation. The [proof guide](research/tangent/GUIDE.md) distinguishes the unrestricted maximum bound from the conditional local result. The [two coefficient checks](research/tangent/checks/README.md) use different calculations but share coordinate conventions. Their agreement supports the proposed identification. Its Lean proof remains open. AI cross-checks do not constitute independent peer review.
+
 ## SO(10) convention review · 25 December 2026
 
 Following a further AI critique, Codex compared the archived paper with the formal statements, added [Lean checks](verification/Conventions.lean) for the action, signed coefficients and fourth derivative, tested the sensitivity of the Python controls and updated the reading guides. The [scope note](verification/CONVENTIONS.md) distinguishes the shared definitions in Lean from the separate integer computations. This is an AI-assisted internal audit. Independent expert review and questions of priority remain separate.
